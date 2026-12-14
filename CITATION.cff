@@ -12,6 +12,7 @@ url: "https://github.com/ycmath/inkpool-aliquot"
 license: MIT
 version: "8.0.0"
 date-released: "2026-12-14"
+doi: "10.5281/zenodo.25178839"
 abstract: >-
   A ring-free, trapdoor-free, abort-free post-quantum cryptography research suite
   spanning Phases 1–8 (zero polynomial quotient rings, zero secret trapdoors, zero
