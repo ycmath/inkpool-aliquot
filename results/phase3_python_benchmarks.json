@@ -1,0 +1,501 @@
+{
+  "schema_version": "3.1.0",
+  "phase": "Phase 3 Python Reference Prototypes & Deterministic Parity Vectors",
+  "total_wall_seconds": 2007.747,
+  "invariants": {
+    "cyclic_or_ideal_rings": 0,
+    "algebraic_trapdoors": 0,
+    "kem_deterministic_dfr": 0.0,
+    "sign_vrf_threshold_rejection_aborts": 0
+  },
+  "axis_omega1_aliquot_rank_kem": {
+    "Aliquot-Rank-KEM-Toy": {
+      "correctness_trials": "15/15",
+      "cca2_tamper_rejections": "20/20",
+      "dfr_exact": 0.0,
+      "sizes_bytes": {
+        "public_key_bytes": 304,
+        "secret_key_bytes": 400,
+        "ciphertext_bytes": 396,
+        "shared_secret_bytes": 32,
+        "pk_plus_ct_bytes": 700
+      },
+      "python_latency_us": {
+        "keygen": {
+          "mean_us": 7361.3,
+          "median_us": 7065.2,
+          "p95_us": 15859.6,
+          "stdev_us": 5506.47
+        },
+        "encaps": {
+          "mean_us": 14843.24,
+          "median_us": 14722.7,
+          "p95_us": 38272.8,
+          "stdev_us": 10594.39
+        },
+        "decaps": {
+          "mean_us": 120549.28,
+          "median_us": 123295.3,
+          "p95_us": 207829.0,
+          "stdev_us": 49786.91
+        }
+      }
+    },
+    "Aliquot-Rank-KEM-Med": {
+      "correctness_trials": "8/8",
+      "cca2_tamper_rejections": "16/16",
+      "dfr_exact": 0.0,
+      "sizes_bytes": {
+        "public_key_bytes": 1990,
+        "secret_key_bytes": 2086,
+        "ciphertext_bytes": 2492,
+        "shared_secret_bytes": 32,
+        "pk_plus_ct_bytes": 4482
+      },
+      "python_latency_us": {
+        "keygen": {
+          "mean_us": 41487.16,
+          "median_us": 36686.9,
+          "p95_us": 98233.1,
+          "stdev_us": 30692.47
+        },
+        "encaps": {
+          "mean_us": 61247.96,
+          "median_us": 60458.05,
+          "p95_us": 109679.9,
+          "stdev_us": 30468.73
+        },
+        "decaps": {
+          "mean_us": 1064017.95,
+          "median_us": 1059433.1,
+          "p95_us": 1260197.9,
+          "stdev_us": 126802.75
+        }
+      }
+    },
+    "Aliquot-Rank-KEM-128": {
+      "correctness_trials": "5/5",
+      "cca2_tamper_rejections": "16/16",
+      "dfr_exact": 0.0,
+      "sizes_bytes": {
+        "public_key_bytes": 12964,
+        "secret_key_bytes": 13060,
+        "ciphertext_bytes": 16025,
+        "shared_secret_bytes": 32,
+        "pk_plus_ct_bytes": 28989
+      },
+      "python_latency_us": {
+        "keygen": {
+          "mean_us": 484503.06,
+          "median_us": 478084.8,
+          "p95_us": 563484.9,
+          "stdev_us": 77361.81
+        },
+        "encaps": {
+          "mean_us": 737452.76,
+          "median_us": 698819.4,
+          "p95_us": 861778.7,
+          "stdev_us": 92366.97
+        },
+        "decaps": {
+          "mean_us": 10779396.78,
+          "median_us": 11019238.8,
+          "p95_us": 11589426.1,
+          "stdev_us": 775807.95
+        }
+      }
+    },
+    "Aliquot-Rank-KEM-128-m191": {
+      "correctness_trials": "5/5",
+      "cca2_tamper_rejections": "16/16",
+      "dfr_exact": 0.0,
+      "sizes_bytes": {
+        "public_key_bytes": 14310,
+        "secret_key_bytes": 14406,
+        "ciphertext_bytes": 17716,
+        "shared_secret_bytes": 32,
+        "pk_plus_ct_bytes": 32026
+      },
+      "python_latency_us": {
+        "keygen": {
+          "mean_us": 641345.22,
+          "median_us": 574805.8,
+          "p95_us": 783224.8,
+          "stdev_us": 123824.21
+        },
+        "encaps": {
+          "mean_us": 810016.32,
+          "median_us": 847762.3,
+          "p95_us": 960986.8,
+          "stdev_us": 140284.04
+        },
+        "decaps": {
+          "mean_us": 17001387.92,
+          "median_us": 17739591.7,
+          "p95_us": 18772484.7,
+          "stdev_us": 1776357.98
+        }
+      }
+    }
+  },
+  "axis_omega2_inkpool_rank_vole_sign": {
+    "InkPool-Rank-VOLE-Sign-Toy": {
+      "correctness_trials": "10/10",
+      "forgery_tamper_rejections": "20/20",
+      "rejection_aborts": 0,
+      "sizes_bytes": {
+        "public_key_bytes": 40,
+        "secret_key_bytes": 136,
+        "signature_bytes": 912,
+        "pk_plus_sig_bytes": 952
+      },
+      "python_latency_us": {
+        "keygen": {
+          "mean_us": 779.27,
+          "median_us": 346.65,
+          "p95_us": 1939.4,
+          "stdev_us": 784.59
+        },
+        "sign": {
+          "mean_us": 40847.03,
+          "median_us": 36728.15,
+          "p95_us": 88646.5,
+          "stdev_us": 26336.07
+        },
+        "verify": {
+          "mean_us": 47847.5,
+          "median_us": 57048.2,
+          "p95_us": 77025.9,
+          "stdev_us": 27361.22
+        }
+      }
+    },
+    "InkPool-Rank-VOLE-Sign-128": {
+      "correctness_trials": "4/4",
+      "forgery_tamper_rejections": "20/20",
+      "rejection_aborts": 0,
+      "sizes_bytes": {
+        "public_key_bytes": 73,
+        "secret_key_bytes": 169,
+        "signature_bytes": 2930,
+        "pk_plus_sig_bytes": 3003
+      },
+      "python_latency_us": {
+        "keygen": {
+          "mean_us": 6040.08,
+          "median_us": 2654.45,
+          "p95_us": 17072.6,
+          "stdev_us": 7366.59
+        },
+        "sign": {
+          "mean_us": 1335389.18,
+          "median_us": 1352296.8,
+          "p95_us": 1383282.7,
+          "stdev_us": 60309.98
+        },
+        "verify": {
+          "mean_us": 1362795.85,
+          "median_us": 1388261.95,
+          "p95_us": 1469066.6,
+          "stdev_us": 111523.91
+        }
+      }
+    },
+    "InkPool-Rank-RSD-Sign-128": {
+      "correctness_trials": "4/4",
+      "forgery_tamper_rejections": "20/20",
+      "rejection_aborts": 0,
+      "sizes_bytes": {
+        "public_key_bytes": 85,
+        "secret_key_bytes": 181,
+        "signature_bytes": 3051,
+        "pk_plus_sig_bytes": 3136
+      },
+      "python_latency_us": {
+        "keygen": {
+          "mean_us": 7758.23,
+          "median_us": 2849.65,
+          "p95_us": 23206.8,
+          "stdev_us": 10320.69
+        },
+        "sign": {
+          "mean_us": 2577973.87,
+          "median_us": 2487385.55,
+          "p95_us": 2907550.6,
+          "stdev_us": 221418.32
+        },
+        "verify": {
+          "mean_us": 2557071.4,
+          "median_us": 2516414.8,
+          "p95_us": 2692175.6,
+          "stdev_us": 90313.73
+        }
+      }
+    }
+  },
+  "axis_omega3a_colloid_vrf": {
+    "Colloid-VRF-Toy": {
+      "correctness_trials": "10/10",
+      "uniqueness_and_tamper_rejections": "20/20",
+      "rejection_aborts": 0,
+      "sizes_bytes": {
+        "public_key_bytes": 32,
+        "secret_key_bytes": 96,
+        "vrf_output_bytes": 8,
+        "proof_bytes": 1052
+      },
+      "python_latency_us": {
+        "keygen": {
+          "mean_us": 3270.39,
+          "median_us": 4666.65,
+          "p95_us": 5781.9,
+          "stdev_us": 2265.81
+        },
+        "eval_only": {
+          "mean_us": 8462.75,
+          "median_us": 10104.2,
+          "p95_us": 14932.7,
+          "stdev_us": 5559.95
+        },
+        "prove": {
+          "mean_us": 184147.1,
+          "median_us": 183379.2,
+          "p95_us": 247215.1,
+          "stdev_us": 33018.55
+        },
+        "verify": {
+          "mean_us": 183867.09,
+          "median_us": 179241.25,
+          "p95_us": 225080.4,
+          "stdev_us": 23895.59
+        }
+      }
+    },
+    "Colloid-VRF-128": {
+      "correctness_trials": "4/4",
+      "uniqueness_and_tamper_rejections": "20/20",
+      "rejection_aborts": 0,
+      "sizes_bytes": {
+        "public_key_bytes": 292,
+        "secret_key_bytes": 356,
+        "vrf_output_bytes": 32,
+        "proof_bytes": 8353
+      },
+      "python_latency_us": {
+        "keygen": {
+          "mean_us": 90705.45,
+          "median_us": 90539.35,
+          "p95_us": 105845.1,
+          "stdev_us": 15942.23
+        },
+        "eval_only": {
+          "mean_us": 226827.77,
+          "median_us": 226979.3,
+          "p95_us": 238474.1,
+          "stdev_us": 12250.06
+        },
+        "prove": {
+          "mean_us": 34287414.1,
+          "median_us": 34451227.2,
+          "p95_us": 34879032.8,
+          "stdev_us": 645553.02
+        },
+        "verify": {
+          "mean_us": 34184569.53,
+          "median_us": 34295465.85,
+          "p95_us": 34509875.0,
+          "stdev_us": 378626.27
+        }
+      }
+    }
+  },
+  "axis_omega3b_threshold_inkpool_sign": {
+    "Threshold-InkPool-Sign-Toy": {
+      "correctness_trials": "6/6",
+      "all_subsets_verified": "10/10",
+      "active_cheater_detection": "12/12",
+      "exact_cheater_attribution": "12/12",
+      "rejection_aborts": 0,
+      "sizes_bytes": {
+        "public_key_bytes": 40,
+        "share_bytes_per_party": 60,
+        "signature_bytes": 2131
+      },
+      "python_latency_us": {
+        "keygen_deal": {
+          "mean_us": 5782.5,
+          "median_us": 2444.35,
+          "p95_us": 14791.5,
+          "stdev_us": 5878.73
+        },
+        "sign_distributed": {
+          "mean_us": 216276.68,
+          "median_us": 211518.7,
+          "p95_us": 293346.1,
+          "stdev_us": 54280.97
+        },
+        "verify": {
+          "mean_us": 51513.22,
+          "median_us": 42848.5,
+          "p95_us": 121260.4,
+          "stdev_us": 38843.4
+        }
+      }
+    },
+    "Threshold-InkPool-Sign-128": {
+      "correctness_trials": "3/3",
+      "all_subsets_verified": "10/10",
+      "active_cheater_detection": "12/12",
+      "exact_cheater_attribution": "12/12",
+      "rejection_aborts": 0,
+      "sizes_bytes": {
+        "public_key_bytes": 73,
+        "share_bytes_per_party": 320,
+        "signature_bytes": 7061
+      },
+      "python_latency_us": {
+        "keygen_deal": {
+          "mean_us": 11596.73,
+          "median_us": 13120.7,
+          "p95_us": 18781.8,
+          "stdev_us": 8055.9
+        },
+        "sign_distributed": {
+          "mean_us": 10169330.77,
+          "median_us": 10141080.9,
+          "p95_us": 10324701.9,
+          "stdev_us": 143349.33
+        },
+        "verify": {
+          "mean_us": 3118729.0,
+          "median_us": 3165872.1,
+          "p95_us": 3174238.2,
+          "stdev_us": 88997.86
+        }
+      }
+    }
+  },
+  "python_rust_parity_vectors": {
+    "kem": {
+      "Aliquot-Rank-KEM-Toy": {
+        "kg_seed_ascii": "P3-PARITY-KG|Aliquot-Rank-KEM-Toy",
+        "enc_seed_ascii": "P3-PARITY-ENC|Aliquot-Rank-KEM-Toy",
+        "pk_shake256_32": "39b4791056e76af13e55818c26ca9758354ef9403fbb3657f5f65255b64b23be",
+        "sk_shake256_32": "12e59a4d82ce6a21d691d3bb34b700c2c75bbba3ba0f26b3dc2d39e2c668f813",
+        "ct_shake256_32": "337d813769ef9f9e0474d87403d86bb0a928c9a3caf7e042d989357182ec18c0",
+        "ss_hex": "7fdc7b6dacb8660a1e66e9eaca364b7ba6920447476c84fe6f5aad4db552cdb0",
+        "rej_ss_flip0_hex": "918613b560d9a16b908199bb5fa8dedfd541dbd9754d312597a393e9697b5274"
+      },
+      "Aliquot-Rank-KEM-Med": {
+        "kg_seed_ascii": "P3-PARITY-KG|Aliquot-Rank-KEM-Med",
+        "enc_seed_ascii": "P3-PARITY-ENC|Aliquot-Rank-KEM-Med",
+        "pk_shake256_32": "f08296a543c02cd7f2b85729bac145a8553c419a0a6f8d7f17904a122b61b973",
+        "sk_shake256_32": "ec50a98b12947e9d449f0d11cb525627b6573750c120ad1bc285e2f8b7ddea06",
+        "ct_shake256_32": "f98372d24e1f402293177981fe67ec1f4f084db47177e895e598b95d78323e3b",
+        "ss_hex": "1e44425e9914e5d715bb3b082943c2f1791f3a7dfbf758af8242e55e21da9997",
+        "rej_ss_flip0_hex": "26dfed04aef48c539da7d21b621bbf4eb5094f0335f145f7e82cdb99b831ebfc"
+      },
+      "Aliquot-Rank-KEM-128": {
+        "kg_seed_ascii": "P3-PARITY-KG|Aliquot-Rank-KEM-128",
+        "enc_seed_ascii": "P3-PARITY-ENC|Aliquot-Rank-KEM-128",
+        "pk_shake256_32": "824620abb295884cea3fc94f8c42e6ca61427780f775802672d15f0f944c7963",
+        "sk_shake256_32": "fb0f4a1ed8e0fa041fd1cfed4282def7596b63f735064334d8d98b4e607932b8",
+        "ct_shake256_32": "64ae8f39877b20a37e965aa6a0fa4a285bf25e6fb1965b9d70dbef33a8e4cc09",
+        "ss_hex": "510805c76f4eb62aaa1109363fe4a235d46af9100d88988dbb5e68f06a7f6510",
+        "rej_ss_flip0_hex": "939c1cb0539d7b3d47bbbf4927f22316361599e823b4e47bd73b435452e256e7"
+      },
+      "Aliquot-Rank-KEM-128-m191": {
+        "kg_seed_ascii": "P3-PARITY-KG|Aliquot-Rank-KEM-128-m191",
+        "enc_seed_ascii": "P3-PARITY-ENC|Aliquot-Rank-KEM-128-m191",
+        "pk_shake256_32": "34b08b262f406f92c9deb8e6e937483f9d861ec904830d95282228a9e95cf82c",
+        "sk_shake256_32": "8ab78746456e41d22ce5526de497664cbdbfc4d88464179b46765e02f4ef8683",
+        "ct_shake256_32": "01c06403f4ea7802ecb0523117b4e88dc00494c0fbb9977833f79cc471bf4cd4",
+        "ss_hex": "94cbc4af292ae239dfa51a07fda30fedb3588827b9057a5770718e49bbba8c52",
+        "rej_ss_flip0_hex": "a71d78ddc73a6d6feadf8aaadf83e6a465d327116d065d3091f80214af069d72"
+      }
+    },
+    "sign": {
+      "InkPool-Rank-VOLE-Sign-Toy": {
+        "kg_seed_ascii": "P3-PARITY-SIGN-KG|InkPool-Rank-VOLE-Sign-Toy",
+        "opt_seed_ascii": "P3-PARITY-SIGN-OPT|InkPool-Rank-VOLE-Sign-Toy",
+        "message_ascii": "InkPool Phase-3 Parity Message: Sub-3KB Zero-Ring Rank-VOLE Signature",
+        "pk_hex": "4b5e94ab252a201b5894fbf8e1f34a14a44f160481d350e9312c32c4a848162c438babf253613bb0",
+        "sk_shake256_32": "16a62369cdd49f38452934e5d5287e39b4c2ce9e947e5e48ec37b64daaa665f8",
+        "sig_shake256_32": "7dc21a55830aaf6d67db4db420d9f0314bbd5c9bb8fb85da3f98e34cba2436f3",
+        "sig_head64_hex": "32ce8098b8afe13b8c4e7460b6fb023f060000004dacb9bc63756783051afb9b36240926c04444af7d482b993689fb5a4b8f5f95154879e331759eeadc4f6430"
+      },
+      "InkPool-Rank-VOLE-Sign-128": {
+        "kg_seed_ascii": "P3-PARITY-SIGN-KG|InkPool-Rank-VOLE-Sign-128",
+        "opt_seed_ascii": "P3-PARITY-SIGN-OPT|InkPool-Rank-VOLE-Sign-128",
+        "message_ascii": "InkPool Phase-3 Parity Message: Sub-3KB Zero-Ring Rank-VOLE Signature",
+        "pk_hex": "eb1207eb87997ca240afc612453db0311ecb4c6151822c3aab89909f4472f7aa321b5e2b9b2ef456f7f2422e231e22250fe2504c08230fe2112055445b2422aff1460b7c55897ebd01",
+        "sk_shake256_32": "af6848a818f03944e0647ce4bdf0448fc9997ef5fbfe574326f8ee1818c954b1",
+        "sig_shake256_32": "c760351843742b0f3ca0dc7d491d191527a3830faddd2a225c44518fe6b30472",
+        "sig_head64_hex": "ad55271d7feceee2713b2f1ed95fd8d71a04000053a22626a64d323f971889f4bf9a0b6819b27f0b1238b7c16d16edbf5dc4470231a647e91e6a7960967b22e1"
+      },
+      "InkPool-Rank-RSD-Sign-128": {
+        "kg_seed_ascii": "P3-PARITY-SIGN-KG|InkPool-Rank-RSD-Sign-128",
+        "opt_seed_ascii": "P3-PARITY-SIGN-OPT|InkPool-Rank-RSD-Sign-128",
+        "message_ascii": "InkPool Phase-3 Parity Message: Sub-3KB Zero-Ring Rank-VOLE Signature",
+        "pk_hex": "0b059f001062ac060c06ad05ba7d6beb92aa5876b2cfda930dfa2ebb43acb4e6c94564b01e15e6c87f8d6e66dbb6ae476abf74e5c8bf784a53eed4e3d99cf55dfc12072e31b13af48f249103a86dc868d0ed025180",
+        "sk_shake256_32": "a5a9ac47c9fa8b77be0cbc8f94cf50af07dd47b9292b4d91c359693d1d27b6b2",
+        "sig_shake256_32": "888c139e114009c1d64972bfadcfe6fc56d2149b3abaf9bf9eaca3c3d106dcde",
+        "sig_head64_hex": "419c31d862d6a487220f87c6e8d414630b090000993135912e31d49587d23295899539a0b076024de6007db3ee25526d22cc42a08219e34340972f9899fba58a"
+      }
+    },
+    "vrf": {
+      "Colloid-VRF-Toy": {
+        "kg_seed_ascii": "P3-PARITY-VRF-KG|Colloid-VRF-Toy",
+        "opt_seed_ascii": "P3-PARITY-VRF-OPT|Colloid-VRF-Toy",
+        "alpha_ascii": "Colloid-VRF Phase-3 Parity Input Alpha",
+        "pk_shake256_32": "332842d6471f10f2191a0f4d916131c54d003de2017564be4f5ec6e0243b66da",
+        "pk_hex": "292b4a9666ba789b2dd00ca9c1ee36462cea7f9d4d9d725f8026f888105f0171",
+        "sk_shake256_32": "20e587b6b2cffdd8c0c1b02032cb7a6d8675b2947fd08a96386c2c8befa886e9",
+        "vrf_y_hex": "421d6c105932d0d8",
+        "proof_shake256_32": "2ad0c5a157d86b8e2c6562f7b7eff6fbf22e42e3b1298a64883444a745da0cdc",
+        "proof_head64_hex": "9dd64735a8754d9eef2764138b279a1a02000000fd6eede6326cc789ec154172f306f7bc4b894681c04263897965fa94cfb9e87eaefe9a5d422d6c906b83dd30"
+      },
+      "Colloid-VRF-128": {
+        "kg_seed_ascii": "P3-PARITY-VRF-KG|Colloid-VRF-128",
+        "opt_seed_ascii": "P3-PARITY-VRF-OPT|Colloid-VRF-128",
+        "alpha_ascii": "Colloid-VRF Phase-3 Parity Input Alpha",
+        "pk_shake256_32": "b4dfdf598ee74bf1adfa9870aefaf2d4a4b8f23362b865ba2e080fd6f7324979",
+        "pk_hex": "cc761f2e2e9465ac02800daadebe06feb36d8291cdef75abd95da58b010090790309efb1b2340817cad12c8a4676173a1aac07e4dadcdd004efc014d1a29471babb983dc1a0776cb6c31b026afea9cae8d3e844f5fb7ebcfb8f98759f1d8d545b53199f12bc9cc596b2199af1ea136a56f6e9c9f845c940477f9b8f757b4bfd0f16674c982cb31d9c910e80ae24d1131104299877b8c281f4068af22094c0c41a64510a1a2d1b3056c8bac9d3307b61817f583766fbdf6a323af32d2f8ded7f0f5f64c776a94411754b359cae0f86a2f1a3d442159d4558cd92c4d37061ce57d26b01da0c0d54866399da3f56738a24b9d1daad4216f923793fda9a47e9ffc27152d2646a3e859d96f03771a3c4e69706a6e32b593ebf09e54e9fd81c4be269c6e352b07",
+        "sk_shake256_32": "d34b4bb46c778b37128f928c29d5d5284606c5000a586fa868bc71437e17d09d",
+        "vrf_y_hex": "6b0b65ff17f813d0e04215f36c10940ff60a4de9ee732390f6971802729b0446",
+        "proof_shake256_32": "4a0fcfecc0651acf1ae8ecd80ffa60856a50fe8d55f5095adf9764818b8d9f06",
+        "proof_head64_hex": "ebe61ec62cc29755310e4bea18a75bb2ea060000700b1e53b4565eb7d27fe7666f1e635be653096cf4128b7d408af459fbb40ccf2c1e37a623acd160e0d9e1f6"
+      }
+    },
+    "threshold": {
+      "Threshold-InkPool-Sign-Toy": {
+        "kg_seed_ascii": "P3-PARITY-THRESH-KG|Threshold-InkPool-Sign-Toy",
+        "sess_seed_ascii": "P3-PARITY-THRESH-SESS|Threshold-InkPool-Sign-Toy",
+        "message_ascii": "Threshold-InkPool Phase-3 Parity Message: Zero-Abort Distributed Signing",
+        "quorum_ids": [
+          1,
+          2,
+          3
+        ],
+        "pk_hex": "6cab6887bd25b6cdbf9d199ed00abc8784362ce6d60ffdd60e44dd319d02bf85dbe9e4adee9e9e00",
+        "share1_shake256_32": "8f0fdbc0ef563a70d86f714caa45f6a5262446143768d04a0ddeb34872ada9d5",
+        "sig_shake256_32": "57ee44c5a34a5d85f778be432f8ad8c6ac8b86525307e456aa728a128d98e705",
+        "sig_head64_hex": "010203c3cad123c642f839176e68f61157ea13010000002e3ae0d6f96ec61254fe1168121e40e8b1dc243fbfc68b26c9befe49dc64d26f806558f1f3ecfede2e"
+      },
+      "Threshold-InkPool-Sign-128": {
+        "kg_seed_ascii": "P3-PARITY-THRESH-KG|Threshold-InkPool-Sign-128",
+        "sess_seed_ascii": "P3-PARITY-THRESH-SESS|Threshold-InkPool-Sign-128",
+        "message_ascii": "Threshold-InkPool Phase-3 Parity Message: Zero-Abort Distributed Signing",
+        "quorum_ids": [
+          1,
+          2,
+          3
+        ],
+        "pk_hex": "4126680e026a2747fbef9f0b9119c92ca8a7c141d4f973b9ae4ca226ac2073be486f20b8d923d7be93ad9b413a90c86c6913ed5244745cdebd5b1c5ac50e28d70b6cdd7083bafc8800",
+        "share1_shake256_32": "97acb1f086681b954b43fbc733a6a33b7c51f3acd9e14b947409e8085824e29f",
+        "sig_shake256_32": "47486cd13fe71cef480ecfac4208fe23fe2cd35f6100aebc2fe15b7000c95934",
+        "sig_head64_hex": "0102036c5b2f8d40c8def4519b3a9703be38849c0400005916f8475b5fb2acce3b217052daeee8a8fcda90a994124818082d2d0552e3a773915500119895d8e1"
+      }
+    }
+  }
+}

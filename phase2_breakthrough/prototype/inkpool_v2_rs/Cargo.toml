@@ -1,0 +1,14 @@
+[package]
+name = "inkpool_v2_rs"
+version = "0.2.0"
+edition = "2021"
+authors = ["Won Chul Yang <wcy0969@gmail.com>"]
+license = "MIT"
+repository = "https://github.com/ycmath/inkpool-aliquot"
+description = "Phase 2 constant-time, zero-unsafe, zero-dependency Rust crate with 4-way SWAR/SIMD Keccak-f[1600]x4, CT GGM seed trees, InkPool-Hypercube-Sign, Aliquot-v2-KEM, and Colloid-v2-PRF"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+codegen-units = 1

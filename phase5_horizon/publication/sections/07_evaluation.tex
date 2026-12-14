@@ -1,0 +1,141 @@
+% ============================================================================
+\section{Evaluation}
+\label{sec:eval}
+% ============================================================================
+
+The reference implementations are evaluated for size, running time, peak memory consumption and timing leakage, and the record of adversarial review is summarized. Every number is taken from the result ledgers of the artefact (\cref{app:artifacts}), and the figures are generated from the same files.
+
+% ----------------------------------------------------------------------------
+\subsection{Implementation and measurement method}
+\label{sec:eval-method}
+
+Each phase of the project has a Python reference implementation and a Rust implementation, six Rust crates in total. All crates declare \forbidunsafe{}, have no external dependencies, and implement SHAKE and Keccak themselves. The Phase-6.1 crate additionally builds without the standard library. Secret-dependent code is written in a constant-time style, with branch-free selection and comparison through bit masks, data-oblivious sorting for the samplers, fixed iteration counts in the decoders, and a scan over all ring members in the ring signature that is independent of the signer's position. The Gabidulin decoder processes $256$ field elements at once in bit-sliced form, with a fixed $150$ or $168$ interpolation steps and one field inversion per step.
+
+Timings are wall-clock measurements with \code{std::time::Instant} on a single thread in release builds with \code{opt-level = 3}. Whereas Phases~1 to~6.1 did not record the host environment (using \code{target-cpu = native}, yielding $\nv{mq2.sign}{23.80}$ and $\nv{mq2.sign.p6}{16.51}$ ms for \sch{MQ2-Turbo} across two crates), Phases~7 and~8 record full \code{D4} platform provenance across all benchmarks: an Intel Core Ultra~7~155H CPU with $22$ logical cores and $\nv{p7.ram}{31.53}$ GiB of RAM running Windows~11, compiled with \code{rustc}~\code{1.87.0} and \code{cargo}~\code{1.87.0} alongside CPython~\code{3.14.0}. Streaming RSS measurements record exact OS working-set and pagefile deltas via Windows \code{K32GetProcessMemoryInfo} on isolated fresh child processes relative to three-run no-op medians. Model-based extrapolations for wider vector units are excluded from this paper.
+
+\paragraph{Cross-implementation consistency}
+The Rust and Python implementations match bit for bit on $\nv{xl.total}{84}$ recorded Phase~1 to~6.1 test vectors ($6$, $9$, $11$, $15$, $39$ and $4$), $3$ Phase-6.1 Rust handshake integration tests, and $\nv{xl.p7}{12}$ Phase~7 cross-language suites ($9$ bidirectional Py/Rust suites plus $3$ Rust-sign to Python-verify large-tree streaming suites), totalling $\nv{xl.p7total}{96}$ cross-language checks and $\nv{xl.p7grand}{99}$ consistency checks overall, while Phase~8 confirms bit-exact SHA-256 signature parity across all $\nv{p8.parity}{5}$ accelerated streaming profiles and live two-party blind-issuance parity.
+
+% ----------------------------------------------------------------------------
+\subsection{Signatures}
+\label{sec:eval-sig}
+
+\begin{table}[!tbp]
+\centering\small
+\caption{Signature sizes and mean times of the constant-time Rust implementations over $n$ runs. For the two Phase~5.1 profiles with $n=3$ the median signing times are $\nv{fb.median}{11{,}884.0}$ and $\nv{tc.median}{1{,}315.8}$ ms, and Phase~7 streaming profiles appear in \cref{tab:sig-v7} with OS peak RSS below $200$ KiB. The Phase-2 scheme uses the hypercube technique of~\cite{AGH+23}. The lower blocks give earlier phases and standardized schemes not measured here.}
+\label{tab:sig-eval}
+\setlength{\tabcolsep}{4.6pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Scheme & PK (B) & Sig.\ (B) & KeyGen (ms) & Sign (ms) & Verify (ms) & $n$ \\
+\midrule
+\sch{FloorBreaker}         & 53 & 2{,}120 & 1.58 & 9{,}229.6 & 4{,}110.5 & 3 \\
+\sch{TCitH-Compact}        & 53 & 2{,}238 & 1.83 & 1{,}667.6 & 1{,}206.6 & 3 \\
+\sch{TCitH-Turbo}          & 58 & 2{,}792 & 0.64 & 30.81 & 33.77 & 15 \\
+\sch{MQ2-Turbo}            & 53 & 2{,}772 & 1.54 & 23.80 & 24.68 & 15 \\
+\sch{MQ16-Turbo}           & 58 & 2{,}832 & 0.61 & 16.89 & 16.60 & 15 \\
+\sch{MR4-Turbo}            & 68 & 2{,}952 & 0.38 & 13.95 & 17.81 & 15 \\
+\sch{MR4-v7-Cat1-Turbo}    & 72 & 3{,}000 & 1.20 & 24.93 & 36.19 & 10 \\
+\midrule
+Phase 4, \sch{MQ2}         & 53  & 2{,}364  & 1.40 & 358.03    & 256.27 & 5 \\
+Phase 4, \sch{MQ2-xs}      & 53  & 2{,}300  & 1.52 & 1{,}743.3 & 167.29 & 5 \\
+Phase 3, \sch{Rank-VOLE}   & 73  & 2{,}930  & 0.57 & 91.01     & 52.55  & 10 \\
+Phase 2, \sch{Hypercube}   & 136 & 4{,}941  & 1.36 & 46.96     & 43.42  & 30 \\
+Phase 1, \sch{Paired}      & 128 & 41{,}024 & 0.81 & 88.69     & 53.62  & 30 \\
+\midrule
+ML-DSA-44~\cite{FIPS204}             & 1{,}312 & 2{,}420  & --- & --- & --- & \\
+SLH-DSA-SHAKE-128s~\cite{FIPS205}    & 32      & 7{,}856  & --- & --- & --- & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=\textwidth]{fig_sig_pareto}
+\caption{Signature size against mean signing time across Phases~3--8 ($\nv{fig.sig.pts}{20}$ points total: Phase~5.1 profiles, Phase~7 hardened \sch{MR4-v7}, five Phase~8-accelerated streaming profiles under $200$ KiB RSS, three new Phase~8 streaming profiles including \sch{v8-MQ2-192var}, and earlier phases). The step line shows the non-dominated frontier. Horizontal lines mark ML-DSA-44 and the \cref{thm:floor} and \textup{\texttt{RandomSubtreePruning}} ($L\le 2^{20}$) floors for $w\ge 16$ bytes. SLH-DSA-SHAKE-128s ($\nv{slh.sig}{7{,}856}$ B) is off scale.}
+\label{fig:sig-pareto}
+\end{figure}
+
+\Cref{tab:sig-eval,tab:sig-v7,fig:sig-pareto} span the speed--size trade-off. The fast Phase~5.1 profiles sign in $\nv{mr4.sign}{13.95}$ to $\nv{mq2.sign}{23.80}$ ms ($\nv{mq2.speedup.p4}{15.04}$ times faster than Phase~4 \sch{MQ2} at $+\nv{mq2.delta.p4}{408}$ bytes for \sch{MQ2-Turbo}), while hardened \sch{MR4-v7-Cat1-Turbo} ($28\times 28$ $\F_4$-MinRank, $\nv{mr4v7.sig}{3{,}000}$ B, $\nv{mr4v7.pk}{72}$-byte PK) signs in $\nv{mr4v7.sign}{24.93}$ ms and verifies in $\nv{mr4v7.verify}{36.19}$ ms with $20/20$ tamper rejections. On the compact side, Phase~8 Safe-Rust vectorization and algorithmic LCP/carry speedups (\cref{sec:sig-params}) accelerate the five streaming profiles by $\nv{p8.tot.min}{8.34}\times$ to $\nv{p8.tot.max}{17.69}\times$ total ($\nv{p8.sign.7x18}{11.43}\times$--$\nv{p8.sign.7x19}{19.03}\times$ on the $7$-repetition sets), shrinking \code{6x21} ($\nv{v7.6x21.sig}{2{,}056}$ B, $L=\nv{v7.6x21.leaves}{12{,}582{,}912}$) from $\nv{v7.6x21.sign}{123.66}$~s to $\nv{p8.6x21.sign.s}{13.11}$~s and \code{7x19} ($\nv{v7.7x19.sig}{2{,}094}$ B) from $\nv{v7.7x19.sign}{103.23}$~s to $\nv{p8.7x19.sign.s}{5.42}$~s while holding measured OS working-set deltas strictly under $200$ KiB ($\nv{p8.rss.min}{136}$--$\nv{p8.rss.max}{192}$ KiB across all eight streaming profiles in \cref{tab:sig-v7}, vs $\nv{v7.7x18.unstr.s}{120.8}$--$\nv{v7.6x21.unstr.s}{828.0}$ MiB unstreamed heaps). The three new Phase~8 profiles add \sch{v8-MQ2-7x19-T98} ($\nv{p8.7x19t98.sig}{2{,}110}$ B, $\nv{p8.7x19t98.sign.s}{11.02}$~s), \sch{v8-MQ2-6x21-T101} ($\nv{p8.6x21t101.sig}{2{,}088}$ B, $\nv{p8.6x21t101.sign.s}{7.60}$~s), and $192$-variable \sch{v8-MQ2-192var} ($\nv{p8.192.sig}{2{,}106}$ B, $\nv{p8.192.sign.s}{9.20}$~s). Compared with ML-DSA-44~\cite{FIPS204}, the four fast Phase~5.1 profiles are $\nv{sig.fast.over.min}{14.5}$--$\nv{sig.fast.over.max}{22.0}\%$ larger with $\nv{sig.pk.ratio.min}{19.3}$--$\nv{sig.pk.ratio.max}{24.8}\times$ smaller public keys, while Phase~8-accelerated streaming profiles beat ML-DSA-44's $\nv{mldsa.sig}{2{,}420}$-byte signature size in $\nv{p8.7x18.sign.s}{3.45}$--$\nv{p8.6x21.sign.s}{13.11}$~s. Across the same family, FAEST and MQOM~\cite{BBD+23,FAESTSpec,BBM+24,FR23,MQOM} offer sub-second VOLE/MPC-in-the-head points without our size-floor proofs.
+
+% ----------------------------------------------------------------------------
+\subsection{Key encapsulation}
+\label{sec:eval-kem}
+
+\begin{table}[!tbp]
+\centering\small
+\caption{KEM sizes in bytes and mean times in milliseconds of the constant-time Rust implementations. Phase~7 hardened rows were measured over $n=15$ runs (\sch{Cat-1} profiles in the \nostd{} crate), Phase~6.1 over $n=25$, Phase~5.1 and Phase~2 over $n=15$, Phase~4 over $n=10$ and Phase~1 over $n=3$.}
+\label{tab:kem-eval}
+\setlength{\tabcolsep}{4.3pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Scheme & PK & CT & PK+CT & KeyGen & Encaps & Decaps \\
+\midrule
+\sch{v7-Dual-Q128-Bal-Hard.}   & 22{,}103 & 36{,}895 & 58{,}998 & 33.14 & 36.72 & 52.64 \\
+\sch{v7-Dual-Cat1-LowPK-Hard.} & 15{,}495 & 36{,}863 & 52{,}358 & 17.02 & 28.13 & 46.34 \\
+\sch{v7-Dual-Cat1-Bal-Hard.}   & 18{,}799 & 33{,}563 & 52{,}362 & 12.78 & 20.90 & 41.15 \\
+\sch{Rank-v7-Bal-Lane4} (Leg 2) & 8{,}855  & 23{,}615 & 32{,}470 & 2.63  & 3.46  & 18.19 \\
+\midrule
+\sch{v6-Dual-Cat1-LowPK}       & 14{,}977 & 28{,}255 & 43{,}232 & 5.09 & 5.16 & 8.44 \\
+\sch{v6-Dual-Cat1-Balanced}    & 18{,}281 & 24{,}955 & 43{,}236 & 5.88 & 5.93 & 9.92 \\
+\sch{v5-Dual-Balanced}         & 21{,}585 & 28{,}287 & 49{,}872 & 7.56 & 7.32 & 11.75 \\
+\sch{v5-Dual-LowPK}            & 14{,}977 & 41{,}503 & 56{,}480 & 6.63 & 8.86 & 12.81 \\
+\sch{v5-Dual-CompactPK}        & 12{,}727 & 48{,}294 & 61{,}021 & 6.41 & 9.13 & 15.60 \\
+\sch{v5-Dual-StdE2}            & 13{,}484 & 49{,}851 & 63{,}335 & 7.22 & 9.90 & 16.65 \\
+\midrule
+\sch{Rank-Bal} (Leg 2 alone)   & 8{,}337  & 15{,}007 & 23{,}344 & 1.03 & 1.42 & 4.89 \\
+\sch{LWR-v5-Bal} (Leg 1 alone) & 13{,}248 & 13{,}280 & 26{,}528 & 6.22 & 5.75 & 6.05 \\
+Phase 4, \sch{v4-Dual}         & 30{,}916  & 34{,}105  & 65{,}021      & 16.36    & 14.91    & 31.60 \\
+Phase 2, \sch{v2-Dual}         & 542{,}272 & 576{,}224 & 1{,}118{,}496 & 731.41   & 940.99   & 1{,}127.8 \\
+Phase 1, \sch{Dual}            & 542{,}272 & 674{,}720 & 1{,}216{,}992 & 6{,}799.5 & 3{,}385.9 & 3{,}838.5 \\
+\midrule
+FrodoKEM-640~\cite{FrodoSpec}  & 9{,}616 & 9{,}720 & 19{,}336 & --- & --- & --- \\
+ML-KEM-768~\cite{FIPS203}      & 1{,}184 & 1{,}088 & 2{,}272  & --- & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=\textwidth]{fig_kem_evolution}
+\caption{Public-key and ciphertext sizes (a) and mean decapsulation time (b) across Phases~1 to~8 (including exploratory \sch{Aliquot-v8-Dual-Sub30KB} Python prototypes), with three external reference points not measured here. Hardened profiles use \sch{Rank-v7-Bal-Lane4}, and \sch{v8} full-ciphertext rejection keeps identical wire bytes ($+\nv{v8.rej.pct}{0.81}\%$ decaps latency). Orthos is the author's earlier ring-based design~\cite{Orthos}.}
+\label{fig:kem-evolution}
+\end{figure}
+
+\Cref{tab:kem-eval,fig:kem-evolution} summarize all KEMs. The Phase~7/8 hardened Dual KEMs integrating \sch{Rank-v7-Bal-Lane4} require $\nv{v7.dcat1.low.sum}{52{,}358}$ (Cat-1 LowPK), $\nv{v7.dcat1.bal.sum}{52{,}362}$ (Cat-1 Bal) and $\nv{v7.dq128.bal.sum}{58{,}998}$ bytes (Q128 Bal) and decapsulate in $\nv{v7.dcat1.low.dec}{46.34}$, $\nv{v7.dcat1.bal.dec}{41.15}$ and $\nv{v7.dq128.bal.dec}{52.64}$ ms ($20/20$ tampered ciphertexts rejected per profile, $15/15$ bit-exact parity); adding Phase~8 full-ciphertext rejection \code{AliquotV8Dual-Rej|} imposes $+0$ wire bytes and $\nv{v8.rej.pct}{0.81}\%$ decapsulation cost ($\nv{v8.rej.before}{8{,}057.23}\to\nv{v8.rej.after}{8{,}122.76}$~$\mu$s in the unified Rust decapsulator), while the optional $192$-bit LWR sort-key sampler adds $\nv{lwr192.pct}{207.01}\%$ to Leg-1 sorting ($\nv{lwr192.before}{48.45}\to\nv{lwr192.after}{148.75}$~$\mu$s). Standalone \sch{Rank-v7-Bal-Lane4} uses $\nv{rkv7.sum}{32{,}470}$ bytes and decapsulates in $\nv{rkv7.dec}{18.19}$ ms ($[168,2]$ $\F_{2^{173}}$ bit-sliced core: $\nv{gab.173.v7.ms}{13.37}$ ms in the hosted crate and $\nv{gab.173.v7.nostd}{17.76}$ ms in the \nostd{} crate, while earlier Phase~5.1 $[150,2]$ and $[168,2]$ cores took $\nv{gab.151.ms}{3.96}$ and $\nv{gab.173.ms}{6.46}$ ms). Relative to external baselines, hardened \sch{v7/v8-Dual-Cat1-LowPK} is $\nv{ratio.v7.frodo}{2.71}$ times FrodoKEM-640 and $\nv{ratio.v7.mlkem}{23.04}$ times ML-KEM-768, legacy \sch{v6-Dual-Cat1-LowPK} uses $\nv{d6.low.sum}{43{,}232}$ bytes ($\nv{ratio.mlkem.min}{19.03}$ times ML-KEM-768), and the exploratory \sch{Aliquot-v8-Dual-Sub30KB} Python prototypes reach $\nv{sub30.944.sum}{28{,}365}$ (\sch{LWR-944}) and $\nv{sub30.912.sum}{27{,}805}$ bytes (\sch{LWR-912}) under open algebraic assumptions (\cref{sec:kem-sub30}).
+
+% ----------------------------------------------------------------------------
+\subsection{Privacy primitives}
+\label{sec:eval-privacy}
+
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=\textwidth]{fig_lrs_scaling}
+\caption{\sch{LRS-Tensor} against ring size. Panel~(a) shows constant signature size up to $R=2^{20}$ against a formula-derived Merkle-path design. Panel~(b) shows Rust reference timings (means over two or three runs, and at $R=2^{20}$ the ring holds pseudorandom keys plus one real key).}
+\label{fig:lrs-scaling}
+\end{figure}
+
+\paragraph{Ring signature}
+Across $R=2$ to $R=2^{20}$, compact \sch{LRS-Tensor} signatures remain $\nv{lrs.sig}{3{,}890}$ bytes, signing in $\nv{lrs.sign.min}{1.04}$--$\nv{lrs.sign.max}{1.38}$ s and verifying in $\nv{lrs.verify.min}{0.92}$--$\nv{lrs.verify.max}{1.16}$ s (\cref{fig:lrs-scaling}), with $2^{20}$-member tensor preparation taking $\nv{lrs.prepare}{293.3}$ ms and contraction $\nv{lrs.contract}{86.7}$ ms. Fast mode ($\nv{lrs.sigf}{5{,}162}$ B) signs in $\nv{lrsf.sign}{85.9}$ ms and verifies in $\nv{lrsf.verify}{58.5}$ ms at $R=8$. Linking is a 32-byte constant-time equality check.
+
+\paragraph{Blind issuance}
+In the Python prototype, \sch{ZeroGrind-CF-128} exchanges $\nv{zgcf.online.mb}{278.17}$ MB in $\nv{zgcf.rounds}{1{,}024}$ rounds to produce a $\nv{zg.sig}{3{,}348}$-byte standard \sch{Sign-RT} signature verifying in $\nv{zg.verify}{12.4}$ s in Python, while conservative Ferret+MASCOT distributed $\FPrep$ generation requires $\nv{prep.zg.ferret}{192.01}$ GB ($\nv{prep.mascot.tau4}{128.78}$ GB single-correction sensitivity, or $\nv{h2.stand.gb}{18.17}$ GB via \sch{Rank-837} \sch{H2}). Switching to Phase~8's single-heap \sch{ZeroGrind-CF-H1} ($\nv{h1.sig}{4{,}790}$-B signature) drops online traffic to $\nv{h1.online.mb}{16.07}$ MB over $\nv{h1.rounds}{721}$ rounds (live Python wall time $\nv{h1.wall.s}{11.29}$ s) and composed \sch{H1}+\sch{H2} \sch{Rank-837} preprocessing to $\nv{h2.comp.gb}{0.911}$ GB ($\nv{h2.comp.drop}{211}\times$ below $\nv{prep.zg.ferret}{192.01}$ GB, \cref{tab:prep-costs}).
+
+% ----------------------------------------------------------------------------
+\subsection{Timing-leakage screening}
+\label{sec:eval-ct}
+
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=\textwidth]{fig_dudect}
+\caption{Welch $\lvert t\rvert$ statistics across all $\nv{fig.dudect.rows}{23}$ targets ($12$ targets from Phases~5.1 and~6.1 with two runs each, $7$ Phase~7 targets, and $4$ Phase~8 targets with $\nv{ct.p7.per}{5{,}000}$ timed executions [$\nv{ct.perclass}{2{,}500}$ two-class pairs] each). Every run stays below the threshold of $\nv{ct.thr}{4.5}$.}
+\label{fig:dudect}
+\end{figure}
+
+We screened secret-dependent kernels using fixed-versus-fixed dudect~\cite{RBV17} ($\nv{ct.perclass}{2{,}500}$ executions per class across Phases~5.1 and~6.1 and $\nv{ct.p7.per}{5{,}000}$ timed executions [$\nv{ct.perclass}{2{,}500}$ pairs] per target across Phases~7 and~8, $98$th-percentile crop, threshold $\lvert t\rvert<\nv{ct.thr}{4.5}$). Across Phases~1 to~6.1 ($\nv{ct.total}{200{,}000}$ executions, max recorded $\lvert t\rvert=\nv{ct.max.rec}{1.55}$, max second run $\nv{ct.max.second}{2.55}$), Phase~7's $7$ hardened targets ($\nv{ct.p7.meas}{35{,}000}$ timed executions, max $\lvert t\rvert=\nv{ct.p7.max}{1.4262}$), and Phase~8's $4$ newly audited targets ($\nv{ct.p8.meas}{20{,}000}$ timed executions covering full-CT \sch{v8-Dual-Q128} decapsulation at $\nv{ct.p8.rej}{0.8492}$, $192$-bit LWR sorting at $\nv{ct.p8.lwr}{0.2741}$, $<255$-guarded Gabidulin $m=173$ decoding at $\nv{ct.p8.gab}{0.3271}$, and \sch{v8-MQ2-192var} QuickSilver evaluation at $\nv{ct.p8.192}{0.2255}$, max $\lvert t\rvert=\nv{ct.p8.max}{0.8492}$), all $\nv{ct.grand8}{255{,}000}$ timed executions stay well below $\nv{ct.thr}{4.5}$ (\cref{fig:dudect}). Release-mode assembly scans of the \nostd{} library ($\nv{ct.asm}{119{,}655}$ lines) and all Phase~8 binary targets (including AVX2 auto-vectorized \code{Keccak-f[1600]x4}, \code{gabidulin_decode_ct}, \code{aliquot_dual_v5_decaps}, $192$-bit LWR sorting, and \code{quicksilver_tcith_core_ct}) confirmed zero hardware \code{div}/\code{idiv} instructions. Because fixed-versus-fixed runs of $\nv{ct.perclass}{2{,}500}$ samples per class only flag large leaks and exclude full signing loops, key generation and handshake AEAD, and because Rust \code{core::hint::black_box} lacks formal compiler guarantees, binary-level constant-time verification and secret zeroization stay in \cref{op:ct}.
+
+% ----------------------------------------------------------------------------
+\subsection{Record of adversarial review}
+\label{sec:eval-review}
+
+Across Phases~1 to~6.1, every candidate construction and parameter set entered a review ledger recording attempts to refute it: of $\nv{rev.total}{122}$ recorded entries, $\nv{rev.elim}{79}$ eliminated or repaired a defect, $\nv{rev.deferred}{1}$ deferred Voronoi key shaping, and $\nv{rev.surv}{42}$ survived (\cref{tab:review-counts}). Phase~7 added $\nv{p7.kg.total}{11}$ structured cryptanalytic kill-gates together with protocol, Lean and OS memory audits, superseding \sch{Rank-Bal}, $25\times 25$ $\F_4$-MinRank and legacy \sch{ZeroGrind-128} and enforcing zero-key admission and \code{salt16} overflow retry. Phase~8 closes the remaining protocol, formalization, and estimator audits: eliminating $\varepsilon_{\mathrm{ct}}$ via full-CT rejection, proving factor-$1$ ROM and restricted-six-RO Dual-KEM theorems alongside \code{GrassmannU2LU1}, tightening LRS anonymity to $2q_U$, validating Commit-First input sizing/atomicity/\code{sid} binding, compressing preprocessing $\nv{h2.comp.drop}{211}\times$, cutting the signature floor gap to $\nv{arb.gap}{80}$ B alongside $\nv{p8.tot.min}{8.34}\times$--$\nv{p8.tot.max}{17.69}\times$ speedups, and publishing the exploratory sub-$30$\,kB prototype with open cryptographic caveats (\cref{tab:review-findings}).

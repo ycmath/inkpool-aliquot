@@ -1,0 +1,63 @@
+% ============================================================================
+\section{Proof Engines, Capped-Cover ZK, and Straight-Line ROM Proofs}
+\label{sec:engines}
+% ============================================================================
+
+We now formalize the zero-knowledge simulation and online straight-line soundness of both capped-cover engines over explicit witness relations, quantifying the statistical error terms in the classical ROM and noting QROM boundaries.
+
+% ----------------------------------------------------------------------------
+\subsection{Witness relations and 144-bit hardened merging}
+\label{sec:witness-rel}
+
+A signature public key pairs a $32$-byte public seed (expanded by SHAKE256 into a random unstructured map $F$) with an image $y=F(w)$. We instantiate three quadratic relations.
+\begin{itemize}
+\item \emph{$\F_2$-MQ.} A random quadratic system $F\colon\F_2^{168}\to\F_2^{168}$ with $0$ constant term ($w=21$~B witness, $53$~B PK, including Phase~8 compact profiles \sch{v8-MQ2-7x19-T98} at $\nv{v8.7x19t98.sig}{2{,}110}$~B and \sch{v8-MQ2-6x21-T101} at $\nv{v8.6x21t101.sig}{2{,}088}$~B), alongside a widened $192$-variable variant $F\colon\F_2^{192}\to\F_2^{192}$ (\sch{v8-MQ2-192var}, $w=24$~B, $56$~B PK, $\nv{v8.192var.sig}{2{,}106}$~B signature).
+\item \emph{$\F_{16}$-MQ.} A random system over $\F_{16}=\F_2[\omega]/(\omega^4+\omega+1)$ in $52$ variables and $52$ equations ($w=26$~B witness, $58$~B PK).
+\item \emph{$\F_4$-MinRank.} Matrix $E=[S\mid SC']\in\F_4^{m\times m}$ of rank at most $3$ with $\rk(S)=3$ verified at key generation, released as $141$ syndromes on $25\times 25$ (\sch{MR4-Turbo}, $36$~B witness, $68$~B PK) or $159$ syndromes on hardened $28\times 28$ (\sch{MR4-v7-Cat1-Turbo}, $318$-bit / $40$-B witness, $\nv{mr4v7.pk}{72}$~B PK, rejecting $\rk(S)<3$ with probability below $2^{-\nv{mr4v7.weak}{51.6}}$ versus $2^{-\nv{mr4.weak}{45.6}}$ for $25\times 25$).
+\end{itemize}
+
+Writing each constraint $f_j(w)=Q_j(w)+\ell_j(w)+c_j=0$ over the extension $\F_{2^{136}}=\F_{2^8}[Y]/(Y^{17}+Y+\texttt{0x02})$ with AES field modulus $\F_{2^8}=\F_2[X]/(X^8+X^4+X^3+X+1)$ (\texttt{0x11b}, noting that \texttt{0x11d} renders $Y^{17}+Y+\texttt{0x02}$ reducible with roots \texttt{0x08} and \texttt{0x47} in $\F_{2^8}$, $17$~B per element), QuickSilver~\cite{YSWW21} commits one mask $A_1=p_1+u_\ast$ and hashes $A_0=q_\ast+P(\Delta)+A_1\Delta-p_2\Delta^2$, where $p_2=\sum_j\chi_j f_j(w)$ vanishes on valid witnesses. In the \emph{unmerged} engine~\cite{FR23}, repetitions keep independent challenges $\Delta_e$ ($c=49$~B). In the \emph{hardened merged} engine~\cite{BBD+23,Roy22}, repetition shares fold via $c_e=u^{(0)}\oplus u^{(e)}$ and a $144$-row universal hash check $\Hchk$ derived from $h_1$ into a single field evaluation $\Delta\in\F_{2^{136}}$ ($c=67$~B), blocking an earlier $c=64$ multi-witness collision flaw at $2^{\nv{p4.merged.cost}{124.45}}$ queries.
+
+% ----------------------------------------------------------------------------
+\subsection{Witness-free capped-cover simulator and ROM SUF-CMA bound}
+\label{sec:rom-proofs}
+
+\begin{lemma}[Witness-free capped-cover zero-knowledge simulator]
+\label{lem:zk-sim}
+Model the domain-separated XOF calls (\textup{\texttt{H\_BTree}}, \textup{\texttt{H\_Leaf}}, \textup{\texttt{H\_Hchk}} via SHAKE128, and \textup{\texttt{H\_Rand}}, \textup{\texttt{H\_Com}}, \textup{\texttt{H\_Ch1}}, \textup{\texttt{H\_Chi}}, \textup{\texttt{H\_Hv}}, \textup{\texttt{H\_Ch2}}, \textup{\texttt{H\_Grind}} via SHAKE256) as independent random oracles, assume fresh per-call randomness \code{opt_rand} enters \textup{\texttt{H\_Rand}}, and let $W=2^{\wgrind}/p_{\mathsf{open}}\le 2^{25}$. There exists a simulator $\mathsf{Sim}$ taking only $(\pk,m)$ that samples a uniform $128$-bit salt and uniform $32$-byte $c_2$, invokes the exact public grinding loop on \textup{\texttt{H\_Grind}} to obtain $(\mathsf{nonce},\Delta,\cov(S)\le\Topen)$, samples cover seeds, unopened leaf commitments and masked QuickSilver wires uniformly, recomputes $A_0$ in reverse via $A_0=\hat q_{\mathsf{eval}}-A_1\Delta$, and programs \textup{\texttt{H\_Ch2}}. For any adversary making $q_S$ signing queries and $q_H$ random-oracle queries, $\mathsf{Sim}$ alters distinguishing advantage by at most
+\begin{equation}
+\label{eq:eps-zk}
+ \varepsilon_{\mathsf{zk}}(q_H,q_S) \;\le\; \frac{q_H}{2^{256}} + \frac{q_S^2}{2^{257}} + \frac{q_S^2}{2^{129}} + \frac{q_H}{2^{128}} + \frac{q_Sq_H}{2^{256}} + \frac{q_S(q_H+q_S)}{2^{256}} + q_S(1-W^{-1})^{2^{32}},
+\end{equation}
+where $(1-W^{-1})^{2^{32}}\le e^{-2^{32}/W}\le 2^{-\nv{sig.exhaust.w25}{184.66}}$ for single-salt calls at $W\le 2^{25}$.
+\end{lemma}
+
+\begin{proof}
+In the real signer, $(\mathsf{nonce},\Delta)$ is drawn by running \texttt{H\_Grind} on $c_2$, which under a random oracle (with fresh \code{opt_rand} keeping root seeds and salts independent) is identically distributed to sampling $c_2$ first and calling the exact deterministic grinding loop. Fresh $128$-bit salts collide across $q_S$ signatures with probability $\binom{q_S}{2}2^{-128}<q_S^2/2^{129}$, and guessing a session salt in $q_H$ oracle calls adds $q_H/2^{128}$. Outside GGM leaf-seed inversion or hash collisions ($q_Sq_H/2^{256}$), all unopened leaf seeds and hidden witness masks are uniform and independent of $w$, and the pre-hashed polynomial identity pins $A_0$ uniquely from $(A_1,d_0,\tilde u)$ so programming \texttt{H\_Ch2} succeeds unless its input already occurred in the oracle log ($q_S(q_H+q_S)/2^{256}$). The single-salt exhaustion probability over all $2^{32}$ nonce evaluations obeys $(1-1/W)^{2^{32}}\le e^{-2^{32}/W}$, and deterministic multi-salt retry eliminates counter exhaustion below $2^{-256}$.
+\end{proof}
+
+\begin{theorem}[Explicit query-dependent ROM SUF-CMA unforgeability]
+\label{thm:sig-euf}
+Let $\calA$ be any strong unforgeability adversary against either the unmerged binary-GGM engine or the $144$-bit hardened merged binary-GGM engine making $q_S$ signing queries and $q_H$ total random-oracle queries ($q_1$ to \textup{\texttt{H\_Ch1}} and $q_2$ to \textup{\texttt{H\_Grind}}). Write $b=\sum_{e=0}^{\tau-1}K_e$,
+\begin{align*}
+ \varepsilon_{\mathsf{sound}}^{\mathsf{unm}}(q_1,q_2) &= q_1\tau\,2^{-136}+q_2\,2^{-(\sum_e(K_e-1)+\wgrind)},\\
+ \varepsilon_{\mathsf{sound}}^{\mathsf{mrg}}(q_1,q_2) &= q_1\!\left(\binom{\tau}{2}2^{-144}+\tau\,2^{-136}\right)+q_2\,2^{-(b+\wgrind-1)}.
+\end{align*}
+There is an online straight-line witness extractor $\calB$ running in time $t_{\calA}+O(q_H+q_S(L+W))$ with zero rewinding such that
+\begin{equation}
+\label{eq:suf-cma}
+ \begin{aligned}
+ \mathrm{Adv}^{\mathrm{suf\text{-}cma}}(\calA) \;\le\; \mathrm{Adv}^{\mathrm{ow}}_{\mathrm{rel}}(\calB)
+ &+ \varepsilon_{\mathsf{zk}}(q_H,q_S) + \varepsilon_{\mathsf{sound}}(q_1,q_2) + \frac{q_2+1}{2^{b+\wgrind}} \\
+ &+ \frac{4(q_H+q_S)^2+q_H(q_H+2q_S)+2(q_H+q_SL+L)^2}{2^{257}} \\
+ &+ \frac{q_H+L}{2^{256}} + \frac{4q_H+4+q_1q_SL}{2^{256}}.
+ \end{aligned}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Replace all signing replies by $\mathsf{Sim}$ via \cref{lem:zk-sim}. Suppose $\calA$ outputs a valid fresh message--signature pair $(\mu^\ast,\sigma^\ast)\notin\mathcal{T}_{\mathsf{signed}}$. If $\sigma^\ast$ hits a programmed \texttt{H\_Ch2} input of simulated session $j$, outside $256$-bit \texttt{H\_Ch1}/\texttt{H\_Com} collisions, $h_1^\ast=h_{1,j}$ pins the message, salt, commitment digest, Round-1 masked transcripts (\code{d_all} or \code{d_0, c_corrs}), \code{a1_bytes} and \code{u_tilde}. Checked zero spare bits in \code{verify_tcith} and \code{verify_merged} plus zero-padding validation in \code{unpack_fixed_btree_cover} leave only $(\mathsf{nonce}^\ast,\mathsf{cover}^\ast,\mathsf{unopened\_coms}^\ast)$. If $\mathsf{nonce}^\ast=\mathsf{nonce}_j$ (Subcase~2A), identical challenges force $\mathsf{unopened\_coms}^\ast=\mathsf{unopened\_coms}_j$ and, outside $256$-bit \texttt{H\_BTree}/\texttt{H\_Leaf} collisions, identical $\mathsf{cover}^\ast$, contradicting $(\mu^\ast,\sigma^\ast)\neq(\mu_j,\sigma_j)$. If $\mathsf{nonce}^\ast\neq\mathsf{nonce}_j$ (Subcase~2B), either the challenge collides on all $b+\wgrind$ challenge and grinding bits ($\le(q_2+1)2^{-(b+\wgrind)}$) or at least one session-$j$ punctured leaf is opened in $\sigma^\ast$ against a uniform unqueried dummy commitment ($\le(q_H+L)2^{-256}$). Otherwise, $\sigma^\ast$ evaluates \texttt{H\_Ch2} on an unprogrammed query, tracing uniquely back to its ancestor \texttt{H\_Ch1} query. Let $B_e\subseteq\set{0,\dots,2^{K_e}-1}$ denote the leaves of repetition $e$ lacking a prior \texttt{H\_Leaf} query in the joint oracle history $\mathcal{L}_{\mathsf{Leaf}}^{\calA}\cup\mathcal{L}_{\mathsf{Leaf}}^{\mathsf{Sim},\mathrm{open}}$ before that \texttt{H\_Ch1} call (outside probability $q_1 q_S L/2^{256}$ that a subsequent simulated call emits a matching pre-committed leaf commitment). No grinding tuple can accept if $\lvert B_e\rvert\ge 2$ (opening requires all but one leaf), while $\lvert B_e\rvert=1$ pins at most one coordinate choice ($2^{-K_e}<2^{-(K_e-1)}$). In the unmerged engine, outside probability $q_1\tau\,2^{-136}$, every full repetition ($\lvert B_e\rvert=0$) lacking a valid witness leaves a non-zero quadratic residual $p_2^{(e)}\Delta_e^2+\dots=0$ with at most two roots, restricting each \texttt{H\_Grind} call to probability $2^{-(\sum_e(K_e-1)+\wgrind)}$. In the hardened merged engine, outside $q_1(\binom{\tau}{2}2^{-144}+\tau\,2^{-136})$, $\Hchk$ binds consistent repetitions to a single candidate witness and pins the quadratic polynomial over $\Delta\in\F_{2^{136}}$ to at most two roots, bounding each \texttt{H\_Grind} call by $2^{-(b+\wgrind-1)}$. Any forgery evading these events therefore has $\lvert B_e\rvert=0$ and zero polynomial residual on an active repetition, exposing a valid witness directly inside that pre-\texttt{H\_Ch1} joint \texttt{H\_Leaf} oracle log.
+\end{proof}
+
+\paragraph{Concrete parameter instantiation, full appendix proofs, and QROM bounds.}
+\Cref{app:op3-rom} gives the complete proof of \cref{lem:zk-sim,thm:sig-euf}, including the QuickSilver affine-rank uniformity lemma, explicit $128$-bit GGM seed versus $256$-bit commitment accounting, the mixed $\lvert B_e\rvert\in\set{0,1}$ merged extraction lemma, and full canonicality/padding SUF-CMA case closure. At $(q_H=2^{80},q_S=2^{40})$, first-stage exponents exceed $\nv{sig.merged.stage1}{132.38}$ bits (merged) and $\nv{sig.unmerged.stage1}{132.41}$ bits (unmerged at $\tau=12$), second-stage exponents equal $\nv{stage2.bits}{128.00}$ bits, and total concrete SUF-CMA overhead $\varepsilon_{\mathsf{zk}}+\varepsilon_{\mathsf{ext}}$ stays below $2^{-\nv{op3.total80}{46.3}}$ (EUF-CMA below $2^{-\nv{op3.euf80}{46.6}}$). Executable sanity checks confirm $25/25$ witness-free $\mathsf{Sim}$ signatures pass verification on both toy unmerged and hardened merged verifiers with empirical grinding distribution matching uniformity over all $24$ admissible tuples across $\nv{op3.samples}{4{,}000}$ samples ($\chi^2=\nv{op3.chi2}{30.26}$ on $\mathrm{df}=\nv{op3.df}{23}$). In the QROM~\cite{AHU19,Zha19,DFMS19,LZ19}, semi-classical one-way-to-hiding~\cite{AHU19} handles \texttt{H\_Ch2} reprogramming with error $O(q_H\sqrt{q_S}\,2^{-128})$, and compressed-oracle commitment extraction holds up to $O(q_H^3 2^{-256})$, while Grover search against $128$-bit leaf seeds or second-stage digests leaves Category-1 resistance near $2^{64}$ quantum tree queries. Achieving tight $2^{128}$ quantum ROM guarantees would require $256$-bit leaf seeds and $512$-bit commitments (\cref{sec:eval}).

@@ -1,0 +1,86 @@
+% ============================================================================
+\section{Exact Integer DP Grid and Machine-Checked Grid Optimality}
+\label{sec:dp-lean}
+% ============================================================================
+
+To map the exact Pareto frontier of interleaved schedules beyond $L\le 2^{20}$ and verify that no unexplored uniform parameter tuple beats $\nv{opt.min20}{2{,}142}$ bytes at $L\le 2^{20}$, we combine exact arbitrary-precision generating-function convolution with a four-layer Lean~4 kernel proof.
+
+% ----------------------------------------------------------------------------
+\subsection{Exact arbitrary-precision DP across $\nv{dp.total}{1{,}193}$ schedules}
+\label{sec:dp-grid}
+
+Under the canonical interleaved map $\mathsf{pos}(e,d)=d\tau+e$ (for two-depth mixed vectors $K_0\ge\dots\ge K_{\tau-1}$, interleaving all $\tau$ repetitions up to $K_{\min}$ and continuing among the remaining deeper subtrees), a cap $T$ satisfies the $2^{25}$ signing-hash budget~(R2) in exact arithmetic if and only if
+\begin{equation}
+\label{eq:budget-int}
+ 2^{25} A_T \;\ge\; 2^{\,b+\wgrind}, \qquad b \;=\; \sum_{e=0}^{\tau-1} K_e,\quad \wgrind \;=\; \max(0,\,128+\tau_{\mathsf{bad}}-b),
+\end{equation}
+where $\tau_{\mathsf{bad}}=\tau$ for unmerged ($r_{\mathsf{bad}}=2^\tau$) and $\tau_{\mathsf{bad}}=1$ for hardened merged ($r_{\mathsf{bad}}=2$), and $A_T$ counts admissible $\tau$-tuples with $\cov(S)\le T$ (including zero for unmerged engines and excluding the all-zero tuple for zero-excluding merged engines).
+
+Because $A_T$ reaches $2^{160}$ on large trees, floating-point DP invites threshold errors near $2^{25}$. We compute~\eqref{eq:budget-int} with three independent cross-verified exact backends: an $\mathrm{Aut}(B_r)$ quotient DP for power-of-two $\tau\in\set{4,8,16}$, an exact arbitrary-precision Kronecker DAG for $\tau\le 8$, and a $12$-prime $29$-bit RNS-NTT ranked subset convolution ($>2^{347}$-bit CRT range) for $\tau\ge 9$, checking all $9$ brute-force small-tree vectors and $27/27$ cross-checks at both $\Topen$ and $\Topen-1$.
+
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=\textwidth]{fig_dp_gap_layouts}
+\caption{\textbf{(a)} Exact integer DP Pareto frontiers across leaf budgets $L\le 2^{24}$ for unmerged ($c=49$) and hardened merged ($c=67$) $\F_2$-MQ engines ($w=21$~B). \textbf{(b)} Size overhead relative to interleaved leaf placement across eight benchmark trees.}
+\label{fig:dp-layouts}
+\end{figure}
+
+Evaluating all $\nv{dp.unif}{117}$ uniform schedules ($4\le\tau\le 16$, $L\le 2^{24}$) and $\nv{dp.mix}{1{,}076}$ two-depth mixed vectors ($\nv{dp.total}{1{,}193}$ total, where mixed sweeps span $L\le 2^{22}$ with non-adjacent depth gaps checked exhaustively for $\tau\in\set{6,7,8}$ and adjacent boundary schedules $k_{\mathrm{hi}}=k_{\mathrm{lo}}+1$ for $13\le\tau\le 16$, and where $\nv{dp.bgt136}{431}$ evaluated rows satisfy $b>136$ outside single-challenge $\F_{2^{136}}$ merged VOLEitH while remaining valid for unmerged per-repetition proofs, \cref{tab:dp-opt} and \cref{fig:dp-layouts}a) establishes three findings.
+\begin{enumerate}
+\item \emph{Exact frontier optima.} For unmerged $\F_2$-MQ ($w=21$~B), global optima across leaf caps are $\nv{opt.min20}{2{,}142}$~B at $L\le 2^{20}$ ($7\times 17$ and mixed $18,17^6$), $\nv{v7.7x19.sig}{2{,}094}$~B at $L\le 2^{22}$ ($7\times 19$ and $20,19^6$), and $\nv{v7.6x21.sig}{2{,}056}$~B at $L\le 2^{24}$ ($6\times 21$, $32$~B below $6\times 20$ at $\nv{opt.6-20.sig}{2{,}088}$~B). For $16$-byte witnesses these drop to $\nv{opt.min20.w16}{2{,}107}$, $\nv{dp.u16.22}{2{,}059}$ and $\nv{dp.u16.24}{2{,}026}$~B. Under the $c=67$ hardened merged engine, \sch{Merged67-6x19} attains $\nv{v7.m67.sig}{2{,}116}$~B at $\Topen=\nv{v7.m67.t}{96}$, saving $4$ bytes relative to unmerged \sch{FloorBreaker} ($\nv{fb.sig}{2{,}120}$~B) on the exact same $\nv{fb.leaves}{3{,}145{,}728}$-leaf heap. At $7\times 18$ ($\nv{v7.7x18.leaves}{1{,}835{,}008}$ leaves), $\nv{v7.7x18.sig}{2{,}110}$~B beats \sch{FloorBreaker} while cutting leaves by $\nv{v7.7x18.leafdrop}{41.67}\%$.
+\item \emph{No mixed non-adjacent beating uniform.} Across all $\nv{dp.mix}{1{,}076}$ mixed vectors, two-depth schedules tie the global minima ($18,17^6$ at $2^{20}$, and $20,19^6$ at $2^{22}$) and save $16$--$32$ bytes at higher $\tau\ge 10$, yet never strictly undercut the uniform optima at $2^{20}$, $2^{22}$ or $2^{24}$.
+\item \emph{Two exact integer refutations.} First, on $(6,20)$ at $T=100$, the exact count $A_{100}$ fails~\eqref{eq:budget-int} because expected trials equal $W=\nv{opt.6-20.wbelow}{33{,}562{,}652.51}$, exceeding the integer threshold $2^{25}=\nv{opt.budget}{33{,}554{,}432}$ by $\nv{opt.6-20.excess}{8{,}220.51}$ hashes ($\nv{opt.6-20.pct}{0.0245}\%$ relative excess), forcing $\Topen=\nv{opt.6-20.t}{101}$. Second, under zero-excluding merged rules, all $40$ uniform and mixed vectors at $b=104$ ($\wgrind=25$) fail~\eqref{eq:budget-int} identically since $2^{104}-1$ non-zero tuples cannot reach $2^{104}$.
+\end{enumerate}
+
+\begin{table}[!tbp]
+\centering\scriptsize
+\caption{Selected exact integer DP optima satisfying~\eqref{eq:budget-int} for interleaved $\F_2$-MQ ($w=21$ B). Here $W$ denotes expected trials in millions, and $\Topen-1$ violates~\eqref{eq:budget-int} in every row.}
+\label{tab:dp-opt}
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}llrrrrrrl@{}}
+\toprule
+Depths & Engine & Leaves $L$ & $\wgrind$ & min.\ $\Topen$ & $W$ ($10^6$) & Bits & Sig.\ (B) & Remark \\
+\midrule
+$21^{6}$    & unmerged & 12{,}582{,}912 & 8  & 99  & 26.16 & 128 & 2{,}056 & \sch{v7-6x21} ($L\le 2^{24}$ opt.) \\
+$20^{6}$    & unmerged & 6{,}291{,}456  & 14 & 101 & 19.67 & 128 & 2{,}088 & \sch{v7-6x20} \\
+$19^{7}$    & unmerged & 3{,}670{,}016  & 2  & 97  & 25.04 & 128 & 2{,}094 & \sch{v7-7x19} ($L\le 2^{22}$ opt.) \\
+$18^{7}$    & unmerged & 1{,}835{,}008  & 9  & 98  & 30.97 & 128 & 2{,}110 & \sch{v7-7x18} ($-41.7\%$ leaves) \\
+$19^{6}$    & merged   & 3{,}145{,}728  & 15 & 96  & 23.30 & 128 & 2{,}116 & \sch{v7-Merged67-6x19} \\
+$19^{6}$    & unmerged & 3{,}145{,}728  & 20 & 103 & 24.16 & 128 & 2{,}120 & \sch{FloorBreaker} \\
+$17^{7}$    & unmerged & 917{,}504      & 16 & 100 & 33.01 & 128 & 2{,}142 & Lean~4 $L\le 2^{20}$ opt. \\
+$18,17^{6}$ & unmerged & 1{,}048{,}576  & 15 & 100 & 33.49 & 128 & 2{,}142 & two-depth tie at $2^{20}$ \\
+$17^{8}$    & unmerged & 1{,}048{,}576  & 0  & 96  & 21.24 & 128 & 2{,}148 & $8$-rep perfect tree \\
+$16^{8}$    & unmerged & 524{,}288      & 8  & 97  & 29.99 & 128 & 2{,}164 & \\
+$16^{7}$    & unmerged & 458{,}752      & 23 & 105 & 26.34 & 128 & 2{,}222 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ----------------------------------------------------------------------------
+\subsection{Four-layer Lean~4 kernel proof of uniform grid optimality up to $L\le 2^{24}$}
+\label{sec:lean-grid}
+
+To promote the DP search at $L\le 2^{20}$ into an axiom-free mathematical proof without calling external arithmetic libraries, the module \code{UniformGridOptL20} in Lean~4~\cite{Lean4} proves that across \emph{all} $\nv{unif.adm20}{523{,}941}$ uniform pairs $(\tau,K)$ with $\tau\ge 1$, $K\ge 1$, $\tau 2^K\le 2^{20}$, and $\wgrind=\max(0,128+\tau-\tau K)\le 25$, every unmerged signature satisfies $\lvert\sigma\rvert\ge \nv{opt.min20}{2{,}142}$~B for $w\ge 21$ and $\lvert\sigma\rvert\ge\nv{opt.min20.w16}{2{,}107}$~B for $w\ge 16$, witnessed constructively by $(7,17,100)$. Using \texttt{decide} alone across $\nv{unif.nontriv20}{191}$ non-trivial DP candidates directly would blow up kernel reduction, so a four-layer certificate compresses the proof to sub-megabyte tables (\cref{tab:lean-layers}). Notice the witness-dependent split in \code{SteinerGrid13_14}: Layer~1a handles $14\le\tau\le 36$ for $w\ge 21$, whereas for $w\ge 16$ it covers $15\le\tau\le 36$ because $\log_2 M_{2^{20},14}(74)\approx \nv{lean.l1b.m14}{117.426}>117$ exceeds the $2^{117}$ Layer~1a cap, shifting $(\tau=14,w\ge 16)$ alongside $\tau=13$ into Layer~1b.
+
+\begin{table}[!tbp]
+\centering\scriptsize
+\caption{Four-layer Lean~4 reflection decomposition for \texttt{UniformGridOptL20} across all $\nv{unif.adm20}{523{,}941}$ uniform $(\tau,K)$ pairs with $\tau 2^K\le 2^{20}$ and $\wgrind\le 25$. Pair counts reflect the common $w\ge 16$ partition. In \texttt{SteinerGrid13\_14}, Layer~0 covers $30\le\tau\le 36$ ($w\ge 21$) or $32\le\tau\le 36$ ($w\ge 16$), and Layer~1a absorbs $\tau=14$ for $w\ge 21$.}
+\label{tab:lean-layers}
+\setlength{\tabcolsep}{2.0pt}
+\begin{tabular}{@{}L{18mm}ccL{38mm}r@{}}
+\toprule
+Layer & $\tau$ range & Pairs & Kernel verification mechanism & Bound ($w\ge 21$) \\
+\midrule
+0. Arithmetic  & $\le 6$, $\ge 37$ & 523{,}675 & \texttt{omega} ($K$ cap / $52+70\tau\ge 2{,}642$) & inadmiss.\ / $\ge 2{,}642$ \\
+1a. Reuse      & $15\le\tau\le 36$ & 222       & existing \code{TheoremP5_5A1} $U_h$ envelopes & $\ge 2{,}152$ \\
+1b. Row-$13$   & $\tau\in\set{13,14}$ & 16     & unrestricted $M$ row check at $T\le 74$ & $\ge 2{,}152$ \\
+2. Dyadic $z=\tfrac{1}{2}$ & $\tau\in\set{10,11,12}$ & 18 & $\Z/\tau\Z$-orbit shift Chernoff ($2^{80}$ fixed-pt.) & $\ge 2{,}160$ \\
+3a. Vat DP     & $\tau=8$          & 4         & $\mathrm{Aut}(B_3)$ $41$-class partition DP & $\ge 2{,}148$ \\
+3b. Kronecker  & $\tau\in\set{7,9}$ & 6        & cyclic $k_{\mathrm{Base}}=2^{288}/2^{192}$ \texttt{decide} + $(7,17,100)$ & $\ge 2{,}142$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two kernel techniques make Layer~2 and Layer~3 verify rapidly via pure structural \texttt{Nat.rec}/\texttt{List.rec} recursion with zero \texttt{WellFounded.fix} overhead. For $\tau\in\set{10,11,12}$, evaluating Chernoff bounds at $z=1/2$ turns the tree step into $(x+1)\gg 1$ bit-shifts over cyclic $\Z/\tau\Z$ orbits ($107$, $187$, and $351$ orbits per height), eliminating polynomial degree blowup and division altogether. For $\tau\in\set{7,9}$, packing bivariate polynomials into single big-integers with base $2^{288}$ ($\tau=7$) or $2^{192}$ ($\tau=9$) uses Lean's GMP natural-number multiplication directly inside \texttt{decide}.
+
+Extending these techniques to $L\le 2^{24}$ yields machine-checked global uniform optimality in \code{UniformGridOptL24}. For all $\tau\ge 1$, $K\ge 1$, and $\Topen\ge 0$ satisfying $\tau 2^K\le 2^{24}$ and $\wgrind\le 25$, every unmerged signature satisfies $\lvert\sigma\rvert\ge \nv{opt.min24}{2{,}056}$~B for $w\ge 21$ and $\lvert\sigma\rvert\ge \nv{opt.min24.w16}{2{,}026}$~B for $w\ge 16$, witnessed by $(6,21,99)$ at $L=\nv{v7.6x21.leaves}{12{,}582{,}912}$. The proof composes \code{UniformGridOptL20} for $L\le 2^{20}$, $5$ analytic/rational pruning bounds from \code{RandomSubtreePruning} eliminating $\tau\ge 31$ (\texttt{omega}), $10\le\tau\le 30$, $(\tau=7,K\ge 20)$, $(\tau=8,K\ge 18)$, $(\tau=9,K\ge 16)$, and $\tau\le 5$, together with $5$ exact Kronecker DP exclusions at $(6,19,98)$ ($\nv{dp24.6.19}{106.009490}<109$), $(6,20,98)$ ($\nv{dp24.6.20}{107.430710}<109$), $(6,21,98)$ ($\nv{dp24.6.21}{108.515971}<109$), $(7,18,94)$ ($\nv{dp24.7.18}{106.786649}<110$), and $(7,19,94)$ ($\nv{dp24.7.19}{107.775116}<110$). Across the full formalization, \code{Lean 4.36.0} checks all $\nv{lean.mods}{40}$ modules ($\nv{lean.lines}{37{,}248}$ lines, $\nv{lean.bytes}{9{,}051{,}459}$~B) and $\nv{lean.thms}{160}$ theorem declarations ($76$ core plus $84$ bridge) with zero \texttt{sorry}, zero custom axioms, and zero \texttt{native\_decide}.

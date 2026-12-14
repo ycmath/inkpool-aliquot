@@ -1,0 +1,15 @@
+[package]
+name = "inkpool_v5_rs"
+version = "0.5.0"
+edition = "2021"
+authors = ["Won Chul Yang <wcy0969@gmail.com>"]
+license = "MIT"
+repository = "https://github.com/ycmath/inkpool-aliquot"
+description = "Phase 5.1/6.1 constant-time, zero-dependency pure safe-Rust suite: Axis 5A 144b-H_chk Turbo & 2,120 B Unmerged TCitH FloorBreaker signatures, Axis 5B Compressed Dual-ZeroDFR KEM (Bit-Sliced Karatsuba Gabidulin + LWR-v5), and Axis 5C Privacy Stack (3,890 B H3.4 Tensor-LRS + InkPool-Blind-Sign-128)"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+codegen-units = 1
+lto = "thin"

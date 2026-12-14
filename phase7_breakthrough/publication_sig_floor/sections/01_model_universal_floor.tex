@@ -1,0 +1,99 @@
+% ============================================================================
+\section{Security Model and Universal Complete-Heap Floor}
+\label{sec:floor}
+% ============================================================================
+
+Let $\lambda=128$ denote the target security parameter, and take logarithms to base $2$. All symmetric primitives and random-oracle expansions use domain-separated XOFs~\cite{FIPS202}, specifically SHAKE128 for seed-tree expansion (\texttt{H\_BTree}), leaf expansion (\texttt{H\_Leaf}), and check aggregation (\texttt{H\_Hchk}), and SHAKE256 for leaf commitments (\texttt{H\_Com}), seed randomization (\texttt{H\_Rand}, \texttt{H\_OptRand}), key binding (\texttt{H\_PK}), Fiat--Shamir transcripts (\texttt{H\_Ch1}, \texttt{H\_Chi}, \texttt{H\_Hv}, \texttt{H\_Ch2}), challenge grinding (\texttt{H\_Grind}), and salt retries (\texttt{H\_SaltRetry}). Byte counts follow $1\,\mathrm{KiB}=2^{10}$~B and $1\,\mathrm{MiB}=2^{20}$~B.
+
+% ----------------------------------------------------------------------------
+\subsection{Capped-cover seed-tree parametrization}
+\label{sec:model}
+
+In a GGM seed-tree signature~\cite{BBM+24,FR23}, the signer expands a uniform $16$-byte root seed through a complete binary heap on $2L-1$ nodes ($L\ge 1$ leaves indexed $L,\dots,2L-1$). Each internal node $u\in\set{1,\dots,L-1}$ maps to left and right $16$-byte child seeds $(s_{2u},s_{2u+1})\gets\XOF(\texttt{H\_BTree},\mathsf{salt},u,s_u)$, while leaf $j$ derives a witness mask, field element, and $32$-byte commitment via \texttt{H\_Leaf}, and \texttt{H\_Com} hashes only the $32$-byte leaf commitments. Given the revealed cover and challenge $S$, verification reconstructs solely the $L-\tau$ unpunctured leaves while zeroing punctured scratch slots (\cref{sec:streaming}). The $L$ leaves are partitioned across $\tau$ parallel repetitions, repetition $e\in\set{0,\dots,\tau-1}$ receiving $2^{K_e}$ leaves ($L=\sum_{e=0}^{\tau-1}2^{K_e}$) and total challenge space $\lvert\calC\rvert=2^b$ with $b=\sum_{e=0}^{\tau-1}K_e$.
+
+After computing the first Fiat--Shamir~\cite{FS86} challenge from all leaf commitments, the second stage derives a challenge tuple $d=(d_0,\dots,d_{\tau-1})\in\calC$ and a corresponding hidden-leaf subset $S\subset\set{L,\dots,2L-1}$ of cardinality $\tau$ (one leaf per repetition). The signer reveals the minimal \emph{cover} of $S$, namely the unique set of maximal subtrees disjoint from $S$, whose cardinality is $\cov(S)$. To prevent secret-independent timing or length leaks, every profile fixes a public opening cap $\Topen$ and runs a deterministic grinding loop~\cite{BBM+24} over $32$-bit counters $\mathsf{nonce}=0,1,\dots$, accepting only when the low $\wgrind$ bits of the leading $32$-bit word of $\Hash_{\mathsf{Grind}}(\mathsf{param\_tag},c_2,\mathsf{nonce})$ vanish \emph{and} $\cov(S)\le\Topen$. On any accepted tuple, the fixed wire size is
+\begin{equation}
+\label{eq:sigbytes}
+ \lvert\sigma\rvert \;=\; 52 + \tau\,(w+c) + 16\,\Topen \quad\text{bytes,}
+\end{equation}
+where $52$ accounts for a $16$-byte salt, $4$-byte counter and $32$-byte digest $c_2$, $w$ is the packed witness size in bytes ($21$ for $\F_2$-MQ, $26$ for $\F_{16}$-MQ, $36$--$40$ for $\F_4$-MinRank), $16\,\Topen$ encodes the padded cover seeds, and $c$ is the per-repetition proof transcript size ($c=49$ unmerged~\cite{FR23}, or $c=67$ hardened merged~\cite{BBD+23} with a $144$-bit consistency check $\Hchk$ over $\F_{2^{136}}$, compared with $c=64$ in $128$-bit merged baselines).
+
+Admissible parameter sets obey two soundness and efficiency requirements under Kales--Zaverucha (KZ20)~\cite{KZ20} two-stage splitting analysis.
+\begin{description}
+\item[(R1) Second-stage soundness budget.] $\lvert\calC\rvert\cdot 2^{\wgrind}\ge r_{\mathsf{bad}}\cdot 2^{128}$, where $r_{\mathsf{bad}}=2^\tau$ for the unmerged engine (arbitrary pattern of $0$ or $1$ active repetitions without exceeding residual check errors) and $r_{\mathsf{bad}}=2$ for the merged engine (at most two accepting $\Delta$ evaluations per non-trivial quadratic residual).
+\item[(R2) Grinding effort budget.] Writing $p_{\mathsf{open}}=\Pr_{d\sample\calC}[\cov(S(d))\le\Topen]$, expected grinding trials satisfy $W = 2^{\wgrind}/p_{\mathsf{open}} \le 2^{25}$ for unmerged engines; zero-excluding merged engines (\cref{sec:dp-lean}) drop $d=0$ so $p_{\mathsf{open}}^{\mathrm{excl0}}=(A_{\Topen}-\mathbf{1}_{\cov(0)\le\Topen})/\lvert\calC\rvert \le p_{\mathsf{open}}\le M_{L,\tau}(\Topen)/\lvert\calC\rvert$ retains the necessary counting floor~\eqref{eq:counting} while explaining why $(b=104,\wgrind=25)$ fails without $d=0$.
+\end{description}
+
+\begin{lemma}[Counting condition]
+\label{lem:counting}
+In any complete binary heap of $L$ leaves, let $M_{L,\tau}(T)$ count the subsets $S$ of size $\tau$ satisfying $\cov(S)\le T$. Because repetitions own disjoint sets of leaves, $d\mapsto S(d)$ is injective and $p_{\mathsf{open}}\le M_{L,\tau}(\Topen)/\lvert\calC\rvert$. Consequently, every parameter choice satisfying (R1) and (R2) satisfies
+\begin{equation}
+\label{eq:counting}
+ M_{L,\tau}(\Topen) \;\ge\; r_{\mathsf{bad}}\cdot 2^{103}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Combining $p_{\mathsf{open}}\le M_{L,\tau}(\Topen)/\lvert\calC\rvert$ with (R2) gives $\lvert\calC\rvert\cdot 2^{\wgrind}\le 2^{25}M_{L,\tau}(\Topen)$. Substituting (R1) into the left-hand side yields $r_{\mathsf{bad}}\cdot 2^{128}\le 2^{25}M_{L,\tau}(\Topen)$, and dividing by $2^{25}$ establishes~\eqref{eq:counting}.
+\end{proof}
+
+Notice that~\eqref{eq:counting} eliminates all dependence on the depths $K_e$, the repetition-to-leaf layout, and $\wgrind$, constraining only $(L,\tau,\Topen)$.
+
+% ----------------------------------------------------------------------------
+\subsection{Octave-envelope proof of the universal floor}
+\label{sec:octave}
+
+Bounding~\eqref{eq:sigbytes} subject to~\eqref{eq:counting} for every $L\le L_{\max}$ requires controlling the cover generating function of complete binary heaps. For any binary tree $\calT$ with leaf set $\calL(\calT)$, define the non-empty generating polynomial $\tilde F_{\calT}(x,y)=\sum_{\emptyset\neq S\subseteq\calL(\calT)} x^{\lvert S\rvert} y^{\cov(S)}$. On a single leaf, $\tilde F_{\bullet}(x,y)=x$. For a tree $\calT=(\calT_L,\calT_R)$ whose root has left and right subtrees $\calT_L$ and $\calT_R$, any non-empty subset $S$ either lies wholly in $\calT_L$ (contributing the single root seed of $\calT_R$, multiplying covers by $y$), lies wholly in $\calT_R$ (multiplying by $y$), or meets both subtrees (summing their covers additively), yielding
+\begin{equation}
+\label{eq:nonempty-conv}
+ \tilde F_{\calT}(x,y) \;=\; y\,\tilde F_{\calT_L}(x,y) + y\,\tilde F_{\calT_R}(x,y) + \tilde F_{\calT_L}(x,y)\tilde F_{\calT_R}(x,y).
+\end{equation}
+Here every monomial $x^\tau y^t$ in $\tilde F_{\calT}$ with $\tau\ge 1$ counts exact $\tau$-leaf subsets with $\cov(S)=t$, and $M_{L,\tau}(T)=\sum_{t=0}^T [x^\tau y^t]\tilde F_{\calT_L}(x,y)$. Notice that $M_{L,\tau}(T)$ is \emph{not monotone} in $L$ (for example, an overhang leaf past a power-of-two boundary changes balanced splits), so bounding isolated powers $L=2^h$ does not suffice.
+
+To cover \emph{every} integer $L\in[1,L_{\max}]$, observe that in any complete binary heap $\calT_L$ whose leaf count lies in the octave $2^h\le L\le 2^{h+1}$, one child of the root is always a perfect binary tree $\calP_{h-1}$ or $\calP_h$ (of $2^{h-1}$ or $2^h$ leaves) and the other child is a complete binary heap $\calT_{L'}$ from the previous octave $2^{h-1}\le L'\le 2^h$. Defining coefficient-wise dominating envelopes $U_0(x,y)=\max_{\text{coeff}}(\tilde F_{\calP_0},\tilde F_{\calP_1})$ and
+\begin{equation}
+\label{eq:octave-env}
+ U_h(x,y) \;=\; \max_{\text{coeff}}\!\bigl(U_{h-1}\ast \tilde F_{\calP_{h-1}},\; U_{h-1}\ast \tilde F_{\calP_h}\bigr)
+\end{equation}
+under~\eqref{eq:nonempty-conv}, induction yields $\tilde F_{\calT_L}(x,y)\le_{\text{coeff}} U_h(x,y)$ simultaneously for all $L\in[2^h,2^{h+1}]$. Splitting the top octave $[2^{h_0+3},2^{h_0+4}]$ by the dyadic branch prefixes \texttt{0}, \texttt{10}, \texttt{110}, \texttt{111} (intervals $[8,12]$, $(12,14]$, $(14,15]$, and $(15,16]$ times $2^{h_0}$) yields $23$ intervals for $L\le 2^{20}$ and $33$ intervals for $L\le 2^{30}$. Equal quarters fail both $(H=20,\tau=7,T=90)$ unmerged ($\nv{dyadic.u20.eq}{110.056986}\ge 110$) and $(H=30,\tau=5,T=89)$ merged ($\nv{dyadic.m30.eq}{104.014149}\ge 104$), whereas dyadic prefix refinement clears both thresholds ($\nv{dyadic.u20.dy}{109.992358}<110$ and $\nv{dyadic.m30.dy}{103.987621}<104$). On each interval, $\tau\ge 37$ already satisfies $52+37c\ge 52+37\cdot 49=\nv{tau37.min}{1{,}865}$ bytes, exceeding the $w=0$ minimum. For all $\tau\le 36$, finite threshold checks against $\sum_{t\le T}[x^\tau y^t]U_h(x,y)$ determine the exact minimal cost.
+
+\begin{theorem}[Universal complete-heap signature floor, Lean~4 verified]
+\label{thm:floor}
+For all integers $L\ge 1$, $\tau\ge 1$, $T\ge 0$ and $w\ge 0$,
+\begin{enumerate}[label=(\roman*)]
+\item If $L\le 2^{20}$ and $M_{L,\tau}(T)\ge 2^\tau\cdot 2^{103}$, then the unmerged cost $52+\tau(w+49)+16T$ is at least $\nv{fl.20.0.u}{1{,}820}$ ($w\ge 0$), $\nv{fl.20.16.u}{1{,}948}$ ($w\ge 16$), and $\nv{fl.20.21.u}{1{,}988}$ ($w\ge 21$). If $M_{L,\tau}(T)\ge 2\cdot 2^{103}$, then the merged cost $52+\tau(w+64)+16T$ (and hence also $c=67$) is at least $\nv{fl.20.0.m}{1{,}828}$, $\nv{fl.20.16.m}{1{,}956}$, and $\nv{fl.20.21.m}{1{,}991}$ bytes.
+\item If $L\le 2^{30}$ and $M_{L,\tau}(T)\ge 2^\tau\cdot 2^{103}$, then the unmerged cost $52+\tau(w+49)+16T$ drops to at least $\nv{fl.30.0.u}{1{,}786}$ ($w\ge 0$), $\nv{fl.30.16.u}{1{,}881}$ ($w\ge 16$), and $\nv{fl.30.21.u}{1{,}906}$ bytes ($w\ge 21$). If $L\le 2^{30}$ and $M_{L,\tau}(T)\ge 2\cdot 2^{103}$, then the merged cost $52+\tau(w+64)+16T$ (and hence also $c=67$) is at least $\nv{fl.30.0.m}{1{,}796}$, $\nv{fl.30.16.m}{1{,}892}$, and $\nv{fl.30.21.m}{1{,}917}$ bytes.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Lower bound for admissible parameter sets]
+\label{cor:floor}
+Every unmerged signature satisfying (R1) and (R2) with a $w\ge 16$-byte witness has size at least $\nv{fl.20.16.u}{1{,}948}$ bytes for $L\le 2^{20}$ and $\nv{fl.30.16.u}{1{,}881}$ bytes for $L\le 2^{30}$ ($\nv{fl.20.21.u}{1{,}988}$ and $\nv{fl.30.21.u}{1{,}906}$ bytes for $w=21$). All merged bounds hold a fortiori for $c=67$.
+\end{corollary}
+
+% ----------------------------------------------------------------------------
+\subsection{Universal arbitrary-partition floor via random subtree pruning}
+\label{sec:pruning-floor}
+
+\Cref{thm:floor} relaxes balanced leaf partitioning by ignoring color structure completely. Incorporating the $\tau$-partition explicitly while lifting every tree-shape assumption closes most of that gap through random subtree pruning.
+
+Consider any full binary tree $\calT$ of height at most $H$ whose leaves are partitioned arbitrarily into $\tau\ge 1$ disjoint parts $\calP_0,\dots,\calP_{\tau-1}$, without balance constraints. Every $\tau$-leaf challenge $S\in\prod_{e=0}^{\tau-1}\calP_e$ with $\cov(S)\le T$ spans a minimal subtree whose internal ancestor nodes number exactly $\cov(S)+\tau-1\le T+\tau-1$. Suppose each internal node of $\calT$ survives independently with rational probability $z=a/b\in[1/2,1)$, leaving a surviving leaf set $\mathsf{surv}$ of weight $W(\mathsf{surv})=\sum_{c=0}^{\tau-1}n_c(\mathsf{surv})$. Every admissible $S$ survives whenever all $\cov(S)+\tau-1$ internal ancestors survive, while AM--GM bounds the surviving colored tuples via $\tau^\tau\prod_{c=0}^{\tau-1}n_c(\mathsf{surv})\le W(\mathsf{surv})^\tau$. Defining tree moments by $m_0(j)=1$ and $m_{h+1}(j)=\tfrac{a}{b}\sum_{i=0}^{j}\binom{j}{i}m_h(i)m_h(j-i)$ yields the integer pruning inequality
+\begin{equation}
+\label{eq:pruning-int}
+ A_T(\calT)\,\tau^\tau\,a^{T+\tau-1}\,b^{H\tau} \;\le\; \mathsf{momentR}(a,b,H,\tau)\,b^{T+\tau-1},
+\end{equation}
+where $A_T(\calT)$ counts $\tau$-tuples $S\in\prod_{e=0}^{\tau-1}\calP_e$ with $\cov(S)\le T$. At $z=1/2$, induction yields $A_T(\calT)\,\tau^\tau\le \tau!\,(H+1)^{\tau-1}\,2^T$, analytically refuting all high-repetition regimes ($\tau\ge 9$ below $T=87$ at $H=20$, and $\tau\ge 7$ below $T=90$ at $H=24$). Discharging small $\tau$ via the uncolored envelope and the remaining mid-range via~\eqref{eq:pruning-int} establishes the sharpened arbitrary-partition floors.
+
+\begin{theorem}[Universal arbitrary-partition signature floor, Lean~4 verified]
+\label{thm:pruning-floor}
+Let $\calT$ be any full binary tree of height at most $H$ equipped with an arbitrary $\tau$-partition $\calP_0,\dots,\calP_{\tau-1}$ ($\tau\ge 1$). Under the unmerged counting requirement $A_T(\calT)\ge 2^{\tau+103}$,
+\begin{enumerate}[label=(\roman*)]
+\item if $H\le 20$ (covering every complete heap with $L\le 2^{20}$), then $52+\tau(w+49)+16T$ is at least $\nv{fl.arb20.21}{2{,}062}$ bytes for $w\ge 21$ (cutting the gap relative to the uniform $L\le 2^{20}$ minimum from $154$ to $\nv{arb20.gap}{80}$ bytes) and $\nv{fl.arb20.16}{2{,}027}$ bytes for $w\ge 16$, and
+\item if $H\le 24$ (covering $L\le 2^{24}$), then $52+\tau(w+49)+16T$ is at least $\nv{fl.arb24.21}{1{,}976}$ bytes for $w\ge 21$ and $\nv{fl.arb24.16}{1{,}946}$ bytes for $w\ge 16$.
+\end{enumerate}
+\end{theorem}
+
+The four intermediate pruning exclusions use $(H,\tau,T,z)=(20,7,94,3/5)$ giving $\log_2\text{ub}=\nv{prune.20.7}{109.407993}<110$, $(20,8,90,8/15)$ giving $\nv{prune.20.8}{110.474844}<111$, $(24,5,102,4/5)$ giving $\nv{prune.24.5}{107.862453}<108$, and $(24,6,93,6/11)$ giving $\nv{prune.24.6}{108.599723}<109$.
+
+\paragraph{Lean~4 mechanization and $k$-ary trees.}
+\Cref{thm:floor,thm:pruning-floor} are formalized and verified from first principles in pure Lean~4~\cite{Lean4} (no Mathlib, zero \texttt{sorry}, zero \texttt{native\_decide}). The proofs formalize complete binary heaps, arbitrary colored binary trees, equivalence between $\tilde F_{\calT}(x,y)$ and subset cover enumeration (\code{treeDP_eq_steinerSubsetCount}), octave coefficient domination, the integer random-pruning recurrence~\eqref{eq:pruning-int}, and kernel \texttt{decide} certificates over $2^{80}$-scaled dyadic envelopes and exact integers\ifanonymous\else~\cite{InkPoolRepo}\fi. For $k$-ary trees with $k\ge 2$, a single root-to-leaf path reveals $k-1$ sibling seeds per level ($\log_2 k$ challenge bits), costing $16(k-1)/\log_2 k$ bytes per bit, which is minimized globally at $k=2$. Notice that the $\nv{fl.arb20.21}{2{,}062}$-byte ($L\le 2^{20}$) and $\nv{fl.arb24.21}{1{,}976}$-byte ($L\le 2^{24}$) arbitrary-partition floors supersede earlier $\nv{p4.floor}{2{,}132}$-byte estimates obtained via numerical search over $c=64$ merged parameters alone.

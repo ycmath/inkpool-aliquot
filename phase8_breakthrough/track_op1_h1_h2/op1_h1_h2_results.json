@@ -1,0 +1,446 @@
+{
+  "schema_version": "phase8-op1-h1-h2-v1.0",
+  "elapsed_total_sec": 364.94,
+  "s4_audit_regressions": {
+    "malformed_input_pre_extraction": {
+      "wrong_length_vectors_rejected_before_extract": 5,
+      "non_boolean_512_lane_vectors_rejected_at_phase2_zero_oracle": 4
+    },
+    "pre_yield_tape_atomicity": {
+      "signer_aborted_before_out_unlock_yield": true,
+      "simulator_aborted_before_oracle_and_out_unlock": true
+    },
+    "sid_256bit_and_phase2_binding": {
+      "default_sid_bits": 256,
+      "enforce_pre_agreed_pk_bypass_removed": true,
+      "empty_sid_rejected": true,
+      "cross_context_coin_and_mac_commitments_distinct": true,
+      "live_cross_sid_coin_replay_caught": true
+    },
+    "active_beaver_opening_residual": {
+      "gf4_tvd_exact": 0.375,
+      "gf8_tvd_exact": 0.21875,
+      "gf16_tvd_exact": 0.1171875,
+      "gf16_matches_2_q_minus_1_over_q2": true,
+      "gf128_live_r0_eq_delta_ge_plus_gz": true,
+      "gf128_live_r1_eq_delta_ge": true,
+      "gf128_analytical_tvd_approx": "2^-127"
+    },
+    "mascot_sensitivity_and_matrix_compat": {
+      "conservative_tau3_GB": 192.01,
+      "single_correction_tau3_GB": 97.0,
+      "single_correction_tau4_GB": 128.78,
+      "commit_first_design_anchors_and_repairs_present": true,
+      "track_7a_summary_keys_preserved": true
+    }
+  },
+  "zerogrind_cf_h1": {
+    "schema_version": "phase8-op1-h1-v1.0",
+    "elapsed_sec": 316.39,
+    "circuit_and_prep_metrics": {
+      "profile": "InkPool-Blind-2PC-ZeroGrind-H1",
+      "cf_profile": "InkPool-Blind-2PC-ZeroGrind-CF-H1",
+      "tau": 26,
+      "k_depths": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        4
+      ],
+      "total_leaves": 816,
+      "b_chal_bits": 129,
+      "t_open": 129,
+      "w_grind": 0,
+      "sig_bytes": 4790,
+      "pk_bytes": 53,
+      "sk_bytes": 117,
+      "n_rain128_evals": 7662,
+      "j_hcom": 273,
+      "j_ch1": 20,
+      "j_hv": 46,
+      "j_ch2": 1,
+      "j_total": 340,
+      "n_sbox_total": 31146,
+      "n_frob_tuples": 311460,
+      "n_ordinary_beaver": 78274,
+      "total_gf128_mul_triples": 389734,
+      "baseline_gf128_mul_triples": 7732530,
+      "triple_reduction_factor": 19.84,
+      "stage1_soundness_bits": 135.66,
+      "stage2_soundness_bits": 128.0,
+      "manifest_breakdown": {
+        "profile": "InkPool-Blind-2PC-ZeroGrind-H1",
+        "w_grind": 0,
+        "tau": 26,
+        "total_leaves": 816,
+        "out_n_lanes": 301,
+        "sbox_stats": {
+          "pre_mu_sboxes": 28506,
+          "ch1_sboxes": 480,
+          "ch1xof_sboxes": 1032,
+          "hv_sboxes": 1104,
+          "ch2_sboxes": 24,
+          "grind_sboxes": 0,
+          "post_mu_sboxes_exact": 2640,
+          "total_sboxes_exact": 31146
+        },
+        "frob_tuples": 311460,
+        "standard_beaver_triples": 78274,
+        "total_gf128_mul_triples": 389734,
+        "input_S_lanes": 725,
+        "input_U_lanes": 813,
+        "linear_in_lanes": 32098,
+        "linear_by_dim": {
+          "128x128": {
+            "blocks": 23938,
+            "in_lanes": 23938,
+            "out_lanes": 23938
+          },
+          "1024x1024": {
+            "blocks": 1020,
+            "in_lanes": 8160,
+            "out_lanes": 8160
+          }
+        },
+        "unpack_lanes": 779,
+        "auth_bits_linear_and_unpack": 4208256,
+        "auth_bits_input_masks": 196864,
+        "auth_bits_frob_masks": 39866880,
+        "total_auth_bits_for_svole": 44272000,
+        "dv_svole_lock_lanes_per_key": 301
+      },
+      "prep_cost_model": {
+        "profile": "InkPool-Blind-2PC-ZeroGrind-H1",
+        "manifest_breakdown": {
+          "profile": "InkPool-Blind-2PC-ZeroGrind-H1",
+          "w_grind": 0,
+          "tau": 26,
+          "total_leaves": 816,
+          "out_n_lanes": 301,
+          "sbox_stats": {
+            "pre_mu_sboxes": 28506,
+            "ch1_sboxes": 480,
+            "ch1xof_sboxes": 1032,
+            "hv_sboxes": 1104,
+            "ch2_sboxes": 24,
+            "grind_sboxes": 0,
+            "post_mu_sboxes_exact": 2640,
+            "total_sboxes_exact": 31146
+          },
+          "frob_tuples": 311460,
+          "standard_beaver_triples": 78274,
+          "total_gf128_mul_triples": 389734,
+          "input_S_lanes": 725,
+          "input_U_lanes": 813,
+          "linear_in_lanes": 32098,
+          "linear_by_dim": {
+            "128x128": {
+              "blocks": 23938,
+              "in_lanes": 23938,
+              "out_lanes": 23938
+            },
+            "1024x1024": {
+              "blocks": 1020,
+              "in_lanes": 8160,
+              "out_lanes": 8160
+            }
+          },
+          "unpack_lanes": 779,
+          "auth_bits_linear_and_unpack": 4208256,
+          "auth_bits_input_masks": 196864,
+          "auth_bits_frob_masks": 39866880,
+          "total_auth_bits_for_svole": 44272000,
+          "dv_svole_lock_lanes_per_key": 301
+        },
+        "cf_online_delta": {
+          "lock_keys": 2,
+          "lock_soundness_bits": 256,
+          "out_n_lanes": 301,
+          "lock_tag_bytes": 9632,
+          "delta_rounds": -5,
+          "delta_s_to_u_bytes": 9456,
+          "delta_u_to_s_bytes": -144,
+          "delta_total_online_bytes": 9312
+        },
+        "mascot_single_correction_sensitivity": {
+          "conservative_double_correction_tau3": {
+            "tau_mascot": 3,
+            "derand_bytes_per_triple": 24576,
+            "bytes_per_gf128_triple": 24816.64,
+            "total_bytes": 9677045307,
+            "total_MB": 9677.05,
+            "total_GB": 9.677
+          },
+          "single_correction_tau3": {
+            "tau_mascot": 3,
+            "cot_count_per_triple": 768,
+            "derand_bytes_per_triple": 12288,
+            "bytes_per_gf128_triple": 12528.64,
+            "total_bytes": 4887993915,
+            "total_MB": 4887.99,
+            "total_GB": 4.888
+          },
+          "single_correction_tau4": {
+            "tau_mascot": 4,
+            "cot_count_per_triple": 1024,
+            "derand_bytes_per_triple": 16384,
+            "bytes_per_gf128_triple": 16638.72,
+            "total_bytes": 6489831834,
+            "total_MB": 6489.83,
+            "total_GB": 6.4898
+          }
+        },
+        "preprocessing_regimes": {
+          "IKNP_MASCOT_0LPN_0Ring": {
+            "assumptions": [
+              "RO/CCR hash + Base-OT (0 LPN, 0 rings)"
+            ],
+            "bits_per_svole": 128.0,
+            "bytes_per_gf128_triple": 57408,
+            "svole_bits_and_lock_MB": 1417.939,
+            "mul_triples_GB": 22.3738,
+            "total_bytes": 23791821184,
+            "total_MB": 23791.82,
+            "total_GB": 23.7918,
+            "prep_rounds": 9
+          },
+          "SoftSpokenOT_v8_MASCOT_0LPN_0Ring": {
+            "assumptions": [
+              "RO/CCR hash + Base-OT (0 LPN, 0 rings; v=8 -> 16 bits/COT)"
+            ],
+            "bits_per_svole": 16.0,
+            "bytes_per_gf128_triple": 28800,
+            "svole_bits_and_lock_MB": 177.242,
+            "mul_triples_GB": 11.2243,
+            "total_bytes": 11401614336,
+            "total_MB": 11401.61,
+            "total_GB": 11.4016,
+            "prep_rounds": 9
+          },
+          "Ferret_sVOLE_SilentMASCOT_0Ring": {
+            "assumptions": [
+              "Regular-LPN (Ferret CCS 2020, 0 rings; Silver excluded per CRYPTO 2023 cryptanalysis) + RO + Base-OT"
+            ],
+            "bits_per_svole": 0.44,
+            "bytes_per_gf128_triple": 24816.64,
+            "svole_bits_and_lock_MB": 5.124,
+            "mul_triples_GB": 9.6719,
+            "total_bytes": 9677045307,
+            "total_MB": 9677.05,
+            "total_GB": 9.677,
+            "prep_rounds": 11,
+            "single_correction_sensitivity": {
+              "conservative_double_correction_tau3": {
+                "tau_mascot": 3,
+                "derand_bytes_per_triple": 24576,
+                "bytes_per_gf128_triple": 24816.64,
+                "total_bytes": 9677045307,
+                "total_MB": 9677.05,
+                "total_GB": 9.677
+              },
+              "single_correction_tau3": {
+                "tau_mascot": 3,
+                "cot_count_per_triple": 768,
+                "derand_bytes_per_triple": 12288,
+                "bytes_per_gf128_triple": 12528.64,
+                "total_bytes": 4887993915,
+                "total_MB": 4887.99,
+                "total_GB": 4.888
+              },
+              "single_correction_tau4": {
+                "tau_mascot": 4,
+                "cot_count_per_triple": 1024,
+                "derand_bytes_per_triple": 16384,
+                "bytes_per_gf128_triple": 16638.72,
+                "total_bytes": 6489831834,
+                "total_MB": 6489.83,
+                "total_GB": 6.4898
+              }
+            }
+          },
+          "RingLPN_PCG_OLE_Reference_NonCharter": {
+            "assumptions": [
+              "Ring-LPN over F_{2^128}[X]/(X^N-1) (WARNING: polynomial-ring LPN; outside strict 0-ring conservatism)"
+            ],
+            "bits_per_svole": 0.44,
+            "bytes_per_gf128_triple_amortized": 72.84,
+            "svole_bits_and_lock_MB": 5.124,
+            "total_bytes": 33546667,
+            "total_MB": 33.55,
+            "total_GB": 0.0335,
+            "prep_rounds": 12
+          }
+        }
+      }
+    },
+    "live_2pc_and_parity": {
+      "profile": "InkPool-Blind-2PC-ZeroGrind-H1",
+      "live_wall_sec": 11.285,
+      "default_sid_bits": 256,
+      "pk_bytes": 53,
+      "sk_bytes": 117,
+      "sig_bytes": 4790,
+      "wire_rounds": 721,
+      "signer_to_user_bytes": 8040352,
+      "user_to_signer_bytes": 8027312,
+      "total_online_bytes": 16067664,
+      "total_online_MB": 16.07,
+      "n_rain128_live": 7662,
+      "j_hcom_live": 273,
+      "j_total_live": 340,
+      "nyberg_inversions": 31146,
+      "beaver_triples": 389734,
+      "public_W_Xrho_openings": 0,
+      "post_release_rounds": 0,
+      "post_release_aborts_possible": 0,
+      "bit_exact_single_party_parity": true,
+      "standard_verify_pass": true,
+      "tampered_sig_rejected": true,
+      "s_u_transcript_digests_equal": true,
+      "opened_nyberg_otp_chi2_df255": 259.48,
+      "opened_nyberg_otp_bit_mean": 0.50009,
+      "sig_sha256": "814808d041bad3974d2a39a569eaa3807cb395a67af32ee3ef14ecc734220907"
+    },
+    "hvzk_and_2fork_extraction": {
+      "profile_tested": "InkPool-Blind-2PC-ZeroGrind-H1",
+      "hvzk_rom_verify_pass": true,
+      "two_fork_mq168_witness_extracted": true,
+      "extracted_matches_sk": true,
+      "hvzk_sig_bytes": 4790,
+      "hvzk_sig_sha256": "290899489f1f741c982509e030d11f31f2e5fbcfdf6eac43b29c0d6d610c1c9a"
+    },
+    "active_tamper_suite": {
+      "profile_tested": "InkPool-Blind-2PC-ZeroGrind-H1",
+      "total_tamper_vectors": 7,
+      "caught_total": 7,
+      "catch_rate": "7/7 (100.0%)",
+      "pk_mismatch_aborted": true,
+      "sid_mismatch_aborted": true,
+      "post_release_signer_aborts": 0,
+      "vectors": {
+        "malicious_signer_wrong_sk": "ABORTED_PRE_UNLOCK_PHASE2 (S detected SPDZ MAC / zero-constraint violation)",
+        "malicious_user_input_non_bool": "ABORTED_PRE_UNLOCK_PHASE2 (S detected SPDZ MAC / zero-constraint violation)",
+        "tamper_private_output_S": "ABORTED_PRE_UNLOCK_PHASE2 (S detected SPDZ MAC / zero-constraint violation)",
+        "forged_precommitted_s_lock_S": "REJECTED_BY_USER_DV_SVOLE_LOCK (User detected DV-sVOLE-Lock MAC verification failure)",
+        "tamper_post_mac_unlock_S": "REJECTED_BY_USER_DV_SVOLE_LOCK (User detected DV-sVOLE-Lock MAC verification failure)",
+        "rushing_mac_bypass_attempt_U": "ABORTED_PRE_UNLOCK_PHASE2 (S detected SPDZ MAC / zero-constraint violation)",
+        "wire_flip_QS_R1_U": "ABORTED_PRE_UNLOCK_PHASE2 (S coin-toss commitment mismatch)"
+      }
+    },
+    "black_box_concurrent_omuf_suite": {
+      "profile_tested": "InkPool-Blind-2PC-ZeroGrind-H1",
+      "honest_interleaved_valid_sigs": 2,
+      "malicious_aborted_zero_oracle_queries": 4,
+      "total_oracle_queries_consumed": 2,
+      "custom_forged_mac_aborted_zero_queries": true,
+      "asymmetric_s_to_u_aborted_zero_queries": true,
+      "non_bool_input_kept_invalid": true,
+      "post_release_rounds": 0
+    },
+    "blindness_unlinkability_suite": {
+      "profile_tested": "InkPool-Blind-2PC-ZeroGrind-H1",
+      "paired_sessions": 3,
+      "public_W_Xrho_openings": 0,
+      "opened_nyberg_otp_bytes_tested": 393216,
+      "opened_nyberg_otp_chi2_df255": 266.69,
+      "opened_nyberg_otp_bit_mean": 0.50014,
+      "signer_rx_bytes_tested": 49152,
+      "signer_rx_chi2_df255": 235.6,
+      "signer_rx_bit_mean": 0.49988,
+      "max_abs_view_to_sig_corr": 0.00872,
+      "malicious_abort_identical_across_m0_m1": true
+    }
+  },
+  "zerogrind_cf_h2_rank837": {
+    "schema_version": "phase8-op1-h2-v1.0",
+    "elapsed_sec": 4.58,
+    "tensor_exhaustive_verification": {
+      "gf256_pairs_tested": 65536,
+      "gf256_exact_errors": 0,
+      "gf128_basis_pairs_tested": 16384,
+      "gf128_basis_exact_errors": 0,
+      "gf128_random_pairs_tested": 1000,
+      "gf128_random_exact_matches": 1000,
+      "bilinear_rank_exact": 837,
+      "subfield_rank_exact": 27,
+      "evaluation_points": 31,
+      "rank_A": 128,
+      "rank_B": 128,
+      "rank_C": 128,
+      "rank_H": 709,
+      "H_times_A_zero": true
+    },
+    "cot_syndrome_and_triple_soundness": {
+      "honest_directed_products_verified": 64,
+      "malicious_d_syndrome_tamper_rejected": "64/64",
+      "malicious_tr_syndrome_tamper_rejected": "16/16",
+      "authenticated_triples_and_spdz_gates_verified": 32,
+      "spdz_batched_mac_check_pass": true,
+      "sacrifice_tamper_rejected": true,
+      "syndrome_soundness_bits": 127
+    },
+    "cost_accounting": {
+      "per_triple_breakdown_bytes": {
+        "eight_directed_products_837_cots": 368.28000000000003,
+        "sender_corrections_bytes": 837.0,
+        "receiver_corrections_bytes": 709.0,
+        "auth_svole_correlations_bytes": 70.4,
+        "auth_input_corrections_bytes": 160.0,
+        "sacrifice_opening_bytes": 128.0,
+        "standard_beaver_total_bytes": 2272.68,
+        "frobenius_conversion_bytes": 64.0,
+        "frobenius_tuple_total_bytes": 2336.68
+      },
+      "h2_standalone_zerogrind_cf_128": {
+        "profile": "InkPool-Blind-2PC-ZeroGrind-128",
+        "n_frob_tuples": 7550760,
+        "n_beaver_triples": 181770,
+        "total_triples": 7732530,
+        "binary_cots_billions": 51.78,
+        "h2_total_bytes": 18174380632,
+        "h2_total_MB": 18174.38,
+        "h2_total_GB": 18.1744,
+        "h2_flat_64b_all_triples_GB": 18.186,
+        "conservative_baseline_GB": 192.013,
+        "drop_vs_own_conservative_baseline": 10.57
+      },
+      "h1_plus_h2_composed": {
+        "profile": "InkPool-Blind-2PC-ZeroGrind-H1",
+        "n_frob_tuples": 311460,
+        "n_beaver_triples": 78274,
+        "total_triples": 389734,
+        "binary_cots_billions": 2.61,
+        "h2_total_bytes": 910831040,
+        "h2_total_MB": 910.83,
+        "h2_total_GB": 0.9108,
+        "h2_flat_64b_all_triples_GB": 0.9158,
+        "conservative_baseline_GB": 9.677,
+        "drop_vs_own_conservative_baseline": 10.62,
+        "drop_vs_cf128_192gb_baseline": 210.81,
+        "drop_vs_cf128_192gb_rounded": 211
+      }
+    }
+  }
+}

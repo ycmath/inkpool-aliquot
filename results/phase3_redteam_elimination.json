@@ -1,0 +1,2701 @@
+{
+  "schema_version": "3.2.2",
+  "phase": "Phase 3 Red-Team Cryptanalysis, Zero-Day Elimination & Live Prototype Clearance",
+  "author": "@p3-adversary (Neon XHigh Ruthless Phase 3 Cryptanalyst & Breaker of Paradigm Claims)",
+  "strict_rfc8259_verified": true,
+  "summary_counts": {
+    "total_zero_days_and_traps_eliminated_or_patched": 11,
+    "live_prototype_bugs_caught_and_remediated": 5,
+    "surviving_128bit_paradigm_primitives": 6,
+    "all_four_live_prototypes_cleared": true
+  },
+  "zero_day_postmortems_and_remediations": [
+    {
+      "id": "P3_O1_unmasked_B_eq_AX_and_zero_E2",
+      "axis": "Omega-1 (Aliquot-Rank-KEM)",
+      "severity": "CRITICAL",
+      "status": "ELIMINATED_LIVE",
+      "finding": "Omitting E_A in B=AX breaks 100% by F_{2^m} left-inversion (k>=n) or MaxMinors nullity=1.0 (k<n); omitting E_2 in V=RB+Gab(mu) breaks 100% via public Gabidulin parity-check annihilation H_gab*vec(V)=H_gab*vec(RB).",
+      "remediation": "Full subspace error masks E_A in F_A^{k x L_A} and E_1, E_2 over F_B enforced in Aliquot-Rank-KEM."
+    },
+    {
+      "id": "P3_O1_forced_one_in_FA_punctured_bkz20",
+      "axis": "Omega-1 (Aliquot-Rank-KEM)",
+      "severity": "HIGH",
+      "status": "ELIMINATED_LIVE_AND_GUARDED",
+      "finding": "Forcing 1 in F_A injects Hamming-weight-1 binary vectors into the F_2-unfolded syndrome lattice, yielding 33.3% live Punctured BKZ-20 key recovery (vs 0.0% for uniform random dense F_A).",
+      "remediation": "Uniform branchless U_2*L*U_1 dense subspace sampling (1 NOT in F_A, F_B); live audit confirmed 50/50 full rank, 0/50 1-in-F_A hits, max bit Z=3.30."
+    },
+    {
+      "id": "P3_O1_unbalanced_LB1_and_u128_d7_collapse",
+      "axis": "Omega-1 (Aliquot-Rank-KEM)",
+      "severity": "CRITICAL",
+      "status": "ELIMINATED",
+      "finding": "1D Gabidulin (L_B=1, L_A=115) collapses to 82.48b (and 89.34b coupled H_gab*V; live MT-GRS-F_2^N achieved 1,430.7x speedup); all symmetric m<=128, d=7 candidates collapse to 90.73b-95.73b under Combined MM+SM + Hybrid-2.",
+      "remediation": "2D flattened Gabidulin (L_A ~= L_B = 13..14) over prime m in {173, 191} with [u64; 3] SWAR arithmetic and d >= 8..9."
+    },
+    {
+      "id": "ZD_P3_H2_symmetric_n_eq_k_hybrid2_collapse",
+      "axis": "Omega-1 (Aliquot-Rank-KEM)",
+      "severity": "CRITICAL",
+      "status": "ELIMINATED_AND_REMEDIATED",
+      "finding": "Symmetric n=k KEMs that score >150b on Alice PK collapse in IND-CPA Hybrid-2 ([n+k+L_A, k, d_B]): m=163 n=k=42 d=8 drops 152.44b -> 100.55b; m=191 n=k=42 d=9 drops 207.46b -> 118.42b.",
+      "remediation": "Rate-balanced k > n (Aliquot-Rank-KEM-128: m=173, n=44, k=46, d=(8,9) -> Alice=137.87b, H2=142.60b, Q=128.11b; Aliquot-Rank-KEM-128-m191: n=40, k=46, d=(9,9) -> Alice=160.64b, H2=160.31b, Q=145.02b)."
+    },
+    {
+      "id": "P3_O1_live_gabidulin_r_used_overflow_bug",
+      "axis": "Omega-1 (Aliquot-Rank-KEM Prototype)",
+      "severity": "CRITICAL_LIVE_BUG",
+      "status": "CAUGHT_LIVE_AND_PATCHED",
+      "finding": "Pre-patch aliquot_rank_kem.py:317 iterated enumerate(gf) over all n_g rows instead of gf[:r_used], overwriting bot[c_idx][0] = v_poly[0] whenever n_g - k_g is odd -> 0/20 DFR=0 failure on ALIQUOT_RANK_TOY and silent low-rank DFR>0 bug on ALIQUOT_RANK_128.",
+      "remediation": "Patched aliquot_rank_kem.py:317 to enumerate(gf[:r_used]); re-audit passed 20/20 Toy, 1/1 128, 1/1 128-m191 with 100% CCA2 tamper rejection."
+    },
+    {
+      "id": "P3_O2_rate_half_rsd_and_stage1_power_chi_bypass",
+      "axis": "Omega-2 (InkPool-Rank-VOLE-Sign)",
+      "severity": "CRITICAL",
+      "status": "ELIMINATED_LIVE",
+      "finding": "Rate-1/2 single-syndrome RSD collapses to 63.33b-67.37b; power-chi / under-sized Stage-1 decouples from Stage-2 PoW grinding (live toy forged 20/20 in 359.1 hashes vs 262,144 = 730.1x bypass); with-replacement BTree has 0.15% leaf collisions; pre-patch Toy wit_bits=60 crashed byte-alignment assert.",
+      "remediation": "Primary 42x42 r=4 F_2-MinRank (KH-SM=151.0b, PK=73B, SIG=2,930B) + high-rate F_{2^53}-RSD companion (148.46b, PK=85B, SIG=3,051B), independent SHAKE256 chi over F_{2^136}, zero-collision interleaved BTree (L=22,528), explicit pad_zero_bits checks."
+    },
+    {
+      "id": "P3_O3A_lossy_pk_and_missing_forbidden_trit_check",
+      "axis": "Omega-3A (Colloid-VRF)",
+      "severity": "CRITICAL",
+      "status": "ELIMINATED_LIVE",
+      "finding": "Lossy PK allowed 20/20 (100%) distinct valid y != y' on identical (pk, x); missing t0*t1==0 allowed 20/20 (100%) illegal (1,1)=3==0 mod 3 trit injections flipping VRF output.",
+      "remediation": "Rank-GV unconditionally unique fixed H_CRS PK (collision <= 2^-196.21) + 768 explicit t0*t1==0 QuickSilver checks (live illegal (1,1) injection rejected = True)."
+    },
+    {
+      "id": "ZD_P3_CRT6_cross_modulus_lattice_kill",
+      "axis": "Omega-3A (Colloid-VRF #41)",
+      "severity": "CRITICAL_ZERO_DAY",
+      "status": "ELIMINATED_LIVE_AND_REMEDIATED",
+      "finding": "Linear mod-2 expansion k(128b) -> z_1(496b) + raw mod-3 outputs y_pk=K_2*z_1 mod 3 glues into CRT-mod-6 lattice broken 100% (5/5) by plain LLL in 264-460ms on scaled exact-ratio toys and collapsing #41 128-bit VRF to 74.8b classical BKZ-256 / 67.8b quantum.",
+      "remediation": "Eliminated all mod-3 equations from PK (pure F_{2^53} Rank-SD) and enforced square invertible GL_256(F_2) M_x (0 mod-2 parity checks)."
+    },
+    {
+      "id": "ZD_P3_QUAD8257_f3_deg2_linearization_kill",
+      "axis": "Omega-3A (Colloid-v2-VRF #43 & Pre-Patch colloid_vrf.py)",
+      "severity": "CRITICAL_ZERO_DAY",
+      "status": "ELIMINATED_LIVE_AND_REMEDIATED",
+      "finding": "2-layer F_3->lsb->F_3 VRF has exact algebraic degree 2 over F_3 (8,256 non-constant monomials at n_k=128) -> broken in Q=50 queries (~39b) and Q=0 PK-only Hybrid BFS 103.74b. Executed LIVE key extraction directly against pre-patch colloid_vrf.py (COLLOID_VRF_TOY n_k=32, Q=18: rank=528/528, exact z1 stolen=True in 4.05s) and toys n_k=20, 28 (100%).",
+      "remediation": "Migrated colloid_vrf.py to Mod232 mod-2 output XOR over 256 degree-10 carry-save mod-3 units (2^58.01 F_2 monomials -> 162.84b Strassen / 137.66b @ w=2.373, F_3 deg >= 128)."
+    },
+    {
+      "id": "ZD_P3_VRF_RANKDEF_and_shared_shift_deg_drop",
+      "axis": "Omega-3A (Colloid-VRF #44)",
+      "severity": "CRITICAL_ZERO_DAY",
+      "status": "ELIMINATED_LIVE_AND_REMEDIATED",
+      "finding": "Deriving k=E_CRS*w_sk instead of k=E_CRS*bits(e_sk) let a malicious signer with rank-10 C_F (both c_10=0 and all-nonzero c_10=c_0^c_1) forge 10/10 (100%) distinct k1!=k2 (2^55 valid VRF outputs per alpha!) for identical nonzero pk. Additionally, sharing 1 shift bit s_c(k)=1 drops f_9(x+1) ANF degree to 8 (115.30b @ w=2.373).",
+      "remediation": "Committed k = E_CRS * bits(C_F * [I_11 | R']) (+256b witness -> PROOF=8,353B) and fed 10 DISTINCT bits of u_1 = (M_x*k) ^ v_x (0 shared shift bit -> exact ANF deg=10; live rankdef_closed=True, Q=100 PRG bit_mean=0.50078 Z=0.25, SAC=0.5010, zero_pk_wt=144/256)."
+    },
+    {
+      "id": "ZD_P3_THRESH_HVER_zero_colluder_key_recovery",
+      "axis": "Omega-3B (Threshold-InkPool Pre-Patch Prototype)",
+      "severity": "CRITICAL_ZERO_DAY",
+      "status": "CAUGHT_LIVE_AND_PATCHED",
+      "finding": "Pre-patch threshold_inkpool.py published GF(2^8)-linear vpk_table[p] = H_ver * share_p (32 x 320), enabling ANY external attacker with 0 secret shares to interpolate ALPHA_TR1^{-1} * sum lam_p * vpk_p = H_ver * w_bits -> LIVE 256/320 exact F_2 equations leaked (only 64 free bits left!) and 64/64 exact full master key extraction on Toy-64b! Pre-patch also had salt_p/salt_joint verify failure and stubbed _attribute_d0_cheater always blaming Party 1.",
+      "remediation": "Deleted H_ver / vpk_table completely; implemented Lemma P3-3B.2 Zero-Leakage SPDZ-VOLE Per-Party Attribution (#50) and Round-0 salt_joint exchange. Re-audit passed 10/10 Toy quorums, 12/12 exact active cheater attribution (4 vectors x 3 parties), Q=60 passive collusion zero leakage (r=-0.0700, chi2_p=0.6098, MI=5.94e-5), and full 128-bit 3-of-5 (PK=73B, SIG=7,061B, P5 corrupt_d0 -> [5], 9/9 wire tampers)."
+    }
+  ],
+  "suite1_omega1_rank_kem_minrank": {
+    "script": "phase3_paradigm/redteam/attack_rank_kem_minrank.py",
+    "module_1a_naive_zero_mask_breaks": {
+      "total_wall_time_ms": 1246.85,
+      "naive_B_eq_AX_square_or_tall": [
+        {
+          "m": 16,
+          "n": 8,
+          "k": 8,
+          "r": 3,
+          "L": 4,
+          "trials": 5,
+          "exact_secret_and_subspace_recovery_rate": 1.0,
+          "avg_ms": 11.402,
+          "verdict": "ELIMINATED_INSTANT_LINEAR_RECOVERY"
+        },
+        {
+          "m": 24,
+          "n": 12,
+          "k": 12,
+          "r": 4,
+          "L": 6,
+          "trials": 5,
+          "exact_secret_and_subspace_recovery_rate": 1.0,
+          "avg_ms": 28.09,
+          "verdict": "ELIMINATED_INSTANT_LINEAR_RECOVERY"
+        },
+        {
+          "m": 32,
+          "n": 16,
+          "k": 16,
+          "r": 4,
+          "L": 8,
+          "trials": 5,
+          "exact_secret_and_subspace_recovery_rate": 1.0,
+          "avg_ms": 115.365,
+          "verdict": "ELIMINATED_INSTANT_LINEAR_RECOVERY"
+        }
+      ],
+      "naive_B_eq_AX_wide_maxminors": {
+        "params": {
+          "m": 8,
+          "n": 8,
+          "k": 5,
+          "r": 2
+        },
+        "trials": 5,
+        "unmasked_N_eff": 8,
+        "unmasked_maxminors_vars": 28,
+        "unmasked_avg_nullity": 1.0,
+        "unmasked_exact_F_A_recovery_rate": 1.0,
+        "masked_N_eff": 13,
+        "masked_maxminors_vars": 78,
+        "masked_avg_nullity": 30.0,
+        "verdict": "ELIMINATED_UNMASKED_B_EQ_AX_BY_MAXMINORS"
+      },
+      "naive_bob_V_no_E2_gabidulin_annihilation": {
+        "params": {
+          "m": 16,
+          "k": 4,
+          "L_A": 8,
+          "K_gab": 2,
+          "parity_checks": 6
+        },
+        "trials": 5,
+        "exact_R_and_mu_recovery_rate": 1.0,
+        "avg_ms": 0.783,
+        "verdict": "ELIMINATED_ZERO_E2_INSTANT_GABIDULIN_ANNIHILATION"
+      }
+    },
+    "module_1b_live_multi_target_rsl_breaks": {
+      "total_wall_time_ms": 6533.87,
+      "ghpt_2017_polynomial_subspace_intersection": {
+        "params": {
+          "m": 16,
+          "n": 4,
+          "k": 4,
+          "r": 2,
+          "L_A": 22,
+          "threshold_Nr": 16
+        },
+        "trials": 5,
+        "exact_F_A_and_full_secret_recovery_rate": 1.0,
+        "avg_ms": 4.36,
+        "verdict": "ELIMINATED_POLYNOMIAL_GHPT_BREAK"
+      },
+      "bardet_briaud_2021_rsl_support_minors_b1": {
+        "params": {
+          "m": 16,
+          "n": 4,
+          "k": 5,
+          "r": 2,
+          "L_A": 6,
+          "s_zeroed": 2,
+          "L_eff": 5,
+          "N_prime": 7
+        },
+        "n_vars_f2": 105,
+        "n_eqs_f2": 160,
+        "trials": 5,
+        "avg_nullity": 4.2,
+        "exact_F_A_and_full_secret_recovery_rate": 1.0,
+        "avg_ms": 79.83,
+        "verdict": "ELIMINATED_BARDET_BRIAUD_RSL_EXACT_RECOVERY"
+      },
+      "bbc_2020_combined_maxminors_plus_support_minors_b1": {
+        "params": {
+          "m": 8,
+          "N": 8,
+          "K": 4,
+          "p": 3,
+          "r": 2
+        },
+        "trials": 5,
+        "maxminors_alone_vars": 28,
+        "maxminors_alone_avg_nullity": 4.2,
+        "combined_mm_sm_ncols": 140,
+        "combined_mm_sm_avg_nullity": 1.6,
+        "exact_secret_recovery_rate": 0.6,
+        "avg_ms": 1150.68,
+        "verdict": "PARTIAL"
+      },
+      "mt_grs_f2N_simultaneous_kernel_attack": {
+        "params": {
+          "m": 20,
+          "n": 6,
+          "k": 6,
+          "N": 12,
+          "r": 2,
+          "L_A": 11
+        },
+        "single_target_expected_trials": 18026.8,
+        "mt_theoretical_expected_trials": 8.81,
+        "trials_run": 5,
+        "exact_F_A_recovery_rate": 1.0,
+        "empirical_avg_trials_to_break": 12.6,
+        "empirical_speedup_vs_single_target": 1430.7,
+        "avg_ms": 62.1,
+        "verdict": "ELIMINATED_LARGE_LA_BY_MT_GRS_F2N_EXPONENTIAL_SPEEDUP"
+      }
+    },
+    "module_1c_post_bardet2020_frontier": {
+      "total_wall_time_ms": 811.78,
+      "nist_calibration": [
+        {
+          "label": "NIST_ROLLO_I_128_broken_2020",
+          "params": {
+            "m": 79,
+            "N": 94,
+            "K": 47,
+            "k_chk": 47,
+            "r": 5,
+            "L": 1
+          },
+          "attacks_classical_bits": {
+            "OJ_2002": 216.07,
+            "AGHT_2018_single": 155.27,
+            "MT_AGHT_multi_target": 149.72,
+            "MT_GRS_F2N_multi_target": 268.27,
+            "Hybrid_MaxMinors_b0": 70.08,
+            "Combined_MM_SM_BBCGPSTV": 76.63,
+            "BardetBriaud_RSL_MT": 9999.0
+          },
+          "dominant_attack": "Hybrid_MaxMinors_b0",
+          "classical_min_bits": 70.08,
+          "quantum_comb_bits": 92.27,
+          "quantum_min_bits": 70.08,
+          "hybrid_maxminors_detail": {
+            "Np": 85,
+            "a": 0,
+            "log2_M0": 24.97,
+            "omega237_bits": 59.24
+          },
+          "combined_mm_sm_detail": {
+            "Np": 82,
+            "a": 0,
+            "b": 1,
+            "log2_Mb_elim": 27.92,
+            "log2_Mfull": 30.29,
+            "dense_strassen_bits": 84.68,
+            "sparse_wiedemann_bits": 76.63
+          },
+          "bardet_briaud_rsl_detail": {},
+          "mt_grs_s": 1,
+          "ghpt_poly_broken": false,
+          "survives_128b_classical": false
+        },
+        {
+          "label": "NIST_RQC_I_2020_broken_2020",
+          "params": {
+            "m": 97,
+            "N": 134,
+            "K": 67,
+            "k_chk": 67,
+            "r": 5,
+            "L": 1
+          },
+          "attacks_classical_bits": {
+            "OJ_2002": 297.48,
+            "AGHT_2018_single": 184.4,
+            "MT_AGHT_multi_target": 178.33,
+            "MT_GRS_F2N_multi_target": 370.4,
+            "Hybrid_MaxMinors_b0": 76.51,
+            "Combined_MM_SM_BBCGPSTV": 83.16,
+            "BardetBriaud_RSL_MT": 9999.0
+          },
+          "dominant_attack": "Hybrid_MaxMinors_b0",
+          "classical_min_bits": 76.51,
+          "quantum_comb_bits": 107.9,
+          "quantum_min_bits": 76.51,
+          "hybrid_maxminors_detail": {
+            "Np": 116,
+            "a": 0,
+            "log2_M0": 27.26,
+            "omega237_bits": 64.68
+          },
+          "combined_mm_sm_detail": {
+            "Np": 113,
+            "a": 0,
+            "b": 1,
+            "log2_Mb_elim": 30.47,
+            "log2_Mfull": 33.15,
+            "dense_strassen_bits": 92.13,
+            "sparse_wiedemann_bits": 83.16
+          },
+          "bardet_briaud_rsl_detail": {},
+          "mt_grs_s": 1,
+          "ghpt_poly_broken": false,
+          "survives_128b_classical": false
+        },
+        {
+          "label": "NIST_RYDE_1_2023_survives",
+          "params": {
+            "m": 53,
+            "N": 53,
+            "K": 45,
+            "k_chk": 8,
+            "r": 4,
+            "L": 1
+          },
+          "attacks_classical_bits": {
+            "OJ_2002": 160.84,
+            "AGHT_2018_single": 151.46,
+            "MT_AGHT_multi_target": 148.46,
+            "MT_GRS_F2N_multi_target": 203.46,
+            "Hybrid_MaxMinors_b0": 9999.0,
+            "Combined_MM_SM_BBCGPSTV": 9999.0,
+            "BardetBriaud_RSL_MT": 9999.0
+          },
+          "dominant_attack": "MT_AGHT_multi_target",
+          "classical_min_bits": 148.46,
+          "quantum_comb_bits": 85.96,
+          "quantum_min_bits": 85.96,
+          "hybrid_maxminors_detail": {},
+          "combined_mm_sm_detail": {},
+          "bardet_briaud_rsl_detail": {},
+          "mt_grs_s": 1,
+          "ghpt_poly_broken": false,
+          "survives_128b_classical": true
+        }
+      ],
+      "omega1_parameter_sweep": [
+        {
+          "name": "TRAP_Asym_LB1_LA115_d7",
+          "params": {
+            "m": 128,
+            "n": 36,
+            "k": 36,
+            "d_A": 7,
+            "d_B": 7,
+            "L_A": 115,
+            "L_B": 1,
+            "K_gab": 2,
+            "N_gab": 115,
+            "independent_blocks": 1
+          },
+          "dfr_zero_check": {
+            "err_rank_bound": 56,
+            "gab_correctable_t": 56,
+            "msg_bits_Kgab_m": 256,
+            "N_gab_le_m": true,
+            "dfr_exact_zero": true
+          },
+          "bandwidth_bytes": {
+            "pk_bytes": 66272,
+            "ct_bytes": 2416,
+            "pk_plus_ct_bytes": 68688,
+            "matrix_A_bytes": 20736
+          },
+          "alice_pk_security": {
+            "classical_min_bits": 104.02,
+            "quantum_min_bits": 100.85,
+            "dominant_attack": "Combined_MM_SM_BBCGPSTV",
+            "breakdown": {
+              "OJ_2002": 246.7,
+              "AGHT_2018_single": 363.51,
+              "MT_AGHT_multi_target": 365.03,
+              "MT_GRS_F2N_multi_target": 173.51,
+              "Hybrid_MaxMinors_b0": 124.91,
+              "Combined_MM_SM_BBCGPSTV": 104.02,
+              "BardetBriaud_RSL_MT": 125.35
+            }
+          },
+          "bob_u_security": {
+            "classical_min_bits": 104.02,
+            "quantum_min_bits": 103.92,
+            "dominant_attack": "Combined_MM_SM_BBCGPSTV",
+            "breakdown": {
+              "OJ_2002": 246.7,
+              "AGHT_2018_single": 363.51,
+              "MT_AGHT_multi_target": 358.34,
+              "MT_GRS_F2N_multi_target": 287.51,
+              "Hybrid_MaxMinors_b0": 124.91,
+              "Combined_MM_SM_BBCGPSTV": 104.02,
+              "BardetBriaud_RSL_MT": 9999.0
+            }
+          },
+          "bob_hybrid2_security": {
+            "classical_min_bits": 82.48,
+            "quantum_min_bits": 62.72,
+            "dominant_attack": "MT_AGHT_multi_target",
+            "breakdown": {
+              "OJ_2002": 246.7,
+              "AGHT_2018_single": 89.72,
+              "MT_AGHT_multi_target": 82.48,
+              "MT_GRS_F2N_multi_target": 293.72,
+              "Hybrid_MaxMinors_b0": 87.86,
+              "Combined_MM_SM_BBCGPSTV": 134.19,
+              "BardetBriaud_RSL_MT": 9999.0
+            }
+          },
+          "bob_coupled_uv_security": {
+            "classical_min_bits": 89.33,
+            "dominant_attack": "Hybrid_MaxMinors_b0",
+            "detail": {
+              "label": "TRAP_Asym_LB1_LA115_d7_Bob_Coupled_UV",
+              "params": {
+                "m": 128,
+                "N": 187,
+                "K": 38,
+                "k_chk": 149,
+                "r": 7,
+                "L": 1
+              },
+              "attacks_classical_bits": {
+                "OJ_2002": 258.9,
+                "AGHT_2018_single": 96.66,
+                "MT_AGHT_multi_target": 89.44,
+                "MT_GRS_F2N_multi_target": 307.66,
+                "Hybrid_MaxMinors_b0": 89.33,
+                "Combined_MM_SM_BBCGPSTV": 148.19,
+                "BardetBriaud_RSL_MT": 9999.0
+              },
+              "dominant_attack": "Hybrid_MaxMinors_b0",
+              "classical_min_bits": 89.33,
+              "quantum_comb_bits": 66.16,
+              "quantum_min_bits": 66.16,
+              "hybrid_maxminors_detail": {
+                "Np": 82,
+                "a": 0,
+                "log2_M0": 31.82,
+                "omega237_bits": 75.51
+              },
+              "combined_mm_sm_detail": {
+                "Np": 70,
+                "a": 8,
+                "b": 2,
+                "log2_Mb_elim": 36.16,
+                "log2_Mfull": 37.83,
+                "dense_strassen_bits": 164.51,
+                "sparse_wiedemann_bits": 148.19
+              },
+              "bardet_briaud_rsl_detail": {},
+              "mt_grs_s": 1,
+              "ghpt_poly_broken": false,
+              "survives_128b_classical": false
+            }
+          },
+          "dense_rank_osvp_bits": {
+            "alice": 228.7,
+            "bob": 228.7
+          },
+          "overall_classical_bits": 82.48,
+          "overall_quantum_bits": 62.72,
+          "verdict": "ELIMINATED_UNDER_128B_CLASSICAL(82.48b)"
+        },
+        {
+          "name": "TRAP_RateHalf_n40_k40_d7",
+          "params": {
+            "m": 128,
+            "n": 40,
+            "k": 40,
+            "d_A": 7,
+            "d_B": 7,
+            "L_A": 11,
+            "L_B": 11,
+            "K_gab": 2,
+            "N_gab": 121,
+            "independent_blocks": 1
+          },
+          "dfr_zero_check": {
+            "err_rank_bound": 56,
+            "gab_correctable_t": 59,
+            "msg_bits_Kgab_m": 256,
+            "N_gab_le_m": true,
+            "dfr_exact_zero": true
+          },
+          "bandwidth_bytes": {
+            "pk_bytes": 7072,
+            "ct_bytes": 8976,
+            "pk_plus_ct_bytes": 16048,
+            "matrix_A_bytes": 25600
+          },
+          "alice_pk_security": {
+            "classical_min_bits": 106.13,
+            "quantum_min_bits": 102.63,
+            "dominant_attack": "Combined_MM_SM_BBCGPSTV",
+            "breakdown": {
+              "OJ_2002": 271.09,
+              "AGHT_2018_single": 363.97,
+              "MT_AGHT_multi_target": 358.56,
+              "MT_GRS_F2N_multi_target": 305.97,
+              "Hybrid_MaxMinors_b0": 128.3,
+              "Combined_MM_SM_BBCGPSTV": 106.13,
+              "BardetBriaud_RSL_MT": 127.84
+            }
+          },
+          "bob_u_security": {
+            "classical_min_bits": 106.13,
+            "quantum_min_bits": 102.63,
+            "dominant_attack": "Combined_MM_SM_BBCGPSTV",
+            "breakdown": {
+              "OJ_2002": 271.09,
+              "AGHT_2018_single": 363.97,
+              "MT_AGHT_multi_target": 358.56,
+              "MT_GRS_F2N_multi_target": 305.97,
+              "Hybrid_MaxMinors_b0": 128.3,
+              "Combined_MM_SM_BBCGPSTV": 106.13,
+              "BardetBriaud_RSL_MT": 127.84
+            }
+          },
+          "bob_hybrid2_security": {
+            "classical_min_bits": 90.73,
+            "quantum_min_bits": 90.72,
+            "dominant_attack": "Hybrid_MaxMinors_b0",
+            "breakdown": {
+              "OJ_2002": 271.09,
+              "AGHT_2018_single": 309.02,
+              "MT_AGHT_multi_target": 303.26,
+              "MT_GRS_F2N_multi_target": 307.02,
+              "Hybrid_MaxMinors_b0": 90.73,
+              "Combined_MM_SM_BBCGPSTV": 91.56,
+              "BardetBriaud_RSL_MT": 99.49
+            }
+          },
+          "bob_coupled_uv_security": {
+            "classical_min_bits": 92.07,
+            "dominant_attack": "Hybrid_MaxMinors_b0",
+            "detail": {
+              "coupled_effective_rate": 0.4416,
+              "u_alone_rate": 0.5,
+              "r_prime_coupled_aght": 71,
+              "coupled_mt_aght_bits": 303.26,
+              "direct_cv_rsd_bits": 92.07,
+              "direct_cv_dominant": "Hybrid_MaxMinors_b0"
+            }
+          },
+          "dense_rank_osvp_bits": {
+            "alice": 256.39,
+            "bob": 256.39
+          },
+          "overall_classical_bits": 90.73,
+          "overall_quantum_bits": 90.72,
+          "verdict": "ELIMINATED_UNDER_128B_CLASSICAL(90.73b)"
+        },
+        {
+          "name": "TRAP_RateHalf_n48_k48_d7",
+          "params": {
+            "m": 128,
+            "n": 48,
+            "k": 48,
+            "d_A": 7,
+            "d_B": 7,
+            "L_A": 11,
+            "L_B": 11,
+            "K_gab": 2,
+            "N_gab": 121,
+            "independent_blocks": 1
+          },
+          "dfr_zero_check": {
+            "err_rank_bound": 56,
+            "gab_correctable_t": 59,
+            "msg_bits_Kgab_m": 256,
+            "N_gab_le_m": true,
+            "dfr_exact_zero": true
+          },
+          "bandwidth_bytes": {
+            "pk_bytes": 8480,
+            "ct_bytes": 10384,
+            "pk_plus_ct_bytes": 18864,
+            "matrix_A_bytes": 36864
+          },
+          "alice_pk_security": {
+            "classical_min_bits": 104.66,
+            "quantum_min_bits": 104.66,
+            "dominant_attack": "Combined_MM_SM_BBCGPSTV",
+            "breakdown": {
+              "OJ_2002": 319.77,
+              "AGHT_2018_single": 364.75,
+              "MT_AGHT_multi_target": 359.09,
+              "MT_GRS_F2N_multi_target": 362.75,
+              "Hybrid_MaxMinors_b0": 134.07,
+              "Combined_MM_SM_BBCGPSTV": 104.66,
+              "BardetBriaud_RSL_MT": 155.49
+            }
+          },
+          "bob_u_security": {
+            "classical_min_bits": 104.66,
+            "quantum_min_bits": 104.66,
+            "dominant_attack": "Combined_MM_SM_BBCGPSTV",
+            "breakdown": {
+              "OJ_2002": 319.77,
+              "AGHT_2018_single": 364.75,
+              "MT_AGHT_multi_target": 359.09,
+              "MT_GRS_F2N_multi_target": 362.75,
+              "Hybrid_MaxMinors_b0": 134.07,
+              "Combined_MM_SM_BBCGPSTV": 104.66,
+              "BardetBriaud_RSL_MT": 155.49
+            }
+          },
+          "bob_hybrid2_security": {
+            "classical_min_bits": 95.73,
+            "quantum_min_bits": 95.72,
+            "dominant_attack": "Hybrid_MaxMinors_b0",
+            "breakdown": {
+              "OJ_2002": 319.77,
+              "AGHT_2018_single": 316.65,
+              "MT_AGHT_multi_target": 310.68,
+              "MT_GRS_F2N_multi_target": 363.65,
+              "Hybrid_MaxMinors_b0": 95.73,
+              "Combined_MM_SM_BBCGPSTV": 95.8,
+              "BardetBriaud_RSL_MT": 104.15
+            }
+          },
+          "bob_coupled_uv_security": {
+            "classical_min_bits": 96.81,
+            "dominant_attack": "Combined_MM_SM_BBCGPSTV",
+            "detail": {
+              "coupled_effective_rate": 0.4503,
+              "u_alone_rate": 0.5,
+              "r_prime_coupled_aght": 70,
+              "coupled_mt_aght_bits": 310.68,
+              "direct_cv_rsd_bits": 96.81,
+              "direct_cv_dominant": "Combined_MM_SM_BBCGPSTV"
+            }
+          },
+          "dense_rank_osvp_bits": {
+            "alice": 311.86,
+            "bob": 311.86
+          },
+          "overall_classical_bits": 95.73,
+          "overall_quantum_bits": 95.72,
+          "verdict": "ELIMINATED_UNDER_128B_CLASSICAL(95.73b)"
+        },
+        {
+          "name": "TRAP_SmallRank_m96_n40_d6",
+          "params": {
+            "m": 96,
+            "n": 40,
+            "k": 40,
+            "d_A": 6,
+            "d_B": 6,
+            "L_A": 10,
+            "L_B": 9,
+            "K_gab": 3,
+            "N_gab": 90,
+            "independent_blocks": 1
+          },
+          "dfr_zero_check": {
+            "err_rank_bound": 42,
+            "gab_correctable_t": 43,
+            "msg_bits_Kgab_m": 288,
+            "N_gab_le_m": true,
+            "dfr_exact_zero": true
+          },
+          "bandwidth_bytes": {
+            "pk_bytes": 4832,
+            "ct_bytes": 5400,
+            "pk_plus_ct_bytes": 10232,
+            "matrix_A_bytes": 19200
+          },
+          "alice_pk_security": {
+            "classical_min_bits": 79.05,
+            "quantum_min_bits": 79.05,
+            "dominant_attack": "Hybrid_MaxMinors_b0",
+            "breakdown": {
+              "OJ_2002": 229.33,
+              "AGHT_2018_single": 233.14,
+              "MT_AGHT_multi_target": 228.46,
+              "MT_GRS_F2N_multi_target": 265.14,
+              "Hybrid_MaxMinors_b0": 79.05,
+              "Combined_MM_SM_BBCGPSTV": 82.69,
+              "BardetBriaud_RSL_MT": 97.97
+            }
+          },
+          "bob_u_security": {
+            "classical_min_bits": 79.05,
+            "quantum_min_bits": 79.05,
+            "dominant_attack": "Hybrid_MaxMinors_b0",
+            "breakdown": {
+              "OJ_2002": 229.33,
+              "AGHT_2018_single": 233.14,
+              "MT_AGHT_multi_target": 228.15,
+              "MT_GRS_F2N_multi_target": 266.14,
+              "Hybrid_MaxMinors_b0": 79.05,
+              "Combined_MM_SM_BBCGPSTV": 82.69,
+              "BardetBriaud_RSL_MT": 97.97
+            }
+          },
+          "bob_hybrid2_security": {
+            "classical_min_bits": 79.05,
+            "quantum_min_bits": 79.05,
+            "dominant_attack": "Hybrid_MaxMinors_b0",
+            "breakdown": {
+              "OJ_2002": 229.33,
+              "AGHT_2018_single": 198.1,
+              "MT_AGHT_multi_target": 192.8,
+              "MT_GRS_F2N_multi_target": 267.1,
+              "Hybrid_MaxMinors_b0": 79.05,
+              "Combined_MM_SM_BBCGPSTV": 82.69,
+              "BardetBriaud_RSL_MT": 87.24
+            }
+          },
+          "bob_coupled_uv_security": {
+            "classical_min_bits": 80.87,
+            "dominant_attack": "Hybrid_MaxMinors_b0",
+            "detail": {
+              "coupled_effective_rate": 0.4481,
+              "u_alone_rate": 0.5,
+              "r_prime_coupled_aght": 52,
+              "coupled_mt_aght_bits": 198.8,
+              "direct_cv_rsd_bits": 80.87,
+              "direct_cv_dominant": "Hybrid_MaxMinors_b0"
+            }
+          },
+          "dense_rank_osvp_bits": {
+            "alice": 218.39,
+            "bob": 218.39
+          },
+          "overall_classical_bits": 79.05,
+          "overall_quantum_bits": 79.05,
+          "verdict": "ELIMINATED_UNDER_128B_CLASSICAL(79.05b)"
+        },
+        {
+          "name": "TRAP_GabOverflow_m128_d8",
+          "params": {
+            "m": 128,
+            "n": 48,
+            "k": 48,
+            "d_A": 8,
+            "d_B": 8,
+            "L_A": 12,
+            "L_B": 12,
+            "K_gab": 2,
+            "N_gab": 144,
+            "independent_blocks": 1
+          },
+          "dfr_zero_check": {
+            "err_rank_bound": 72,
+            "gab_correctable_t": 71,
+            "msg_bits_Kgab_m": 256,
+            "N_gab_le_m": false,
+            "dfr_exact_zero": false
+          },
+          "bandwidth_bytes": {
+            "pk_bytes": 9248,
+            "ct_bytes": 11520,
+            "pk_plus_ct_bytes": 20768,
+            "matrix_A_bytes": 36864
+          },
+          "alice_pk_security": {
+            "classical_min_bits": 177.3,
+            "quantum_min_bits": 148.42,
+            "dominant_attack": "Combined_MM_SM_BBCGPSTV",
+            "breakdown": {
+              "OJ_2002": 369.42,
+              "AGHT_2018_single": 430.75,
+              "MT_AGHT_multi_target": 424.34,
+              "MT_GRS_F2N_multi_target": 410.75,
+              "Hybrid_MaxMinors_b0": 202.8,
+              "Combined_MM_SM_BBCGPSTV": 177.3,
+              "BardetBriaud_RSL_MT": 208.42
+            }
+          },
+          "bob_u_security": {
+            "classical_min_bits": 177.3,
+            "quantum_min_bits": 148.42,
+            "dominant_attack": "Combined_MM_SM_BBCGPSTV",
+            "breakdown": {
+              "OJ_2002": 369.42,
+              "AGHT_2018_single": 430.75,
+              "MT_AGHT_multi_target": 424.34,
+              "MT_GRS_F2N_multi_target": 410.75,
+              "Hybrid_MaxMinors_b0": 202.8,
+              "Combined_MM_SM_BBCGPSTV": 177.3,
+              "BardetBriaud_RSL_MT": 208.42
+            }
+          },
+          "bob_hybrid2_security": {
+            "classical_min_bits": 105.31,
+            "quantum_min_bits": 105.31,
+            "dominant_attack": "Combined_MM_SM_BBCGPSTV",
+            "breakdown": {
+              "OJ_2002": 369.42,
+              "AGHT_2018_single": 375.72,
+              "MT_AGHT_multi_target": 360.98,
+              "MT_GRS_F2N_multi_target": 411.72,
+              "Hybrid_MaxMinors_b0": 130.72,
+              "Combined_MM_SM_BBCGPSTV": 105.31,
+              "BardetBriaud_RSL_MT": 156.81
+            }
+          },
+          "bob_coupled_uv_security": {
+            "classical_min_bits": 123.17,
+            "dominant_attack": "Combined_MM_SM_BBCGPSTV",
+            "detail": {
+              "coupled_effective_rate": 0.446,
+              "u_alone_rate": 0.5,
+              "r_prime_coupled_aght": 70,
+              "coupled_mt_aght_bits": 368.98,
+              "direct_cv_rsd_bits": 123.17,
+              "direct_cv_dominant": "Combined_MM_SM_BBCGPSTV"
+            }
+          },
+          "dense_rank_osvp_bits": {
+            "alice": 357.86,
+            "bob": 357.86
+          },
+          "overall_classical_bits": 105.31,
+          "overall_quantum_bits": 105.31,
+          "verdict": "ELIMINATED_DFR_NOT_ZERO_GABIDULIN_OVERFLOW"
+        },
+        {
+          "name": "TRAP_SymH2_m163_n42_k42_d8",
+          "params": {
+            "m": 163,
+            "n": 42,
+            "k": 42,
+            "d_A": 8,
+            "d_B": 8,
+            "L_A": 13,
+            "L_B": 12,
+            "K_gab": 2,
+            "N_gab": 156,
+            "independent_blocks": 1
+          },
+          "dfr_zero_check": {
+            "err_rank_bound": 72,
+            "gab_correctable_t": 77,
+            "msg_bits_Kgab_m": 326,
+            "N_gab_le_m": true,
+            "dfr_exact_zero": true
+          },
+          "bandwidth_bytes": {
+            "pk_bytes": 11157,
+            "ct_bytes": 13448,
+            "pk_plus_ct_bytes": 24605,
+            "matrix_A_bytes": 35942
+          },
+          "alice_pk_security": {
+            "classical_min_bits": 152.44,
+            "quantum_min_bits": 133.53,
+            "dominant_attack": "Combined_MM_SM_BBCGPSTV",
+            "breakdown": {
+              "OJ_2002": 326.93,
+              "AGHT_2018_single": 539.87,
+              "MT_AGHT_multi_target": 525.88,
+              "MT_GRS_F2N_multi_target": 361.87,
+              "Hybrid_MaxMinors_b0": 174.91,
+              "Combined_MM_SM_BBCGPSTV": 152.44,
+              "BardetBriaud_RSL_MT": 181.53
+            }
+          },
+          "bob_u_security": {
+            "classical_min_bits": 152.44,
+            "quantum_min_bits": 133.53,
+            "dominant_attack": "Combined_MM_SM_BBCGPSTV",
+            "breakdown": {
+              "OJ_2002": 326.93,
+              "AGHT_2018_single": 539.87,
+              "MT_AGHT_multi_target": 525.65,
+              "MT_GRS_F2N_multi_target": 362.87,
+              "Hybrid_MaxMinors_b0": 174.91,
+              "Combined_MM_SM_BBCGPSTV": 152.44,
+              "BardetBriaud_RSL_MT": 181.53
+            }
+          },
+          "bob_hybrid2_security": {
+            "classical_min_bits": 100.55,
+            "quantum_min_bits": 96.55,
+            "dominant_attack": "BardetBriaud_RSL_MT",
+            "breakdown": {
+              "OJ_2002": 326.93,
+              "AGHT_2018_single": 453.04,
+              "MT_AGHT_multi_target": 438.43,
+              "MT_GRS_F2N_multi_target": 364.04,
+              "Hybrid_MaxMinors_b0": 103.36,
+              "Combined_MM_SM_BBCGPSTV": 101.26,
+              "BardetBriaud_RSL_MT": 100.55
+            }
+          },
+          "bob_coupled_uv_security": {
+            "classical_min_bits": 102.72,
+            "dominant_attack": "Combined_MM_SM_BBCGPSTV",
+            "detail": {
+              "coupled_effective_rate": 0.4347,
+              "u_alone_rate": 0.5,
+              "r_prime_coupled_aght": 92,
+              "coupled_mt_aght_bits": 438.43,
+              "direct_cv_rsd_bits": 102.72,
+              "direct_cv_dominant": "Combined_MM_SM_BBCGPSTV"
+            }
+          },
+          "dense_rank_osvp_bits": {
+            "alice": 310.25,
+            "bob": 310.25
+          },
+          "overall_classical_bits": 100.55,
+          "overall_quantum_bits": 96.55,
+          "verdict": "ELIMINATED_UNDER_128B_CLASSICAL(100.55b)"
+        },
+        {
+          "name": "TRAP_SymH2_m191_n42_k42_d9",
+          "params": {
+            "m": 191,
+            "n": 42,
+            "k": 42,
+            "d_A": 9,
+            "d_B": 9,
+            "L_A": 14,
+            "L_B": 13,
+            "K_gab": 2,
+            "N_gab": 182,
+            "independent_blocks": 1
+          },
+          "dfr_zero_check": {
+            "err_rank_bound": 90,
+            "gab_correctable_t": 90,
+            "msg_bits_Kgab_m": 382,
+            "N_gab_le_m": true,
+            "dfr_exact_zero": true
+          },
+          "bandwidth_bytes": {
+            "pk_bytes": 14071,
+            "ct_bytes": 17381,
+            "pk_plus_ct_bytes": 31452,
+            "matrix_A_bytes": 42116
+          },
+          "alice_pk_security": {
+            "classical_min_bits": 207.46,
+            "quantum_min_bits": 163.83,
+            "dominant_attack": "Combined_MM_SM_BBCGPSTV",
+            "breakdown": {
+              "OJ_2002": 370.53,
+              "AGHT_2018_single": 722.33,
+              "MT_AGHT_multi_target": 706.55,
+              "MT_GRS_F2N_multi_target": 404.33,
+              "Hybrid_MaxMinors_b0": 226.83,
+              "Combined_MM_SM_BBCGPSTV": 207.46,
+              "BardetBriaud_RSL_MT": 243.01
+            }
+          },
+          "bob_u_security": {
+            "classical_min_bits": 207.46,
+            "quantum_min_bits": 163.83,
+            "dominant_attack": "Combined_MM_SM_BBCGPSTV",
+            "breakdown": {
+              "OJ_2002": 370.53,
+              "AGHT_2018_single": 722.33,
+              "MT_AGHT_multi_target": 706.34,
+              "MT_GRS_F2N_multi_target": 405.33,
+              "Hybrid_MaxMinors_b0": 226.83,
+              "Combined_MM_SM_BBCGPSTV": 207.46,
+              "BardetBriaud_RSL_MT": 243.01
+            }
+          },
+          "bob_hybrid2_security": {
+            "classical_min_bits": 118.42,
+            "quantum_min_bits": 113.92,
+            "dominant_attack": "Combined_MM_SM_BBCGPSTV",
+            "breakdown": {
+              "OJ_2002": 370.53,
+              "AGHT_2018_single": 597.58,
+              "MT_AGHT_multi_target": 590.17,
+              "MT_GRS_F2N_multi_target": 406.58,
+              "Hybrid_MaxMinors_b0": 139.55,
+              "Combined_MM_SM_BBCGPSTV": 118.42,
+              "BardetBriaud_RSL_MT": 152.81
+            }
+          },
+          "bob_coupled_uv_security": {
+            "classical_min_bits": 140.74,
+            "dominant_attack": "Combined_MM_SM_BBCGPSTV",
+            "detail": {
+              "coupled_effective_rate": 0.4301,
+              "u_alone_rate": 0.5,
+              "r_prime_coupled_aght": 108,
+              "coupled_mt_aght_bits": 590.17,
+              "direct_cv_rsd_bits": 140.74,
+              "direct_cv_dominant": "Combined_MM_SM_BBCGPSTV"
+            }
+          },
+          "dense_rank_osvp_bits": {
+            "alice": 350.25,
+            "bob": 350.25
+          },
+          "overall_classical_bits": 118.42,
+          "overall_quantum_bits": 113.92,
+          "verdict": "ELIMINATED_UNDER_128B_CLASSICAL(118.42b)"
+        },
+        {
+          "name": "TRAP_Asym_m179_n42_k46_d89",
+          "params": {
+            "m": 179,
+            "n": 42,
+            "k": 46,
+            "d_A": 8,
+            "d_B": 9,
+            "L_A": 13,
+            "L_B": 13,
+            "K_gab": 2,
+            "N_gab": 169,
+            "independent_blocks": 1
+          },
+          "dfr_zero_check": {
+            "err_rank_bound": 81,
+            "gab_correctable_t": 83,
+            "msg_bits_Kgab_m": 358,
+            "N_gab_le_m": true,
+            "dfr_exact_zero": true
+          },
+          "bandwidth_bytes": {
+            "pk_bytes": 13413,
+            "ct_bytes": 15999,
+            "pk_plus_ct_bytes": 29412,
+            "matrix_A_bytes": 43229
+          },
+          "alice_pk_security": {
+            "classical_min_bits": 117.06,
+            "quantum_min_bits": 117.06,
+            "dominant_attack": "Combined_MM_SM_BBCGPSTV",
+            "breakdown": {
+              "OJ_2002": 326.93,
+              "AGHT_2018_single": 556.54,
+              "MT_AGHT_multi_target": 542.42,
+              "MT_GRS_F2N_multi_target": 362.54,
+              "Hybrid_MaxMinors_b0": 146.39,
+              "Combined_MM_SM_BBCGPSTV": 117.06,
+              "BardetBriaud_RSL_MT": 152.11
+            }
+          },
+          "bob_u_security": {
+            "classical_min_bits": 248.5,
+            "quantum_min_bits": 185.5,
+            "dominant_attack": "Combined_MM_SM_BBCGPSTV",
+            "breakdown": {
+              "OJ_2002": 402.85,
+              "AGHT_2018_single": 716.14,
+              "MT_AGHT_multi_target": 700.15,
+              "MT_GRS_F2N_multi_target": 441.14,
+              "Hybrid_MaxMinors_b0": 271.27,
+              "Combined_MM_SM_BBCGPSTV": 248.5,
+              "BardetBriaud_RSL_MT": 9999.0
+            }
+          },
+          "bob_hybrid2_security": {
+            "classical_min_bits": 148.35,
+            "quantum_min_bits": 147.71,
+            "dominant_attack": "Combined_MM_SM_BBCGPSTV",
+            "breakdown": {
+              "OJ_2002": 402.85,
+              "AGHT_2018_single": 609.31,
+              "MT_AGHT_multi_target": 592.93,
+              "MT_GRS_F2N_multi_target": 442.31,
+              "Hybrid_MaxMinors_b0": 191.91,
+              "Combined_MM_SM_BBCGPSTV": 148.35,
+              "BardetBriaud_RSL_MT": 197.21
+            }
+          },
+          "bob_coupled_uv_security": {
+            "classical_min_bits": 182.48,
+            "dominant_attack": "Combined_MM_SM_BBCGPSTV",
+            "detail": {
+              "coupled_effective_rate": 0.457,
+              "u_alone_rate": 0.5227,
+              "r_prime_coupled_aght": 97,
+              "coupled_mt_aght_bits": 592.93,
+              "direct_cv_rsd_bits": 182.48,
+              "direct_cv_dominant": "Combined_MM_SM_BBCGPSTV"
+            }
+          },
+          "dense_rank_osvp_bits": {
+            "alice": 310.25,
+            "bob": 385.98
+          },
+          "overall_classical_bits": 117.06,
+          "overall_quantum_bits": 117.06,
+          "verdict": "ELIMINATED_UNDER_128B_CLASSICAL(117.06b)"
+        },
+        {
+          "name": "Hardened_Asym_m173_n44_k46_d89",
+          "params": {
+            "m": 173,
+            "n": 44,
+            "k": 46,
+            "d_A": 8,
+            "d_B": 9,
+            "L_A": 13,
+            "L_B": 13,
+            "K_gab": 2,
+            "N_gab": 169,
+            "independent_blocks": 1
+          },
+          "dfr_zero_check": {
+            "err_rank_bound": 81,
+            "gab_correctable_t": 83,
+            "msg_bits_Kgab_m": 346,
+            "N_gab_le_m": true,
+            "dfr_exact_zero": true
+          },
+          "bandwidth_bytes": {
+            "pk_bytes": 12964,
+            "ct_bytes": 16025,
+            "pk_plus_ct_bytes": 28989,
+            "matrix_A_bytes": 43769
+          },
+          "alice_pk_security": {
+            "classical_min_bits": 137.87,
+            "quantum_min_bits": 128.11,
+            "dominant_attack": "Combined_MM_SM_BBCGPSTV",
+            "breakdown": {
+              "OJ_2002": 341.1,
+              "AGHT_2018_single": 554.44,
+              "MT_AGHT_multi_target": 540.32,
+              "MT_GRS_F2N_multi_target": 378.44,
+              "Hybrid_MaxMinors_b0": 162.39,
+              "Combined_MM_SM_BBCGPSTV": 137.87,
+              "BardetBriaud_RSL_MT": 168.11
+            }
+          },
+          "bob_u_security": {
+            "classical_min_bits": 234.49,
+            "quantum_min_bits": 175.99,
+            "dominant_attack": "Combined_MM_SM_BBCGPSTV",
+            "breakdown": {
+              "OJ_2002": 402.85,
+              "AGHT_2018_single": 677.25,
+              "MT_AGHT_multi_target": 661.19,
+              "MT_GRS_F2N_multi_target": 441.25,
+              "Hybrid_MaxMinors_b0": 255.45,
+              "Combined_MM_SM_BBCGPSTV": 234.49,
+              "BardetBriaud_RSL_MT": 9999.0
+            }
+          },
+          "bob_hybrid2_security": {
+            "classical_min_bits": 142.6,
+            "quantum_min_bits": 142.6,
+            "dominant_attack": "Combined_MM_SM_BBCGPSTV",
+            "breakdown": {
+              "OJ_2002": 402.85,
+              "AGHT_2018_single": 570.37,
+              "MT_AGHT_multi_target": 562.94,
+              "MT_GRS_F2N_multi_target": 442.37,
+              "Hybrid_MaxMinors_b0": 175.95,
+              "Combined_MM_SM_BBCGPSTV": 142.6,
+              "BardetBriaud_RSL_MT": 189.11
+            }
+          },
+          "bob_coupled_uv_security": {
+            "classical_min_bits": 174.65,
+            "dominant_attack": "Combined_MM_SM_BBCGPSTV",
+            "detail": {
+              "coupled_effective_rate": 0.4481,
+              "u_alone_rate": 0.5111,
+              "r_prime_coupled_aght": 95,
+              "coupled_mt_aght_bits": 562.94,
+              "direct_cv_rsd_bits": 174.65,
+              "direct_cv_dominant": "Combined_MM_SM_BBCGPSTV"
+            }
+          },
+          "dense_rank_osvp_bits": {
+            "alice": 326.11,
+            "bob": 385.98
+          },
+          "overall_classical_bits": 137.87,
+          "overall_quantum_bits": 128.11,
+          "verdict": "SURVIVED_128B_DFR0_UNSTRUCTURED_RANK_KEM"
+        },
+        {
+          "name": "Hardened_Bal_m191_n40_k46_d9",
+          "params": {
+            "m": 191,
+            "n": 40,
+            "k": 46,
+            "d_A": 9,
+            "d_B": 9,
+            "L_A": 13,
+            "L_B": 14,
+            "K_gab": 2,
+            "N_gab": 182,
+            "independent_blocks": 1
+          },
+          "dfr_zero_check": {
+            "err_rank_bound": 90,
+            "gab_correctable_t": 90,
+            "msg_bits_Kgab_m": 382,
+            "N_gab_le_m": true,
+            "dfr_exact_zero": true
+          },
+          "bandwidth_bytes": {
+            "pk_bytes": 14310,
+            "ct_bytes": 17716,
+            "pk_plus_ct_bytes": 32026,
+            "matrix_A_bytes": 43930
+          },
+          "alice_pk_security": {
+            "classical_min_bits": 160.64,
+            "quantum_min_bits": 145.0,
+            "dominant_attack": "Combined_MM_SM_BBCGPSTV",
+            "breakdown": {
+              "OJ_2002": 354.35,
+              "AGHT_2018_single": 668.73,
+              "MT_AGHT_multi_target": 652.6,
+              "MT_GRS_F2N_multi_target": 387.73,
+              "Hybrid_MaxMinors_b0": 185.51,
+              "Combined_MM_SM_BBCGPSTV": 160.64,
+              "BardetBriaud_RSL_MT": 200.41
+            }
+          },
+          "bob_u_security": {
+            "classical_min_bits": 258.11,
+            "quantum_min_bits": 186.11,
+            "dominant_attack": "Combined_MM_SM_BBCGPSTV",
+            "breakdown": {
+              "OJ_2002": 402.85,
+              "AGHT_2018_single": 785.12,
+              "MT_AGHT_multi_target": 769.41,
+              "MT_GRS_F2N_multi_target": 440.12,
+              "Hybrid_MaxMinors_b0": 278.55,
+              "Combined_MM_SM_BBCGPSTV": 258.11,
+              "BardetBriaud_RSL_MT": 9999.0
+            }
+          },
+          "bob_hybrid2_security": {
+            "classical_min_bits": 160.31,
+            "quantum_min_bits": 146.81,
+            "dominant_attack": "Combined_MM_SM_BBCGPSTV",
+            "breakdown": {
+              "OJ_2002": 402.85,
+              "AGHT_2018_single": 660.34,
+              "MT_AGHT_multi_target": 644.23,
+              "MT_GRS_F2N_multi_target": 441.34,
+              "Hybrid_MaxMinors_b0": 199.63,
+              "Combined_MM_SM_BBCGPSTV": 160.31,
+              "BardetBriaud_RSL_MT": 205.28
+            }
+          },
+          "bob_coupled_uv_security": {
+            "classical_min_bits": 192.62,
+            "dominant_attack": "Combined_MM_SM_BBCGPSTV",
+            "detail": {
+              "coupled_effective_rate": 0.4661,
+              "u_alone_rate": 0.5349,
+              "r_prime_coupled_aght": 101,
+              "coupled_mt_aght_bits": 653.23,
+              "direct_cv_rsd_bits": 192.62,
+              "direct_cv_dominant": "Combined_MM_SM_BBCGPSTV"
+            }
+          },
+          "dense_rank_osvp_bits": {
+            "alice": 332.39,
+            "bob": 385.98
+          },
+          "overall_classical_bits": 160.31,
+          "overall_quantum_bits": 145.0,
+          "verdict": "SURVIVED_128B_DFR0_UNSTRUCTURED_RANK_KEM"
+        }
+      ],
+      "ledger_discovery": [
+        {
+          "file": "phase3_ledger.json",
+          "loaded": true,
+          "top_keys": [
+            "schema_version",
+            "phase",
+            "revision_note",
+            "design_mandate",
+            "axis_omega1_aliquot_rank_kem",
+            "axis_omega2_inkpool_rank_vole_sign",
+            "axis_omega3_new_primitives"
+          ]
+        },
+        {
+          "file": "verified_phase3_params.json",
+          "loaded": true,
+          "top_keys": [
+            "schema_version",
+            "title",
+            "author",
+            "audit_lineage",
+            "strict_mandates",
+            "theorem_p3_1_aliquot_rank_kem",
+            "theorem_p3_2_inkpool_rank_vole_sign",
+            "theorem_p3_3a_colloid_vrf",
+            "theorem_p3_3b_threshold_inkpool_sign"
+          ]
+        }
+      ]
+    },
+    "module_1d_bkz20_dense_rank_osvp": {
+      "total_wall_time_ms": 24165.06,
+      "positive_control_sparse_q5_bkz20": {
+        "params": {
+          "q": 5,
+          "n": 24,
+          "m": 14,
+          "w": 7
+        },
+        "trials": 3,
+        "bkz20_recovery_rate": 1.0,
+        "avg_ms": 218.42,
+        "engine_verified_lethal": true
+      },
+      "dense_f2m_rank_bkz20_immunity": [
+        {
+          "label": "DenseRank_m6_n3_k3_d2_randomFA",
+          "m": 6,
+          "n": 3,
+          "k": 3,
+          "d_A": 2,
+          "include_one_in_FA": false,
+          "binary_dim_n_bits": 36,
+          "binary_eqs_m_bits": 18,
+          "punctured_dim_n_prime": 28,
+          "trials": 3,
+          "punctures_per_trial": 8,
+          "avg_binary_hamming_weight": 12.33,
+          "avg_binary_density": 0.3426,
+          "avg_target_l2_norm": 3.635,
+          "parasitic_q2_norm": 2.0,
+          "avg_bkz20_shortest_norm": 2.0,
+          "avg_min_punctured_weight": 7.0,
+          "full_lll_recovery_rate": 0.0,
+          "full_bkz20_recovery_rate": 0.0,
+          "punctured_bkz20_recovery_rate": 0.0,
+          "avg_ms": 2697.28,
+          "verdict": "IMMUNE_0PCT_LLL_BKZ20_FULL_AND_PUNCTURED"
+        },
+        {
+          "label": "DenseRank_m6_n3_k3_d2_oneInFA",
+          "m": 6,
+          "n": 3,
+          "k": 3,
+          "d_A": 2,
+          "include_one_in_FA": true,
+          "binary_dim_n_bits": 36,
+          "binary_eqs_m_bits": 18,
+          "punctured_dim_n_prime": 28,
+          "trials": 3,
+          "punctures_per_trial": 8,
+          "avg_binary_hamming_weight": 5.33,
+          "avg_binary_density": 0.1481,
+          "avg_target_l2_norm": 2.505,
+          "parasitic_q2_norm": 2.0,
+          "avg_bkz20_shortest_norm": 2.0,
+          "avg_min_punctured_weight": 2.67,
+          "full_lll_recovery_rate": 0.0,
+          "full_bkz20_recovery_rate": 0.0,
+          "punctured_bkz20_recovery_rate": 0.333,
+          "avg_ms": 2562.97,
+          "verdict": "VULNERABLE_LATTICE_BREAK"
+        },
+        {
+          "label": "DenseRank_m8_n2_k3_d3_randomFA",
+          "m": 8,
+          "n": 2,
+          "k": 3,
+          "d_A": 3,
+          "include_one_in_FA": false,
+          "binary_dim_n_bits": 40,
+          "binary_eqs_m_bits": 24,
+          "punctured_dim_n_prime": 28,
+          "trials": 3,
+          "punctures_per_trial": 8,
+          "avg_binary_hamming_weight": 18.33,
+          "avg_binary_density": 0.4583,
+          "avg_target_l2_norm": 4.393,
+          "parasitic_q2_norm": 2.0,
+          "avg_bkz20_shortest_norm": 2.0,
+          "avg_min_punctured_weight": 11.33,
+          "full_lll_recovery_rate": 0.0,
+          "full_bkz20_recovery_rate": 0.0,
+          "punctured_bkz20_recovery_rate": 0.0,
+          "avg_ms": 2547.67,
+          "verdict": "IMMUNE_0PCT_LLL_BKZ20_FULL_AND_PUNCTURED"
+        }
+      ]
+    },
+    "module_1e_live_aliquot_rank_kem_audit": {
+      "status": "AUDITED_LIVE",
+      "module": "d:\\etc\\inkpool_aliquot_crypto\\phase3_paradigm\\prototype\\python\\aliquot_rank_kem.py",
+      "discovered_param_sets": [
+        "ALIQUOT_RANK_128",
+        "ALIQUOT_RANK_128_M191",
+        "ALIQUOT_RANK_MED",
+        "ALIQUOT_RANK_SETS",
+        "ALIQUOT_RANK_TOY",
+        "ALIQUOT_RANK_TOY_M37"
+      ],
+      "u2lu1_subspace_audit_m173_d8": {
+        "trials": 50,
+        "full_rank_8_rate": 1.0,
+        "one_in_FA_hits": 0,
+        "max_per_bit_z_score": 3.3,
+        "verdict": "PASS_UNIFORM_DENSE_NO_1_IN_FA"
+      },
+      "gabidulin_edge_case_audit_m31": {
+        "n_g": 30,
+        "k_g": 8,
+        "t_rank": 11,
+        "zero_error_exact_pass": true,
+        "max_rank_t11_exact_pass": true,
+        "over_rank_no_crash": true,
+        "all_zero_decodes_to_zero": true,
+        "verdict": "PASS_GABIDULIN_DFR0_EDGE_CASES"
+      },
+      "live_param_audits": {
+        "ALIQUOT_RANK_TOY": {
+          "pk_bytes": 304,
+          "ct_bytes": 396,
+          "dfr_zero_rounds_passed": "20/20",
+          "cca2_tamper_rejected": "64/64",
+          "unique_implicit_reject_keys": 64,
+          "spare_bit_tamper_rejected_u_v_pk": [
+            true,
+            true,
+            true
+          ],
+          "all_zero_ct_rejected": true,
+          "truncated_ct_rejected": true,
+          "wrong_sk_rejected": true,
+          "pk_bit_density": 0.50737,
+          "pk_density_z_score": 0.69,
+          "verdict": "LIVE_CCA2_AND_DFR0_PASS"
+        },
+        "ALIQUOT_RANK_128": {
+          "pk_bytes": 12964,
+          "ct_bytes": 16025,
+          "dfr_zero_rounds_passed": "1/1",
+          "cca2_tamper_rejected": "1/1",
+          "unique_implicit_reject_keys": 1,
+          "spare_bit_tamper_rejected_u_v_pk": [
+            true,
+            true,
+            true
+          ],
+          "all_zero_ct_rejected": true,
+          "truncated_ct_rejected": true,
+          "wrong_sk_rejected": true,
+          "pk_bit_density": 0.49945,
+          "pk_density_z_score": -0.35,
+          "verdict": "LIVE_CCA2_AND_DFR0_PASS"
+        },
+        "ALIQUOT_RANK_128_M191": {
+          "pk_bytes": 14310,
+          "ct_bytes": 17716,
+          "dfr_zero_rounds_passed": "1/1",
+          "cca2_tamper_rejected": "1/1",
+          "unique_implicit_reject_keys": 1,
+          "spare_bit_tamper_rejected_u_v_pk": [
+            true,
+            true,
+            true
+          ],
+          "all_zero_ct_rejected": true,
+          "truncated_ct_rejected": true,
+          "wrong_sk_rejected": true,
+          "pk_bit_density": 0.50179,
+          "pk_density_z_score": 1.21,
+          "verdict": "LIVE_CCA2_AND_DFR0_PASS"
+        }
+      },
+      "total_wall_time_ms": 73629.45
+    },
+    "suite1_total_wall_time_ms": 106501.04
+  },
+  "suite2_omega2_sign_omega3_vrf_threshold": {
+    "script": "phase3_paradigm/redteam/attack_rank_sign_vrf_threshold.py",
+    "module_2a_omega2_witness_security": {
+      "total_wall_time_ms": 401.1,
+      "single_syndrome_rank_sd_sweep": [
+        {
+          "label": "TRAP_RateHalf_m43_N43_K22_r5",
+          "params": {
+            "m": 43,
+            "N": 43,
+            "K": 22,
+            "k_chk": 21,
+            "r": 5,
+            "L": 1
+          },
+          "attacks_classical_bits": {
+            "OJ_2002": 113.23,
+            "AGHT_2018_single": 96.03,
+            "MT_AGHT_multi_target": 91.64,
+            "MT_GRS_F2N_multi_target": 138.03,
+            "Hybrid_MaxMinors_b0": 69.25,
+            "Combined_MM_SM_BBCGPSTV": 67.37,
+            "BardetBriaud_RSL_MT": 9999.0
+          },
+          "dominant_attack": "Combined_MM_SM_BBCGPSTV",
+          "classical_min_bits": 67.37,
+          "quantum_comb_bits": 60.03,
+          "quantum_min_bits": 60.03,
+          "hybrid_maxminors_detail": {
+            "Np": 43,
+            "a": 3,
+            "log2_M0": 19.33,
+            "omega237_bits": 60.86
+          },
+          "combined_mm_sm_detail": {
+            "Np": 43,
+            "a": 1,
+            "b": 1,
+            "log2_Mb_elim": 21.95,
+            "log2_Mfull": 24.16,
+            "dense_strassen_bits": 72.04,
+            "sparse_wiedemann_bits": 67.37
+          },
+          "bardet_briaud_rsl_detail": {},
+          "mt_grs_s": 1,
+          "ghpt_poly_broken": false,
+          "survives_128b_classical": false,
+          "pk_bytes": 145,
+          "witness_bits_echelon": 405,
+          "correlated_zero_osvp_bits": 92.15,
+          "verdict": "ELIMINATED_RANK_SD_WITNESS(67.37b<128b)"
+        },
+        {
+          "label": "TRAP_RateHalf_m53_N53_K27_r5",
+          "params": {
+            "m": 53,
+            "N": 53,
+            "K": 27,
+            "k_chk": 26,
+            "r": 5,
+            "L": 1
+          },
+          "attacks_classical_bits": {
+            "OJ_2002": 133.97,
+            "AGHT_2018_single": 112.56,
+            "MT_AGHT_multi_target": 107.86,
+            "MT_GRS_F2N_multi_target": 164.56,
+            "Hybrid_MaxMinors_b0": 64.82,
+            "Combined_MM_SM_BBCGPSTV": 63.33,
+            "BardetBriaud_RSL_MT": 9999.0
+          },
+          "dominant_attack": "Combined_MM_SM_BBCGPSTV",
+          "classical_min_bits": 63.33,
+          "quantum_comb_bits": 69.06,
+          "quantum_min_bits": 62.32,
+          "hybrid_maxminors_detail": {
+            "Np": 53,
+            "a": 1,
+            "log2_M0": 21.31,
+            "omega237_bits": 55.56
+          },
+          "combined_mm_sm_detail": {
+            "Np": 53,
+            "a": 0,
+            "b": 1,
+            "log2_Mb_elim": 20.52,
+            "log2_Mfull": 26.26,
+            "dense_strassen_bits": 63.33,
+            "sparse_wiedemann_bits": 67.22
+          },
+          "bardet_briaud_rsl_detail": {},
+          "mt_grs_s": 1,
+          "ghpt_poly_broken": false,
+          "survives_128b_classical": false,
+          "pk_bytes": 205,
+          "witness_bits_echelon": 505,
+          "correlated_zero_osvp_bits": 116.54,
+          "verdict": "ELIMINATED_RANK_SD_WITNESS(63.33b<128b)"
+        },
+        {
+          "label": "TRAP_LowRank_m43_N43_K35_r3",
+          "params": {
+            "m": 43,
+            "N": 43,
+            "K": 35,
+            "k_chk": 8,
+            "r": 3,
+            "L": 1
+          },
+          "attacks_classical_bits": {
+            "OJ_2002": 92.5,
+            "AGHT_2018_single": 84.85,
+            "MT_AGHT_multi_target": 81.85,
+            "MT_GRS_F2N_multi_target": 126.85,
+            "Hybrid_MaxMinors_b0": 95.13,
+            "Combined_MM_SM_BBCGPSTV": 99.22,
+            "BardetBriaud_RSL_MT": 9999.0
+          },
+          "dominant_attack": "MT_AGHT_multi_target",
+          "classical_min_bits": 81.85,
+          "quantum_comb_bits": 52.35,
+          "quantum_min_bits": 52.35,
+          "hybrid_maxminors_detail": {
+            "Np": 43,
+            "a": 22,
+            "log2_M0": 10.38,
+            "omega237_bits": 90.62
+          },
+          "combined_mm_sm_detail": {
+            "Np": 43,
+            "a": 19,
+            "b": 1,
+            "log2_Mb_elim": 13.11,
+            "log2_Mfull": 15.07,
+            "dense_strassen_bits": 99.22,
+            "sparse_wiedemann_bits": 100.24
+          },
+          "bardet_briaud_rsl_detail": {},
+          "mt_grs_s": 1,
+          "ghpt_poly_broken": false,
+          "survives_128b_classical": false,
+          "pk_bytes": 75,
+          "witness_bits_echelon": 249,
+          "correlated_zero_osvp_bits": 89.78,
+          "verdict": "ELIMINATED_RANK_SD_WITNESS(81.85b<128b)"
+        },
+        {
+          "label": "Hardened_RYDE1_m53_N53_K45_r4",
+          "params": {
+            "m": 53,
+            "N": 53,
+            "K": 45,
+            "k_chk": 8,
+            "r": 4,
+            "L": 1
+          },
+          "attacks_classical_bits": {
+            "OJ_2002": 160.84,
+            "AGHT_2018_single": 151.46,
+            "MT_AGHT_multi_target": 148.46,
+            "MT_GRS_F2N_multi_target": 203.46,
+            "Hybrid_MaxMinors_b0": 9999.0,
+            "Combined_MM_SM_BBCGPSTV": 9999.0,
+            "BardetBriaud_RSL_MT": 9999.0
+          },
+          "dominant_attack": "MT_AGHT_multi_target",
+          "classical_min_bits": 148.46,
+          "quantum_comb_bits": 85.96,
+          "quantum_min_bits": 85.96,
+          "hybrid_maxminors_detail": {},
+          "combined_mm_sm_detail": {},
+          "bardet_briaud_rsl_detail": {},
+          "mt_grs_s": 1,
+          "ghpt_poly_broken": false,
+          "survives_128b_classical": true,
+          "pk_bytes": 85,
+          "witness_bits_echelon": 408,
+          "correlated_zero_osvp_bits": 162.05,
+          "verdict": "SURVIVED_128B_RANK_SD_WITNESS"
+        },
+        {
+          "label": "Hardened_Sign_m59_N59_K50_r4",
+          "params": {
+            "m": 59,
+            "N": 59,
+            "K": 50,
+            "k_chk": 9,
+            "r": 4,
+            "L": 1
+          },
+          "attacks_classical_bits": {
+            "OJ_2002": 176.26,
+            "AGHT_2018_single": 166.28,
+            "MT_AGHT_multi_target": 163.11,
+            "MT_GRS_F2N_multi_target": 224.28,
+            "Hybrid_MaxMinors_b0": 9999.0,
+            "Combined_MM_SM_BBCGPSTV": 9999.0,
+            "BardetBriaud_RSL_MT": 9999.0
+          },
+          "dominant_attack": "MT_AGHT_multi_target",
+          "classical_min_bits": 163.11,
+          "quantum_comb_bits": 93.78,
+          "quantum_min_bits": 93.78,
+          "hybrid_maxminors_detail": {},
+          "combined_mm_sm_detail": {},
+          "bardet_briaud_rsl_detail": {},
+          "mt_grs_s": 1,
+          "ghpt_poly_broken": false,
+          "survives_128b_classical": true,
+          "pk_bytes": 99,
+          "witness_bits_echelon": 456,
+          "correlated_zero_osvp_bits": 181.74,
+          "verdict": "SURVIVED_128B_RANK_SD_WITNESS"
+        },
+        {
+          "label": "Hardened_Sign_m43_N47_K37_r5",
+          "params": {
+            "m": 43,
+            "N": 47,
+            "K": 37,
+            "k_chk": 10,
+            "r": 5,
+            "L": 1
+          },
+          "attacks_classical_bits": {
+            "OJ_2002": 175.14,
+            "AGHT_2018_single": 152.82,
+            "MT_AGHT_multi_target": 149.5,
+            "MT_GRS_F2N_multi_target": 209.82,
+            "Hybrid_MaxMinors_b0": 188.94,
+            "Combined_MM_SM_BBCGPSTV": 9999.0,
+            "BardetBriaud_RSL_MT": 9999.0
+          },
+          "dominant_attack": "MT_AGHT_multi_target",
+          "classical_min_bits": 149.5,
+          "quantum_comb_bits": 86.82,
+          "quantum_min_bits": 86.82,
+          "hybrid_maxminors_detail": {
+            "Np": 47,
+            "a": 31,
+            "log2_M0": 12.09,
+            "omega237_bits": 183.69
+          },
+          "combined_mm_sm_detail": {},
+          "bardet_briaud_rsl_detail": {},
+          "mt_grs_s": 1,
+          "ghpt_poly_broken": false,
+          "survives_128b_classical": true,
+          "pk_bytes": 86,
+          "witness_bits_echelon": 425,
+          "correlated_zero_osvp_bits": 165.62,
+          "verdict": "SURVIVED_128B_RANK_SD_WITNESS"
+        },
+        {
+          "label": "Hardened_Sign_m47_N47_K38_r5",
+          "params": {
+            "m": 47,
+            "N": 47,
+            "K": 38,
+            "k_chk": 9,
+            "r": 5,
+            "L": 1
+          },
+          "attacks_classical_bits": {
+            "OJ_2002": 179.24,
+            "AGHT_2018_single": 168.62,
+            "MT_AGHT_multi_target": 165.45,
+            "MT_GRS_F2N_multi_target": 214.62,
+            "Hybrid_MaxMinors_b0": 195.79,
+            "Combined_MM_SM_BBCGPSTV": 9999.0,
+            "BardetBriaud_RSL_MT": 9999.0
+          },
+          "dominant_attack": "MT_AGHT_multi_target",
+          "classical_min_bits": 165.45,
+          "quantum_comb_bits": 94.62,
+          "quantum_min_bits": 94.62,
+          "hybrid_maxminors_detail": {
+            "Np": 47,
+            "a": 33,
+            "log2_M0": 10.97,
+            "omega237_bits": 191.02
+          },
+          "combined_mm_sm_detail": {},
+          "bardet_briaud_rsl_detail": {},
+          "mt_grs_s": 1,
+          "ghpt_poly_broken": false,
+          "survives_128b_classical": true,
+          "pk_bytes": 85,
+          "witness_bits_echelon": 445,
+          "correlated_zero_osvp_bits": 170.54,
+          "verdict": "SURVIVED_128B_RANK_SD_WITNESS"
+        }
+      ],
+      "generic_f2_minrank_sweep": [
+        {
+          "label": "TRAP_MinRank_m16_n16_K140_r4",
+          "params": {
+            "m": 16,
+            "n": 16,
+            "K_mr": 140,
+            "r": 4
+          },
+          "witness_bits_compact": 188,
+          "attacks_classical_bits": {
+            "Combinatorial_Kernel_Search": 56.0,
+            "BBCGPSTV_F2_MinRank_SM": 121.34,
+            "KipnisShamir_proxy": 56.0
+          },
+          "dominant_attack": "Combinatorial_Kernel_Search",
+          "classical_min_bits": 56.0,
+          "quantum_min_bits": 26.0,
+          "sm_detail": {
+            "orient": "m_x_n",
+            "m_eff": 16,
+            "n_eff": 16,
+            "a": 36,
+            "b": 5,
+            "log2_Mb": 37.36,
+            "wiedemann_bits": 121.34,
+            "strassen_bits": 140.86
+          },
+          "survives_128b_classical": false
+        },
+        {
+          "label": "TRAP_MinRank_m20_n20_K160_r5",
+          "params": {
+            "m": 20,
+            "n": 20,
+            "K_mr": 160,
+            "r": 5
+          },
+          "witness_bits_compact": 235,
+          "attacks_classical_bits": {
+            "Combinatorial_Kernel_Search": 61.97,
+            "BBCGPSTV_F2_MinRank_SM": 128.85,
+            "KipnisShamir_proxy": 61.96578428466209
+          },
+          "dominant_attack": "KipnisShamir_proxy",
+          "classical_min_bits": 61.96578428466209,
+          "quantum_min_bits": 28.64,
+          "sm_detail": {
+            "orient": "m_x_n",
+            "m_eff": 20,
+            "n_eff": 20,
+            "a": 34,
+            "b": 5,
+            "log2_Mb": 41.84,
+            "wiedemann_bits": 128.85,
+            "strassen_bits": 151.46
+          },
+          "survives_128b_classical": false
+        },
+        {
+          "label": "Hardened_MinRank_m24_n24_K220_r7",
+          "params": {
+            "m": 24,
+            "n": 24,
+            "K_mr": 220,
+            "r": 7
+          },
+          "witness_bits_compact": 339,
+          "attacks_classical_bits": {
+            "Combinatorial_Kernel_Search": 93.34,
+            "BBCGPSTV_F2_MinRank_SM": 9999.0,
+            "KipnisShamir_proxy": 93.34407914057398
+          },
+          "dominant_attack": "Combinatorial_Kernel_Search",
+          "classical_min_bits": 93.34,
+          "quantum_min_bits": 44.17,
+          "sm_detail": {},
+          "survives_128b_classical": false
+        }
+      ],
+      "kernel_hybrid_minrank_sweep": [
+        {
+          "label": "TRAP_KH_MinRank_m32_n32_r3_kpar180",
+          "params": {
+            "m": 32,
+            "n": 32,
+            "r": 3,
+            "k_par": 180,
+            "K_affine": 844
+          },
+          "pk_bytes": 55,
+          "witness_bits": 183,
+          "kh_sm_min_classical_bits": 90,
+          "kh_sm_detail": {
+            "mode": "subspace_plus_bf",
+            "w_sub": 6,
+            "guess_bits": 78,
+            "K_sub": 12
+          },
+          "survives_128b_classical": false,
+          "verdict": "ELIMINATED_KH_MINRANK(90b<128b)"
+        },
+        {
+          "label": "Hardened_#41_MinRank_m42_n42_r4_kpar321",
+          "params": {
+            "m": 42,
+            "n": 42,
+            "r": 4,
+            "k_par": 321,
+            "K_affine": 1443
+          },
+          "pk_bytes": 73,
+          "witness_bits": 320,
+          "kh_sm_min_classical_bits": 151,
+          "kh_sm_detail": {
+            "mode": "subspace_plus_bf",
+            "w_sub": 8,
+            "guess_bits": 136,
+            "K_sub": 15
+          },
+          "survives_128b_classical": true,
+          "verdict": "SURVIVED_128B_KH_MINRANK"
+        }
+      ]
+    },
+    "module_2b_omega2_btree_and_pow_grinding": {
+      "total_wall_time_ms": 4003.64,
+      "voleith_pow_grinding_sweep": [
+        {
+          "label": "TRAP_LowGrind_tau11_k11_w0",
+          "tau": 11,
+          "challenge_bits_sum_k": 121,
+          "w_grind": 0,
+          "lambda_chk": 128,
+          "uses_powers_of_chi": false,
+          "sz_loss_bits": 0.0,
+          "stage1_quicksilver_soundness_bits": 128.0,
+          "stage2_vole_plus_grind_bits": 121.0,
+          "effective_fiat_shamir_soundness_bits": 121.0,
+          "estimated_disjoint_sig_bytes": 2220,
+          "verdict": "ELIMINATED_SOUNDNESS_UNDER_128B(121.0b)"
+        },
+        {
+          "label": "TRAP_PowerChi_SZ_Loss_lambda128",
+          "tau": 11,
+          "challenge_bits_sum_k": 121,
+          "w_grind": 8,
+          "lambda_chk": 128,
+          "uses_powers_of_chi": true,
+          "sz_loss_bits": 9.0,
+          "stage1_quicksilver_soundness_bits": 119.0,
+          "stage2_vole_plus_grind_bits": 129.0,
+          "effective_fiat_shamir_soundness_bits": 119.0,
+          "estimated_disjoint_sig_bytes": 2220,
+          "verdict": "ELIMINATED_SOUNDNESS_UNDER_128B(119.0b)"
+        },
+        {
+          "label": "TRAP_Unbalanced_Stage1_lambda112",
+          "tau": 11,
+          "challenge_bits_sum_k": 121,
+          "w_grind": 10,
+          "lambda_chk": 112,
+          "uses_powers_of_chi": false,
+          "sz_loss_bits": 0.0,
+          "stage1_quicksilver_soundness_bits": 112.0,
+          "stage2_vole_plus_grind_bits": 131.0,
+          "effective_fiat_shamir_soundness_bits": 112.0,
+          "estimated_disjoint_sig_bytes": 2216,
+          "verdict": "ELIMINATED_SOUNDNESS_UNDER_128B(112.0b)"
+        },
+        {
+          "label": "TRAP_TooFewRounds_tau10_k11_w8",
+          "tau": 10,
+          "challenge_bits_sum_k": 110,
+          "w_grind": 8,
+          "lambda_chk": 136,
+          "uses_powers_of_chi": false,
+          "sz_loss_bits": 0.0,
+          "stage1_quicksilver_soundness_bits": 136.0,
+          "stage2_vole_plus_grind_bits": 118.0,
+          "effective_fiat_shamir_soundness_bits": 118.0,
+          "estimated_disjoint_sig_bytes": 2030,
+          "verdict": "ELIMINATED_SOUNDNESS_UNDER_128B(118.0b)"
+        },
+        {
+          "label": "Hardened_tau11_k11_w8_indChi136",
+          "tau": 11,
+          "challenge_bits_sum_k": 121,
+          "w_grind": 8,
+          "lambda_chk": 136,
+          "uses_powers_of_chi": false,
+          "sz_loss_bits": 0.0,
+          "stage1_quicksilver_soundness_bits": 136.0,
+          "stage2_vole_plus_grind_bits": 129.0,
+          "effective_fiat_shamir_soundness_bits": 129.0,
+          "estimated_disjoint_sig_bytes": 2222,
+          "verdict": "SURVIVED_128B_SOUNDNESS"
+        },
+        {
+          "label": "Hardened_tau11_k11_w9_indChi136",
+          "tau": 11,
+          "challenge_bits_sum_k": 121,
+          "w_grind": 9,
+          "lambda_chk": 136,
+          "uses_powers_of_chi": false,
+          "sz_loss_bits": 0.0,
+          "stage1_quicksilver_soundness_bits": 136.0,
+          "stage2_vole_plus_grind_bits": 130.0,
+          "effective_fiat_shamir_soundness_bits": 130.0,
+          "estimated_disjoint_sig_bytes": 2222,
+          "verdict": "SURVIVED_128B_SOUNDNESS"
+        },
+        {
+          "label": "Hardened_tau12_k10_w8_indChi136",
+          "tau": 12,
+          "challenge_bits_sum_k": 120,
+          "w_grind": 8,
+          "lambda_chk": 136,
+          "uses_powers_of_chi": false,
+          "sz_loss_bits": 0.0,
+          "stage1_quicksilver_soundness_bits": 136.0,
+          "stage2_vole_plus_grind_bits": 128.0,
+          "effective_fiat_shamir_soundness_bits": 128.0,
+          "estimated_disjoint_sig_bytes": 2222,
+          "verdict": "SURVIVED_128B_SOUNDNESS"
+        },
+        {
+          "label": "Hardened_tau12_k11_w8_indChi136",
+          "tau": 12,
+          "challenge_bits_sum_k": 132,
+          "w_grind": 8,
+          "lambda_chk": 136,
+          "uses_powers_of_chi": false,
+          "sz_loss_bits": 0.0,
+          "stage1_quicksilver_soundness_bits": 136.0,
+          "stage2_vole_plus_grind_bits": 140.0,
+          "effective_fiat_shamir_soundness_bits": 136.0,
+          "estimated_disjoint_sig_bytes": 2414,
+          "verdict": "SURVIVED_128B_SOUNDNESS"
+        },
+        {
+          "label": "Hardened_FAEST_tau11_11x11_w8",
+          "tau": 11,
+          "challenge_bits_sum_k": 121,
+          "w_grind": 8,
+          "lambda_chk": 128,
+          "uses_powers_of_chi": false,
+          "sz_loss_bits": 0.0,
+          "stage1_quicksilver_soundness_bits": 128.0,
+          "stage2_vole_plus_grind_bits": 129.0,
+          "effective_fiat_shamir_soundness_bits": 128.0,
+          "estimated_disjoint_sig_bytes": 2220,
+          "verdict": "SURVIVED_128B_SOUNDNESS"
+        }
+      ],
+      "live_toy_stage1_bypass_forgery": {
+        "params": {
+          "B_chal": 12,
+          "w_grind": 6,
+          "stage2_target_bits": 18,
+          "lambda_chk": 12,
+          "M_quad_power_chi": 16
+        },
+        "trials_forged": 20,
+        "naive_stage2_hashes": 262144,
+        "avg_empirical_bypass_hashes": 359.1,
+        "speedup_factor": 730.1,
+        "wall_ms": 4003.57,
+        "verdict": "ELIMINATED_STAGE1_POWER_CHI_BYPASSES_POW_GRINDING"
+      },
+      "btree_simulation_tau11_k11": {
+        "tau": 11,
+        "k_depths": [
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11
+        ],
+        "disjoint_subtree_constant_nodes": 121,
+        "disjoint_subtree_bytes_16B": 1936,
+        "disjoint_challenge_bits": 121,
+        "unified_tree_depth_D": 15,
+        "unified_tree_leaves": 32768,
+        "n_samples": 20000,
+        "with_replacement_collision_rate": 0.0015,
+        "unified_copath_mean_nodes": 117.89,
+        "unified_copath_p50_nodes": 118,
+        "unified_copath_p10_nodes": 112,
+        "unified_copath_p01_nodes": 106,
+        "unified_copath_min_nodes": 98,
+        "unified_copath_max_nodes": 126,
+        "unified_unordered_chal_bits": 139.75,
+        "unified_ordered_chal_bits": 165.0,
+        "t_open_cap_audit": [
+          {
+            "T_open_cap": 98,
+            "copath_bytes_16B_seed": 1568,
+            "acceptance_prob": 5e-05,
+            "expected_grinding_trials_for_cap": 20000.0,
+            "soundness_bits_lost_to_cap": 14.29
+          },
+          {
+            "T_open_cap": 106,
+            "copath_bytes_16B_seed": 1696,
+            "acceptance_prob": 0.0122,
+            "expected_grinding_trials_for_cap": 81.97,
+            "soundness_bits_lost_to_cap": 6.36
+          },
+          {
+            "T_open_cap": 112,
+            "copath_bytes_16B_seed": 1792,
+            "acceptance_prob": 0.10055,
+            "expected_grinding_trials_for_cap": 9.95,
+            "soundness_bits_lost_to_cap": 3.31
+          },
+          {
+            "T_open_cap": 118,
+            "copath_bytes_16B_seed": 1888,
+            "acceptance_prob": 0.5119,
+            "expected_grinding_trials_for_cap": 1.95,
+            "soundness_bits_lost_to_cap": 0.97
+          },
+          {
+            "T_open_cap": 121,
+            "copath_bytes_16B_seed": 1936,
+            "acceptance_prob": 0.8081,
+            "expected_grinding_trials_for_cap": 1.24,
+            "soundness_bits_lost_to_cap": 0.31
+          }
+        ],
+        "wall_ms": 1949.71
+      },
+      "btree_simulation_tau12_k10": {
+        "tau": 12,
+        "k_depths": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "disjoint_subtree_constant_nodes": 120,
+        "disjoint_subtree_bytes_16B": 1920,
+        "disjoint_challenge_bits": 120,
+        "unified_tree_depth_D": 14,
+        "unified_tree_leaves": 16384,
+        "n_samples": 20000,
+        "with_replacement_collision_rate": 0.0037,
+        "unified_copath_mean_nodes": 115.06,
+        "unified_copath_p50_nodes": 116,
+        "unified_copath_p10_nodes": 109,
+        "unified_copath_p01_nodes": 103,
+        "unified_copath_min_nodes": 94,
+        "unified_copath_max_nodes": 124,
+        "unified_unordered_chal_bits": 139.16,
+        "unified_ordered_chal_bits": 167.99,
+        "t_open_cap_audit": [
+          {
+            "T_open_cap": 94,
+            "copath_bytes_16B_seed": 1504,
+            "acceptance_prob": 5e-05,
+            "expected_grinding_trials_for_cap": 20000.0,
+            "soundness_bits_lost_to_cap": 14.29
+          },
+          {
+            "T_open_cap": 103,
+            "copath_bytes_16B_seed": 1648,
+            "acceptance_prob": 0.01215,
+            "expected_grinding_trials_for_cap": 82.3,
+            "soundness_bits_lost_to_cap": 6.36
+          },
+          {
+            "T_open_cap": 109,
+            "copath_bytes_16B_seed": 1744,
+            "acceptance_prob": 0.10625,
+            "expected_grinding_trials_for_cap": 9.41,
+            "soundness_bits_lost_to_cap": 3.23
+          },
+          {
+            "T_open_cap": 115,
+            "copath_bytes_16B_seed": 1840,
+            "acceptance_prob": 0.4934,
+            "expected_grinding_trials_for_cap": 2.03,
+            "soundness_bits_lost_to_cap": 1.02
+          },
+          {
+            "T_open_cap": 116,
+            "copath_bytes_16B_seed": 1856,
+            "acceptance_prob": 0.58965,
+            "expected_grinding_trials_for_cap": 1.7,
+            "soundness_bits_lost_to_cap": 0.76
+          },
+          {
+            "T_open_cap": 120,
+            "copath_bytes_16B_seed": 1920,
+            "acceptance_prob": 0.922,
+            "expected_grinding_trials_for_cap": 1.08,
+            "soundness_bits_lost_to_cap": 0.12
+          }
+        ],
+        "wall_ms": 2039.03
+      }
+    },
+    "module_2c_omega3a_vrf_uniqueness_exploits": {
+      "total_wall_time_ms": 19689.26,
+      "exploit1_uncommitted_lossy_pk_uniqueness_break": {
+        "params": {
+          "m1": 24,
+          "m_pk": 16,
+          "ker_dim": 8
+        },
+        "trials": 20,
+        "distinct_valid_outputs_same_pk_x_rate": 1.0,
+        "verdict": "ELIMINATED_LOSSY_PK_DESTROYS_VRF_UNIQUENESS"
+      },
+      "exploit2_missing_forbidden_trit_check": {
+        "params": {
+          "m2_trits": 36,
+          "r_out": 16
+        },
+        "trials": 20,
+        "naive_mod3_forged_distinct_y_same_sk_rate": 1.0,
+        "hardened_t0_mul_t1_eq_0_rejection_rate": 1.0,
+        "verdict": "ELIMINATED_MISSING_TRIT_CONSTRAINT_FORGES_VRF_OUTPUT"
+      },
+      "exploit3_zd_p3_crt6_cross_modulus_lattice_kill": {
+        "live_lll_bkz20_kills": [
+          {
+            "label": "Toy_ExactRatio_nk8_m31_r21",
+            "params": {
+              "n_k": 8,
+              "m1": 31,
+              "r_pk": 21
+            },
+            "trials": 5,
+            "lll_recovery_rate": 1.0,
+            "bkz20_recovery_rate": 1.0,
+            "avg_ms": 263.87,
+            "verdict": "ELIMINATED_LIVE_CRT_MOD6_LLL_BKZ20_KILL"
+          },
+          {
+            "label": "Toy_ExactRatio_nk10_m39_r26",
+            "params": {
+              "n_k": 10,
+              "m1": 39,
+              "r_pk": 26
+            },
+            "trials": 5,
+            "lll_recovery_rate": 1.0,
+            "bkz20_recovery_rate": 1.0,
+            "avg_ms": 460.47,
+            "verdict": "ELIMINATED_LIVE_CRT_MOD6_LLL_BKZ20_KILL"
+          }
+        ],
+        "asymptotic_crt6_vs_remediations": [
+          {
+            "name": "BROKEN_#41_PK_nk128_m496_r328",
+            "params": {
+              "n_k": 128,
+              "m1": 496,
+              "r_pk": 328,
+              "has_mod2_parity_checks": true,
+              "density": 0.5
+            },
+            "valid_bkz_attack": {
+              "beta": 256,
+              "n_sub": 257,
+              "target_norm": 8.02,
+              "gh_norm": 8.04,
+              "core_svp_classical_bits": 74.8,
+              "core_svp_quantum_bits": 67.8
+            },
+            "parasitic_qZ_log2_pts": 33.18,
+            "spurious_binary_log2_solutions": 0.0,
+            "verdict": "ELIMINATED_ZD_P3_CRT6_LATTICE_COLLAPSE"
+          },
+          {
+            "name": "BROKEN_#41_EV_nk128_m336_r162",
+            "params": {
+              "n_k": 128,
+              "m1": 336,
+              "r_pk": 162,
+              "has_mod2_parity_checks": true,
+              "density": 0.5
+            },
+            "valid_bkz_attack": {
+              "beta": 262,
+              "n_sub": 263,
+              "target_norm": 8.11,
+              "gh_norm": 8.12,
+              "core_svp_classical_bits": 76.5,
+              "core_svp_quantum_bits": 69.4
+            },
+            "parasitic_qZ_log2_pts": 22.48,
+            "spurious_binary_log2_solutions": 0.0,
+            "verdict": "ELIMINATED_ZD_P3_CRT6_LATTICE_COLLAPSE"
+          },
+          {
+            "name": "HARDENED_#43_ColloidV2VRF_PK_m720_r324",
+            "params": {
+              "n_k": 720,
+              "m1": 720,
+              "r_pk": 324,
+              "has_mod2_parity_checks": false,
+              "density": 0.3333
+            },
+            "valid_bkz_attack": null,
+            "parasitic_qZ_log2_pts": 138.19,
+            "spurious_binary_log2_solutions": 147.65,
+            "verdict": "SURVIVED_CRT_AND_OSVP_IMMUNE"
+          },
+          {
+            "name": "HARDENED_#43_ColloidV2VRF_EV_m720_r162",
+            "params": {
+              "n_k": 720,
+              "m1": 720,
+              "r_pk": 162,
+              "has_mod2_parity_checks": false,
+              "density": 0.3333
+            },
+            "valid_bkz_attack": null,
+            "parasitic_qZ_log2_pts": 138.19,
+            "spurious_binary_log2_solutions": 404.41,
+            "verdict": "SURVIVED_CRT_AND_OSVP_IMMUNE"
+          },
+          {
+            "name": "FIX_B_PureMod3_nk640_m640_r485",
+            "params": {
+              "n_k": 640,
+              "m1": 640,
+              "r_pk": 485,
+              "has_mod2_parity_checks": false,
+              "density": 0.5
+            },
+            "valid_bkz_attack": null,
+            "parasitic_qZ_log2_pts": 135.47,
+            "spurious_binary_log2_solutions": 0.0,
+            "verdict": "SURVIVED_CRT_AND_OSVP_IMMUNE"
+          }
+        ]
+      },
+      "exploit4_zd_p3_quad8257_f3_deg2_linearization_kill": {
+        "live_f3_linearization_kills": [
+          {
+            "params": {
+              "n_k": 20,
+              "m2": 60,
+              "r_out": 40
+            },
+            "monomials_f3_deg2": 210,
+            "queries_used": 8,
+            "f3_rank": 210,
+            "exact_secret_recovered": true,
+            "wall_ms": 1272.44,
+            "verdict": "ELIMINATED_LIVE_ZD_P3_QUAD8257_DEG2_F3_LINEARIZATION"
+          },
+          {
+            "params": {
+              "n_k": 28,
+              "m2": 84,
+              "r_out": 56
+            },
+            "monomials_f3_deg2": 406,
+            "queries_used": 10,
+            "f3_rank": 406,
+            "exact_secret_recovered": true,
+            "wall_ms": 5458.94,
+            "verdict": "ELIMINATED_LIVE_ZD_P3_QUAD8257_DEG2_F3_LINEARIZATION"
+          }
+        ],
+        "full_128bit_queries_to_break": 50,
+        "full_128bit_f3_monomials": 8256,
+        "full_128bit_q0_pk_only_hybrid_bfs": {
+          "a_guess": 3,
+          "d_reg": 9,
+          "log2_M": 43.91,
+          "wiedemann_bits": 103.74
+        },
+        "verdict": "ELIMINATED_#43_COLLOID_V2_VRF_BY_LIVE_ZD_P3_QUAD8257"
+      },
+      "exploit5_zd_p3_vrf_rankdef_and_hardened_vrf128_audit": {
+        "naive_#44_k_eq_Ecrs_wsk_zero_row_forged_rate": 1.0,
+        "naive_#44_k_eq_Ecrs_wsk_all_nonzero_dep_forged_rate": 1.0,
+        "naive_#44_verdict": "ELIMINATED_#44_WITNESS_NON_UNIQUENESS_2_POW_55_FORGERIES",
+        "hardened_#45_k_eq_Ecrs_vec_esk_audit": {
+          "pk_bytes": 292,
+          "vrf_output_bytes": 32,
+          "proof_bytes": 8353,
+          "exact_rank_gv_collision_log2": -196.21,
+          "pk_rsd_classical_w281_bits": 157.67,
+          "pk_rsd_classical_w237_bits": 157.67,
+          "pk_rsd_quantum_min_bits": 105.83,
+          "shared_shift_s1_trap_f9_deg": 8,
+          "shared_shift_s1_trap_strassen_w237_bits": 115.3,
+          "hardened_10_distinct_u1_inputs_f10_deg": 10,
+          "hardened_10_distinct_strassen_w281_bits": 162.84,
+          "hardened_10_distinct_strassen_w237_bits": 137.66,
+          "verdict": "SURVIVED_HARDENED_COLLOID_VRF_128_WITH_K_EQ_ECRS_ESK_AND_10_DISTINCT_INPUTS"
+        }
+      }
+    },
+    "module_2d_omega3b_threshold_collusion_exploits": {
+      "total_wall_time_ms": 1370.44,
+      "shamir_3of5_gf256_reconstruct_ok": true,
+      "trap_reused_vole_mask_key_extraction": {
+        "colluding_parties": [
+          1,
+          2
+        ],
+        "sessions_needed": 2,
+        "exact_master_secret_extracted": true,
+        "verdict": "ELIMINATED_REUSED_MASK_EXTRACTS_MASTER_KEY_IN_2_SESSIONS"
+      },
+      "trap_zd_p3_thresh_hver_zero_colluder_key_recovery": {
+        "witness_bits": 320,
+        "colluding_shares_needed": 0,
+        "leaked_exact_f2_linear_rank": 256,
+        "remaining_free_bits": 64,
+        "all_leaked_equations_verified_exact": true,
+        "verdict": "ELIMINATED_ZD_P3_THRESH_HVER_LEAKS_256_OF_320_BITS_WITH_0_SHARES"
+      },
+      "hardened_3of5_passive_collusion_audit": {
+        "Q_sessions": 80,
+        "colluding_parties": [
+          1,
+          2
+        ],
+        "pearson_r": -0.0214,
+        "pearson_p": 0.6758,
+        "chi2_p_value": 0.6671,
+        "empirical_mutual_info_bits": 4.579e-06,
+        "verdict": "SURVIVED_PASSIVE_COLLUSION_ZERO_LEAKAGE"
+      },
+      "hardened_3of5_active_malicious_share_audit": {
+        "trials": 20,
+        "malicious_share_detection_rate": 1.0,
+        "exact_cheater_attribution_rate": 1.0,
+        "verdict": "SURVIVED_100PCT_ACTIVE_CHEATER_IDENTIFICATION"
+      }
+    },
+    "module_2ef_live_prototype_status": {
+      "inkpool_rank_vole_sign": {
+        "status": "AUDITED_LIVE",
+        "param_audits": {
+          "InkPool-Rank-VOLE-Sign-Toy": {
+            "pk_bytes": 40,
+            "sig_bytes": 912,
+            "honest_verify_pass": true,
+            "wrong_msg_rejected": true,
+            "field_tamper_probes_rejected": "12/12",
+            "wrong_sk_forgery_rejected": true,
+            "trunc_and_zero_rejected": [
+              true,
+              true
+            ],
+            "pk_spare_bit_rejected": true,
+            "verdict": "LIVE_PASS"
+          },
+          "InkPool-Rank-VOLE-Sign-128": {
+            "pk_bytes": 73,
+            "sig_bytes": 2930,
+            "honest_verify_pass": true,
+            "wrong_msg_rejected": true,
+            "field_tamper_probes_rejected": "12/12",
+            "wrong_sk_forgery_rejected": true,
+            "trunc_and_zero_rejected": [
+              true,
+              true
+            ],
+            "pk_spare_bit_rejected": true,
+            "verdict": "LIVE_PASS"
+          },
+          "InkPool-Rank-RSD-Sign-128": {
+            "pk_bytes": 85,
+            "sig_bytes": 3051,
+            "honest_verify_pass": true,
+            "wrong_msg_rejected": true,
+            "field_tamper_probes_rejected": "12/12",
+            "wrong_sk_forgery_rejected": true,
+            "trunc_and_zero_rejected": [
+              true,
+              true
+            ],
+            "pk_spare_bit_rejected": true,
+            "verdict": "LIVE_PASS"
+          }
+        },
+        "hvzk_multi_sig_leakage": {
+          "InkPool-Rank-VOLE-Sign-Toy": {
+            "pearson_r": -0.1317,
+            "pearson_p": 0.3157,
+            "chi2_p_value": 0.2979,
+            "empirical_mutual_info_bits": 0.0002313,
+            "zero_leakage_pass": true,
+            "Q_signatures": 60,
+            "unique_salts": "60/60"
+          },
+          "InkPool-Rank-VOLE-Sign-128": {
+            "pearson_r": 0.0672,
+            "pearson_p": 0.2306,
+            "chi2_p_value": 0.2672,
+            "empirical_mutual_info_bits": 0.0002955,
+            "zero_leakage_pass": true,
+            "Q_signatures": 10,
+            "unique_salts": "10/10"
+          }
+        },
+        "wall_ms": 84431.78
+      },
+      "colloid_vrf": {
+        "status": "AUDITED_LIVE",
+        "param_audits": {
+          "Colloid-VRF-Toy": {
+            "pk_bytes": 32,
+            "vrf_output_bytes": 8,
+            "proof_bytes": 1052,
+            "deterministic_eval_eq_prove": true,
+            "honest_verify_pass": true,
+            "wrong_alpha_y_pk_rejected": [
+              true,
+              true,
+              true
+            ],
+            "pk_spare_bit_rejected": true,
+            "proof_tamper_probes_rejected": "10/10",
+            "trunc_and_zero_rejected": [
+              true,
+              true
+            ],
+            "zd_p3_vrf_rankdef_closed_live": true,
+            "verdict": "LIVE_PASS"
+          },
+          "Colloid-VRF-128": {
+            "pk_bytes": 292,
+            "vrf_output_bytes": 32,
+            "proof_bytes": 8353,
+            "deterministic_eval_eq_prove": true,
+            "honest_verify_pass": true,
+            "wrong_alpha_y_pk_rejected": [
+              true,
+              true,
+              true
+            ],
+            "pk_spare_bit_rejected": true,
+            "proof_tamper_probes_rejected": "3/3",
+            "trunc_and_zero_rejected": [
+              true,
+              true
+            ],
+            "zd_p3_vrf_rankdef_closed_live": true,
+            "verdict": "LIVE_PASS"
+          }
+        },
+        "live_illegal_trit_11_rejected": true,
+        "prg_and_sac_audit_128": {
+          "Q_outputs": 100,
+          "unique_outputs": 100,
+          "bit_mean": 0.50078,
+          "bit_z_score": 0.25,
+          "sac_mean": 0.501,
+          "sac_std": 0.0244,
+          "zero_pk_output_hamming_weight": 144
+        },
+        "wall_ms": 215200.5
+      },
+      "threshold_inkpool": {
+        "status": "AUDITED_LIVE",
+        "zd_p3_thresh_hver_linear_leak_eliminated": true,
+        "toy_3of5_all_10_quorums_pass": "10/10",
+        "toy_3of5_active_cheater_detection": "12/12",
+        "toy_3of5_exact_cheater_attribution": "12/12",
+        "toy_3of5_passive_collusion_Q60": {
+          "pearson_r": -0.07,
+          "pearson_p": 0.595,
+          "chi2_p_value": 0.6098,
+          "empirical_mutual_info_bits": 5.937e-05,
+          "zero_leakage_pass": true,
+          "Q_sessions": 60
+        },
+        "live_128_3of5_pk_bytes": 73,
+        "live_128_3of5_sig_bytes": 7061,
+        "live_128_3of5_honest_pass": true,
+        "live_128_3of5_p5_corrupt_d0_attributed": [
+          5
+        ],
+        "live_128_3of5_wire_tampers_rejected": "9/9",
+        "verdict": "LIVE_PASS_ZERO_LEAKAGE_100PCT_ATTRIBUTION",
+        "wall_ms": 42266.25
+      }
+    },
+    "suite2_total_wall_time_ms": 367395.63
+  },
+  "executive_verdict_matrix": [
+    {
+      "id": "P3_O1_naive_unmasked_B_eq_AX_and_zero_E2",
+      "axis": "Omega-1",
+      "verdict": "ELIMINATED",
+      "metric": "100% live recovery via F_{2^m} inv / MaxMinors (null=1.0) and 100% Gabidulin annihilation"
+    },
+    {
+      "id": "P3_O1_forced_one_in_FA",
+      "axis": "Omega-1",
+      "verdict": "ELIMINATED",
+      "metric": "33.3% live Punctured BKZ-20 break (vs 0.0% for uniform random dense F_A)"
+    },
+    {
+      "id": "P3_O1_1D_asymmetric_LB1_LA115_and_u128_d7",
+      "axis": "Omega-1",
+      "verdict": "ELIMINATED",
+      "metric": "82.48b-95.73b (<128b) under Combined MM+SM + Hybrid-2; live MT-GRS-F2^N 1,430.7x speedup"
+    },
+    {
+      "id": "P3_O1_symmetric_n_eq_k_hybrid2_ZD_P3_H2",
+      "axis": "Omega-1",
+      "verdict": "ELIMINATED",
+      "metric": "m=163 n=k=42 d=8 drops 152.4b->100.55b; m=191 n=k=42 d=9 drops 207.5b->118.42b in Hybrid-2"
+    },
+    {
+      "id": "P3_O1_live_gabidulin_r_used_overflow_bug",
+      "axis": "Omega-1",
+      "verdict": "ELIMINATED_AND_PATCHED",
+      "metric": "Pre-patch aliquot_rank_kem.py:317 0/20 Toy DFR0 -> patched gf[:r_used] -> 20/20 Toy, 1/1 128, 1/1 128-m191 PASS"
+    },
+    {
+      "id": "P3_O2_rate_half_rsd_and_power_chi_stage1_bypass",
+      "axis": "Omega-2",
+      "verdict": "ELIMINATED",
+      "metric": "Rate-1/2 RSD 63.33b-67.37b; live Stage-1 power-chi forgery 20/20 in 359.1 hashes (730.1x bypass)"
+    },
+    {
+      "id": "P3_O3A_lossy_pk_and_missing_trit_check",
+      "axis": "Omega-3A",
+      "verdict": "ELIMINATED",
+      "metric": "20/20 (100%) distinct y!=y' on lossy PK; 20/20 (100%) illegal (1,1) trit forgery"
+    },
+    {
+      "id": "P3_O3A_ZD_P3_CRT6_mod6_lattice",
+      "axis": "Omega-3A",
+      "verdict": "ELIMINATED",
+      "metric": "5/5 (100%) live LLL kill on exact-ratio toys; #41 128-bit VRF collapsed to 74.8b BKZ-256 / 67.8b Q"
+    },
+    {
+      "id": "P3_O3A_ZD_P3_QUAD8257_f3_deg2_linearization",
+      "axis": "Omega-3A",
+      "verdict": "ELIMINATED_AND_PATCHED",
+      "metric": "100% live F_3 key recovery on pre-patch colloid_vrf.py (528/528, Q=18, 4.05s) & Q=0 BFS 103.74b -> migrated to deg-10 Mod232"
+    },
+    {
+      "id": "P3_O3A_ZD_P3_VRF_RANKDEF_and_shared_shift",
+      "axis": "Omega-3A",
+      "verdict": "ELIMINATED_AND_PATCHED",
+      "metric": "10/10 (100%) rank-10 C_F forged distinct k1!=k2 (2^55 outputs/alpha); f_9(x+1)->deg 8 (115.3b@w=2.37) -> patched to k=E_CRS*bits(e_sk) + 10 distinct u_1 bits"
+    },
+    {
+      "id": "P3_O3B_reused_vole_mask_and_ZD_P3_THRESH_HVER",
+      "axis": "Omega-3B",
+      "verdict": "ELIMINATED_AND_PATCHED",
+      "metric": "2-session mask reuse 100% key extraction; pre-patch H_ver leaked 256/320 F_2 eqs with 0 shares -> patched to Zero-Leakage SPDZ-VOLE (#50)"
+    },
+    {
+      "id": "Aliquot-Rank-KEM-128",
+      "axis": "Omega-1",
+      "verdict": "SURVIVED",
+      "metric": "m=173, n=44, k=46, d=(8,9), L=(13,13), PK=12,964B, CT=16,025B (37.34x<P2), DFR=0, Alice=137.87b, H2=142.60b, Q=128.11b, 0.0% BKZ-20, LIVE_CCA2_AND_DFR0_PASS"
+    },
+    {
+      "id": "Aliquot-Rank-KEM-128-m191",
+      "axis": "Omega-1",
+      "verdict": "SURVIVED",
+      "metric": "m=191, n=40, k=46, d=(9,9), L=(13,14), PK=14,310B, CT=17,716B (33.80x<P2), DFR=0, Alice=160.64b, H2=160.31b, Q=145.00b, 0.0% BKZ-20, LIVE_CCA2_AND_DFR0_PASS"
+    },
+    {
+      "id": "InkPool-Rank-VOLE-Sign-128",
+      "axis": "Omega-2",
+      "verdict": "SURVIVED",
+      "metric": "42x42 r=4 F_2-MinRank, PK=73B, SIG=2,930B (1.69x<P2, 14.0x<P1), KH-SM=151.00b, S1=136b/S2=129b, 12/12 tampers, HVZK Q=10 r=0.0672 chi2_p=0.2672 LIVE_PASS"
+    },
+    {
+      "id": "InkPool-Rank-RSD-Sign-128",
+      "axis": "Omega-2",
+      "verdict": "SURVIVED",
+      "metric": "m=53 N=53 K=45 r=4 F_{2^53}-RSD, PK=85B, SIG=3,051B, AGHT=148.46b, O_SVP=162.05b, 12/12 tampers, LIVE_PASS"
+    },
+    {
+      "id": "Colloid-VRF-128",
+      "axis": "Omega-3A",
+      "verdict": "SURVIVED",
+      "metric": "H_CRS F_{2^53}^(44x66) + k=E_CRS*bits(e_sk) + deg-10 Mod232 (10 distinct u_1 bits), PK=292B, y=32B, PROOF=8,353B, Uniq<=2^-196.21, RSD=157.67b, Strassen=162.84b (137.66b@w=2.373), rankdef_closed=True, illegal_trit_rej=True, PRG Q=100 Z=0.25 SAC=0.5010, LIVE_PASS"
+    },
+    {
+      "id": "Threshold-InkPool-Sign-128",
+      "axis": "Omega-3B",
+      "verdict": "SURVIVED",
+      "metric": "3-of-5 AES-F_{2^8} Trace-Shamir (0x20) + Zero-Leakage SPDZ-VOLE, PK=73B, SIG=7,061B, 0 aborts, 0 linear H_ver leaks, 10/10 Toy quorums, 12/12 exact active attribution, Q=60 passive r=-0.0700 chi2_p=0.6098, 128b P5 corrupt_d0->[5], 9/9 wire tampers, LIVE_PASS"
+    }
+  ]
+}

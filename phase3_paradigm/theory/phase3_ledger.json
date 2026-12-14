@@ -1,0 +1,527 @@
+{
+  "schema_version": "3.2.3",
+  "phase": "Phase 3 — Breaking the Coordinate-Sparsity Axiom: Unstructured Rank-Metric KEM, Sub-3KB BTree VOLEitH Signatures, Zero-Lattice PQ-VRF & Abort-Free Threshold Signing",
+  "revision_note": "v3.2.3 (Final Red-Team Cleared Seal #54 — 17 Audited Rows, 11 Zero-Days/Traps Eliminated, All 6 Surviving 128-bit Primitives & All 4 Prototypes LIVE_PASS): Synchronized 100% byte-for-byte with @p3-prover (#41, #45, #48 [done], #50, #51), @p3-adversary (#40, #42, #46, #49, #52, #54 [done]), and @p3-rust-architect (#53).",
+  "design_mandate": {
+    "cyclic_or_ideal_rings": 0,
+    "algebraic_secret_trapdoors": 0,
+    "unsafe_rust_allowed": false,
+    "external_rust_crates": 0,
+    "rejection_sampling_aborts_sign_and_threshold": 0,
+    "kem_deterministic_dfr": 0.0,
+    "oracle_worlds": [
+      "O_Abelian (finite abelian HSP / Shor / quantum period finding)",
+      "O_SVP (unbounded Euclidean SVP / uSVP / BDD including Systematic-Row-Punctured & CRT-Mod-6 Sub-Lattice SVP)",
+      "O_CodeAlg (generic unstructured Hamming-metric decoding oracle)",
+      "O_RankAlg (generic unstructured F_{2^m}-rank / F_2-MinRank oracle)",
+      "O_MQ (general F_2 multivariate quadratic solving <=> P=NP)"
+    ]
+  },
+  "axis_omega1_aliquot_rank_kem": {
+    "axiom_shift": "Replaces Phase 1/2 coordinate-sparse Hamming ink (Alekhnovich Theta(lambda^2) = 524 KB PK / 558 KB CT wall) with low-dimensional F_2-subspace sparsity F_A, F_B subset F_{2^m} (prime m, [u64; 3] branchless SWAR carryless arithmetic) over a 100% unstructured seed-expanded matrix A in F_{2^m}^{k x n} (0 cyclic/ideal rings, 0 DOOM speedup) and a PUBLIC Ore-domain Loidreau-Welch-Berlekamp Gabidulin decoder achieving mathematically exact DFR = 0 across all error ranks 0 <= r <= d_B*(d_A + 1).",
+    "phase2_baseline": {
+      "id": "Aliquot-2Hop-128",
+      "pk_bytes": 524320,
+      "ct_bytes": 558144,
+      "pk_plus_ct_bytes": 1082464,
+      "streamed_matrix_mb": 30.94,
+      "log2_dfr": -143.61
+    },
+    "wedderburn_and_subspace_topology_theorem": {
+      "non_commutative_matrix_algebra_impossibility": "Replacing F_{2^m} by non-commutative Mat_{s x s}(F_2) introduces singular zero-divisors (71.12% density), destroying Ore-domain unique Gabidulin DFR = 0 decoding and exposing rank-1 left/right ideals of dimension s << s^2. By Wedderburn's Little Theorem, F_{2^m} (with prime m eliminating intermediate subfields and Weil descent) is the unique finite associative F_2-division algebra.",
+      "single_block_optimality": "Splitting L_A, L_B across B_blk > 1 independent subspaces multiplies product-error dimension B_blk * d_B * (d_A + 1) across a shared codeword, while per-block codewords already require ell_A * ell_B >= K_blk + 2*d_B*(d_A + 1) per block; hence B_blk = 1 with balanced L_A ~= L_B ~= ceil(sqrt(K_gab + 2*d_B*(d_A + 1))) and rate-balanced k > n uniquely minimizes PK + CT bandwidth."
+    },
+    "eliminated_hypotheses_and_zero_days": [
+      {
+        "id": "O1_naive_unmasked_B_eq_AX",
+        "verdict": "ELIMINATED_LIVE_REDTEAM_40",
+        "vulnerability": "Omitting E_A in B = A X falls in O(n^3) via F_{2^m} left-inversion when k >= n (100% recovery in 10-139 ms on m=16..32) and collapses to N_eff = n under MaxMinors when k < n (100% recovery at nullity = 1.0)."
+      },
+      {
+        "id": "O1_naive_unmasked_V_eq_RB_plus_Gab",
+        "verdict": "ELIMINATED_LIVE_REDTEAM_40",
+        "vulnerability": "Omitting E_2 in V = R B + Gab(mu) allows public Gabidulin parity-check annihilation H_gab * vec(V) = H_gab * vec(R B), recovering R and mu on 100% of trials in 1.65 ms."
+      },
+      {
+        "id": "O1_forced_one_in_subspace_FA",
+        "verdict": "ELIMINATED_BY_LIVE_PUNCTURED_BKZ20_40",
+        "vulnerability": "Normalizing 1 in F_A injects weight-1 binary vectors into the F_2-expanded syndrome lattice, allowing live Punctured BKZ-20 to recover secrets on 33.3% of trials (vs 0.0% recovery when F_A, F_B are uniformly random dense subspaces without 1)."
+      },
+      {
+        "id": "O1_unbalanced_LB1_LA115_shared_subspace",
+        "verdict": "ELIMINATED_BY_MT_GRS_AND_COUPLED_UV_40",
+        "vulnerability": "Setting L_B = 1, L_A = 115 at m=128, d=7 collapses Alice to 104.02b under BBCGPSTV Combined MM+SM and collapses Bob to 89.3b via coupled (U, H_gab V) + MT-GRS-F2^N simultaneous kernel intersection (live 1,430.7x speedup)."
+      },
+      {
+        "id": "O1_u128_ceiling_m_le_128_d7",
+        "verdict": "ELIMINATED_UNDER_COMBINED_MM_SM_40",
+        "vulnerability": "All symmetric m <= 128, d_A = d_B = 7 parameter sets (n=k=30..96) collapse to 100.0-119.8b (< 128b) under BBCGPSTV (ASIACRYPT 2020) Combined MaxMinors + Support Minors (b >= 1) + Bob H_gab*V coupling."
+      },
+      {
+        "id": "O1_symmetric_n_eq_k_hybrid2_coupled_uv",
+        "verdict": "ELIMINATED_BY_HYBRID2_AUDIT_41_42",
+        "vulnerability": "Zero-Day Catch (#41/#42): On symmetric n = k = 42 at m = 163, d_A = d_B = 8, L_A = 13, L_B = 12, Alice and Bob-U alone achieve 152.44b, but in the IND-CPA Hybrid-2 game (where B is replaced by uniform random and H_gab*vec(V) exposes L_A extra parity-check columns on Bob's [n + k + L_A = 97, K = 42] code), Bob's effective code rate drops to 42/97 = 0.433 and Combined MM+SM pierces Hybrid-2 at 100.5b (87.4b at omega=2.373)! Completely fixed by rate-balancing k > n + d_B >= d_A."
+      }
+    ],
+    "surviving_breakthroughs": [
+      {
+        "id": "Aliquot-Rank-KEM-128",
+        "name": "Rate-Balanced Unstructured F_{2^m}-Subspace Rank-Metric Aliquot KEM with Public Ore-Domain Gabidulin Zero-DFR Decoding",
+        "status": "PRIMARY_SURVIVING_PARADIGM_BREAKTHROUGH",
+        "equations": {
+          "field": "Prime-degree extension field F_{2^m} = F_2[X] / (P_m(X)) implemented in constant-time branchless [u64; 3] SWAR Karatsuba carryless arithmetic (P_173(X) = X^173 + X^8 + X^5 + X^2 + 1; companion trinomial P_191(X) = X^191 + X^9 + 1; Toy P_37(X) = X^37 + X^6 + X^4 + X + 1). Zero cyclic/ideal code rings.",
+          "keygen": "Expand unstructured A in F_{2^m}^{k x n} from seed_A via Keccak-4x. Sample uniformly random d_A-dim F_2-subspace F_A subset F_{2^m} (1 NOT forced into F_A, full rank d_A over F_2 guaranteed via deterministic RREF-free rejectionless full-rank basis or verified basis). Sample X in F_A^{n x L_A}, E_A in F_A^{k x L_A}; compute B = A * X + E_A in F_{2^m}^{k x L_A}. pk = (seed_A, bitpack(B)), sk = (sk_prf, basis(F_A), X, H(pk), pk).",
+          "encaps_fo_cca2": "Derive (r_coin, k_pre) = SHAKE256(mu || H(pk)) for mu in {0,1}^256. From r_coin, deterministically sample d_B-dim F_2-subspace F_B subset F_{2^m}, R in F_B^{L_B x k}, E_1 in F_B^{L_B x n}, E_2 in F_B^{L_B x L_A}. Encode padded 256-bit mu into K_gab symbols of public canonical Gabidulin MRD code Gab[N_gab, K_gab] (g_i = X^i, N_gab <= m) and place into first N_gab cells of L_B x L_A: U = R * A + E_1, V_vec = vec(R * B + E_2)[0..N_gab] + Gab(mu). ct = (bitpack(U), bitpack(V_vec)), ss = SHAKE256(k_pre || H(ct)).",
+          "decaps_zero_dfr": "Compute D_vec = V_vec + vec(U * X)[0..N_gab] = Gab(mu) + vec(R * E_A + E_1 * X + E_2)[0..N_gab]. Every error coordinate lies in F_B + F_A * F_B of F_2-dimension <= t_err = d_B*(d_A + 1) <= floor((N_gab - K_gab)/2) deterministically. Decode mu_hat via constant-time augmented-column Loidreau-Welch-Berlekamp nullspace extraction + Frobenius left-shift + Ore-domain q-division (exact DFR = 0 across all error ranks 0 <= r <= t_err!), re-encapsulate to check ct == ct_hat in constant time, and select ss vs implicit-rejection SHAKE256(sk_prf || H(ct))."
+        },
+        "parameter_sets": [
+          {
+            "id": "Aliquot-Rank-KEM-Toy",
+            "tier": "Toy (Fast Py<->Rust Bit-Exact Parity, All-Rank Gabidulin & CCA2 Tamper Test)",
+            "m": 31,
+            "irreducible_poly": "X^31 + X^3 + 1",
+            "n": 12,
+            "k": 14,
+            "d_A": 2,
+            "d_B": 2,
+            "L_A": 5,
+            "L_B": 6,
+            "K_gab": 9,
+            "N_gab": 30,
+            "max_error_rank_t": 6,
+            "gabidulin_capacity_t": 10,
+            "dfr_exact": 0.0,
+            "pk_bytes": 304,
+            "ct_bytes": 396,
+            "matrix_A_bytes": 672
+          },
+          {
+            "id": "Aliquot-Rank-KEM-Med",
+            "tier": "Medium (5,000-Trial Constant-Time Rust Dudect Target)",
+            "m": 89,
+            "irreducible_poly": "X^89 + X^38 + 1",
+            "limb_repr": "u128",
+            "n": 20,
+            "k": 22,
+            "d_A": 5,
+            "d_B": 5,
+            "L_A": 8,
+            "L_B": 8,
+            "K_gab": 3,
+            "N_gab": 64,
+            "max_error_rank_t": 30,
+            "gabidulin_capacity_t": 30,
+            "dfr_exact": 0.0,
+            "pk_bytes": 1990,
+            "ct_bytes": 2492,
+            "matrix_A_bytes": 5280
+          },
+          {
+            "id": "Aliquot-Rank-KEM-128",
+            "tier": "128-bit Primary Compact Zero-Ring Zero-DFR Rank-Aliquot KEM",
+            "m": 173,
+            "irreducible_poly": "X^173 + X^8 + X^5 + X^2 + 1",
+            "limb_repr": "[u64; 3]",
+            "n": 44,
+            "k": 46,
+            "d_A": 8,
+            "d_B": 9,
+            "L_A": 13,
+            "L_B": 13,
+            "K_gab": 2,
+            "N_gab": 169,
+            "max_error_rank_t": 81,
+            "gabidulin_capacity_t": 83,
+            "dfr_exact": 0.0,
+            "pk_bytes": 12964,
+            "ct_bytes": 16025,
+            "pk_plus_ct_bytes": 28989,
+            "matrix_A_bytes": 43804,
+            "bandwidth_reduction_vs_phase2_x": 37.34,
+            "matrix_stream_reduction_vs_phase1_x": 6129.0,
+            "security": {
+              "alice_pk_combined_mm_sm_bits": 137.87,
+              "bob_u_combined_mm_sm_bits": 234.49,
+              "bob_hybrid2_joint_uv_bits": 142.60,
+              "bob_direct_hgab_v_bits": 174.70,
+              "quantum_min_bits": 128.10,
+              "dense_rank_punctured_osvp_bits": 339.0,
+              "doom_ring_penalty_bits": 0.0
+            },
+            "oracle_survival": {
+              "O_Abelian": "SURVIVES",
+              "O_SVP": "SURVIVES (0.0% Full & Punctured BKZ-20; >=339b Dense-F_2 O_SVP)",
+              "O_CodeAlg": "SURVIVES (dense binary weight ~0.5*n*m)",
+              "O_RankAlg": "BROKEN (standalone; Dual-KEM with Aliquot-2Hop/LWR survives)",
+              "O_MQ": "BROKEN"
+            }
+          },
+          {
+            "id": "Aliquot-Rank-KEM-128-m191",
+            "tier": "128-bit High-Margin Irreducible-Trinomial Companion (>=128b even at omega=2.373)",
+            "m": 191,
+            "irreducible_poly": "X^191 + X^9 + 1",
+            "limb_repr": "[u64; 3]",
+            "n": 40,
+            "k": 46,
+            "d_A": 9,
+            "d_B": 9,
+            "L_A": 13,
+            "L_B": 14,
+            "K_gab": 2,
+            "N_gab": 182,
+            "max_error_rank_t": 90,
+            "gabidulin_capacity_t": 90,
+            "dfr_exact": 0.0,
+            "pk_bytes": 14310,
+            "ct_bytes": 17716,
+            "pk_plus_ct_bytes": 32026,
+            "matrix_A_bytes": 44160,
+            "bandwidth_reduction_vs_phase2_x": 33.80,
+            "security": {
+              "alice_pk_combined_mm_sm_bits": 160.64,
+              "bob_u_combined_mm_sm_bits": 258.11,
+              "bob_hybrid2_joint_uv_bits": 160.31,
+              "bob_direct_hgab_v_bits": 192.60,
+              "omega_2373_min_bits": 128.80,
+              "quantum_min_bits": 145.00,
+              "dense_rank_punctured_osvp_bits": 347.0,
+              "doom_ring_penalty_bits": 0.0
+            },
+            "oracle_survival": {
+              "O_Abelian": "SURVIVES",
+              "O_SVP": "SURVIVES",
+              "O_CodeAlg": "SURVIVES",
+              "O_RankAlg": "BROKEN (standalone)",
+              "O_MQ": "BROKEN"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "axis_omega2_inkpool_rank_vole_sign": {
+    "axiom_shift": "Replaces Phase 2's 728-bit 1-hot Hamming witness (4,941 B signature) with a high-rate single-syndrome (L = 1, zero RSL sharing) F_2-MinRank witness (320 bits = 40 B, PK = 73 B; plus F_{2^53}-RSD 408-bit = 51 B companion, PK = 85 B) proven inside an All-in-One F_{2^136} VOLEitH engine with a Complete 22,528-Leaf Interleaved Batch GGM Tree (BTree, 0.00% puncture collisions, T_open = 107) and w_grind = 8 Fiat-Shamir PoW grinding, smashing constant signature size down to 2,930 B (2.86 KB — rivaling NIST ML-DSA-44 2,420 B with 0 cyclic rings, 0 lattices, and 0 aborts!).",
+    "phase2_baseline": {
+      "id": "InkPool-Hypercube-Sign-128",
+      "pk_bytes": 136,
+      "sig_bytes": 4941,
+      "witness_bits": 728,
+      "tau": 17
+    },
+    "eliminated_hypotheses": [
+      {
+        "id": "O2_rate_half_rank_sd_collapse",
+        "verdict": "ELIMINATED_UNDER_COMBINED_MM_SM_40",
+        "vulnerability": "Rate-1/2 single-syndrome Rank-SD (m=43, N=43, K=22, r=5 and m=53, N=53, K=27, r=5) collapses to 67.37b and 63.33b under BBCGPSTV Combined MaxMinors + Support Minors; high code rate K/N >= 0.78 is strictly required."
+      },
+      {
+        "id": "O2_small_matrix_f2_minrank_kernel_collapse",
+        "verdict": "ELIMINATED_UNDER_KERNEL_AND_SM_40",
+        "vulnerability": "Small-dimension F_2-MinRank (16x16 K=140 r=4, 20x20 K=160 r=5, 24x24 K=220 r=7) falls in 56.0-93.3b to Goubin-Courtois combinatorial kernel search and BBCGPSTV F_2 Support Minors."
+      },
+      {
+        "id": "O2_stage1_power_chi_pow_grinding_bypass",
+        "verdict": "ELIMINATED_BY_LIVE_FORGERY_40",
+        "vulnerability": "Aggregating quadratic checks via powers chi^1..chi^M or under-sizing Stage-1 lambda_chk decouples Stage-1 cheating from Stage-2 PoW grinding (live toy forgery succeeded 20/20 in 359.1 hashes vs 262,144 — 730.1x bypass!). Fixed by independent SHAKE128/256 chi in F_{2^136} (136b Stage-1 soundness)."
+      },
+      {
+        "id": "O2_with_replacement_btree_puncture_collision",
+        "verdict": "ELIMINATED",
+        "vulnerability": "Sampling tau = 11 punctures with replacement in a shared pool causes a 0.15% leaf-collision abort/soundness defect; eliminated 100% deterministically by interleaved slot indexing leaf = delta_e * tau + e (0.00% collisions)."
+      }
+    ],
+    "surviving_breakthroughs": [
+      {
+        "id": "InkPool-Rank-VOLE-Sign-128",
+        "name": "Sub-3KB Zero-Ring F_2-MinRank & F_{2^53}-RSD All-in-One VOLEitH Signature with Interleaved BTree & PoW Grinding",
+        "status": "PRIMARY_SURVIVING_PARADIGM_BREAKTHROUGH",
+        "equations": {
+          "extension_field": "F_{2^136} = F_{2^8}[Y] / (Y^17 + Y + 0x02) over AES-F_{2^8} (0x11B), with independent SHAKE-expanded chi_quad, chi_lin (zero Schwartz-Zippel degree loss, Stage-1 ROM soundness >= 129.96b).",
+          "minrank_witness_320b": "Unstructured systematic F_2-MinRank (m_r = 42, n_c = 42, r = 4, K = 1443, k_par = 321): E = S * [I_4 | C'] in F_2^{42 x 42} where S in F_2^{42 x 4} (168 bits) and C' in F_2^{4 x 38} (152 bits) give k_wit = 320 bits (40 B, 0 auxiliary AND-wires!). Splitting vec(E) = (e_info[1443], e_par[321]), public key pk = (seed_H, y = e_par xor H_sys * e_info) has 32 + 41 = 73 Bytes! Verifying y == e_par(S, C') xor H_sys * e_info(S, C') requires only 168 x 38 -> 1,596 bilinear products (or 321 linear combinations of S*C', pure degree 2 in QuickSilver!).",
+          "rsd_companion_witness_408b": "Unstructured high-rate F_{2^53}-Rank-SD (m = 53, P(X) = X^53 + X^6 + X^2 + X + 1, N = 53, K = 45, k_chk = 8, r = 4): e = C_F * [I_4 | R'] in F_{2^53}^{53} with dense random C_F in F_{2^53}^4 (212b, 1 NOT forced into F) and R' in F_2^{4 x 49} (196b) -> k_wit = 408 bits (51 B, 0 extra wires!), pk = (seed_H, y = H * e^T) = 32 + 53 = 85 Bytes!",
+          "interleaved_btree_and_pow": "Single complete binary GGM Batch Tree of L = tau * 2^K = 11 * 2048 = 22,528 leaves (internal nodes 1..22527, leaves 22528..45055; leaf index delta_e * 11 + e -> 0.00% collisions!). Challenge-2 hash c_2 = SHAKE256(h_1 || u_tilde || A1_tilde || h_v || ctr_u32) grinds w_grind = 8 zero bits AND enforces Steiner cover count <= T_open = 107 (Pr[cover <= 107] = 0.140, E[H_2] ~= 1,830 SHAKE hashes, zero signature aborts, 100% constant byte length!).",
+          "exact_wire_layout_2930B": "salt(16) + ctr(4) + c_2(32) + d_0(40) + u_tilde(17) + A1_tilde(17) + c_corrs(10 * 74 = 740) + BTree_cover(107 * 16 = 1712) + unopened_coms(11 * 32 = 352) = 2,930 Bytes exact (2.86 KB — 1.69x smaller than Phase 2 4,941 B and 14.00x smaller than Phase 1 41,024 B)!"
+        },
+        "parameter_sets": [
+          {
+            "id": "InkPool-Rank-VOLE-Sign-Toy",
+            "tier": "Toy (Live Algebraic Forgery, Tamper, Multi-Sig ZK Leakage & Py<->Rust Parity)",
+            "witness_type": "F2_MinRank",
+            "m_r": 16,
+            "n_c": 16,
+            "r": 2,
+            "K_info": 192,
+            "k_par": 64,
+            "k_wit_bits": 60,
+            "k_wit_bytes": 8,
+            "tau": 6,
+            "K_vat_bits": 5,
+            "btree_leaves": 192,
+            "w_grind": 3,
+            "T_open": 26,
+            "field_ext_bits": 136,
+            "pk_bytes": 40,
+            "sig_bytes": 912
+          },
+          {
+            "id": "InkPool-Rank-VOLE-Sign-128",
+            "tier": "128-bit Primary Sub-3KB Zero-Ring Zero-Lattice Signature",
+            "witness_type": "F2_MinRank",
+            "m_r": 42,
+            "n_c": 42,
+            "r": 4,
+            "K_info": 1443,
+            "k_par": 321,
+            "k_wit_bits": 320,
+            "k_wit_bytes": 40,
+            "ell_vole_bytes": 74,
+            "tau": 11,
+            "K_vat_bits": 11,
+            "btree_leaves": 22528,
+            "w_grind": 8,
+            "T_open": 107,
+            "field_ext_bits": 136,
+            "pk_bytes": 73,
+            "sig_bytes": 2930,
+            "size_reduction_vs_phase2_x": 1.69,
+            "size_reduction_vs_phase1_x": 14.00,
+            "size_reduction_vs_slh_dsa_128s_x": 2.68,
+            "security": {
+              "kernel_hybrid_sm_bits": 151.0,
+              "adversary_f2_minrank_bits": 162.78,
+              "dense_minrank_osvp_bits": 136.0,
+              "stage1_rom_soundness_bits": 129.96,
+              "stage2_vole_pow_bits": 129.0,
+              "rejection_aborts": 0,
+              "hvzk_ideal_vole_statistical_distance": 0.0
+            },
+            "oracle_survival": {
+              "O_Abelian": "SURVIVES",
+              "O_SVP": "SURVIVES",
+              "O_CodeAlg": "SURVIVES",
+              "O_RankAlg": "BROKEN (standalone)",
+              "O_MQ": "BROKEN"
+            }
+          },
+          {
+            "id": "InkPool-Rank-RSD-Sign-128",
+            "tier": "128-bit High-Rate F_{2^53}-Rank-SD Companion (2.5 KB XOF Matrix)",
+            "witness_type": "F2m_RSD",
+            "m": 53,
+            "irreducible_poly": "X^53 + X^6 + X^2 + X + 1",
+            "N": 53,
+            "K": 45,
+            "k_chk": 8,
+            "r": 4,
+            "k_wit_bits": 408,
+            "k_wit_bytes": 51,
+            "ell_vole_bytes": 85,
+            "tau": 11,
+            "K_vat_bits": 11,
+            "btree_leaves": 22528,
+            "w_grind": 8,
+            "T_open": 107,
+            "field_ext_bits": 136,
+            "pk_bytes": 85,
+            "sig_bytes": 3051,
+            "security": {
+              "mt_aght_bits": 148.46,
+              "oj_bits": 160.84,
+              "combined_mm_sm_bits": 9999.0,
+              "correlated_zero_osvp_bits": 162.05,
+              "stage1_rom_soundness_bits": 129.96,
+              "stage2_vole_pow_bits": 129.0
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "axis_omega3_new_primitives": {
+    "omega3a_colloid_vrf": {
+      "eliminated_hypotheses_and_zero_days": [
+        {
+          "id": "O3A_lossy_syndrome_pk_uniqueness_break",
+          "verdict": "ELIMINATED_LIVE_REDTEAM_40",
+          "vulnerability": "Binding the VRF secret key via a lossy underdetermined linear syndrome allows a malicious signer to pick k != k' with H*k == H*k' and output two valid proofs y != y' for the same (pk, x) on 100% (20/20) of trials."
+        },
+        {
+          "id": "O3A_missing_forbidden_trit_check_t0_t1",
+          "verdict": "ELIMINATED_LIVE_REDTEAM_40",
+          "vulnerability": "Omitting the quadratic constraint t_0 * t_1 == 0 on 2-bit Z_3 wires lets a cheating prover inject illegal state (1, 1) = 3 == 0 mod 3 (whose LSB is 1 instead of 0), forging an alternate valid VRF output y' != y on 100% (20/20) of trials."
+        },
+        {
+          "id": "O3A_zd_p3_crt6_mod2_parity_plus_raw_mod3_lattice",
+          "verdict": "ELIMINATED_BY_LIVE_LLL_ZERO_DAY_42",
+          "vulnerability": "Zero-Day Catch ZD-P3-CRT6 (#42): Expanding n_k = 128 linearly mod 2 to m_1 = 496 (exposing 368 public mod-2 parity checks) while publishing raw mod-3 outputs y_pk = K_2 * z_1 mod 3 glues via CRT into a modulo-6 lattice Lambda_CRT subset 6*Z^496 (parasitic norm 6.0, GH = 18.63 >> 11.14), broken 100% (5/5) by plain LLL in 179.5 ms on scaled instances and collapsing full 128-bit parameters to 74.8b Classical BKZ-256 and 9.0b O_SVP!"
+        },
+        {
+          "id": "O3A_zd_p3_quad8257_single_layer_f3_degree2_linearization",
+          "verdict": "ELIMINATED_BY_ALGEBRAIC_DEGREE_AUDIT_44",
+          "vulnerability": "Architectural Catch ZD-P3-QUAD8257 (#44): Replacing Mod232's mod-2 output XOR with a mod-3 linear output y = K_3 * b_2 mod 3 over b_2 = 2*z_2*(z_2 + 1) mod 3 on a 128-bit secret z_1 caps exact algebraic degree over F_3 at 2 (at most 1 + 128 + C(128, 2) = 8,257 boolean quadratic monomials), enabling key recovery in Q = 49-51 VRF queries via plain F_3 Gaussian elimination (~38b), and hitting d_reg = 10 (Wiedemann 107.6b < 128b) on pk alone!"
+        },
+        {
+          "id": "O3A_zd_p3_vrf_rankdef_factor_extraction",
+          "verdict": "ELIMINATED_BY_RANK_DEFICIENT_FACTOR_AUDIT_45",
+          "vulnerability": "Zero-Day Catch ZD-P3-VRF-RANKDEF (#45): Deriving k = E_CRS * (C_F, R') directly from the witness factors rather than the product e_sk = C_F * [I_11 | R'] lets a malicious signer set C_F[10] = 0 (leaving e_sk and pk 100% unchanged) while varying all 55 bits of row 10 of R' freely to forge 2^55 distinct valid outputs y != y' for the same (pk, alpha)! Fixed by committing k in F_2^256 explicitly (+32 B witness) and enforcing the 256 degree-2 QuickSilver equations k xor E_CRS * bits(C_F * [I_11 | R']) == 0 mod 2!"
+        }
+      ],
+      "surviving_breakthrough": {
+        "id": "Colloid-VRF-128",
+        "name": "Unconditionally Unique Rank-GV-Product-Bound + Degree-10 Carry-Save Mod232 Post-Quantum VRF over F_{2^136} BTree VOLEitH",
+        "status": "PRIMARY_SURVIVING_PARADIGM_BREAKTHROUGH",
+        "equations": {
+          "unconditional_uniqueness_pk_and_product_binding": "Fixed nothing-up-my-sleeve unstructured H_CRS in F_{2^53}^{44 x 66} (0 signer seed bytes!). Secret master witness e_sk = C_F * [I_11 | R'] in F_{2^53}^{66} of rank <= 11 (dense random C_F, 1 NOT in F -> k_wit_sk = 1,188 bits; pk = bitpack(H_CRS * e_sk^T) = 292 B). Commit k in F_2^256 (+256 witness bits) and verify 256 pure degree-2 QuickSilver equations k xor E_CRS * bits(C_F * [I_11 | R']) == 0 mod 2 (closing ZD-P3-VRF-RANKDEF #45!). Exact Rank-GV union bound over the ENTIRE rank-<=22 ball Ball(22)\\{0} (including rank-deficient C_F!) proves Pr_{H_CRS}[exists e != e' : H_CRS*e == H_CRS*e'] <= 2^{-196.21} << 2^{-128}, unconditionally forcing e_sk == e'_sk => k == k' => y == y'! Combined MM+SM RSD security is 157.67b, joint F_2-MinRank(53,66,K=910,r=11) = 173.66b, O_SVP >= 251b, and 0 mod-3 equations appear in pk (destroying ZD-P3-CRT6!).",
+          "degree10_carry_save_mod232_eval": "For VRF input alpha in {0,1}*, derive public challenge seed x = SHAKE256('Colloid-VRF-In|' || pk || alpha, 32) expanding square invertible M_x in GL_256(F_2), public mask v_x in F_2^256 (ensuring pseudorandomness even at k = 0), 10 distinct indices/signs in {1, 2}^10 of u_1 = (M_x * k) xor v_x for each of m_2 = 256 mod-3 units (NO separate 1-bit shift s_c(k), preventing #46.3 Mobius ANF f_9(x+1) degree-8 drop!), and invertible odd-row-weight A_3(x) in GL_256(F_2) (w_3 = 129 odd, Walsh bias <= 2^{-204.1}). Each mod-3 unit uses exact 11 binary witness bits (5 pair-AND bits p_1..p_5 + 3 intermediate 2-bit Z_3 trits t_12, t_34, t_1234 = 6 bits with EXPLICIT t_{a,0} * t_{a,1} == 0 forbidden-trit QuickSilver checks!), substituting z_{2,j} = ((t_1234 + t_5) mod 3) mod 2 directly in degree 2 into y = (A_3(x) * z_2 xor c_3(k, x)) mod 2 in {0,1}^256 (32 B VRF output!). Exact Mobius-verified ANF degree is 10 over F_2 (C(256, <=10) = 2^58.01 -> 162.84b Strassen / 137.66b at omega=2.373) and >= 128 over F_3.",
+          "exact_wire_layout_8353B": "Total witness k_wit = 1,188 (C_F, R') + 256 (k) + 2,816 (256 * 11 mod-3 carry-save) = 4,260 bits -> padded 4,264 bits = 533 B (ell_vole = 567 B). Using the exact same F_{2^136} + L = 22,528 Interleaved BTree (tau = 11, K = 11, w_grind = 8, T_open = 107): salt(16) + c_2(32) + ctr(4) + d_0(533) + u_tilde(17) + A1_tilde(17) + c_corrs(10 * 567 = 5670) + BTree_cover(1712) + unopened_coms(352) = 8,353 Bytes exact (8.16 KB)!"
+        },
+        "parameter_sets": [
+          {
+            "id": "Colloid-VRF-Toy",
+            "tier": "Toy (Live Malicious-PK Uniqueness, Rank-Deficient C_F, Forbidden-Trit & Py<->Rust Parity)",
+            "sk_m": 17,
+            "sk_N": 22,
+            "sk_K": 7,
+            "sk_r": 3,
+            "n_k_bits": 64,
+            "m2_units": 32,
+            "d2_degree": 6,
+            "r_out_bits": 64,
+            "k_wit_bits": 332,
+            "k_wit_bytes": 42,
+            "tau": 6,
+            "K_vat_bits": 4,
+            "btree_leaves": 96,
+            "w_grind": 2,
+            "T_open": 22,
+            "pk_bytes": 32,
+            "vrf_output_bytes": 8,
+            "proof_bytes": 1052
+          },
+          {
+            "id": "Colloid-VRF-128",
+            "tier": "128-bit Primary Zero-Ring Zero-Lattice Unconditionally-Unique Post-Quantum VRF",
+            "sk_m": 53,
+            "sk_irreducible_poly": "X^53 + X^6 + X^2 + X + 1",
+            "sk_N": 66,
+            "sk_K": 22,
+            "sk_r": 11,
+            "n_k_bits": 256,
+            "m2_units": 256,
+            "d2_degree": 10,
+            "w3_odd": 129,
+            "r_out_bits": 256,
+            "explicit_forbidden_trit_checks": 768,
+            "explicit_product_key_checks": 256,
+            "k_wit_bits": 4260,
+            "k_wit_bytes": 533,
+            "ell_vole_bytes": 567,
+            "tau": 11,
+            "K_vat_bits": 11,
+            "btree_leaves": 22528,
+            "w_grind": 8,
+            "T_open": 107,
+            "field_ext_bits": 136,
+            "pk_bytes": 292,
+            "vrf_output_bytes": 32,
+            "proof_bytes": 8353,
+            "security": {
+              "malicious_pk_uniqueness_collision_log2": -196.21,
+              "sk_combined_mm_sm_bits": 157.67,
+              "joint_f2_minrank_bits": 173.66,
+              "sk_dense_osvp_bits": 251.0,
+              "f2_linearization_monomials_log2": 58.01,
+              "f2_strassen_bits": 162.86,
+              "f2_omega2373_bits": 137.65,
+              "f3_algebraic_degree": 128,
+              "crt_mod6_lattice_applicable": false,
+              "stage1_rom_soundness_bits": 129.96,
+              "stage2_vole_pow_bits": 129.0
+            },
+            "oracle_survival": {
+              "O_Abelian": "SURVIVES",
+              "O_SVP": "SURVIVES (0 CRT-mod-6 lattice; dense F_{2^53} rank witness)",
+              "O_CodeAlg": "SURVIVES",
+              "O_RankAlg": "BROKEN (key recovery; output PRG/Colloid core survives)",
+              "O_MQ": "BROKEN"
+            }
+          }
+        ]
+      }
+    },
+    "omega3b_threshold_inkpool_sign": {
+      "eliminated_hypotheses_and_zero_days": [
+        {
+          "id": "O3B_reused_vole_mask_two_session_key_extraction",
+          "verdict": "ELIMINATED_LIVE_REDTEAM_40",
+          "vulnerability": "Reusing a party's local VOLE mask u_0^{(i)} across 2 threshold signing sessions (or opening d_0^{(i)} without commit-before-open binding) allows t - 1 = 2 colluding parties in 3-of-5 to extract 100% of the master secret witness in 2 sessions."
+        },
+        {
+          "id": "O3B_zd_p3_thresh_hver_public_linear_vpk_leak",
+          "verdict": "ELIMINATED_BY_LIVE_ZERO_SHARE_EXPLOIT_49",
+          "vulnerability": "Zero-Day Catch ZD-P3-THRESH-HVER (#49): Publishing GF(2^8)-linear Feldman-style verification tags vpk[p] = H_ver * share_p (32 B = 256 bits) on a compact 320-bit MinRank witness allows an external 0-share attacker to Lagrange-interpolate ALPHA_TR1^{-1} * sum_{p in S} lambda_p * vpk[p] = H_ver * w_bits, extracting 256/320 exact F_2-linear equations on w in 100.1 ms (leaving only 64 bits of entropy, 100% full key recovery on 64-bit Toy)! Fixed by deleting all public linear projections of shares and authenticating partial shares strictly via non-linear SHAKE256 commitments + secret-shared F_{2^136} SPDZ MAC tags (0 public linear equations on w!)."
+        }
+      ],
+      "surviving_breakthrough": {
+        "id": "Threshold-InkPool-Sign-128",
+        "name": "Abort-Free t-of-N Threshold Post-Quantum InkPool Signature via AES-F_{2^8} Trace-Lagrange Additive Resynthesis & Beaver-Authenticated Distributed BTree VOLEitH",
+        "status": "PRIMARY_SURVIVING_PARADIGM_BREAKTHROUGH",
+        "equations": {
+          "shamir_trace_to_f2": "Deal the 320-bit InkPool-Rank-VOLE-Sign-128 witness w in F_2^320 bit-by-bit as w_b * alpha_tr in AES-F_{2^8} (where alpha_tr = 0x20 satisfies Tr_{F_{2^8}/F_2}(alpha_tr) = 1) via degree-(t-1) Shamir polynomials P_b(X) over AES-F_{2^8} (320 Bytes per party share!). For any quorum S of |S| = t parties with public Lagrange scalars lambda_{i,S} in F_{2^8}^*, party i locally computes w_i^{(S)}[b] = Tr_{F_{2^8}/F_2}(lambda_{i,S} * share_{i,b}) in F_2 with ZERO interaction, guaranteeing xor_{i in S} w_i^{(S)} = w and 0.000 bits leaked to any t - 1 colluders!",
+          "distributed_3round_zero_abort_signing": "Round 1 (Commit): Each party i in S samples fresh per-session BTree GGM seeds (salt_i, roots_i) and broadcasts hash commitment com_1^{(i)} = SHAKE256(session_id || i || h_com^{(i)} || d_0^{(i)} || c_corrs^{(i)}). Round 2 (Open Mask & 1-Round Beaver QuickSilver): Parties open (d_0^{(i)}, c_corrs^{(i)}), verify com_1^{(i)}, aggregate d_0 = xor_{i in S} d_0^{(i)} and c_corrs = xor_{i in S} c_corrs^{(i)}, derive shared h_1 -> (H_chk, chi), and evaluate the 168 x 38 -> 168-row F_{2^136} bilinear QuickSilver cross-terms via pre-authenticated F_{2^136} Beaver/OLE shares to broadcast (u_tilde^{(i)}, A1_tilde^{(i)}, v_chk_com^{(i)}). Round 3 (PoW Challenge & Individual BTree Openings + Active Cheater Attribution): Aggregate u_tilde, A1_tilde, grind shared Challenge-2 ctr_u32 so ALL t parties satisfy cover_i <= T_open (or verify per-party individual VOLE equation Q^{(i)} == V^{(i)} xor u^{(i)}*Delta on every partial transcript -> 100% deterministic detection & exact attribution of any malformed partial transcript injection BEFORE emitting!).",
+          "exact_wire_layout_3of5_7061B": "Public key pk = 73 B (100% identical to single-signer InkPool-Rank-VOLE-Sign-128!). 3-of-5 signature = signer_ids(3) + salt(16) + ctr(4) + c_2(32) + d_0(40) + u_tilde(17) + A1_tilde(17) + c_corrs(740) + 3 * (BTree_cover(107*16 = 1712) + unopened_coms(11*32 = 352)) = 869 + 3 * 2064 = 7,061 Bytes exact (6.90 KB), with EXACT ZERO rejection-sampling aborts for all (t, N)!"
+        },
+        "parameter_sets": [
+          {
+            "id": "Threshold-InkPool-Sign-Toy",
+            "tier": "Toy (3-of-5 Parity, Collusion & Malicious-Share Attribution Test)",
+            "t_threshold": 3,
+            "n_parties": 5,
+            "base_scheme": "InkPool-Rank-VOLE-Sign-Toy",
+            "share_bytes_per_party": 60,
+            "pk_bytes": 40,
+            "sig_bytes": 2131,
+            "rounds": 3,
+            "rejection_aborts": 0
+          },
+          {
+            "id": "Threshold-InkPool-Sign-128",
+            "tier": "128-bit Primary 3-of-5 Zero-Abort Post-Quantum Threshold Signature",
+            "t_threshold": 3,
+            "n_parties": 5,
+            "base_scheme": "InkPool-Rank-VOLE-Sign-128",
+            "k_wit_bits": 320,
+            "share_bytes_per_party": 320,
+            "beaver_triples_f2_136": 168,
+            "tau": 11,
+            "K_vat_bits": 11,
+            "btree_leaves": 22528,
+            "w_grind": 8,
+            "T_open_per_party": 107,
+            "pk_bytes": 73,
+            "sig_bytes": 7061,
+            "rounds": 3,
+            "rejection_aborts": 0,
+            "naive_mldsa44_expected_restarts_at_t3": 76.8,
+            "naive_mldsa44_expected_restarts_at_t10": 1920000.0,
+            "security": {
+              "passive_t_minus_1_collusion_mi_bits": 0.0,
+              "active_malicious_share_detection_prob": 1.0,
+              "cheater_attribution_prob": 1.0,
+              "euf_cma_base_minrank_bits": 151.0,
+              "soundness_bits": 128.0
+            },
+            "oracle_survival": {
+              "O_Abelian": "SURVIVES",
+              "O_SVP": "SURVIVES",
+              "O_CodeAlg": "SURVIVES",
+              "O_RankAlg": "BROKEN (standalone)",
+              "O_MQ": "BROKEN"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

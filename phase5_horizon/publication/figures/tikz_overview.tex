@@ -1,0 +1,31 @@
+% Overview of the suite: primitives, compositions, evidence.
+\begin{tikzpicture}[
+    font=\small,
+    >={Stealth[length=2.0mm,width=1.5mm]},
+    prim/.style={draw=ink, fill=white, line width=0.6pt, rounded corners=1.5pt, inner sep=3pt, text width=24.5mm, minimum height=19.5mm, align=center},
+    comp/.style={draw=figblue, fill=tintblue, line width=0.6pt, rounded corners=1.5pt, inner sep=3.5pt, minimum height=9.5mm, align=center},
+    band/.style={draw=figaqua, fill=tintaqua, line width=0.6pt, rounded corners=1.5pt, inner sep=3.5pt, minimum height=17.5mm, align=center, font=\footnotesize},
+    flow/.style={->, draw=inksoft, line width=0.6pt},
+    sub/.style={font=\footnotesize, text=inksoft},
+  ]
+  % ---------------------------------------------------------------- primitives
+  \node[prim] (lwr)   at (1.40,3.50)  {\mbox{\textbf{Leg 1: LWR}}\\[-1pt]{\footnotesize\color{inksoft}unstructured LWR}\\[-2pt]{\footnotesize\S\ref{sec:kem-lwr}}\\[-1pt]{\footnotesize\color{figblue}Lean: correctness}};
+  \node[prim] (rank)  at (4.28,3.50)  {\mbox{\textbf{Leg 2: rank}}\\[-1pt]{\footnotesize\color{inksoft}rank metric, RSL}\\[-2pt]{\footnotesize\S\ref{sec:kem-rank}}\\[-1pt]{\footnotesize\color{figblue}Lean: correctness}};
+  \node[prim] (sig)   at (7.16,3.50)  {\mbox{\textbf{Signatures}}\\[-1pt]{\footnotesize\color{inksoft}MQ, MinRank}\\[-2pt]{\footnotesize\S\ref{sec:sig}}\\[-1pt]{\footnotesize\color{figblue}Lean: size floor}};
+  \node[prim] (lrs)   at (10.04,3.50) {\mbox{\textbf{Ring signature}}\\[-1pt]{\footnotesize\color{inksoft}MQ, Rain PRF}\\[-2pt]{\footnotesize\S\ref{sec:lrs}}\\[-1pt]{\footnotesize\color{figblue}Lean: selectors}};
+  \node[prim] (blind) at (12.92,3.50) {\mbox{\textbf{Blind issuance}}\\[-1pt]{\footnotesize\color{inksoft}MQ, Rain, 2PC}\\[-2pt]{\footnotesize\S\ref{sec:blind}}\\[-1pt]{\footnotesize\color{figblue}Lean: S-box}};
+
+  % ---------------------------------------------------------------- compositions
+  \node[comp, text width=41mm] (dual) at (2.84,1.30) {\textbf{Dual KEM}\\[-1pt]{\footnotesize one FO transform, \S\ref{sec:kem-dual}}};
+  \node[comp, text width=41mm] (hs)   at (8.60,1.30) {\textbf{Three-flight handshake}\\[-1pt]{\footnotesize signed KEM exchange, \S\ref{sec:handshake}}};
+  \draw[flow] (lwr.south) -- (lwr.south |- dual.north);
+  \draw[flow] (rank.south) -- (rank.south |- dual.north);
+  \draw[flow] (dual.east) -- (hs.west);
+  \draw[flow] (sig.south) -- (sig.south |- hs.north);
+  \node[sub, anchor=west, align=left] at (11.15,1.30) {{\color{figblue}blue} = property that\\[-2pt]is machine-checked};
+
+  % ---------------------------------------------------------------- evidence
+  \node[band, text width=44mm] (lean)   at (2.52,-0.55)  {\textbf{Lean 4} (\S\ref{sec:lean})\\ size floor, $L\le 2^{24}$ opt., pruning, Grassmann, packed decoder};
+  \node[band, text width=44mm] (rust)   at (7.46,-0.55)  {\textbf{Rust} (\S\ref{sec:eval})\\ safe, dependency-free, streaming, \nv{xl.p7total}{96} cross-language checks};
+  \node[band, text width=36mm] (review) at (12.00,-0.55) {\textbf{Review record} (\S\ref{sec:eval-review})\\ \nv{rev.total}{122} P1--6 entries + P7/8 audits};
+\end{tikzpicture}

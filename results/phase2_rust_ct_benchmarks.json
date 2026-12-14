@@ -1,0 +1,497 @@
+{
+  "crate": "inkpool_v2_rs",
+  "safety_guarantees": {
+    "forbid_unsafe_code": true,
+    "external_dependencies_count": 0,
+    "cyclic_or_cyclotomic_rings": 0,
+    "algebraic_trapdoors": 0,
+    "rejection_sampling_aborts": 0,
+    "colloid_v2_rom_required": false,
+    "target_avx2_enabled": true,
+    "keccak_4x_lane_parallel_fips202": true,
+    "constant_time_primitives": [
+      "keccak_f1600_x4 / Shake128x4 / Shake256x4 (4-way lane-parallel safe-Rust SIMD FIPS-202)",
+      "expand_ggm_tree / extract_ggm_copath_ct (oblivious binary GGM seed tree extraction)",
+      "ct_sample_fixed_weight_indices_4x (4-way constant-time Robert Floyd subset sampler)",
+      "rm17_decode_confidence_erasure_ct (branchless 7-stage FWHT with spin-glass confidence erasure)",
+      "ReedSolomonCt::decode_erasure_ct (table-free Blahut/Forney erasure-error Berlekamp-Massey + Chien + Forney)",
+      "gf2_136_mul_ct / tag_bits136_to_field_ct (constant-time F_{2^8}[Y]/(Y^17+Y+0x02) VOLEitH arithmetic)",
+      "ColloidV2Prf::eval_bytes_ct (0-ROM bit-sliced popcnt Z_2 -> Z_3 -> Z_2/Z_5 evaluation)",
+      "std::hint::black_box optimization barriers"
+    ]
+  },
+  "total_wall_seconds": 754.129,
+  "breakthrough_3a_keccak4x_and_ggm_microbenchmarks": {
+    "keccak_f1600_4lanes_ns": {
+      "scalar_1lane_x4_ns": 6700.09,
+      "keccak4x_ns": 4193.25,
+      "speedup_x": 1.6
+    },
+    "shake256_short_32b_4lanes_ns": {
+      "scalar_1lane_x4_ns": 10279.27,
+      "keccak4x_ns": 3490.82,
+      "speedup_x": 2.94
+    },
+    "shake256_xof_4kb_4lanes_us": {
+      "scalar_1lane_x4_us": 268.68,
+      "keccak4x_us": 93.32,
+      "speedup_x": 2.88
+    },
+    "ggm_seed_tree_n256_d8": {
+      "prover_expand_plus_ct_copath_us": 288,
+      "verifier_reconstruct_255_leaves_us": 382.47,
+      "tau17_prover_total_ms": 4.9,
+      "tau17_verifier_total_ms": 6.5
+    }
+  },
+  "python_rust_bit_exact_parity": {
+    "Aliquot-v2-Expander-Toy": true,
+    "Aliquot-v2-Expander-Med": true,
+    "Aliquot-LWR-Toy": true,
+    "Aliquot-v2-Dual-KEM-Toy": true,
+    "InkPool-Hypercube-Sign-Toy": true,
+    "InkPool-Hypercube-Sign-128": true,
+    "Colloid-v2-PRF-Mod232-Toy": true,
+    "Colloid-v2-PRF-Mod232-128": true,
+    "Colloid-v2-PRF-Mod235-128": true
+  },
+  "track_a_aliquot_v2_kem": {
+    "Aliquot-v2-Expander-Toy": {
+      "correctness_trials": "50/50",
+      "cca2_tamper_rejections": "40/40",
+      "sizes_bytes": {
+        "public_key_bytes": 8224,
+        "secret_key_bytes": 8320,
+        "ciphertext_bytes": 9216,
+        "shared_secret_bytes": 32
+      },
+      "rust_latency_us": {
+        "keygen": { "mean_us": 3219.85, "median_us": 1535.1, "p95_us": 8044, "stdev_us": 2856.8 },
+        "encaps": { "mean_us": 4405.68, "median_us": 2072.9, "p95_us": 10950.3, "stdev_us": 3857 },
+        "decaps": { "mean_us": 6294.71, "median_us": 3350.3, "p95_us": 15870.1, "stdev_us": 5571.26 }
+      },
+      "python_baseline_mean_us": {
+        "keygen_us": 31129.5,
+        "encaps_us": 24284.6,
+        "decaps_us": 24858.6
+      },
+      "speedup_vs_python": {
+        "keygen_x": 9.67,
+        "encaps_x": 5.51,
+        "decaps_x": 3.95
+      }
+    },
+    "Aliquot-v2-Expander-Med": {
+      "correctness_trials": "30/30",
+      "cca2_tamper_rejections": "30/30",
+      "sizes_bytes": {
+        "public_key_bytes": 32800,
+        "secret_key_bytes": 32896,
+        "ciphertext_bytes": 33792,
+        "shared_secret_bytes": 32
+      },
+      "rust_latency_us": {
+        "keygen": { "mean_us": 15935.91, "median_us": 10699.9, "p95_us": 35612.8, "stdev_us": 11718.38 },
+        "encaps": { "mean_us": 21054.04, "median_us": 14912.2, "p95_us": 50461.3, "stdev_us": 16836 },
+        "decaps": { "mean_us": 30648.87, "median_us": 23885.9, "p95_us": 59122.1, "stdev_us": 19411.87 }
+      },
+      "python_baseline_mean_us": {
+        "keygen_us": 107380.7,
+        "encaps_us": 101149.6,
+        "decaps_us": 124509.5
+      },
+      "speedup_vs_python": {
+        "keygen_x": 6.74,
+        "encaps_x": 4.8,
+        "decaps_x": 4.06
+      }
+    },
+    "Aliquot-v2-Expander-128": {
+      "correctness_trials": "15/15",
+      "cca2_tamper_rejections": "20/20",
+      "sizes_bytes": {
+        "public_key_bytes": 524320,
+        "secret_key_bytes": 524416,
+        "ciphertext_bytes": 558144,
+        "shared_secret_bytes": 32
+      },
+      "rust_latency_us": {
+        "keygen": { "mean_us": 599227.71, "median_us": 597430.1, "p95_us": 695862.7, "stdev_us": 73062.25 },
+        "encaps": { "mean_us": 758878.03, "median_us": 744024, "p95_us": 895063.7, "stdev_us": 96401.09 },
+        "decaps": { "mean_us": 857633.47, "median_us": 857114.6, "p95_us": 928454, "stdev_us": 80115.6 }
+      },
+      "python_baseline_mean_us": {
+        "keygen_us": 5814085.3,
+        "encaps_us": 5831342.8,
+        "decaps_us": 6261790.3
+      },
+      "speedup_vs_python": {
+        "keygen_x": 9.7,
+        "encaps_x": 7.68,
+        "decaps_x": 7.3
+      }
+    },
+    "Aliquot-v2-Expander-128-RS74": {
+      "correctness_trials": "10/10",
+      "cca2_tamper_rejections": "10/10",
+      "sizes_bytes": {
+        "public_key_bytes": 524320,
+        "secret_key_bytes": 524416,
+        "ciphertext_bytes": 607392,
+        "shared_secret_bytes": 32
+      },
+      "rust_latency_us": {
+        "keygen": { "mean_us": 524240.37, "median_us": 499201.8, "p95_us": 566426.2, "stdev_us": 127711.94 },
+        "encaps": { "mean_us": 750748.01, "median_us": 671760.05, "p95_us": 1011277.4, "stdev_us": 257063.43 },
+        "decaps": { "mean_us": 748316.05, "median_us": 711112.45, "p95_us": 1017509.9, "stdev_us": 166566.83 }
+      },
+      "python_baseline_mean_us": {
+        "keygen_us": 5650948.5,
+        "encaps_us": 5244453.1,
+        "decaps_us": 5634777.6
+      },
+      "speedup_vs_python": {
+        "keygen_x": 10.78,
+        "encaps_x": 6.99,
+        "decaps_x": 7.53
+      }
+    },
+    "Aliquot-LWR-128": {
+      "correctness_trials": "30/30",
+      "cca2_tamper_rejections": "30/30",
+      "sizes_bytes": {
+        "public_key_bytes": 17952,
+        "secret_key_bytes": 18048,
+        "ciphertext_bytes": 18080,
+        "shared_secret_bytes": 32
+      },
+      "rust_latency_us": {
+        "keygen": { "mean_us": 50702.69, "median_us": 60861.35, "p95_us": 86723.5, "stdev_us": 28837.52 },
+        "encaps": { "mean_us": 22572.52, "median_us": 11001.85, "p95_us": 64279.7, "stdev_us": 21178.35 },
+        "decaps": { "mean_us": 35479.1, "median_us": 27341.75, "p95_us": 75848.3, "stdev_us": 26086.7 }
+      },
+      "python_baseline_mean_us": {
+        "keygen_us": 105744,
+        "encaps_us": 223368.4,
+        "decaps_us": 248232.8
+      },
+      "speedup_vs_python": {
+        "keygen_x": 2.09,
+        "encaps_x": 9.9,
+        "decaps_x": 7
+      }
+    },
+    "Aliquot-v2-Dual-KEM-Med": {
+      "correctness_trials": "25/25",
+      "cca2_tamper_rejections": "60/60",
+      "sizes_bytes": {
+        "public_key_bytes": 39744,
+        "secret_key_bytes": 39872,
+        "ciphertext_bytes": 40832,
+        "shared_secret_bytes": 32
+      },
+      "rust_latency_us": {
+        "keygen": { "mean_us": 33676.08, "median_us": 22048, "p95_us": 70743.7, "stdev_us": 27964.44 },
+        "encaps": { "mean_us": 21907.26, "median_us": 23838.8, "p95_us": 36689.7, "stdev_us": 13884.8 },
+        "decaps": { "mean_us": 28090.65, "median_us": 12856.8, "p95_us": 63697.9, "stdev_us": 22386.4 }
+      },
+      "python_baseline_mean_us": {
+        "keygen_us": 180173.9,
+        "encaps_us": 178506.6,
+        "decaps_us": 187555.3
+      },
+      "speedup_vs_python": {
+        "keygen_x": 5.35,
+        "encaps_x": 8.15,
+        "decaps_x": 6.68
+      }
+    },
+    "Aliquot-v2-Dual-KEM-128": {
+      "correctness_trials": "15/15",
+      "cca2_tamper_rejections": "40/40",
+      "sizes_bytes": {
+        "public_key_bytes": 542272,
+        "secret_key_bytes": 542400,
+        "ciphertext_bytes": 576224,
+        "shared_secret_bytes": 32
+      },
+      "rust_latency_us": {
+        "keygen": { "mean_us": 731410.89, "median_us": 728657.5, "p95_us": 836020.7, "stdev_us": 94934.36 },
+        "encaps": { "mean_us": 940984.65, "median_us": 938391.8, "p95_us": 1027944.5, "stdev_us": 64010.81 },
+        "decaps": { "mean_us": 1127755.87, "median_us": 1082002.4, "p95_us": 1269089.3, "stdev_us": 96371.03 }
+      },
+      "python_baseline_mean_us": {
+        "keygen_us": 6970807.9,
+        "encaps_us": 6951124.8,
+        "decaps_us": 7263099.2
+      },
+      "speedup_vs_python": {
+        "keygen_x": 9.53,
+        "encaps_x": 7.39,
+        "decaps_x": 6.44
+      }
+    }
+  },
+  "track_b_inkpool_hypercube_sign": {
+    "InkPool-Hypercube-Sign-Toy": {
+      "protocol": "All-in-One VOLEitH over F_{2^136} + 1-Hot Regular Binary Syndrome",
+      "correctness_trials": "50/50",
+      "forgery_rejections": "80/80",
+      "sizes_bytes": {
+        "public_key_bytes": 48,
+        "secret_key_bytes": 176,
+        "signature_bytes": 2544,
+        "signature_mean_bytes": 2544,
+        "signature_min_bytes": 2544,
+        "signature_max_bytes": 2544,
+        "constant_signature_length": true
+      },
+      "rust_latency_us": {
+        "keygen": { "mean_us": 84.17, "median_us": 26.55, "p95_us": 310.3, "stdev_us": 116.97 },
+        "sign": { "mean_us": 4403.72, "median_us": 2392.85, "p95_us": 13609.6, "stdev_us": 4130.02 },
+        "verify": { "mean_us": 4322.36, "median_us": 1971.8, "p95_us": 11448.1, "stdev_us": 4164.19 }
+      },
+      "python_baseline_mean_us": {
+        "keygen_us": 461.8,
+        "sign_us": 29425.8,
+        "verify_us": 27660.1
+      },
+      "speedup_vs_python": {
+        "keygen_x": 5.49,
+        "sign_x": 6.68,
+        "verify_x": 6.4
+      }
+    },
+    "InkPool-Hypercube-Sign-128": {
+      "protocol": "All-in-One VOLEitH over F_{2^136} + 1-Hot Regular Binary Syndrome",
+      "correctness_trials": "30/30",
+      "forgery_rejections": "80/80",
+      "sizes_bytes": {
+        "public_key_bytes": 136,
+        "secret_key_bytes": 264,
+        "signature_bytes": 4941,
+        "signature_mean_bytes": 4941,
+        "signature_min_bytes": 4941,
+        "signature_max_bytes": 4941,
+        "constant_signature_length": true
+      },
+      "rust_latency_us": {
+        "keygen": { "mean_us": 1355.56, "median_us": 623.3, "p95_us": 2995.5, "stdev_us": 1265.65 },
+        "sign": { "mean_us": 46961.97, "median_us": 43595.75, "p95_us": 104586, "stdev_us": 31147.37 },
+        "verify": { "mean_us": 43422.49, "median_us": 37592.1, "p95_us": 80922.5, "stdev_us": 28823.28 }
+      },
+      "python_baseline_mean_us": {
+        "keygen_us": 11825.1,
+        "sign_us": 303795.7,
+        "verify_us": 302124.8
+      },
+      "speedup_vs_python": {
+        "keygen_x": 8.72,
+        "sign_x": 6.47,
+        "verify_x": 6.96
+      }
+    },
+    "InkPool-Hypercube-Sign-128-N1536": {
+      "protocol": "All-in-One VOLEitH over F_{2^136} + 1-Hot Regular Binary Syndrome",
+      "correctness_trials": "20/20",
+      "forgery_rejections": "40/40",
+      "sizes_bytes": {
+        "public_key_bytes": 128,
+        "secret_key_bytes": 256,
+        "signature_bytes": 5026,
+        "signature_mean_bytes": 5026,
+        "signature_min_bytes": 5026,
+        "signature_max_bytes": 5026,
+        "constant_signature_length": true
+      },
+      "rust_latency_us": {
+        "keygen": { "mean_us": 1576.72, "median_us": 572.5, "p95_us": 3433.2, "stdev_us": 1517.25 },
+        "sign": { "mean_us": 53565.76, "median_us": 53895.95, "p95_us": 98033.6, "stdev_us": 33226.06 },
+        "verify": { "mean_us": 35270.7, "median_us": 32678.6, "p95_us": 68483.6, "stdev_us": 22089.06 }
+      },
+      "python_baseline_mean_us": {
+        "keygen_us": 8814.7,
+        "sign_us": 239486.1,
+        "verify_us": 224498
+      },
+      "speedup_vs_python": {
+        "keygen_x": 5.59,
+        "sign_x": 4.47,
+        "verify_x": 6.36
+      }
+    }
+  },
+  "track_c_colloid_v2_prf": {
+    "Colloid-v2-PRF-Mod232-Toy": {
+      "model": "Standard Model (0 ROM pre-hash!)",
+      "trials": 500,
+      "input_bytes": 8,
+      "output_bytes": 8,
+      "rust_latency_us": { "mean_us": 2.61, "median_us": 2.7, "p95_us": 3, "stdev_us": 0.63 },
+      "python_baseline_mean_us": 464.3,
+      "speedup_vs_python_x": 177.89
+    },
+    "Colloid-v2-PRF-Mod232-128": {
+      "model": "Standard Model (0 ROM pre-hash!)",
+      "trials": 500,
+      "input_bytes": 32,
+      "output_bytes": 32,
+      "rust_latency_us": { "mean_us": 9.3, "median_us": 6.3, "p95_us": 44.3, "stdev_us": 13.99 },
+      "python_baseline_mean_us": 1134.8,
+      "speedup_vs_python_x": 122.02
+    },
+    "Colloid-v2-PRF-Mod235-Toy": {
+      "model": "Standard Model (0 ROM pre-hash!)",
+      "trials": 500,
+      "input_bytes": 8,
+      "output_bytes": 32,
+      "rust_latency_us": { "mean_us": 18.91, "median_us": 17.4, "p95_us": 22.6, "stdev_us": 12.03 },
+      "python_baseline_mean_us": 176.5,
+      "speedup_vs_python_x": 9.33
+    },
+    "Colloid-v2-PRF-Mod235-128": {
+      "model": "Standard Model (0 ROM pre-hash!)",
+      "trials": 500,
+      "input_bytes": 32,
+      "output_bytes": 112,
+      "rust_latency_us": { "mean_us": 65.98, "median_us": 51.9, "p95_us": 125, "stdev_us": 90.69 },
+      "python_baseline_mean_us": 758.1,
+      "speedup_vs_python_x": 11.49
+    }
+  },
+  "phase1_vs_phase2_breakthrough_comparisons": {
+    "Aliquot-v2-Expander-128_vs_Phase1_Aliquot-Bin-128": {
+      "phase1_ct_bytes": 656640,
+      "phase2_ct_bytes": 558144,
+      "ct_bytes_saved": 98496,
+      "phase1_xof_stream_mb": 256.0,
+      "phase2_xof_stream_mb": 30.9357,
+      "xof_bandwidth_reduction_x": 8.28,
+      "phase1_rust_keygen_us": 6743382.73,
+      "phase2_rust_keygen_us": 599227.71,
+      "rust_keygen_speedup_x": 11.25,
+      "phase1_rust_encaps_us": 3223891.7,
+      "phase2_rust_encaps_us": 758878.03,
+      "rust_encaps_speedup_x": 4.25,
+      "phase1_rust_decaps_us": 3030245.57,
+      "phase2_rust_decaps_us": 857633.47,
+      "rust_decaps_speedup_x": 3.53
+    },
+    "Aliquot-v2-Dual-KEM-128_vs_Phase1_Aliquot-Dual-KEM-128": {
+      "phase1_ct_bytes": 674720,
+      "phase2_ct_bytes": 576224,
+      "ct_bytes_saved": 98496,
+      "phase1_rust_keygen_us": 6799450.53,
+      "phase2_rust_keygen_us": 731410.89,
+      "rust_keygen_speedup_x": 9.3,
+      "phase1_rust_encaps_us": 3385871.17,
+      "phase2_rust_encaps_us": 940984.65,
+      "rust_encaps_speedup_x": 3.6,
+      "phase1_rust_decaps_us": 3838489.9,
+      "phase2_rust_decaps_us": 1127755.87,
+      "rust_decaps_speedup_x": 3.4
+    },
+    "InkPool-Hypercube-Sign-128_vs_Phase1_InkPool-Sign-128-Paired": {
+      "phase1_sig_bytes": 41024,
+      "orthos_sign_128_sig_bytes": 38816,
+      "phase2_sig_bytes": 4941,
+      "sig_size_reduction_vs_phase1_x": 8.3,
+      "sig_size_reduction_vs_orthos_x": 7.86,
+      "sig_bytes_saved_vs_phase1": 36083,
+      "phase1_rust_keygen_us": 809.8,
+      "phase2_rust_keygen_us": 1355.56,
+      "rust_keygen_speedup_x": 0.6,
+      "phase1_rust_sign_us": 88691.53,
+      "phase2_rust_sign_us": 46961.97,
+      "rust_sign_speedup_x": 1.89,
+      "phase1_rust_verify_us": 53621.3,
+      "phase2_rust_verify_us": 43422.49,
+      "rust_verify_speedup_x": 1.23
+    },
+    "Colloid-v2-PRF-Mod232-128_vs_Phase1_Colloid-wPRF-Mod23-128": {
+      "phase1_rom_required": true,
+      "phase2_rom_required": false,
+      "phase1_rust_eval_us": 27.52,
+      "phase2_rust_eval_us": 9.3,
+      "rust_eval_speedup_x": 2.96
+    }
+  },
+  "dudect_summary": {
+    "audits_passed": "7/7",
+    "total_paired_measurements": 35000,
+    "max_abs_welch_t": 1.0298,
+    "threshold_limit": 4.5
+  },
+  "dudect_constant_time_audit": {
+    "Aliquot-v2-Expander-Med_Decaps": {
+      "total_measurements": 5000,
+      "class0_mean_ns": 24363878.53,
+      "class1_mean_ns": 24156231.6,
+      "welch_t_statistic": 0.344,
+      "welch_abs_t": 0.344,
+      "welch_t_uncropped_raw": -0.0425,
+      "threshold_limit": 4.5,
+      "constant_time_pass": true
+    },
+    "Aliquot-LWR-128_Decaps": {
+      "total_measurements": 5000,
+      "class0_mean_ns": 29128385.88,
+      "class1_mean_ns": 29730674.74,
+      "welch_t_statistic": -1.0298,
+      "welch_abs_t": 1.0298,
+      "welch_t_uncropped_raw": -1.6652,
+      "threshold_limit": 4.5,
+      "constant_time_pass": true
+    },
+    "Aliquot-v2-Dual-KEM-Med_Decaps": {
+      "total_measurements": 5000,
+      "class0_mean_ns": 16100831.97,
+      "class1_mean_ns": 15916112.34,
+      "welch_t_statistic": 0.5617,
+      "welch_abs_t": 0.5617,
+      "welch_t_uncropped_raw": 0.8642,
+      "threshold_limit": 4.5,
+      "constant_time_pass": true
+    },
+    "InkPool-Hypercube-Sign-Toy_Sign": {
+      "total_measurements": 5000,
+      "class0_mean_ns": 1196598.49,
+      "class1_mean_ns": 1194394.11,
+      "welch_t_statistic": 0.0979,
+      "welch_abs_t": 0.0979,
+      "welch_t_uncropped_raw": -0.7482,
+      "threshold_limit": 4.5,
+      "constant_time_pass": true
+    },
+    "InkPool-Hypercube-Sign-128_Sign": {
+      "total_measurements": 5000,
+      "class0_mean_ns": 26097265.06,
+      "class1_mean_ns": 25704413.67,
+      "welch_t_statistic": 0.8087,
+      "welch_abs_t": 0.8087,
+      "welch_t_uncropped_raw": 0.8527,
+      "threshold_limit": 4.5,
+      "constant_time_pass": true
+    },
+    "Colloid-v2-PRF-Mod232-128_Eval": {
+      "total_measurements": 5000,
+      "class0_mean_ns": 15105.53,
+      "class1_mean_ns": 14951.51,
+      "welch_t_statistic": 0.3027,
+      "welch_abs_t": 0.3027,
+      "welch_t_uncropped_raw": -0.1096,
+      "threshold_limit": 4.5,
+      "constant_time_pass": true
+    },
+    "Colloid-v2-PRF-Mod235-128_Eval": {
+      "total_measurements": 5000,
+      "class0_mean_ns": 8196.45,
+      "class1_mean_ns": 8181.05,
+      "welch_t_statistic": 0.2024,
+      "welch_abs_t": 0.2024,
+      "welch_t_uncropped_raw": 0.6579,
+      "threshold_limit": 4.5,
+      "constant_time_pass": true
+    }
+  }
+}

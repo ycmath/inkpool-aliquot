@@ -1,0 +1,54 @@
+\title{Universal Cover Floors, Layout Dominance, and Chunk-Streaming Seed-Tree Signatures}
+\titlerunning{Seed-Tree Cover Floors, Layout Dominance, and Streaming}
+
+\ifanonymous
+\author{Anonymous Author(s)}
+\authorrunning{Anonymous}
+\institute{}
+\else
+\author{Won Chul Yang}
+\authorrunning{W.~C. Yang}
+\institute{Independent Researcher\\
+\email{wcy0969@gmail.com}}
+\fi
+
+\maketitle
+
+\begin{abstract}
+Seed-tree post-quantum signatures built from MPC-in-the-head and VOLE-in-the-head~\cite{IKOS07,KKW18,BBD+23,FR23} replace algebraic ring trapdoors and secret-dependent aborts with symmetric seed expansion over complete binary GGM trees~\cite{GGM86}. Despite extensive parameter tuning, two structural questions remained unresolved. What is the true minimum signature length attainable across arbitrary complete trees under a bounded grinding budget, and how close can concrete leaf-assignment maps come to that floor without sacrificing deterministic framing or portable memory bounds?
+
+We answer both questions with random-oracle proofs, machine-checked certificates in Lean~4~\cite{Lean4}, and Safe-Rust streaming engines. First, an octave-envelope recursion with dyadic prefix splitting establishes complete-heap size floors of $\nv{fl.20.16.u}{1{,}948}$ bytes ($L\le 2^{20}$) and $\nv{fl.30.16.u}{1{,}881}$ bytes ($L\le 2^{30}$) for $16$-byte witnesses ($\nv{fl.20.21.u}{1{,}988}$ and $\nv{fl.30.21.u}{1{,}906}$ bytes for $w=21$), while random subtree pruning yields universal arbitrary-partition floors of $\nv{fl.arb20.21}{2{,}062}$~B ($L\le 2^{20}$) and $\nv{fl.arb24.21}{1{,}976}$~B ($L\le 2^{24}$), cutting the uniform-versus-arbitrary gap at $L\le 2^{20}$ to $\nv{arb20.gap}{80}$ bytes alongside a certified $\nv{prune.178.exact}{4.232874}$-bit coloring loss on $17^8$. Second, exact big-integer DP across $\nv{dp.total}{1{,}193}$ schedules reaches $\nv{v7.6x21.sig}{2{,}056}$ bytes, and Lean~4 certifies uniform grid optimality up to $L\le 2^{20}$ ($\nv{opt.min20}{2{,}142}$~B) and $L\le 2^{24}$ ($\nv{opt.min24}{2{,}056}$~B). Third, we prove witness-free capped-cover zero knowledge and straight-line ROM SUF-CMA security (\cref{app:op3-rom}), cut Safe-Rust streaming latency by $\nv{p8.spd.tot.min}{8.34}\times$ to $\nv{p8.spd.tot.max}{17.69}\times$ under sub-$200$~KiB OS peak RSS, add a $192$-variable $\F_2$-MQ instantiation at $\nv{v8.192var.sig}{2{,}106}$~B, and harden $\F_4$-MinRank at $28\times 28$ (\sch{MR4-v7-Cat1-Turbo}).
+\end{abstract}
+
+\keywords{Post-quantum signatures \and VOLE-in-the-head \and TCitH \and GGM seed trees \and Lean~4 \and Streaming signing \and Cryptanalysis.}
+
+% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+% ============================================================================
+
+Standardized lattice signatures such as ML-DSA~\cite{FIPS204} derive compact ($\nv{mldsa.sig}{2{,}420}$-byte) signatures from structured module lattices combined with secret-dependent rejection sampling~\cite{Lyu09}, while stateless hash-based signatures such as SLH-DSA~\cite{FIPS205} avoid structured hardness at the cost of signatures reaching $\nv{slh.sig}{7{,}856}$~B. Between these extremes sit zero-knowledge signatures from MPC-in-the-head~\cite{IKOS07,KKW18} and VOLE-in-the-head~\cite{BBD+23,FR23}, including FAEST~\cite{FAESTSpec}, MQOM~\cite{MQOM} and SDitH~\cite{AGH+23}. Using only a pseudorandom generator, a commitment scheme and a witness relation such as multivariate quadratic equations ($\F_2$-MQ or $\F_{16}$-MQ) or MinRank~\cite{KS99,Cou01}, these schemes eliminate secret-dependent aborts by executing a deterministic grinding loop~\cite{BBM+24} over public transcript hashes.
+
+A single complete binary Goldreich--Goldwasser--Micali (GGM) seed tree~\cite{GGM86} of $L$ leaves shared across $\tau$ repetitions lowers opening cost relative to $\tau$ independent trees whenever punctured subtrees merge near the root~\cite{BBM+24}. Fixing a deterministic opening cap $\Topen$ keeps the wire length independent of secret values and challenge realizations. Yet parameter optimization alone leaves open four foundational questions that govern both compactness and deployability.
+
+\begin{enumerate}
+\item \emph{Universal tree floor.} Across \emph{all} complete binary heaps of up to $L\le 2^{20}$ or $L\le 2^{30}$ leaves, arbitrary partitions of leaves across $\tau$ repetitions, arbitrary non-uniform depths $K_e$, and arbitrary grinding parameters $\wgrind$ respecting a $2^{25}$ signing-hash budget, what is the tightest universal lower bound on signature length?
+
+\item \emph{Layout gap anatomy and exact integer feasibility.} Realized interleaved schedules such as $\tau=7, K=17$ reach $\nv{opt.min20}{2{,}142}$ bytes at $L\le 2^{20}$, leaving a $\nv{opt.gap20}{154}$-byte gap above the unrestricted $\nv{fl.20.21.u}{1{,}988}$-byte counting floor. Does another repetition-to-leaf map narrow this gap, or is the deficit intrinsic to balanced partition constraints? Furthermore, how sensitive are candidate caps $\Topen$ near the $2^{25}$ search boundary to exact arbitrary-precision arithmetic versus floating-point approximations?
+
+\item \emph{Formal unforgeability and zero knowledge under capped covers.} Standard proofs for VOLE-in-the-head signatures assume uniform challenge selection without rejecting large covers $\cov(S)>\Topen$. Does capped grinding bias the challenge distribution in a way that breaks witness-free zero knowledge, and what explicit concrete error terms govern straight-line extraction in the classical and quantum random-oracle models (ROM and QROM)~\cite{BR93,Zha19,DFMS19,LZ19}?
+
+\item \emph{Memory footprint and depth-limited quantum witness soundness.} Pushing $L$ up to $2^{24}$ shrinks unmerged $\F_2$-MQ signatures down to $\nv{v7.6x21.sig}{2{,}056}$ bytes, well below ML-DSA-44's $\nv{mldsa.sig}{2{,}420}$ bytes, but naive tree materialization requires $69L$ bytes of signer RAM ($\nv{v7.6x21.unstr.s}{828.0}$~MiB at $L=\nv{v7.6x21.leaves}{12{,}582{,}912}$). Simultaneously, naive bare-Grover exponent counts underestimate algebraic quantum attacks under NIST's circuit-depth limits $\mathsf{MAXDEPTH}\in\set{2^{40},2^{64},2^{96}}$~\cite{NISTCall16,JNRV20}.
+\end{enumerate}
+
+\paragraph{Contributions.}
+We resolve these questions across theory, formal verification and constant-time Rust implementation\ifanonymous\else~\cite{InkPoolRepo}\fi.
+\begin{itemize}
+\item \emph{Universal complete-heap and arbitrary-partition floors (\cref{sec:floor}).} Using a non-monotone complete-heap octave envelope with dyadic prefix splitting (\texttt{0}, \texttt{10}, \texttt{110}, \texttt{111}), we prove that under $128$-bit collision-resistant leaf commitments, $2^{25}$ expected grinding hashes and explicit two-stage soundness rules, every unmerged signature on $L\le 2^{20}$ ($L\le 2^{30}$) leaves exceeds $\nv{fl.20.16.u}{1{,}948}$ ($\nv{fl.30.16.u}{1{,}881}$) bytes for $w\ge 16$ bytes, and $\nv{fl.20.21.u}{1{,}988}$ ($\nv{fl.30.21.u}{1{,}906}$) bytes for $w=21$. Random subtree pruning removes all tree-shape and partition-balance assumptions, lifting the universal arbitrary-partition floor to $\nv{fl.arb20.21}{2{,}062}$~B ($\nv{fl.arb20.16}{2{,}027}$~B for $w\ge 16$) at $L\le 2^{20}$ and $\nv{fl.arb24.21}{1{,}976}$~B ($\nv{fl.arb24.16}{1{,}946}$~B for $w\ge 16$) at $L\le 2^{24}$. Both theorems verify cleanly in Lean~4~\cite{Lean4} with zero external axioms or \texttt{native\_decide}.
+
+\item \emph{Contiguous impossibility, cap-dependent optimality, and coloring loss (\cref{sec:layouts}).} We prove in closed form that contiguous repetition blocks yield deterministic generating function $G_{\mathrm{contig}}(z)=2^{\tau K}z^{\tau K}$, inflating signatures by $+176$ to $+640$ bytes ($\nv{lay.contig.178}{2{,}788}$ vs.\ $\nv{opt.8-17.sig}{2{,}148}$ bytes on $17^8$). While interleaving is globally optimal across all $\nv{lay.parts}{5{,}775}$ balanced $12$-leaf partitions ($[24,48]$), balanced $16$-leaf partitions exhibit cap-dependent Pareto frontiers where \code{3210312032103120} ($(32,\nv{lay.16.dom5}{76},136)$) strictly dominates interleaving ($(32,\nv{lay.16.intl5}{72},136)$) and \code{3120312032103021} reaches $\nv{lay.16.max5}{80}$ at $T=5$. For $17^8$, Lean~4 proves a $\nv{prune.178.exact}{4.232874}$-bit unavoidable coloring loss ($>\nv{prune.178.cert}{4.2328}$~bits), shrinking the $L\le 2^{20}$ floor gap from $\nv{opt.gap20}{154}$ to $\nv{arb20.gap}{80}$ bytes.
+
+\item \emph{Exact $\nv{dp.total}{1{,}193}$-row DP and machine-checked $L\le 2^{24}$ optimality (\cref{sec:dp-lean}).} Exact big-integer convolution over $\nv{dp.unif}{117}$ uniform ($L\le 2^{24}$) and $\nv{dp.mix}{1{,}076}$ two-depth mixed vectors ($L\le 2^{22}$) locates strict optima of $\nv{opt.min20}{2{,}142}$~B ($L\le 2^{20}$), $\nv{v7.7x19.sig}{2{,}094}$~B ($L\le 2^{22}$), and $\nv{v7.6x21.sig}{2{,}056}$~B ($L\le 2^{24}$) for unmerged $\F_2$-MQ, plus $\nv{v7.m67.sig}{2{,}116}$~B under hardened merged \code{Merged67}. Multi-layer Lean~4 certificates establish global uniform optimality both at $L\le 2^{20}$ ($\nv{opt.min20}{2{,}142}$~B, $\nv{opt.min20.w16}{2{,}107}$~B for $w\ge 16$) and $L\le 2^{24}$ ($\nv{opt.min24}{2{,}056}$~B, $\nv{opt.min24.w16}{2{,}026}$~B) across all $\nv{lean.mods}{40}$ Lean modules ($\nv{lean.thms}{160}$ theorems).
+
+\item \emph{Capped-cover ROM proofs, accelerated streaming Rust, and \textsf{MAXDEPTH} hardening (\cref{sec:engines,sec:eval,app:op3-rom}).} We prove witness-free $c_2$-first zero knowledge, QuickSilver affine-rank uniformity, mixed $\lvert B_e\rvert\in\set{0,1}$ straight-line extraction, and SUF-CMA canonicality closure with error below $2^{-\nv{op3.total80}{46.3}}$ (EUF-CMA below $2^{-\nv{op3.euf80}{46.6}}$) at $(q_H=2^{80},q_S=2^{40})$. Pure Safe-Rust AVX2-autovectorized \textsf{Keccak-f}[$\nv{p8.keccak.w}{1600}$]$\times 4$ ($\nv{p8.k4x.spd}{2.62}\times$), $O(\tau\log\tau)$ LCP cover counting ($\nv{p8.lcp.t6}{232.6}\times$/$\nv{p8.lcp.t98}{348.27}\times$), and carry-stack binary aggregation ($\nv{p8.carry.spd}{4.4}\times$) deliver $\nv{p8.spd.tot.min}{8.34}\times$--$\nv{p8.spd.tot.max}{17.69}\times$ total wall-clock speedups under $\nv{p8.rss.min}{136}$--$\nv{p8.rss.max}{192}$~KiB OS peak RSS deltas, support compact $192$-variable \sch{v8-MQ2-192var} ($\nv{v8.192var.sig}{2{,}106}$~B), and pair with $28\times 28$ \sch{MR4-v7-Cat1-Turbo} ($\nv{mr4v7.sig}{3{,}000}$~B) to restore positive AES-128 $\mathsf{MAXDEPTH}$ margins.
+\end{itemize}

@@ -1,0 +1,6 @@
+name = "InkPoolProofs"
+version = "0.1.0"
+defaultTargets = ["InkPoolProofs"]
+
+[[lean_lib]]
+name = "InkPoolProofs"

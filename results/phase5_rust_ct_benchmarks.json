@@ -1,0 +1,1636 @@
+{
+  "schema_version": "5.1.0",
+  "crate": "inkpool_v5_rs",
+  "safety_guarantees": {
+    "forbid_unsafe_code": true,
+    "external_dependencies_count": 0,
+    "compiler_warnings": 0,
+    "secret_path_hw_div_instructions": 0,
+    "lrs_secret_indexed_ring_pk_loads": 0,
+    "axis5a_merged_vole_144b_hchk_gf136_qs": true,
+    "axis5a_floorbreaker_tcith_2120b": true,
+    "axis5a_mr4_sign_no_rank_check_ct_rank_f4": true,
+    "axis5b_rank_panic_free_total_sampler": true,
+    "axis5c_h34_tensor_lrs_deg4_2lane_gf256_rain256dm_3890b": true,
+    "axis5c_precomputed_ring_tensor_immutable_digest_verified": true,
+    "cyclic_or_cyclotomic_rings": 0,
+    "algebraic_trapdoors": 0,
+    "kem_deterministic_dfr": 0.0,
+    "rejection_sampling_aborts": 0,
+    "keccak_4x_8x_avx2_swar_fips202": true
+  },
+  "total_wall_seconds": 670.78,
+  "core_microbenchmarks": {
+    "keccak_f1600_4lanes_scalar_ns": 1994,
+    "keccak_f1600_4lanes_avx2_ns": 1961.6,
+    "keccak_f1600_8lanes_per4_ns": 3071.7,
+    "keccak_4x_speedup_x": 1.02,
+    "gf2_151_mul_ct_ns": 272.83,
+    "gf2_151_sq_ct_ns": 53.01,
+    "gf2_151_inv_ct_us": 10.87,
+    "gf2_173_mul_ct_ns": 287.8,
+    "gf2_173_inv_ct_us": 7.42,
+    "gf2_136_full_mul_ct_ns": 366.08,
+    "gf2_136_bounded2_mul_ct_ns": 73.39,
+    "gabidulin_bitsliced_m151_n150_t74_decode_ct_ms": 3.96,
+    "gabidulin_bitsliced_m173_n168_t83_decode_ct_ms": 6.46
+  },
+  "python_rust_bit_exact_parity": {
+    "gadgets_verified": "8/8",
+    "schemes_verified": "31/31",
+    "total_verified": "39/39",
+    "gadgets": {
+      "LWR-v5-CT-Sort-Sampler-944": true,
+      "Gabidulin-BitSliced-m151": true,
+      "Gabidulin-BitSliced-m173": true,
+      "TCitH-GF2_136-TowerMul": true,
+      "BTree-v5-16Leaves": true,
+      "Axis5C-RainJive-And-Gadgets": true,
+      "Axis5C-Rain128-3Round-SlotTweaks": true,
+      "Axis5C-Rain256DM-LinkTag": true
+    },
+    "schemes": {
+      "InkPool-v5-MQ2-BTree-Toy": true,
+      "InkPool-v5-MQ2-TCitH-Toy": true,
+      "InkPool-v5-MQ2-K4-Toy": true,
+      "InkPool-v5-MQ16-Turbo-128": true,
+      "InkPool-v5-MQ2-Turbo-128": true,
+      "InkPool-v5-MR4-Turbo-128": true,
+      "InkPool-v5-TCitH-Turbo-128": true,
+      "InkPool-v5-TCitH-Compact-128": true,
+      "InkPool-v5-MQ2-FloorBreaker-128": true,
+      "Aliquot-LWR-v5-Toy": true,
+      "Aliquot-LWR-v5-Bal-128": true,
+      "Aliquot-LWR-v5-Mid-128": true,
+      "Aliquot-LWR-v5-LowPK-128": true,
+      "Aliquot-Rank-v5-Toy": true,
+      "Aliquot-Rank-v5-Bal-128": true,
+      "Aliquot-Rank-v5-CompactPK-128": true,
+      "Aliquot-Rank-v5-StdE2-128": true,
+      "Aliquot-v5-Dual-ZeroDFR-Toy": true,
+      "Aliquot-v5-Dual-CompactPK-128": true,
+      "Aliquot-v5-Dual-LowPK-128": true,
+      "Aliquot-v5-Dual-Balanced-128": true,
+      "Aliquot-v5-Dual-StdE2-128": true,
+      "InkPool-LRS-Toy-R8": true,
+      "InkPool-LRS-128-R8": true,
+      "InkPool-LRS-128-R64": true,
+      "InkPool-LRS-128-R1024": true,
+      "InkPool-LRS-128f-R8": true,
+      "InkPool-LRS-Tensor-128-R1048576": true,
+      "InkPool-Blind-Sign-Toy": true,
+      "InkPool-Blind-Sign-128": true,
+      "InkPool-Blind-Sign-128f": true
+    }
+  },
+  "axis5a_signatures": {
+    "InkPool-v5-MQ2-BTree-Toy": {
+      "engine": "merged_btree_vole",
+      "witness_mode": "f2_mq",
+      "correctness_trials": "20/20",
+      "forgery_tamper_rejections": "16/16",
+      "rejection_aborts": 0,
+      "sizes_bytes": {
+        "public_key_bytes": 37,
+        "secret_key_bytes": 133,
+        "signature_bytes": 884,
+        "pk_plus_sig_bytes": 921,
+        "witness_bits": 40,
+        "tau": 6,
+        "w_grind": 3,
+        "t_open": 25,
+        "total_leaves": 160
+      },
+      "rust_latency_us": {
+        "keygen": {
+          "mean_us": 30.3,
+          "median_us": 26.35,
+          "p95_us": 40.4,
+          "stdev_us": 6.84
+        },
+        "sign": {
+          "mean_us": 387.01,
+          "median_us": 342.6,
+          "p95_us": 510.3,
+          "stdev_us": 82.54
+        },
+        "verify": {
+          "mean_us": 384.54,
+          "median_us": 344.2,
+          "p95_us": 476.8,
+          "stdev_us": 76.16
+        }
+      },
+      "python_baseline_mean_us": {
+        "keygen_us": 487.9,
+        "sign_us": 13587.42,
+        "verify_us": 13192.48
+      },
+      "speedup_vs_python": {
+        "keygen_x": 16.1,
+        "sign_x": 35.11,
+        "verify_x": 34.31
+      }
+    },
+    "InkPool-v5-MQ2-TCitH-Toy": {
+      "engine": "tcith_subfield_qs",
+      "witness_mode": "f2_mq",
+      "correctness_trials": "20/20",
+      "forgery_tamper_rejections": "16/16",
+      "rejection_aborts": 0,
+      "sizes_bytes": {
+        "public_key_bytes": 37,
+        "secret_key_bytes": 133,
+        "signature_bytes": 776,
+        "pk_plus_sig_bytes": 813,
+        "witness_bits": 40,
+        "tau": 6,
+        "w_grind": 3,
+        "t_open": 25,
+        "total_leaves": 192
+      },
+      "rust_latency_us": {
+        "keygen": {
+          "mean_us": 29.21,
+          "median_us": 24.45,
+          "p95_us": 40.2,
+          "stdev_us": 7.28
+        },
+        "sign": {
+          "mean_us": 557.47,
+          "median_us": 486.3,
+          "p95_us": 793.9,
+          "stdev_us": 134.03
+        },
+        "verify": {
+          "mean_us": 505.55,
+          "median_us": 426,
+          "p95_us": 670.3,
+          "stdev_us": 116.35
+        }
+      },
+      "python_baseline_mean_us": {
+        "keygen_us": 438.4,
+        "sign_us": 39699.68,
+        "verify_us": 42264
+      },
+      "speedup_vs_python": {
+        "keygen_x": 15.01,
+        "sign_x": 71.21,
+        "verify_x": 83.6
+      }
+    },
+    "InkPool-v5-MQ2-K4-Toy": {
+      "engine": "kary_merged_vole",
+      "witness_mode": "f2_mq",
+      "correctness_trials": "20/20",
+      "forgery_tamper_rejections": "16/16",
+      "rejection_aborts": 0,
+      "sizes_bytes": {
+        "public_key_bytes": 37,
+        "secret_key_bytes": 133,
+        "signature_bytes": 1076,
+        "pk_plus_sig_bytes": 1113,
+        "witness_bits": 40,
+        "tau": 6,
+        "w_grind": 3,
+        "t_open": 37,
+        "total_leaves": 96
+      },
+      "rust_latency_us": {
+        "keygen": {
+          "mean_us": 25.79,
+          "median_us": 24.65,
+          "p95_us": 36.3,
+          "stdev_us": 3.68
+        },
+        "sign": {
+          "mean_us": 258.91,
+          "median_us": 253.1,
+          "p95_us": 312.2,
+          "stdev_us": 20.37
+        },
+        "verify": {
+          "mean_us": 258.89,
+          "median_us": 256.25,
+          "p95_us": 280.1,
+          "stdev_us": 11.29
+        }
+      },
+      "python_baseline_mean_us": {
+        "keygen_us": 370,
+        "sign_us": 12912.78,
+        "verify_us": 12657.6
+      },
+      "speedup_vs_python": {
+        "keygen_x": 14.35,
+        "sign_x": 49.87,
+        "verify_x": 48.89
+      }
+    },
+    "InkPool-v5-MQ16-Turbo-128": {
+      "engine": "merged_btree_vole",
+      "witness_mode": "f16_mq",
+      "correctness_trials": "15/15",
+      "forgery_tamper_rejections": "20/20",
+      "rejection_aborts": 0,
+      "sizes_bytes": {
+        "public_key_bytes": 58,
+        "secret_key_bytes": 154,
+        "signature_bytes": 2832,
+        "pk_plus_sig_bytes": 2890,
+        "witness_bits": 208,
+        "tau": 12,
+        "w_grind": 9,
+        "t_open": 104,
+        "total_leaves": 12288
+      },
+      "rust_latency_us": {
+        "keygen": {
+          "mean_us": 608.15,
+          "median_us": 564.5,
+          "p95_us": 890.5,
+          "stdev_us": 100.62
+        },
+        "sign": {
+          "mean_us": 16889.23,
+          "median_us": 16599.3,
+          "p95_us": 22346.9,
+          "stdev_us": 2537.06
+        },
+        "verify": {
+          "mean_us": 16594.89,
+          "median_us": 16570,
+          "p95_us": 19546.6,
+          "stdev_us": 1056.13
+        }
+      },
+      "python_baseline_mean_us": {
+        "keygen_us": 12611.5,
+        "sign_us": 208369.1,
+        "verify_us": 211029.97
+      },
+      "speedup_vs_python": {
+        "keygen_x": 20.74,
+        "sign_x": 12.34,
+        "verify_x": 12.72
+      }
+    },
+    "InkPool-v5-MQ2-Turbo-128": {
+      "engine": "merged_btree_vole",
+      "witness_mode": "f2_mq",
+      "correctness_trials": "15/15",
+      "forgery_tamper_rejections": "20/20",
+      "rejection_aborts": 0,
+      "sizes_bytes": {
+        "public_key_bytes": 53,
+        "secret_key_bytes": 149,
+        "signature_bytes": 2772,
+        "pk_plus_sig_bytes": 2825,
+        "witness_bits": 168,
+        "tau": 12,
+        "w_grind": 9,
+        "t_open": 104,
+        "total_leaves": 12288
+      },
+      "rust_latency_us": {
+        "keygen": {
+          "mean_us": 1542.54,
+          "median_us": 1603.1,
+          "p95_us": 2068.9,
+          "stdev_us": 258.27
+        },
+        "sign": {
+          "mean_us": 23799.06,
+          "median_us": 24169.1,
+          "p95_us": 26721,
+          "stdev_us": 2003.59
+        },
+        "verify": {
+          "mean_us": 24678.37,
+          "median_us": 24316.9,
+          "p95_us": 27527.9,
+          "stdev_us": 2035.64
+        }
+      },
+      "python_baseline_mean_us": {
+        "keygen_us": 8789.5,
+        "sign_us": 564321.73,
+        "verify_us": 584940.93
+      },
+      "speedup_vs_python": {
+        "keygen_x": 5.7,
+        "sign_x": 23.71,
+        "verify_x": 23.7
+      }
+    },
+    "InkPool-v5-MR4-Turbo-128": {
+      "engine": "merged_btree_vole",
+      "witness_mode": "f4_minrank",
+      "correctness_trials": "15/15",
+      "forgery_tamper_rejections": "20/20",
+      "rejection_aborts": 0,
+      "sizes_bytes": {
+        "public_key_bytes": 68,
+        "secret_key_bytes": 164,
+        "signature_bytes": 2952,
+        "pk_plus_sig_bytes": 3020,
+        "witness_bits": 282,
+        "tau": 12,
+        "w_grind": 9,
+        "t_open": 104,
+        "total_leaves": 12288
+      },
+      "rust_latency_us": {
+        "keygen": {
+          "mean_us": 383.75,
+          "median_us": 364.7,
+          "p95_us": 626,
+          "stdev_us": 93.88
+        },
+        "sign": {
+          "mean_us": 13953.69,
+          "median_us": 13923,
+          "p95_us": 17189.5,
+          "stdev_us": 1412.99
+        },
+        "verify": {
+          "mean_us": 17804.99,
+          "median_us": 17658,
+          "p95_us": 19380.5,
+          "stdev_us": 887.23
+        }
+      },
+      "python_baseline_mean_us": {
+        "keygen_us": 24202.23,
+        "sign_us": 189145.33,
+        "verify_us": 169298.23
+      },
+      "speedup_vs_python": {
+        "keygen_x": 63.07,
+        "sign_x": 13.56,
+        "verify_x": 9.51
+      }
+    },
+    "InkPool-v5-TCitH-Turbo-128": {
+      "engine": "tcith_subfield_qs",
+      "witness_mode": "f16_mq",
+      "correctness_trials": "15/15",
+      "forgery_tamper_rejections": "20/20",
+      "rejection_aborts": 0,
+      "sizes_bytes": {
+        "public_key_bytes": 58,
+        "secret_key_bytes": 154,
+        "signature_bytes": 2792,
+        "pk_plus_sig_bytes": 2850,
+        "witness_bits": 208,
+        "tau": 12,
+        "w_grind": 8,
+        "t_open": 115,
+        "total_leaves": 24576
+      },
+      "rust_latency_us": {
+        "keygen": {
+          "mean_us": 639.76,
+          "median_us": 602.3,
+          "p95_us": 912.8,
+          "stdev_us": 94.53
+        },
+        "sign": {
+          "mean_us": 30812.65,
+          "median_us": 31167.8,
+          "p95_us": 36589.1,
+          "stdev_us": 2540.21
+        },
+        "verify": {
+          "mean_us": 33765.45,
+          "median_us": 33031.8,
+          "p95_us": 37833.4,
+          "stdev_us": 2340.61
+        }
+      },
+      "python_baseline_mean_us": {
+        "keygen_us": 14725.5,
+        "sign_us": 739363.83,
+        "verify_us": 755530.03
+      },
+      "speedup_vs_python": {
+        "keygen_x": 23.02,
+        "sign_x": 24,
+        "verify_x": 22.38
+      }
+    },
+    "InkPool-v5-TCitH-Compact-128": {
+      "engine": "tcith_subfield_qs",
+      "witness_mode": "f2_mq",
+      "correctness_trials": "3/3",
+      "forgery_tamper_rejections": "12/12",
+      "rejection_aborts": 0,
+      "sizes_bytes": {
+        "public_key_bytes": 53,
+        "secret_key_bytes": 149,
+        "signature_bytes": 2238,
+        "pk_plus_sig_bytes": 2291,
+        "witness_bits": 168,
+        "tau": 7,
+        "w_grind": 16,
+        "t_open": 106,
+        "total_leaves": 917504
+      },
+      "rust_latency_us": {
+        "keygen": {
+          "mean_us": 1832.73,
+          "median_us": 1222.1,
+          "p95_us": 3113.4,
+          "stdev_us": 1109.49
+        },
+        "sign": {
+          "mean_us": 1667574,
+          "median_us": 1315794,
+          "p95_us": 2618310.5,
+          "stdev_us": 832585.72
+        },
+        "verify": {
+          "mean_us": 1206643.63,
+          "median_us": 1187045,
+          "p95_us": 1275698.2,
+          "stdev_us": 61638.17
+        }
+      },
+      "python_baseline_mean_us": {
+        "keygen_us": 10041.6,
+        "sign_us": 16314034.2,
+        "verify_us": 12373000.1
+      },
+      "speedup_vs_python": {
+        "keygen_x": 5.48,
+        "sign_x": 9.78,
+        "verify_x": 10.25
+      }
+    },
+    "InkPool-v5-MQ2-FloorBreaker-128": {
+      "engine": "tcith_subfield_qs",
+      "witness_mode": "f2_mq",
+      "correctness_trials": "3/3",
+      "forgery_tamper_rejections": "12/12",
+      "rejection_aborts": 0,
+      "sizes_bytes": {
+        "public_key_bytes": 53,
+        "secret_key_bytes": 149,
+        "signature_bytes": 2120,
+        "pk_plus_sig_bytes": 2173,
+        "witness_bits": 168,
+        "tau": 6,
+        "w_grind": 20,
+        "t_open": 103,
+        "total_leaves": 3145728
+      },
+      "rust_latency_us": {
+        "keygen": {
+          "mean_us": 1575.93,
+          "median_us": 1543.4,
+          "p95_us": 2030.6,
+          "stdev_us": 439.3
+        },
+        "sign": {
+          "mean_us": 9229588.27,
+          "median_us": 11884031.5,
+          "p95_us": 12247322,
+          "stdev_us": 4915606.64
+        },
+        "verify": {
+          "mean_us": 4110503.43,
+          "median_us": 4222080.6,
+          "p95_us": 4598913.5,
+          "stdev_us": 552710.84
+        }
+      },
+      "python_baseline_mean_us": {
+        "keygen_us": 11510.8,
+        "sign_us": 169977531.9,
+        "verify_us": 42884519.5
+      },
+      "speedup_vs_python": {
+        "keygen_x": 7.3,
+        "sign_x": 18.42,
+        "verify_x": 10.43
+      }
+    }
+  },
+  "axis5b_lwr_kem": {
+    "Aliquot-LWR-v5-Toy": {
+      "correctness_trials": "20/20",
+      "cca2_tamper_rejections": "16/16",
+      "dfr_exact": 0.0,
+      "sizes_bytes": {
+        "public_key_bytes": 1568,
+        "secret_key_bytes": 1664,
+        "ciphertext_bytes": 1600,
+        "shared_secret_bytes": 32,
+        "pk_plus_ct_bytes": 3168
+      },
+      "rust_latency_us": {
+        "keygen": {
+          "mean_us": 332.72,
+          "median_us": 298.45,
+          "p95_us": 442.5,
+          "stdev_us": 57.61
+        },
+        "encaps": {
+          "mean_us": 336.28,
+          "median_us": 305.75,
+          "p95_us": 400.9,
+          "stdev_us": 58.28
+        },
+        "decaps": {
+          "mean_us": 377.57,
+          "median_us": 358.85,
+          "p95_us": 439.8,
+          "stdev_us": 56.56
+        }
+      },
+      "speedup_vs_python": {
+        "keygen_x": 28.2,
+        "encaps_x": 29.48,
+        "decaps_x": 27.29
+      }
+    },
+    "Aliquot-LWR-v5-Bal-128": {
+      "correctness_trials": "15/15",
+      "cca2_tamper_rejections": "20/20",
+      "dfr_exact": 0.0,
+      "sizes_bytes": {
+        "public_key_bytes": 13248,
+        "secret_key_bytes": 13344,
+        "ciphertext_bytes": 13280,
+        "shared_secret_bytes": 32,
+        "pk_plus_ct_bytes": 26528
+      },
+      "rust_latency_us": {
+        "keygen": {
+          "mean_us": 6221.45,
+          "median_us": 5919.6,
+          "p95_us": 8222.5,
+          "stdev_us": 739.72
+        },
+        "encaps": {
+          "mean_us": 5749.73,
+          "median_us": 5653.4,
+          "p95_us": 7246.1,
+          "stdev_us": 650.69
+        },
+        "decaps": {
+          "mean_us": 6048.45,
+          "median_us": 5807.6,
+          "p95_us": 8126.1,
+          "stdev_us": 774.95
+        }
+      },
+      "speedup_vs_python": {
+        "keygen_x": 23.08,
+        "encaps_x": 30.3,
+        "decaps_x": 21.52
+      }
+    },
+    "Aliquot-LWR-v5-Mid-128": {
+      "correctness_trials": "15/15",
+      "cca2_tamper_rejections": "20/20",
+      "dfr_exact": 0.0,
+      "sizes_bytes": {
+        "public_key_bytes": 9944,
+        "secret_key_bytes": 10040,
+        "ciphertext_bytes": 18238,
+        "shared_secret_bytes": 32,
+        "pk_plus_ct_bytes": 28182
+      },
+      "rust_latency_us": {
+        "keygen": {
+          "mean_us": 11568.15,
+          "median_us": 11480.2,
+          "p95_us": 13095,
+          "stdev_us": 820.52
+        },
+        "encaps": {
+          "mean_us": 6332.83,
+          "median_us": 6276.9,
+          "p95_us": 7151.3,
+          "stdev_us": 480.21
+        },
+        "decaps": {
+          "mean_us": 6486.19,
+          "median_us": 6284.9,
+          "p95_us": 7181.2,
+          "stdev_us": 441.99
+        }
+      },
+      "speedup_vs_python": {
+        "keygen_x": 7.85,
+        "encaps_x": 16.46,
+        "decaps_x": 15.18
+      }
+    },
+    "Aliquot-LWR-v5-LowPK-128": {
+      "correctness_trials": "15/15",
+      "cca2_tamper_rejections": "20/20",
+      "dfr_exact": 0.0,
+      "sizes_bytes": {
+        "public_key_bytes": 6640,
+        "secret_key_bytes": 6736,
+        "ciphertext_bytes": 26496,
+        "shared_secret_bytes": 32,
+        "pk_plus_ct_bytes": 33136
+      },
+      "rust_latency_us": {
+        "keygen": {
+          "mean_us": 5484.15,
+          "median_us": 5541.8,
+          "p95_us": 6422.4,
+          "stdev_us": 589.35
+        },
+        "encaps": {
+          "mean_us": 7457.33,
+          "median_us": 7463.3,
+          "p95_us": 8489.2,
+          "stdev_us": 788.89
+        },
+        "decaps": {
+          "mean_us": 8011.75,
+          "median_us": 7908.1,
+          "p95_us": 9959.2,
+          "stdev_us": 1011.15
+        }
+      },
+      "speedup_vs_python": {
+        "keygen_x": 18.06,
+        "encaps_x": 12.86,
+        "decaps_x": 12.6
+      }
+    }
+  },
+  "axis5b_rank_kem": {
+    "Aliquot-Rank-v5-Toy": {
+      "m_deg": 31,
+      "independent_f2": true,
+      "correctness_trials": "20/20",
+      "cca2_tamper_rejections": "16/16",
+      "dfr_exact": 0.0,
+      "sizes_bytes": {
+        "public_key_bytes": 304,
+        "secret_key_bytes": 400,
+        "ciphertext_bytes": 396,
+        "shared_secret_bytes": 32,
+        "pk_plus_ct_bytes": 700
+      },
+      "rust_latency_us": {
+        "keygen": {
+          "mean_us": 20.14,
+          "median_us": 18.05,
+          "p95_us": 22.9,
+          "stdev_us": 8.7
+        },
+        "encaps": {
+          "mean_us": 34.67,
+          "median_us": 32.25,
+          "p95_us": 40.4,
+          "stdev_us": 9.82
+        },
+        "decaps": {
+          "mean_us": 155.07,
+          "median_us": 144.4,
+          "p95_us": 203.7,
+          "stdev_us": 35.91
+        }
+      },
+      "speedup_vs_python": {
+        "keygen_x": 76.43,
+        "encaps_x": 94.92,
+        "decaps_x": 86.05
+      }
+    },
+    "Aliquot-Rank-v5-Bal-128": {
+      "m_deg": 151,
+      "independent_f2": true,
+      "correctness_trials": "15/15",
+      "cca2_tamper_rejections": "20/20",
+      "dfr_exact": 0.0,
+      "sizes_bytes": {
+        "public_key_bytes": 8337,
+        "secret_key_bytes": 8433,
+        "ciphertext_bytes": 15007,
+        "shared_secret_bytes": 32,
+        "pk_plus_ct_bytes": 23344
+      },
+      "rust_latency_us": {
+        "keygen": {
+          "mean_us": 1032.84,
+          "median_us": 1078.8,
+          "p95_us": 1362.9,
+          "stdev_us": 144.91
+        },
+        "encaps": {
+          "mean_us": 1423.15,
+          "median_us": 1310.6,
+          "p95_us": 4024.8,
+          "stdev_us": 763.14
+        },
+        "decaps": {
+          "mean_us": 4890.43,
+          "median_us": 4932.3,
+          "p95_us": 5624.5,
+          "stdev_us": 514.75
+        }
+      },
+      "speedup_vs_python": {
+        "keygen_x": 107.82,
+        "encaps_x": 152.17,
+        "decaps_x": 256.95
+      }
+    },
+    "Aliquot-Rank-v5-CompactPK-128": {
+      "m_deg": 173,
+      "independent_f2": true,
+      "correctness_trials": "15/15",
+      "cca2_tamper_rejections": "20/20",
+      "dfr_exact": 0.0,
+      "sizes_bytes": {
+        "public_key_bytes": 6087,
+        "secret_key_bytes": 6183,
+        "ciphertext_bytes": 21798,
+        "shared_secret_bytes": 32,
+        "pk_plus_ct_bytes": 27885
+      },
+      "rust_latency_us": {
+        "keygen": {
+          "mean_us": 794.29,
+          "median_us": 733.9,
+          "p95_us": 1033.4,
+          "stdev_us": 122.27
+        },
+        "encaps": {
+          "mean_us": 1568.97,
+          "median_us": 1480.9,
+          "p95_us": 2154.6,
+          "stdev_us": 261.94
+        },
+        "decaps": {
+          "mean_us": 6788.37,
+          "median_us": 6583.9,
+          "p95_us": 8822.5,
+          "stdev_us": 751.46
+        }
+      },
+      "speedup_vs_python": {
+        "keygen_x": 92.63,
+        "encaps_x": 155.84,
+        "decaps_x": 221.44
+      }
+    },
+    "Aliquot-Rank-v5-StdE2-128": {
+      "m_deg": 173,
+      "independent_f2": false,
+      "correctness_trials": "15/15",
+      "cca2_tamper_rejections": "20/20",
+      "dfr_exact": 0.0,
+      "sizes_bytes": {
+        "public_key_bytes": 6844,
+        "secret_key_bytes": 6940,
+        "ciphertext_bytes": 23355,
+        "shared_secret_bytes": 32,
+        "pk_plus_ct_bytes": 30199
+      },
+      "rust_latency_us": {
+        "keygen": {
+          "mean_us": 1083.2,
+          "median_us": 1095,
+          "p95_us": 1454.7,
+          "stdev_us": 194.91
+        },
+        "encaps": {
+          "mean_us": 1883.12,
+          "median_us": 1886.4,
+          "p95_us": 2496.9,
+          "stdev_us": 304.49
+        },
+        "decaps": {
+          "mean_us": 7579.06,
+          "median_us": 7449,
+          "p95_us": 10124.2,
+          "stdev_us": 889.41
+        }
+      },
+      "speedup_vs_python": {
+        "keygen_x": 60.27,
+        "encaps_x": 105.14,
+        "decaps_x": 149.76
+      }
+    }
+  },
+  "axis5b_dual_zerodfr_kem": {
+    "Aliquot-v5-Dual-ZeroDFR-Toy": {
+      "lwr_leg": "Aliquot-LWR-v5-Toy",
+      "rank_leg": "Aliquot-Rank-v5-Toy",
+      "correctness_trials": "20/20",
+      "cca2_tamper_rejections": "16/16",
+      "dfr_exact_both_legs": 0.0,
+      "sizes_bytes": {
+        "public_key_bytes": 1872,
+        "secret_key_bytes": 2000,
+        "ciphertext_bytes": 1996,
+        "shared_secret_bytes": 32,
+        "pk_plus_ct_bytes": 3868
+      },
+      "rust_latency_us": {
+        "keygen": {
+          "mean_us": 401.48,
+          "median_us": 395.2,
+          "p95_us": 484.1,
+          "stdev_us": 55.47
+        },
+        "encaps": {
+          "mean_us": 419.07,
+          "median_us": 414.05,
+          "p95_us": 515.3,
+          "stdev_us": 55.64
+        },
+        "decaps": {
+          "mean_us": 597.84,
+          "median_us": 602.85,
+          "p95_us": 685.5,
+          "stdev_us": 76.13
+        }
+      },
+      "speedup_vs_python": {
+        "keygen_x": 13.48,
+        "encaps_x": 16.49,
+        "decaps_x": 26.14
+      }
+    },
+    "Aliquot-v5-Dual-CompactPK-128": {
+      "lwr_leg": "Aliquot-LWR-v5-LowPK-128",
+      "rank_leg": "Aliquot-Rank-v5-CompactPK-128",
+      "correctness_trials": "15/15",
+      "cca2_tamper_rejections": "20/20",
+      "dfr_exact_both_legs": 0.0,
+      "sizes_bytes": {
+        "public_key_bytes": 12727,
+        "secret_key_bytes": 12855,
+        "ciphertext_bytes": 48294,
+        "shared_secret_bytes": 32,
+        "pk_plus_ct_bytes": 61021
+      },
+      "rust_latency_us": {
+        "keygen": {
+          "mean_us": 6414.48,
+          "median_us": 6424,
+          "p95_us": 7214.8,
+          "stdev_us": 413.85
+        },
+        "encaps": {
+          "mean_us": 9132.87,
+          "median_us": 8716.6,
+          "p95_us": 12835.1,
+          "stdev_us": 1314.92
+        },
+        "decaps": {
+          "mean_us": 15597.95,
+          "median_us": 15506.5,
+          "p95_us": 20749.1,
+          "stdev_us": 1696.55
+        }
+      },
+      "speedup_vs_python": {
+        "keygen_x": 18.9,
+        "encaps_x": 27.97,
+        "decaps_x": 83.22
+      }
+    },
+    "Aliquot-v5-Dual-LowPK-128": {
+      "lwr_leg": "Aliquot-LWR-v5-LowPK-128",
+      "rank_leg": "Aliquot-Rank-v5-Bal-128",
+      "correctness_trials": "15/15",
+      "cca2_tamper_rejections": "20/20",
+      "dfr_exact_both_legs": 0.0,
+      "sizes_bytes": {
+        "public_key_bytes": 14977,
+        "secret_key_bytes": 15105,
+        "ciphertext_bytes": 41503,
+        "shared_secret_bytes": 32,
+        "pk_plus_ct_bytes": 56480
+      },
+      "rust_latency_us": {
+        "keygen": {
+          "mean_us": 6629.18,
+          "median_us": 6719.8,
+          "p95_us": 7306.8,
+          "stdev_us": 601.88
+        },
+        "encaps": {
+          "mean_us": 8862.55,
+          "median_us": 8898.1,
+          "p95_us": 10136.7,
+          "stdev_us": 737.96
+        },
+        "decaps": {
+          "mean_us": 12808.79,
+          "median_us": 12847.3,
+          "p95_us": 14510.8,
+          "stdev_us": 699.82
+        }
+      },
+      "speedup_vs_python": {
+        "keygen_x": 23.81,
+        "encaps_x": 26.48,
+        "decaps_x": 80.87
+      }
+    },
+    "Aliquot-v5-Dual-Balanced-128": {
+      "lwr_leg": "Aliquot-LWR-v5-Bal-128",
+      "rank_leg": "Aliquot-Rank-v5-Bal-128",
+      "correctness_trials": "15/15",
+      "cca2_tamper_rejections": "20/20",
+      "dfr_exact_both_legs": 0.0,
+      "sizes_bytes": {
+        "public_key_bytes": 21585,
+        "secret_key_bytes": 21713,
+        "ciphertext_bytes": 28287,
+        "shared_secret_bytes": 32,
+        "pk_plus_ct_bytes": 49872
+      },
+      "rust_latency_us": {
+        "keygen": {
+          "mean_us": 7560.69,
+          "median_us": 7702.5,
+          "p95_us": 8627,
+          "stdev_us": 695.46
+        },
+        "encaps": {
+          "mean_us": 7317.54,
+          "median_us": 7211,
+          "p95_us": 8510.3,
+          "stdev_us": 630.46
+        },
+        "decaps": {
+          "mean_us": 11747.69,
+          "median_us": 11828.7,
+          "p95_us": 13306.3,
+          "stdev_us": 818.38
+        }
+      },
+      "speedup_vs_python": {
+        "keygen_x": 23.08,
+        "encaps_x": 34.59,
+        "decaps_x": 93.51
+      }
+    },
+    "Aliquot-v5-Dual-StdE2-128": {
+      "lwr_leg": "Aliquot-LWR-v5-LowPK-128",
+      "rank_leg": "Aliquot-Rank-v5-StdE2-128",
+      "correctness_trials": "15/15",
+      "cca2_tamper_rejections": "20/20",
+      "dfr_exact_both_legs": 0.0,
+      "sizes_bytes": {
+        "public_key_bytes": 13484,
+        "secret_key_bytes": 13612,
+        "ciphertext_bytes": 49851,
+        "shared_secret_bytes": 32,
+        "pk_plus_ct_bytes": 63335
+      },
+      "rust_latency_us": {
+        "keygen": {
+          "mean_us": 7218.97,
+          "median_us": 7096.8,
+          "p95_us": 10863.2,
+          "stdev_us": 1234.87
+        },
+        "encaps": {
+          "mean_us": 9903.81,
+          "median_us": 10116.9,
+          "p95_us": 11660.2,
+          "stdev_us": 1024.97
+        },
+        "decaps": {
+          "mean_us": 16644.79,
+          "median_us": 15905.3,
+          "p95_us": 20780.5,
+          "stdev_us": 2013.82
+        }
+      },
+      "speedup_vs_python": {
+        "keygen_x": 20.25,
+        "encaps_x": 30.56,
+        "decaps_x": 90.22
+      }
+    }
+  },
+  "axis5c_linkable_ring_signatures": {
+    "InkPool-LRS-Toy-R8": {
+      "params_name": "InkPool-LRS-Toy",
+      "architecture": "H3.4-Tensor-OneHot-Deg4QS-Rain256DM",
+      "ring_size": 8,
+      "tensor_radix": 4,
+      "merkle_depth": 0,
+      "correctness_trials": "10/10",
+      "tamper_rejections": "4/4",
+      "rejection_aborts": 0,
+      "sizes_bytes": {
+        "public_key_bytes": 13,
+        "secret_key_bytes": 77,
+        "link_tag_bytes": 32,
+        "signature_bytes": 1798,
+        "witness_bits": 596,
+        "h_chk_bytes": 16
+      },
+      "verifier_tensor_contraction_ms": 0,
+      "rust_latency_us": {
+        "keygen": {
+          "mean_us": 42.16,
+          "median_us": 42.2,
+          "p95_us": 47.2,
+          "stdev_us": 3.85
+        },
+        "ring_prepare_tensor": {
+          "mean_us": 2.54,
+          "median_us": 2.5,
+          "p95_us": 3.3,
+          "stdev_us": 0.42
+        },
+        "sign": {
+          "mean_us": 1903.23,
+          "median_us": 1862.55,
+          "p95_us": 2382.5,
+          "stdev_us": 213.7
+        },
+        "verify": {
+          "mean_us": 1078.44,
+          "median_us": 1079.25,
+          "p95_us": 1314.8,
+          "stdev_us": 112.99
+        },
+        "link": {
+          "mean_us": 0.05,
+          "median_us": 0.05,
+          "p95_us": 0.1,
+          "stdev_us": 0.05
+        }
+      },
+      "speedup_vs_python": {
+        "sign_x": 72.77,
+        "verify_x": 57.81
+      }
+    },
+    "InkPool-LRS-128-R8": {
+      "params_name": "InkPool-LRS-128",
+      "architecture": "H3.4-Tensor-OneHot-Deg4QS-Rain256DM",
+      "ring_size": 8,
+      "tensor_radix": 32,
+      "merkle_depth": 0,
+      "correctness_trials": "3/3",
+      "tamper_rejections": "4/4",
+      "rejection_aborts": 0,
+      "sizes_bytes": {
+        "public_key_bytes": 53,
+        "secret_key_bytes": 117,
+        "link_tag_bytes": 32,
+        "signature_bytes": 3890,
+        "witness_bits": 1166,
+        "h_chk_bytes": 32
+      },
+      "verifier_tensor_contraction_ms": 0.02,
+      "rust_latency_us": {
+        "keygen": {
+          "mean_us": 783.4,
+          "median_us": 700.45,
+          "p95_us": 1241.2,
+          "stdev_us": 200.47
+        },
+        "ring_prepare_tensor": {
+          "mean_us": 7.1,
+          "median_us": 7.2,
+          "p95_us": 7.2,
+          "stdev_us": 0.17
+        },
+        "sign": {
+          "mean_us": 1041239.27,
+          "median_us": 1074803.9,
+          "p95_us": 1105502.6,
+          "stdev_us": 86100.73
+        },
+        "verify": {
+          "mean_us": 921756.63,
+          "median_us": 924015.9,
+          "p95_us": 926182,
+          "stdev_us": 5889.5
+        },
+        "link": {
+          "mean_us": 0.33,
+          "median_us": 0.3,
+          "p95_us": 0.4,
+          "stdev_us": 0.06
+        }
+      },
+      "speedup_vs_python": {
+        "sign_x": 14.77,
+        "verify_x": 13.03
+      }
+    },
+    "InkPool-LRS-128-R64": {
+      "params_name": "InkPool-LRS-128",
+      "architecture": "H3.4-Tensor-OneHot-Deg4QS-Rain256DM",
+      "ring_size": 64,
+      "tensor_radix": 32,
+      "merkle_depth": 0,
+      "correctness_trials": "2/2",
+      "tamper_rejections": "4/4",
+      "rejection_aborts": 0,
+      "sizes_bytes": {
+        "public_key_bytes": 53,
+        "secret_key_bytes": 117,
+        "link_tag_bytes": 32,
+        "signature_bytes": 3890,
+        "witness_bits": 1166,
+        "h_chk_bytes": 32
+      },
+      "verifier_tensor_contraction_ms": 0.02,
+      "rust_latency_us": {
+        "keygen": {
+          "mean_us": 783.4,
+          "median_us": 700.45,
+          "p95_us": 1241.2,
+          "stdev_us": 200.47
+        },
+        "ring_prepare_tensor": {
+          "mean_us": 23.65,
+          "median_us": 23.65,
+          "p95_us": 31,
+          "stdev_us": 10.39
+        },
+        "sign": {
+          "mean_us": 1378785.7,
+          "median_us": 1378785.7,
+          "p95_us": 1441359.3,
+          "stdev_us": 88492.43
+        },
+        "verify": {
+          "mean_us": 998074.2,
+          "median_us": 998074.2,
+          "p95_us": 1000484.7,
+          "stdev_us": 3408.96
+        },
+        "link": {
+          "mean_us": 0.3,
+          "median_us": 0.3,
+          "p95_us": 0.3,
+          "stdev_us": 0
+        }
+      },
+      "speedup_vs_python": {
+        "sign_x": 11.53,
+        "verify_x": 11.35
+      }
+    },
+    "InkPool-LRS-128-R1024": {
+      "params_name": "InkPool-LRS-128",
+      "architecture": "H3.4-Tensor-OneHot-Deg4QS-Rain256DM",
+      "ring_size": 1024,
+      "tensor_radix": 32,
+      "merkle_depth": 0,
+      "correctness_trials": "2/2",
+      "tamper_rejections": "4/4",
+      "rejection_aborts": 0,
+      "sizes_bytes": {
+        "public_key_bytes": 53,
+        "secret_key_bytes": 117,
+        "link_tag_bytes": 32,
+        "signature_bytes": 3890,
+        "witness_bits": 1166,
+        "h_chk_bytes": 32
+      },
+      "verifier_tensor_contraction_ms": 0.09,
+      "rust_latency_us": {
+        "keygen": {
+          "mean_us": 783.4,
+          "median_us": 700.45,
+          "p95_us": 1241.2,
+          "stdev_us": 200.47
+        },
+        "ring_prepare_tensor": {
+          "mean_us": 249.75,
+          "median_us": 249.75,
+          "p95_us": 260.3,
+          "stdev_us": 14.92
+        },
+        "sign": {
+          "mean_us": 1191038.95,
+          "median_us": 1191038.95,
+          "p95_us": 1211719.4,
+          "stdev_us": 29246.57
+        },
+        "verify": {
+          "mean_us": 1162227.35,
+          "median_us": 1162227.35,
+          "p95_us": 1281225,
+          "stdev_us": 168288.09
+        },
+        "link": {
+          "mean_us": 0.4,
+          "median_us": 0.4,
+          "p95_us": 0.5,
+          "stdev_us": 0.14
+        }
+      },
+      "speedup_vs_python": {
+        "sign_x": 11.79,
+        "verify_x": 10.47
+      }
+    },
+    "InkPool-LRS-128f-R8": {
+      "params_name": "InkPool-LRS-128f",
+      "architecture": "H3.4-Tensor-OneHot-Deg4QS-Rain256DM",
+      "ring_size": 8,
+      "tensor_radix": 32,
+      "merkle_depth": 0,
+      "correctness_trials": "3/3",
+      "tamper_rejections": "4/4",
+      "rejection_aborts": 0,
+      "sizes_bytes": {
+        "public_key_bytes": 53,
+        "secret_key_bytes": 117,
+        "link_tag_bytes": 32,
+        "signature_bytes": 5162,
+        "witness_bits": 1166,
+        "h_chk_bytes": 32
+      },
+      "verifier_tensor_contraction_ms": 0.01,
+      "rust_latency_us": {
+        "keygen": {
+          "mean_us": 783.4,
+          "median_us": 700.45,
+          "p95_us": 1241.2,
+          "stdev_us": 200.47
+        },
+        "ring_prepare_tensor": {
+          "mean_us": 6.47,
+          "median_us": 7.7,
+          "p95_us": 8,
+          "stdev_us": 2.4
+        },
+        "sign": {
+          "mean_us": 85910.83,
+          "median_us": 84822.8,
+          "p95_us": 89419.9,
+          "stdev_us": 3111.17
+        },
+        "verify": {
+          "mean_us": 58531.5,
+          "median_us": 57146.7,
+          "p95_us": 62687.1,
+          "stdev_us": 3664.97
+        },
+        "link": {
+          "mean_us": 0.27,
+          "median_us": 0.3,
+          "p95_us": 0.3,
+          "stdev_us": 0.06
+        }
+      },
+      "speedup_vs_python": {
+        "sign_x": 40.62,
+        "verify_x": 30.23
+      }
+    },
+    "InkPool-LRS-Tensor-128-R1048576": {
+      "params_name": "InkPool-LRS-128",
+      "architecture": "H3.4-Tensor-OneHot-Deg4QS-Rain256DM",
+      "ring_size": 1048576,
+      "tensor_radix": 32,
+      "merkle_depth": 0,
+      "correctness_trials": "2/2",
+      "tamper_rejections": "4/4",
+      "rejection_aborts": 0,
+      "sizes_bytes": {
+        "public_key_bytes": 53,
+        "secret_key_bytes": 117,
+        "link_tag_bytes": 32,
+        "signature_bytes": 3890,
+        "witness_bits": 1166,
+        "h_chk_bytes": 32
+      },
+      "verifier_tensor_contraction_ms": 86.72,
+      "rust_latency_us": {
+        "keygen": {
+          "mean_us": 783.4,
+          "median_us": 700.45,
+          "p95_us": 1241.2,
+          "stdev_us": 200.47
+        },
+        "ring_prepare_tensor": {
+          "mean_us": 293299.8,
+          "median_us": 293299.8,
+          "p95_us": 293299.8,
+          "stdev_us": 0
+        },
+        "sign": {
+          "mean_us": 1239867.65,
+          "median_us": 1239867.65,
+          "p95_us": 1292710.2,
+          "stdev_us": 74730.65
+        },
+        "verify": {
+          "mean_us": 1122401.3,
+          "median_us": 1122401.3,
+          "p95_us": 1131177.8,
+          "stdev_us": 12411.85
+        },
+        "link": {
+          "mean_us": 0.3,
+          "median_us": 0.3,
+          "p95_us": 0.3,
+          "stdev_us": 0
+        }
+      },
+      "speedup_vs_python": {
+        "sign_x": 20.04,
+        "verify_x": 14.01
+      }
+    }
+  },
+  "axis5c_blind_signatures": {
+    "InkPool-Blind-Sign-Toy": {
+      "correctness_trials": "5/5",
+      "tamper_and_malicious_signer_rejections": "6/6",
+      "rejection_aborts": 0,
+      "ros_immune": true,
+      "q_max_issuances": 16,
+      "sizes_bytes": {
+        "public_key_bytes": 37,
+        "blind_req_bytes": 32,
+        "blind_resp_bytes": 626,
+        "unblind_signature_bytes": 26144,
+        "witness_bits": 33744
+      },
+      "rust_latency_us": {
+        "keygen": {
+          "mean_us": 321883.1,
+          "median_us": 321883.1,
+          "p95_us": 321883.1,
+          "stdev_us": 0
+        },
+        "user_blind": {
+          "mean_us": 65.88,
+          "median_us": 64.3,
+          "p95_us": 74.6,
+          "stdev_us": 5.85
+        },
+        "signer_sign": {
+          "mean_us": 438.9,
+          "median_us": 458.2,
+          "p95_us": 506,
+          "stdev_us": 55.5
+        },
+        "user_unblind": {
+          "mean_us": 340456.98,
+          "median_us": 338269.4,
+          "p95_us": 352548.9,
+          "stdev_us": 10601.72
+        },
+        "verify": {
+          "mean_us": 341161.18,
+          "median_us": 329462.8,
+          "p95_us": 410734.2,
+          "stdev_us": 39881
+        }
+      },
+      "speedup_vs_python": {
+        "user_unblind_x": 3.16,
+        "verify_x": 1
+      }
+    },
+    "InkPool-Blind-Sign-128": {
+      "correctness_trials": "2/2",
+      "tamper_and_malicious_signer_rejections": "6/6",
+      "rejection_aborts": 0,
+      "ros_immune": true,
+      "q_max_issuances": 256,
+      "sizes_bytes": {
+        "public_key_bytes": 53,
+        "blind_req_bytes": 32,
+        "blind_resp_bytes": 2594,
+        "unblind_signature_bytes": 166364,
+        "witness_bits": 164162
+      },
+      "rust_latency_us": {
+        "keygen": {
+          "mean_us": 1634311.6,
+          "median_us": 1634311.6,
+          "p95_us": 1634311.6,
+          "stdev_us": 0
+        },
+        "user_blind": {
+          "mean_us": 109.25,
+          "median_us": 109.25,
+          "p95_us": 124.8,
+          "stdev_us": 21.99
+        },
+        "signer_sign": {
+          "mean_us": 2985.3,
+          "median_us": 2985.3,
+          "p95_us": 3256.3,
+          "stdev_us": 383.25
+        },
+        "user_unblind": {
+          "mean_us": 14837964.5,
+          "median_us": 14837964.5,
+          "p95_us": 16817755.6,
+          "stdev_us": 2799847.42
+        },
+        "verify": {
+          "mean_us": 11354192.25,
+          "median_us": 11354192.25,
+          "p95_us": 11475336.6,
+          "stdev_us": 171323.98
+        }
+      },
+      "speedup_vs_python": {
+        "user_unblind_x": 3.64,
+        "verify_x": 4.79
+      }
+    },
+    "InkPool-Blind-Sign-128f": {
+      "correctness_trials": "3/3",
+      "tamper_and_malicious_signer_rejections": "6/6",
+      "rejection_aborts": 0,
+      "ros_immune": true,
+      "q_max_issuances": 256,
+      "sizes_bytes": {
+        "public_key_bytes": 53,
+        "blind_req_bytes": 32,
+        "blind_resp_bytes": 2594,
+        "unblind_signature_bytes": 228199,
+        "witness_bits": 164162
+      },
+      "rust_latency_us": {
+        "keygen": {
+          "mean_us": 1626357.2,
+          "median_us": 1626357.2,
+          "p95_us": 1626357.2,
+          "stdev_us": 0
+        },
+        "user_blind": {
+          "mean_us": 96.63,
+          "median_us": 92.2,
+          "p95_us": 123.2,
+          "stdev_us": 24.65
+        },
+        "signer_sign": {
+          "mean_us": 3366.47,
+          "median_us": 3735.7,
+          "p95_us": 3955.4,
+          "stdev_us": 837.04
+        },
+        "user_unblind": {
+          "mean_us": 1810722.1,
+          "median_us": 1808186.8,
+          "p95_us": 1840236.4,
+          "stdev_us": 28331.86
+        },
+        "verify": {
+          "mean_us": 1713198.4,
+          "median_us": 1726732.1,
+          "p95_us": 1762989.5,
+          "stdev_us": 57759.61
+        }
+      },
+      "speedup_vs_python": {
+        "user_unblind_x": 4.03,
+        "verify_x": 3.14
+      }
+    }
+  },
+  "dudect_constant_time_audit": {
+    "total_paired_measurements": 50000,
+    "threshold_abs_t": 4.5,
+    "max_observed_abs_t": 1.5537,
+    "max_observed_abs_t_exact": 1.5537,
+    "all_passed": true,
+    "targets": [
+      {
+        "label": "Axis5A InkPool-v5-MQ2-Turbo-128::quicksilver_merged_core_ct (GF2^136 sk_A vs sk_B)",
+        "total_measurements": 5000,
+        "class0_mean_ns": 6461881.09,
+        "class1_mean_ns": 6457077.66,
+        "welch_t_cropped": 0.1524,
+        "welch_abs_t": 0.1524,
+        "welch_t_raw": 0.5761,
+        "passed_threshold_4_5": true
+      },
+      {
+        "label": "Axis5A InkPool-v5-MQ16-Turbo-128::quicksilver_merged_core_ct (GF2^136 sk_A vs sk_B)",
+        "total_measurements": 5000,
+        "class0_mean_ns": 1020965.99,
+        "class1_mean_ns": 1024403.42,
+        "welch_t_cropped": -0.5316,
+        "welch_abs_t": 0.5316,
+        "welch_t_raw": 0.7794,
+        "passed_threshold_4_5": true
+      },
+      {
+        "label": "Axis5A InkPool-v5-TCitH-Turbo-128::quicksilver_tcith_core_ct (sk_A vs sk_B)",
+        "total_measurements": 5000,
+        "class0_mean_ns": 4656273.96,
+        "class1_mean_ns": 4670396,
+        "welch_t_cropped": -0.705,
+        "welch_abs_t": 0.705,
+        "welch_t_raw": 0.1718,
+        "passed_threshold_4_5": true
+      },
+      {
+        "label": "Axis5B Aliquot-LWR-v5-Bal-128::decaps_ct (valid CT vs tampered implicit-rej CT)",
+        "total_measurements": 5000,
+        "class0_mean_ns": 7955359.54,
+        "class1_mean_ns": 7982908.8,
+        "welch_t_cropped": -0.6874,
+        "welch_abs_t": 0.6874,
+        "welch_t_raw": 0.0216,
+        "passed_threshold_4_5": true
+      },
+      {
+        "label": "Axis5B GabidulinBitSlicedCt<151,0x9>(N=150,t=74)::decode_ct (rank=0 vs rank=74)",
+        "total_measurements": 5000,
+        "class0_mean_ns": 4147231.62,
+        "class1_mean_ns": 4170434.29,
+        "welch_t_cropped": -1.5537,
+        "welch_abs_t": 1.5537,
+        "welch_t_raw": -1.4841,
+        "passed_threshold_4_5": true
+      },
+      {
+        "label": "Axis5B Aliquot-Rank-v5-Bal-128::decaps_ct (valid CT vs tampered implicit-rej CT)",
+        "total_measurements": 5000,
+        "class0_mean_ns": 6317934.3,
+        "class1_mean_ns": 6314205.31,
+        "welch_t_cropped": 0.1383,
+        "welch_abs_t": 0.1383,
+        "welch_t_raw": -0.2903,
+        "passed_threshold_4_5": true
+      },
+      {
+        "label": "Axis5B Aliquot-v5-Dual-Balanced-128::decaps_ct (valid CT vs cross-leg tampered CT)",
+        "total_measurements": 5000,
+        "class0_mean_ns": 13729914.75,
+        "class1_mean_ns": 13732122.23,
+        "welch_t_cropped": -0.0227,
+        "welch_abs_t": 0.0227,
+        "welch_t_raw": -0.3941,
+        "passed_threshold_4_5": true
+      },
+      {
+        "label": "Axis5C InkPool-LRS-Tensor-Toy(R=64)::sign_with_tensor (oblivious secret idx=0 vs idx=63)",
+        "total_measurements": 5000,
+        "class0_mean_ns": 6261298.37,
+        "class1_mean_ns": 6215073.68,
+        "welch_t_cropped": 0.4063,
+        "welch_abs_t": 0.4063,
+        "welch_t_raw": -0.1075,
+        "passed_threshold_4_5": true
+      },
+      {
+        "label": "Axis5C InkPool-Blind-Sign-128::signer_sign_slot_ct (secret sk_A vs sk_B)",
+        "total_measurements": 5000,
+        "class0_mean_ns": 6413873.71,
+        "class1_mean_ns": 6521846.57,
+        "welch_t_cropped": -1.0811,
+        "welch_abs_t": 1.0811,
+        "welch_t_raw": -1.2264,
+        "passed_threshold_4_5": true
+      },
+      {
+        "label": "Axis5A MR4::rank_f4_matrix (25x3 top-row pivots vs bottom-row pivots)",
+        "total_measurements": 5000,
+        "class0_mean_ns": 3995.68,
+        "class1_mean_ns": 4007.43,
+        "welch_t_cropped": -0.5286,
+        "welch_abs_t": 0.5286,
+        "welch_t_raw": -1.3249,
+        "passed_threshold_4_5": true
+      }
+    ]
+  },
+  "platform_metadata": {
+    "schema": "D4-platform-metadata-v1",
+    "collected_utc": "2026-12-10T02:17:10Z",
+    "os_platform": "Windows-11-10.0.26300-SP0",
+    "os_system": "Windows",
+    "os_release": "11",
+    "machine_arch": "AMD64",
+    "cpu_model": "Intel(R) Core(TM) Ultra 7 155H",
+    "logical_cores": 22,
+    "total_physical_ram_bytes": 33851396096,
+    "total_physical_ram_gib": 31.53,
+    "rustc_version": "rustc 1.87.0 (17067e9ac 2025-05-09)",
+    "cargo_version": "cargo 1.87.0 (99624be96 2025-05-06)",
+    "rust_profile": "release (opt-level=3)",
+    "rustflags_env": "",
+    "python_version": "3.14.0",
+    "python_implementation": "CPython"
+  }
+}

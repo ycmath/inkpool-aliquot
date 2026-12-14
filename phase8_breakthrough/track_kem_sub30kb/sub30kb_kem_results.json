@@ -1,0 +1,227 @@
+{
+  "status": "PHASE8_SUB30KB_DUAL_KEM_VERIFIED",
+  "lwr35_dfr0": {
+    "digits": 35,
+    "disturbance_interval": [
+      -1855,
+      1855
+    ],
+    "cases_verified": 129885,
+    "threshold_2q_over_35": 1872.4571,
+    "worst_err_4q_bound": 1857,
+    "dfr": 0.0
+  },
+  "mrd_e2_exhaustive": {
+    "poly_mod": "0x11d",
+    "nonzero_codewords": 16383,
+    "rank_histogram": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 8001,
+      "7": 8382
+    },
+    "min_rank_distance": 6,
+    "max_kernel_dim": 2,
+    "flattened_7x112_plane_rank": 7,
+    "plane_ranks_14x8": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8
+    ]
+  },
+  "duals": {
+    "LWR-944": {
+      "lwr_pk_bytes": 8292,
+      "lwr_ct_bytes": 8289,
+      "lwr_total_bytes": 16581,
+      "lwr_usvp_beta": 559,
+      "lwr_usvp_m": 812,
+      "lwr_core_svp_c": 163.23,
+      "lwr_core_svp_q": 148.14,
+      "rank_pk_bytes": 3874,
+      "rank_ct_bytes": 7910,
+      "rank_total_bytes": 11784,
+      "dual_pk_bytes": 12166,
+      "dual_ct_bytes": 16199,
+      "dual_total_bytes": 28365,
+      "live_dim_FA_FB": 48,
+      "live_min_rk_Cw": 6,
+      "e1_only_spreadness_bits": 3584,
+      "encaps_decaps_rounds": 5,
+      "rej_oracle": "AliquotV8Dual-Rej| H_rej(z, h, c) -> eps_ct = 0 (+0 B)"
+    },
+    "LWR-912": {
+      "lwr_pk_bytes": 8012,
+      "lwr_ct_bytes": 8009,
+      "lwr_total_bytes": 16021,
+      "lwr_usvp_beta": 536,
+      "lwr_usvp_m": 812,
+      "lwr_core_svp_c": 156.51,
+      "lwr_core_svp_q": 142.04,
+      "rank_pk_bytes": 3874,
+      "rank_ct_bytes": 7910,
+      "rank_total_bytes": 11784,
+      "dual_pk_bytes": 11886,
+      "dual_ct_bytes": 15919,
+      "dual_total_bytes": 27805,
+      "live_dim_FA_FB": 48,
+      "live_min_rk_Cw": 6,
+      "e1_only_spreadness_bits": 3584,
+      "encaps_decaps_rounds": 5,
+      "rej_oracle": "AliquotV8Dual-Rej| H_rej(z, h, c) -> eps_ct = 0 (+0 B)"
+    }
+  },
+  "hyp1_paired_127_dual944_bytes": 29853,
+  "v7_am_gm_floor": {
+    "fixed_params": {
+      "m": 173,
+      "n": 44,
+      "k": 51,
+      "D": 83,
+      "K": 2,
+      "N_min": 168
+    },
+    "v7_8x21_bytes": 32470,
+    "am_gm_floor_bytes": 30221,
+    "am_gm_optimal_shape": [
+      12,
+      14
+    ],
+    "savings_vs_8x21": 2249,
+    "dual_with_lwr_v6_lowpk_19888B": 50109
+  },
+  "q128_conditional_barrier": {
+    "lwr912_50sym_bytes": 24029,
+    "remaining_rank_budget_sub30kb": 5970,
+    "barrier_max_D": 34,
+    "min_wire_D_ge_35": 6073,
+    "min_wire_D_ge_35_cfg": {
+      "N": 74,
+      "m": 74,
+      "LA": 7,
+      "LB": 11
+    },
+    "min_wire_N_ge_76": 6236,
+    "min_wire_N_le_73": 7052,
+    "rejected_negative_D34_m73": {
+      "rank_pk": 2514,
+      "rank_ct": 3285,
+      "dual_total": 29828
+    }
+  },
+  "cryptanalysis": {
+    "hyp2_direct_rank8": {
+      "instance": [
+        113,
+        66,
+        32,
+        8
+      ],
+      "bbc20_overoptimistic": {
+        "C_Dense_w2.3715_bit": 149.12,
+        "Q_Dense_w2.3715_bit": 116.1,
+        "C_Dense_w2.0_bit": 136.86,
+        "Q_Dense_w2.0_bit": 104.62
+      },
+      "prop7_and_maxminors": {
+        "C_2.3715": 146.3,
+        "Q_2.3715": 110.3,
+        "C_2.0": 134.84,
+        "Q_2.0": 98.84
+      },
+      "best_cfg_w23715": [
+        "Prop7_SM",
+        66,
+        9,
+        1
+      ]
+    },
+    "hyp2_expanded_H_xiH_rank4": {
+      "instance": [
+        113,
+        132,
+        98,
+        4
+      ],
+      "bbc20_overoptimistic": {
+        "C_Dense_w2.3715_bit": 127.19,
+        "Q_Dense_w2.3715_bit": 110.62,
+        "C_Dense_w2.0_bit": 108.96,
+        "Q_Dense_w2.0_bit": 100.62
+      },
+      "prop7_and_maxminors": {
+        "C_2.3715": 149.44,
+        "Q_2.3715": 106.64,
+        "C_2.0": 134.02,
+        "Q_2.0": 96.84
+      },
+      "best_cfg_w23715": [
+        "Prop7_SM",
+        132,
+        22,
+        1
+      ]
+    },
+    "hyp1_direct_rank8": {
+      "instance": [
+        127,
+        65,
+        32,
+        8
+      ],
+      "bbc20_overoptimistic": {
+        "C_Dense_w2.3715_bit": 148.97,
+        "Q_Dense_w2.3715_bit": 116.32,
+        "C_Dense_w2.0_bit": 136.75,
+        "Q_Dense_w2.0_bit": 104.75
+      },
+      "prop7_and_maxminors": {
+        "C_2.3715": 146.13,
+        "Q_2.3715": 110.13,
+        "C_2.0": 134.67,
+        "Q_2.0": 98.67
+      },
+      "best_cfg_w23715": [
+        "Prop7_SM",
+        65,
+        9,
+        1
+      ]
+    },
+    "hyp1_expanded_H_xiH_rank4": {
+      "instance": [
+        127,
+        130,
+        97,
+        4
+      ],
+      "bbc20_overoptimistic": {
+        "C_Dense_w2.3715_bit": 123.21,
+        "Q_Dense_w2.3715_bit": 108.41,
+        "C_Dense_w2.0_bit": 105.0,
+        "Q_Dense_w2.0_bit": 98.48
+      },
+      "prop7_and_maxminors": {
+        "C_2.3715": 141.59,
+        "Q_2.3715": 102.79,
+        "C_2.0": 126.18,
+        "Q_2.0": 92.96
+      },
+      "best_cfg_w23715": [
+        "Prop7_SM",
+        130,
+        20,
+        1
+      ]
+    },
+    "mrd_e2_security_note": "Randomization M_L G_i M_R hides the canonical Gabidulin basis, eliminating all s >= 3 Mixed-RSL kernels deterministically; fresh-coin E_1 spreadness preserves >= 3,584 bits. New hardness assumption (paired scalar support + hidden MRD equivalence) requires dedicated analysis."
+  }
+}

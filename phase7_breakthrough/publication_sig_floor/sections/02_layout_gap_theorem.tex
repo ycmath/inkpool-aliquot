@@ -1,0 +1,94 @@
+% ============================================================================
+\section{Layout Dominance and the $154$-Byte Floor-Gap Anatomy}
+\label{sec:layouts}
+% ============================================================================
+
+For $w=21$ bytes and $L\le 2^{20}$, \cref{thm:floor} permits unmerged signatures down to $\nv{fl.20.21.u}{1{,}988}$ bytes, whereas implemented uniform interleaved schedules attain $\nv{opt.min20}{2{,}142}$ bytes, leaving a $\nv{opt.gap20}{154}$-byte gap. This section determines how leaf-to-repetition assignment shapes $\cov(S)$, proves a closed-form penalty for contiguous blocks, and isolates the exact combinatorial origin of the $\nv{opt.gap20}{154}$-byte gap.
+
+% ----------------------------------------------------------------------------
+\subsection{Taxonomy of leaf assignments}
+\label{sec:layout-tax}
+
+Fix uniform depth $K$ and $L=\tau 2^K$ leaves indexed $0,\dots,L-1$ along the bottom level of the complete heap. Letting $\pi_{\mathrm{rev}}(i)$ sort indices $0,\dots,L-1$ by their $w$-bit reversal ($w=\ceil{\log_2 L}$), we examine eight families of leaf maps assigning repetition $\mathsf{rep}(i)\in\set{0,\dots,\tau-1}$ to leaf position $i$ ($\mathsf{pos}(e,d)$ denoting position of leaf $d$ of repetition $e$):
+\begin{enumerate}
+\item \emph{Interleaved} ($\mathsf{pos}=d\tau+e$) places the $\tau$ repetitions cyclically in every stride-$\tau$ block.
+\item \emph{Contiguous block} ($\mathsf{pos}=e2^K+d$) assigns a contiguous $2^K$-leaf subtree to each repetition.
+\item \emph{Local bit-reversal} (\code{vat_local_bitrev}) permutes the $2^K$ vat indices $d$ inside each interleaved stripe by $\pi_{\mathrm{rev}}$ while keeping stride $\tau$.
+\item \emph{Bit-reversed contiguous} (\code{bitrev_of_contiguous}) applies permutation $\pi_{\mathrm{rev}}$ directly to contiguous block labels (\code{contig[pi_rev]}).
+\item \emph{Bit-reversed interleaved} (\code{bitrev_of_interleaved}) applies permutation $\pi_{\mathrm{rev}}$ to interleaved labels (\code{inter[pi_rev]}).
+\item \emph{Twisted-XOR} (\code{twisted_xor_vat}, for power-of-two $\tau$) assigns position $d\tau+(e\oplus(d\bmod\tau))$ inside each $\tau$-cell.
+\item \emph{Two-group hybrid} (\code{hybrid_2group}) splits repetitions at $\mathsf{mid}=\floor{\tau/2}$ into two contiguous macro-groups $\set{0,\dots,\mathsf{mid}-1}$ and $\set{\mathsf{mid},\dots,\tau-1}$, interleaved within each group.
+\item \emph{Clustered pairs} (\code{clustered_pair_block}, \code{clustered_pair_stride2}) groups adjacent repetition pairs $(2j,2j+1)$ inside blocks or stride-$2$ cells.
+\end{enumerate}
+
+% ----------------------------------------------------------------------------
+\subsection{Closed-form contiguous theorem and layout comparison}
+\label{sec:contig}
+
+Contiguous block assignment eliminates upper-tree seed sharing completely and incurs deterministic cover size independent of the challenge tuple.
+
+\begin{theorem}[Exact generating function of contiguous repetition blocks]
+\label{thm:contig}
+Let a uniform schedule have $\tau\ge 1$ repetitions of depth $K\ge 1$ and $L=\tau 2^K$ leaves under contiguous block assignment $\mathsf{pos}(e,d)=e2^K+d$. Every challenge tuple $S=(d_0,\dots,d_{\tau-1})\in\set{0,\dots,2^K-1}^\tau$ has deterministic cover cardinality $\cov(S)=\tau K$, and its exact generating function is $G_{\mathrm{contig}}(z)=2^{\tau K}z^{\tau K}$.
+\end{theorem}
+
+\begin{proof}
+In the $1$-indexed complete binary heap with leaves $L,\dots,2L-1$ ($L=\tau 2^K$), consider the $\tau$ internal nodes $u_e=\tau+e$ ($0\le e<\tau$). Descending $K$ levels left and right from $u_e$ covers the exact leaf interval
+\[
+ \bigl[u_e 2^K,\,(u_e+1)2^K\bigr) \;=\; \bigl[L+e2^K,\,L+(e+1)2^K\bigr),
+\]
+which equals the entire $2^K$-leaf block owned by repetition $e$. The set $\set{\tau,\dots,2\tau-1}$ therefore forms a disjoint cut of perfect height-$K$ subtrees, one per repetition (\cref{fig:layout-cut}a). Inside $u_e$, puncturing the single leaf $L+e2^K+d_e$ leaves exactly one uncovered sibling at each of the $K$ tree levels, contributing $K$ cover seeds. Above the cut, every node $v\in\set{1,\dots,\tau-1}$ has left and right descendants whose leaf intervals contain at least one complete block $u_e$, hence at least one punctured leaf, contributing zero cover seeds above the cut. Summing over $e\in\set{0,\dots,\tau-1}$ gives $\cov(S)=\tau K$ for all $2^{\tau K}$ tuples.
+\end{proof}
+
+\begin{figure}[!tbp]
+\centering
+\input{figures/tikz_layout_cut}
+\caption{Complete-heap cover comparison for $\tau=4$, $K=2$, $L=16$. \textbf{(a)} Contiguous repetition blocks create an aligned disjoint cut $\set{4,\dots,7}$ of height-$K$ subtrees with zero upper-tree cover sharing ($\cov(S)=\tau K=8$ always). \textbf{(b)} Interleaved placement distributes repetitions evenly, allowing clustered challenges such as $d_e=0$ to merge high up in the heap ($\cov(S)=2$).}
+\label{fig:layout-cut}
+\end{figure}
+
+Across all eight production and frontier trees tested via exact generating-function dynamic programming (\cref{tab:layouts} and \cref{fig:dp-layouts}b, validated against $42$ brute-force small-tree enumerations), contiguous blocks inflate signatures by $+176$ to $+640$ bytes ($\nv{lay.contig.178}{2{,}788}$ vs.\ $\nv{opt.8-17.sig}{2{,}148}$ bytes on $17^8$, and $\nv{lay.contig.177}{2{,}446}$ vs.\ $\nv{opt.min20}{2{,}142}$ bytes on $17^7$).
+
+\begin{table}[!tbp]
+\centering\scriptsize
+\caption{Minimal signature sizes ($w=21$ B, unmerged) and byte penalties relative to the interleaved layout across leaf-assignment maps. ``VarLen'' lists the expected bytes saved over fixed $\Topen$ framing under unpadded variable-length cover encoding.}
+\label{tab:layouts}
+\setlength{\tabcolsep}{1.8pt}
+\begin{tabular}{@{}lcrrrrrr@{}}
+\toprule
+Schedule & $L$ & Interleaved & Contig.\ ($\Delta$) & Bitrev(intl.) & Clustered blk. & 2-grp hybrid & VarLen (B) \\
+\midrule
+$17^{7}$    & 917{,}504      & 2{,}142 & 2{,}446 (+304) & 2{,}142 (+0)  & 2{,}222 (+80) & 2{,}174 (+32) & 23.76 \\
+$17^{8}$    & 1{,}048{,}576  & 2{,}148 & 2{,}788 (+640) & 2{,}788 (+640)& 2{,}244 (+96) & 2{,}180 (+32) & 18.80 \\
+$18,17^{6}$ & 1{,}048{,}576  & 2{,}142 & 2{,}462 (+320) & 2{,}142 (+0)  & 2{,}222 (+80) & 2{,}174 (+32) & 23.26 \\
+$18^{7}$    & 1{,}835{,}008  & 2{,}110 & 2{,}558 (+448) & 2{,}110 (+0)  & 2{,}206 (+96) & 2{,}142 (+32) & 20.57 \\
+$19^{6}$    & 3{,}145{,}728  & 2{,}120 & 2{,}296 (+176) & 2{,}136 (+16) & 2{,}152 (+32) & 2{,}136 (+16) & 26.33 \\
+$20^{6}$    & 6{,}291{,}456  & 2{,}088 & 2{,}392 (+304) & 2{,}104 (+16) & 2{,}136 (+48) & 2{,}104 (+16) & 22.19 \\
+$21^{6}$    & 12{,}582{,}912 & 2{,}056 & 2{,}488 (+432) & 2{,}088 (+32) & 2{,}120 (+64) & 2{,}088 (+32) & 19.88 \\
+$10^{12}$   & 12{,}288       & 2{,}508 & 2{,}812 (+304) & 2{,}556 (+48) & 2{,}604 (+96) & 2{,}524 (+16) & 32.66 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three structural invariances explain the remaining columns of \cref{tab:layouts}:
+\begin{itemize}
+\item \emph{Structural vat/heap invariances ($+0$ B).} Reindexing vat coordinate $d$ globally across repetitions (\code{vat_local_bitrev}), applying a uniform permutation of repetition labels across all vats (\code{bitrev_of_contiguous} on uniform trees), or applying structured heap automorphisms such as \code{twisted_xor_vat} ($e\mapsto e\oplus(d\bmod\tau)$ for $\tau=2^r$) preserves the exact multiset histogram of repetition counts inside every $\tau$-aligned subtree, leaving $G(z)$, $\Topen$, $W$, and signature bytes identical to \code{interleaved} on uniform trees (whereas choosing different repetition permutations on different vats alters cross-vat sibling alignment).
+\item \emph{Why global bit-reversal degrades.} On power-of-two trees such as $17^8$, $\pi_{\mathrm{rev}}$ moves the low stride bits of $d\tau+e$ (which encode $e$) into the most significant index bits, turning \code{interleaved} directly into \code{contiguous_block} ($\nv{lay.contig.178}{2{,}788}$~B, $+640$~B). For even $\tau\in\set{6,12}$, the lowest bit splits repetitions into parity macro-groups much as \code{hybrid_2group} splits at $\floor{\tau/2}$ ($+16$ to $+48$~B), whereas odd prime $\tau=7$ preserves $\tau$-balance across power-of-two subtrees.
+\item \emph{Exhaustive and sampled partition dominance.} Evaluating all $\nv{lay.parts}{5{,}775}$ distinct balanced $3$-partitions of $(2,2,2)$ shows that interleaving achieves the exact global maximum admitted counts ($24$ at $T\le 4$ and $48$ at $T\le 5$, versus $0$ for contiguous). Unlike $12$ leaves, balanced $16$-leaf partitions exhibit cap-dependent Pareto tradeoffs across $(T_4,T_5,T_6)$: the layout \code{3210312032103120} strictly dominates interleaving (\code{0123012301230123} at $(32,\nv{lay.16.intl5}{72},136)$) with $(32,\nv{lay.16.dom5}{76},136)$, alongside \code{3210302132103120} at $(30,\nv{lay.16.samp5}{78},136)$ and \code{3120312032103021} reaching $(26,\nv{lay.16.max5}{80},136)$ at $T=5$.
+\end{itemize}
+
+% ----------------------------------------------------------------------------
+\subsection{Exact $154$-byte / $160$-byte gap decomposition and framing}
+\label{sec:gap-decomp}
+
+Why does interleaved $17^8$ need $T=96$ ($\nv{opt.8-17.sig}{2{,}148}$~B) when \cref{thm:floor} counts enough unrestricted $8$-subsets at $T=86$ ($M_{2^{20},8}(86)\ge 2^{111}$, giving $\nv{fl.20.21.u}{1{,}988}$~B)? Decomposing this $\nv{opt.8-17.sig}{2{,}148}-\nv{fl.20.21.u}{1{,}988}=160$-byte gap isolates three exact effects.
+\begin{enumerate}
+\item \emph{Balanced-partition entropy loss ($\nv{lay.pen}{8.7008}$ bits).} Restricting the $8$-leaf sample to draw one leaf from each $2^{17}$-sized repetition class reduces the admissible fraction among all $8$-subsets of $2^{20}$ leaves to
+\[
+ p_{\mathrm{part}} \;=\; \frac{8!\,(2^{17})^8}{\prod_{j=0}^7(2^{20}-j)} \;\approx\; \nv{lay.ppart}{0.002403} \;=\; 2^{-\nv{lay.pen}{8.7008}}.
+\]
+Exact subtraction of $\nv{lay.pen}{8.7008}$ bits drops expected admitted counts at $T=86$ from $\nv{fl.8-17.exp}{111.08}$ bits down to $\nv{lay.rand86.exp}{102.3794}$ bits, shifting the first cap whose \emph{random balanced partition} expectation clears $2^{111}$ directly from $T=86$ ($\nv{fl.20.21.u}{1{,}988}$~B) to $T=96$ ($\nv{opt.8-17.sig}{2{,}148}$~B).
+\item \emph{Interleaved tail advantage ($+\nv{lay.gain}{0.16154}$ bits).} At $T=86$, interleaved $(8,17)$ attains $\nv{lay.int86.exp}{102.5409}$ bits of admitted tuples (an $\nv{lay.def}{8.4591}$-bit deficit relative to $2^{111}$), improving by $\log_2(A^{\mathrm{int}}_{86}/\mathbb{E}[A_{86}])=+\nv{lay.gain}{0.16154}$ bits over random partition expectation while hitting $T=96$ ($\nv{opt.8-17.sig}{2{,}148}$~B). Dropping $\tau=7$ to $K=17$ yields $\Topen=100$ and $\nv{opt.min20}{2{,}142}$ bytes ($\nv{opt.gap20}{154}$~B above $\nv{fl.20.21.u}{1{,}988}$~B, $144$~B above the $\tau=7$ unrestricted floor $\nv{fl.tau7.20}{1{,}998}$~B).
+\item \emph{Fixed framing versus variable-length encoding.} Conditioned on $\cov(S)\le\Topen$, omitting unused cover slots would save $\nv{lay.varlen.min}{18.80}$ to $\nv{lay.varlen.max}{32.66}$ bytes on average across the eight interleaved trees (\cref{tab:layouts}, with zero savings for contiguous blocks). However, variable-length omission breaks fixed packet framing (Invariant~I3) and leaks the challenge distribution unless zero-padded up to $16\,\Topen$ bytes.
+\item \emph{Certified $17^8$ coloring loss ($\nv{prune.178.cert}{4.2328}$+ bits) and $80$-byte residual gap.} Comparing the exact uncolored Steiner count $M_{2^{20},8}(86)$ ($\nv{prune.178.m86}{111.080155}$ bits) against the random-pruning bound~\eqref{eq:pruning-int} at $z=8/15$ ($\nv{prune.178.ub86}{106.847281}$ bits) proves in Lean~4 ($A_{86}(\calT) < 2^{-\nv{prune.5291}{5291}/\nv{prune.1250}{1250}} M_{2^{20},8}(86)$) that every $8$-coloring of any height-$\le 20$ binary tree incurs an unavoidable coloring loss of $\nv{prune.178.exact}{4.232874}$ bits (strictly above $\nv{prune.178.cert}{4.2328}$ bits). Explicitly accounting for coloring in \cref{thm:pruning-floor} lifts the universal $L\le 2^{20}$ floor from $\nv{fl.20.21.u}{1{,}988}$~B to $\nv{fl.arb20.21}{2{,}062}$~B and compresses the unresolved uniform-versus-arbitrary gap from $\nv{opt.gap20}{154}$ bytes to $\nv{arb20.gap}{80}$ bytes.
+\end{enumerate}

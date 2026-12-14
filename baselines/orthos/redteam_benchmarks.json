@@ -1,0 +1,326 @@
+{
+  "naive_nonabelian_breaks": {
+    "script": "redteam/break_naive_nonabelian.py",
+    "total_wall_time_s": 6.809,
+    "stickel_gl_k_fp_shpilrain_attack": {
+      "protocol": "Stickel Non-Abelian Matrix Key Exchange over GL_k(F_p)",
+      "attack": "Shpilrain (2008) Linear Centralizer Subspace Attack",
+      "complexity": "O(k^4) classical polynomial time over F_p",
+      "prime_p_hex": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff43",
+      "benchmarks_by_k": [
+        {
+          "matrix_dim_k": 4,
+          "prime_bits": 256,
+          "trials": 2,
+          "honest_keygen_exchange_avg_ms": 71.27,
+          "shpilrain_centralizer_attack_avg_ms": 6.5,
+          "shpilrain_centralizer_attack_max_ms": 7.167,
+          "avg_centralizer_nullspace_dim": 1.0,
+          "recovery_rate": 1.0
+        },
+        {
+          "matrix_dim_k": 8,
+          "prime_bits": 256,
+          "trials": 2,
+          "honest_keygen_exchange_avg_ms": 200.328,
+          "shpilrain_centralizer_attack_avg_ms": 17.139,
+          "shpilrain_centralizer_attack_max_ms": 22.07,
+          "avg_centralizer_nullspace_dim": 1.0,
+          "recovery_rate": 1.0
+        },
+        {
+          "matrix_dim_k": 12,
+          "prime_bits": 256,
+          "trials": 2,
+          "honest_keygen_exchange_avg_ms": 699.496,
+          "shpilrain_centralizer_attack_avg_ms": 130.105,
+          "shpilrain_centralizer_attack_max_ms": 164.821,
+          "avg_centralizer_nullspace_dim": 1.0,
+          "recovery_rate": 1.0
+        },
+        {
+          "matrix_dim_k": 16,
+          "prime_bits": 256,
+          "trials": 2,
+          "honest_keygen_exchange_avg_ms": 823.839,
+          "shpilrain_centralizer_attack_avg_ms": 210.259,
+          "shpilrain_centralizer_attack_max_ms": 218.029,
+          "avg_centralizer_nullspace_dim": 1.0,
+          "recovery_rate": 1.0
+        }
+      ]
+    },
+    "grigoriev_shpilrain_tropical_kotov_ushakov_attack": {
+      "protocol": "Grigoriev-Shpilrain (2014) Tropical Matrix Semiring Key Exchange",
+      "attack": "Kotov-Ushakov (2018) Tropical Domination / Difference-Constraint LP Attack",
+      "complexity": "O(D^2 k^3 + D^3) classical strongly-polynomial time",
+      "benchmarks_by_k": [
+        {
+          "matrix_dim_k": 4,
+          "polynomial_degree_D": 10,
+          "trials": 4,
+          "honest_keygen_exchange_avg_ms": 1.83,
+          "kotov_ushakov_attack_avg_ms": 13.884,
+          "kotov_ushakov_attack_max_ms": 26.388,
+          "avg_singleton_witness_fraction": 0.0,
+          "avg_branch_steps": 3.5,
+          "recovery_rate": 1.0
+        },
+        {
+          "matrix_dim_k": 8,
+          "polynomial_degree_D": 10,
+          "trials": 4,
+          "honest_keygen_exchange_avg_ms": 3.386,
+          "kotov_ushakov_attack_avg_ms": 32.31,
+          "kotov_ushakov_attack_max_ms": 60.673,
+          "avg_singleton_witness_fraction": 0.0,
+          "avg_branch_steps": 2.5,
+          "recovery_rate": 1.0
+        },
+        {
+          "matrix_dim_k": 12,
+          "polynomial_degree_D": 10,
+          "trials": 4,
+          "honest_keygen_exchange_avg_ms": 21.11,
+          "kotov_ushakov_attack_avg_ms": 111.739,
+          "kotov_ushakov_attack_max_ms": 165.53,
+          "avg_singleton_witness_fraction": 0.0747,
+          "avg_branch_steps": 4.5,
+          "recovery_rate": 1.0
+        },
+        {
+          "matrix_dim_k": 16,
+          "polynomial_degree_D": 10,
+          "trials": 4,
+          "honest_keygen_exchange_avg_ms": 44.291,
+          "kotov_ushakov_attack_avg_ms": 262.945,
+          "kotov_ushakov_attack_max_ms": 346.273,
+          "avg_singleton_witness_fraction": 0.1211,
+          "avg_branch_steps": 2.25,
+          "recovery_rate": 1.0
+        }
+      ]
+    },
+    "orthos_kem_linearizer_immunity": {
+      "trials": 20,
+      "rounding_destroys_exact_homomorphism_rate": 1.0,
+      "shpilrain_attack_recovery_rate_under_lwr_rounding": 0.0,
+      "architectural_reasons": {
+        "D-MLWR_vs_Shpilrain": "Non-linear modular rounding floor((p/q)*x + 1/2) mod p injects deterministic bounded noise e_round in [-q/(2p), q/(2p)], destroying the homogeneous subspace intersection U*C(B) cap C(A) (nullspace dimension collapses from >=1 to 0 in 100% of trials) and converting key recovery into NP-hard Euclidean Lattice BDD/SVP.",
+        "QC-BSD_vs_Kotov_Ushakov": "QC-BSD embeds sparse Hamming noise in F_2^{2r} where addition wraps around mod 2 (1 + 1 = 0 != min/max). Unlike the monotone tropical semiring (min, +) where U = p_1(A) otimes p_2(B) relaxes convexly to difference constraints x_a + y_b >= c_{a,b}, F_2 syndrome equations admit 2^r dense solutions with no polynomial-time LP relaxation."
+      }
+    }
+  },
+  "orthos_toy_scaling_attacks": {
+    "script": "redteam/attack_orthos_toy_scaling.py",
+    "total_wall_time_s": 20.697,
+    "d_mlwr_primal_kannan_lll": {
+      "parameters": {
+        "k": 2,
+        "q": 512,
+        "p": 64,
+        "secret_support": "[-4, 4]",
+        "lll_delta": 0.75
+      },
+      "scaling_by_n": [
+        {
+          "n": 4,
+          "dihedral_ring_dim_2n": 8,
+          "secret_plus_error_dim_4n": 16,
+          "kannan_lattice_dim_4n_plus_1": 17,
+          "trials": 3,
+          "honest_kem_avg_ms": 0.908,
+          "lll_attack_avg_ms": 9.802,
+          "lll_avg_swaps": 394.7,
+          "avg_root_hermite_factor_delta0": 0.95447,
+          "avg_gh_to_target_ratio": 2.245,
+          "secret_recovery_rate": 1.0
+        },
+        {
+          "n": 6,
+          "dihedral_ring_dim_2n": 12,
+          "secret_plus_error_dim_4n": 24,
+          "kannan_lattice_dim_4n_plus_1": 25,
+          "trials": 3,
+          "honest_kem_avg_ms": 0.791,
+          "lll_attack_avg_ms": 36.017,
+          "lll_avg_swaps": 969.3,
+          "avg_root_hermite_factor_delta0": 0.97612,
+          "avg_gh_to_target_ratio": 2.227,
+          "secret_recovery_rate": 1.0
+        },
+        {
+          "n": 8,
+          "dihedral_ring_dim_2n": 16,
+          "secret_plus_error_dim_4n": 32,
+          "kannan_lattice_dim_4n_plus_1": 33,
+          "trials": 3,
+          "honest_kem_avg_ms": 0.854,
+          "lll_attack_avg_ms": 91.148,
+          "lll_avg_swaps": 1572.7,
+          "avg_root_hermite_factor_delta0": 0.9872,
+          "avg_gh_to_target_ratio": 2.128,
+          "secret_recovery_rate": 1.0
+        },
+        {
+          "n": 10,
+          "dihedral_ring_dim_2n": 20,
+          "secret_plus_error_dim_4n": 40,
+          "kannan_lattice_dim_4n_plus_1": 41,
+          "trials": 3,
+          "honest_kem_avg_ms": 0.641,
+          "lll_attack_avg_ms": 215.212,
+          "lll_avg_swaps": 2203.7,
+          "avg_root_hermite_factor_delta0": 1.02342,
+          "avg_gh_to_target_ratio": 2.059,
+          "secret_recovery_rate": 0.0
+        },
+        {
+          "n": 12,
+          "dihedral_ring_dim_2n": 24,
+          "secret_plus_error_dim_4n": 48,
+          "kannan_lattice_dim_4n_plus_1": 49,
+          "trials": 3,
+          "honest_kem_avg_ms": 0.824,
+          "lll_attack_avg_ms": 400.088,
+          "lll_avg_swaps": 2773.0,
+          "avg_root_hermite_factor_delta0": 1.02718,
+          "avg_gh_to_target_ratio": 2.202,
+          "secret_recovery_rate": 0.0
+        },
+        {
+          "n": 14,
+          "dihedral_ring_dim_2n": 28,
+          "secret_plus_error_dim_4n": 56,
+          "kannan_lattice_dim_4n_plus_1": 57,
+          "trials": 3,
+          "honest_kem_avg_ms": 0.67,
+          "lll_attack_avg_ms": 915.306,
+          "lll_avg_swaps": 3485.3,
+          "avg_root_hermite_factor_delta0": 1.02674,
+          "avg_gh_to_target_ratio": 2.182,
+          "secret_recovery_rate": 0.0
+        }
+      ],
+      "cryptographic_scale_projection": {
+        "n": 256,
+        "module_secret_error_dim_4n": 1024,
+        "kannan_lattice_dim": 1025,
+        "required_bkz_blocksize_beta": 485,
+        "classical_core_svp_bits": 141.6,
+        "quantum_core_svp_bits": 128.5,
+        "lll_norm_overshoot_factor": 3699000000.0,
+        "honest_kem_ms_at_n256": 202.561
+      }
+    },
+    "qc_bsd_information_set_decoding": {
+      "parameters": {
+        "weight_formula": "floor(0.18 * r)",
+        "k_code_formula": "floor(0.28 * r)",
+        "algorithms": [
+          "Prange (1962)",
+          "Lee-Brickell p=1 (1988)"
+        ]
+      },
+      "exponential_fit": {
+        "empirical_log2_slope_c": 0.10653,
+        "empirical_log2_intercept": -1.6023,
+        "theoretical_log2_slope_c": 0.09589,
+        "theoretical_log2_intercept": -0.4949
+      },
+      "scaling_by_r": [
+        {
+          "r": 31,
+          "k_code": 8,
+          "syndrome_bits_r_minus_k": 23,
+          "weight_w": 5,
+          "trials": 4,
+          "gv_uniqueness_ratio_comb_over_2_pow_synd": 0.02025,
+          "honest_kem_avg_ms": 0.5517,
+          "theoretical_prange_iters": 5.05,
+          "empirical_prange_avg_iters": 3.25,
+          "empirical_prange_avg_ms": 1.175,
+          "prange_exact_secret_recovery_rate": 1.0,
+          "theoretical_lee_brickell_p1_iters": 1.63,
+          "empirical_lee_brickell_p1_avg_iters": 1.75,
+          "empirical_lee_brickell_p1_avg_ms": 0.64,
+          "lee_brickell_p1_exact_recovery_rate": 1.0
+        },
+        {
+          "r": 47,
+          "k_code": 13,
+          "syndrome_bits_r_minus_k": 34,
+          "weight_w": 8,
+          "trials": 4,
+          "gv_uniqueness_ratio_comb_over_2_pow_synd": 0.0183,
+          "honest_kem_avg_ms": 0.1119,
+          "theoretical_prange_iters": 17.32,
+          "empirical_prange_avg_iters": 9.25,
+          "empirical_prange_avg_ms": 1.676,
+          "prange_exact_secret_recovery_rate": 1.0,
+          "theoretical_lee_brickell_p1_iters": 3.57,
+          "empirical_lee_brickell_p1_avg_iters": 3.5,
+          "empirical_lee_brickell_p1_avg_ms": 0.74,
+          "lee_brickell_p1_exact_recovery_rate": 1.0
+        },
+        {
+          "r": 67,
+          "k_code": 18,
+          "syndrome_bits_r_minus_k": 49,
+          "weight_w": 12,
+          "trials": 4,
+          "gv_uniqueness_ratio_comb_over_2_pow_synd": 0.01065,
+          "honest_kem_avg_ms": 0.1797,
+          "theoretical_prange_iters": 65.0,
+          "empirical_prange_avg_iters": 82.75,
+          "empirical_prange_avg_ms": 93.511,
+          "prange_exact_secret_recovery_rate": 1.0,
+          "theoretical_lee_brickell_p1_iters": 9.72,
+          "empirical_lee_brickell_p1_avg_iters": 11.25,
+          "empirical_lee_brickell_p1_avg_ms": 20.964,
+          "lee_brickell_p1_exact_recovery_rate": 1.0
+        },
+        {
+          "r": 89,
+          "k_code": 24,
+          "syndrome_bits_r_minus_k": 65,
+          "weight_w": 16,
+          "trials": 4,
+          "gv_uniqueness_ratio_comb_over_2_pow_synd": 0.004784,
+          "honest_kem_avg_ms": 1.07,
+          "theoretical_prange_iters": 272.36,
+          "empirical_prange_avg_iters": 101.75,
+          "empirical_prange_avg_ms": 193.46,
+          "prange_exact_secret_recovery_rate": 1.0,
+          "theoretical_lee_brickell_p1_iters": 31.38,
+          "empirical_lee_brickell_p1_avg_iters": 8.25,
+          "empirical_lee_brickell_p1_avg_ms": 25.986,
+          "lee_brickell_p1_exact_recovery_rate": 1.0
+        },
+        {
+          "r": 107,
+          "k_code": 29,
+          "syndrome_bits_r_minus_k": 78,
+          "weight_w": 19,
+          "trials": 4,
+          "gv_uniqueness_ratio_comb_over_2_pow_synd": 0.001799,
+          "honest_kem_avg_ms": 1.0573,
+          "theoretical_prange_iters": 809.81,
+          "empirical_prange_avg_iters": 1318.0,
+          "empirical_prange_avg_ms": 3258.23,
+          "prange_exact_secret_recovery_rate": 1.0,
+          "theoretical_lee_brickell_p1_iters": 79.52,
+          "empirical_lee_brickell_p1_avg_iters": 67.25,
+          "empirical_lee_brickell_p1_avg_ms": 232.408,
+          "lee_brickell_p1_exact_recovery_rate": 1.0
+        }
+      ],
+      "cryptographic_scale_projection": {
+        "r": 17669,
+        "total_weight_w": 152,
+        "prange_log2_iters": 152.5,
+        "qc_doom_adjusted_log2_security": 145.4
+      }
+    }
+  }
+}

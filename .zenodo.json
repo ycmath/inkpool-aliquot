@@ -1,0 +1,35 @@
+{
+  "upload_type": "software",
+  "title": "ycmath/inkpool-aliquot: v8.0.0 — InkPool/Aliquot: Ring-Free Post-Quantum Cryptography without Trapdoors or Aborts",
+  "creators": [
+    {
+      "name": "Yang, Won Chul",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0004-6447-2688"
+    }
+  ],
+  "description": "Ring-free, trapdoor-free, abort-free post-quantum cryptography research suite and formal verification artifact spanning Phases 1–8. Establishes universal complete-binary seed-tree signature floors (1,948 B at L <= 2^20 and 1,881 B at L <= 2^30 for >= 16 B witnesses), arbitrary-partition random-subtree pruning floors (2,062 / 2,027 B at L <= 2^20; 1,976 / 1,946 B at L <= 2^24; 80 B gap), and Lean 4.36.0 global uniform grid optimality (UniformGridOptL20/L24, 2,056 / 2,026 B at 6x21), accelerated 8.34x–17.69x in #![forbid(unsafe_code)] Safe Rust via autovectorized AVX2 Keccak-f[1600]x4, O(t log t) LCP cover, and carry aggregation under < 200 KiB OS peak RSS alongside classical ROM EUF-CMA + SUF-CMA bounds and 28x28 F4-MinRank exceeding AES-128 MAXDEPTH. Delivers deterministic DFR = 0 Dual KEMs (52,358–58,998 B) with full-ciphertext rejection (Aliquot-v8-Dual, eps_ct = 0), GrassmannU2LU1 (< 2^-150.892), factor-1 coupled ROM and Restricted-6-RO IND-CCA (Theorem 4.6), and an exploratory sub-30 kB prototype analysis; a 3,890 B constant-size (R <= 2^20) linkable ring signature (2 q_U anonymity, q_S-AS-KOW non-frameability); Commit-First blind issuance (ZeroGrind-CF-128 and CF-H1 + Rank-837 tensor COTs achieving 211x offline compression to 0.911 GB); a 92.3 kB #![no_std] signed KEM handshake; 255,000 Dudect timing measurements (max |t| = 0.8492 < 4.5 in Phase 8); and a Mathlib-free Lean 4.36.0 suite (40 modules, 37,248 lines, 160 audited declarations, 0 sorry, 0 custom axiom, 0 native_decide).",
+  "license": "mit",
+  "version": "8.0.0",
+  "keywords": [
+    "post-quantum cryptography",
+    "ring-free cryptography",
+    "VOLE-in-the-Head",
+    "TCitH",
+    "learning with rounding",
+    "rank-metric cryptography",
+    "Gabidulin codes",
+    "linkable ring signatures",
+    "blind signatures",
+    "constant-time Rust",
+    "Lean 4",
+    "formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/ycmath/inkpool-aliquot/tree/v8.0.0",
+      "relation": "isIdenticalTo",
+      "scheme": "url"
+    }
+  ]
+}

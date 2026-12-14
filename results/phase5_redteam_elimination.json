@@ -1,0 +1,779 @@
+{
+  "schema_version": "5.1.0",
+  "suite": "InkPool / Aliquot Phase 5 / 5.1 Master Red-Team Elimination & Live Hotfix Audit",
+  "total_wall_seconds": 157.8,
+  "summary_counts": {
+    "phase5_rows_audited": 30,
+    "phase5_traps_and_zero_days_eliminated_or_patched": 18,
+    "phase5_surviving_128b_families": 12,
+    "cumulative_phases1_to_5_audited": 109,
+    "cumulative_phases1_to_5_eliminated_or_patched": 73,
+    "cumulative_phases1_to_5_surviving_primitives": 36
+  },
+  "eliminated_or_patched_list": [
+    "TRAP_5A_ShortCom16B (64.0b birthday collision on 16B leaf com)",
+    "TRAP_5A_ScalarLinChk_Steering (256/256 subspace-steering kernel blowup)",
+    "TRAP_5A_Sub128_Stage1_KZ20 (F_{2^32} TCitH collapses to 113.0b at k=1)",
+    "BUG-P5A-TCITH-SPEED-CALIBRATION (missing tau-x QS & PK/Chi/Hchk Keccak perms; patched)",
+    "BUG-P5A-THM5A1-TCITH-QUANTIFIER (Thm P5-5A.1 w=0,16 & L=2^30 TCitH 49B/rep exact floors & 26/36-interval DP synced)",
+    "ZD-P5A-MERGED-MULTIWIT-KZ20 & GAP-P5A-MERGED-HCHK-PROOF (legacy 128b Merged-VOLE 124.45b split & K=19 2^-16.585 gap; patched via Unmerged TCitH FloorBreaker 2,120B + 144b H_chk/GF(2^136) Turbos)",
+    "MED-P5A-MR4-WEAKKEY (2^-45.61 rank<3 S tail; patched via exact F_4 rank(S)==3 guard)",
+    "TRAP_5B_OverBudget_L1_550 (32/32 worst-case Z_{4q} LWR DFR>0 failures)",
+    "ZD-P5B-QHYBRID-WIED_CompactPK_m151_38x39 (124.78b Q Alice / 122.42b Q ZeroE2 s2=3; patched)",
+    "ZD-P5B-QHYBRID-WIED_Bal_m151_40x41 (126.42b Q Alice / 127.20b Q ZeroE2 s2=2; patched)",
+    "ZD-P5B-QHYBRID-WIED_StdE2_m163_36x44 (125.95b Q Hybrid-2; patched)",
+    "ZD-P5B-ZEROE2-LINCOMB (live 5/5 Algebraic BB-ZeroE2 on L_A<=d_2 & multi-row Zero-E2; patched)",
+    "GAP-P5B-RANK-SAMPLER-SPEC & GAP-P5B-DUAL-QROM-COMBINER (explicit 1 not in F / full-rank E_2 runtime guards + conditional Dual QROM tag)",
+    "ZD-P5C-MQ-DIFFCOLL (live <10ms n=m MQ2 differential-linearization double-spend)",
+    "TRAP_5C_LRS_n168_m424 (116.19b C_w2 / 87.34b Q_w2 overdetermined Hybrid-XL)",
+    "TRAP_5C_Rain128_r2_5m1280 (116.02b C_w2 / 111.80b Q_w2 Courtois-Pieprzyk 5m XSL)",
+    "ZD-P5C-RAIN128-EVENMANSOUR-CARRYRESET (Round-0-only Rain128 slot tweak + WOTS carry-reset = 120.37b classical OMUF; patched via 3-round slot_tweak_mats)",
+    "ZD-P5C-LRS-A3-SINGULAR, APP-P3-COLLOID-PROD-UNPATCHED & CT-P5C-LRS-SIGNER-IDX-LOAD (legacy square Mod232 315-scope exact 256b k recovery + retired COLLOID_VRF_128 replaced by rectangular 256x1024 COLLOID_VRF_128_V2; cured via Rain256DM + H3.4 Tensor LRS 3,890B two independently weighted GF(2^128) lanes (GF(2^128) x GF(2^128)) Stage-1 251.19b)"
+  ],
+  "surviving_128b_primitives": [
+    "InkPool-v5-MQ16-Turbo-128 (58B PK, 2,832B Sig, 144b H_chk/GF136, ~12.7ms 4x / ~7.5ms 8x < 30ms)",
+    "InkPool-v5-MQ2-Turbo-128 (53B PK, 2,772B Sig, 144b H_chk/GF136, ~15.9ms 4x / ~10.4ms 8x < 30ms)",
+    "InkPool-v5-MR4-Turbo-128 (68B PK, 2,952B Sig, 144b H_chk/GF136, rank(S)==3 CT, ~12.6ms 4x / ~7.4ms 8x < 30ms)",
+    "InkPool-v5-TCitH-Turbo-128 (F16-MQ, 58B PK, 2,792B Sig, ~28.3ms 4x / ~18.9ms 8x < 30ms, 0 c_corrs, 0 u_chk)",
+    "InkPool-v5-TCitH-Compact-128 (F2-MQ, 53B PK, 2,238B Sig < 2,300B P4-128xs, 0 c_corrs, 0 u_chk)",
+    "InkPool-v5-MQ2-FloorBreaker-128 (Unmerged TCitH tau=6, 53B PK, 2,120B < 2,130B < 2,132B Thm P4-2B floor, 0 triple-coll gap)",
+    "Aliquot-v5-Dual-CompactPK-128 (12,727B PK [-58.8%], 48,294B CT, DFR=0, Q>=131.7b)",
+    "Aliquot-v5-Dual-LowPK-128 (14,977B PK [<15KB], 41,503B CT, DFR=0, Q>=128.7b)",
+    "Aliquot-v5-Dual-Balanced-128 (21,585B PK, 28,287B CT, Sum 49,872B [<50KB], DFR=0, Q>=128.7b)",
+    "Aliquot-v5-Dual-StdE2-128 (13,484B PK [<14KB], 49,851B CT, std E_2 in F_B, DFR=0, Q>=130.0b)",
+    "InkPool-LRS-128 (H3.4 Tensor + Rain256DM, 53B PK, 32B Tag, 3,890B constant R=2..2^20, two independently weighted GF(2^128) lanes (GF(2^128) x GF(2^128)) Stage-1 251.19b, 0 lattices, 0 aborts)",
+    "InkPool-Blind-Sign-128 (53B PK, 32B Req, 2,594B Resp, 166,364B Sig, 3-round tweaked Rain128, 0 aborts, ROS-immune)"
+  ],
+  "module_5a_signature_floor_and_speed": {
+    "wall_ms": 50752.15,
+    "gf136_rabin_irreducible_and_homomorphisms": {
+      "y17_plus_y_plus_0x02_irreducible": true,
+      "gf136_mul_poly_parity": "20/20",
+      "emb16_gf128_homomorphism": "256/256",
+      "emb16_aes_gf136_homomorphism": "256/256",
+      "aes_limbwise_vs_gf136_parity": "240/240",
+      "emb4_gf128_homomorphism": "16/16",
+      "emb4_aes_gf136_homomorphism": "16/16"
+    },
+    "phase51_5a_hotfix_verification": {
+      "dyadic_interval_dp_cert": {
+        "intervals_certified_all_L_le_2_20": 26,
+        "intervals_certified_all_L_le_2_30": 36
+      },
+      "unmerged_tcith_floorbreaker_sig_bytes": 2120,
+      "unmerged_tcith_floorbreaker_engine": "tcith_subfield_qs",
+      "merged_144b_hchk_gf136_stage1_union_bits": 132.38,
+      "mr4_full_rank_s_enforced": true
+    },
+    "tcith_live_cheating_prover_and_ze0": {
+      "ze0_honest_deltas": [
+        10,
+        9,
+        20,
+        1,
+        0,
+        15
+      ],
+      "ze0_d_flip_rejected": true,
+      "ze0_a1_flip_rejected": true,
+      "f2_mq_cheating_prover_max_roots_30_trials": 2,
+      "f2_mq_cheating_prover_exact_2roots": "30/30",
+      "f16_mq_cheating_prover_max_roots_20_trials": 2
+    },
+    "theorem_p5_5a1_universal_floor_verification": {
+      "l_monotonicity_w16_merged_bytes": {
+        "L=2^12": 2180,
+        "L=2^16": 2020,
+        "L=2^20": 1956
+      },
+      "l_monotonicity_w16_tcith_bytes": {
+        "L=2^12": 2241,
+        "L=2^16": 2045,
+        "L=2^20": 1948
+      },
+      "l20_w0_universal_tcith_bytes": 1820,
+      "l20_w0_merged_bytes": 1828,
+      "l20_w16_universal_tcith_bytes": 1948,
+      "l20_w16_merged_bytes": 1956,
+      "l20_w21_tcith_bytes": 1988,
+      "l20_w21_merged_bytes": 1991,
+      "l30_w16_universal_tcith_bytes": 1881,
+      "l30_w16_merged_bytes": 1892,
+      "l30_w21_universal_tcith_bytes": 1906,
+      "l30_w21_merged_bytes": 1917,
+      "bug_p5a_thm5a1_tcith_quantifier_reconciled": true
+    },
+    "eliminated_sub1800b_shortcuts": {
+      "TRAP_5A_ShortCom16B": {
+        "24b_collision_hashes": 8835,
+        "16B_birthday_security_bits": 64.0,
+        "verdict": "ELIMINATED_64B_BIRTHDAY_COLLISION"
+      },
+      "TRAP_5A_ScalarLinChk_Steering": {
+        "k0_bits": 8,
+        "honest_expected_roots": 1,
+        "steered_accepting_roots": "256/256",
+        "verdict": "ELIMINATED_SUBSPACE_STEERING_KERNEL_BLOWUP"
+      },
+      "TRAP_5A_Sub128_Stage1_KZ20": {
+        "naive_k0_bits": 128,
+        "kz20_k1_attack_bits": 113.0,
+        "verdict": "ELIMINATED_KZ20_STAGE1_SPLIT_113B"
+      },
+      "TRAP_5A_Merged128_MultiWit_KZ20": {
+        "legacy_tau12_multiwit_kz20_bits": 124.45,
+        "legacy_k19_triple_collision_log2": -16.585,
+        "patched_144b_gf136_stage1_union_bits": 132.38,
+        "unmerged_tcith_floorbreaker_triple_prob": 0.0,
+        "verdict": "CLOSED_144B_HCHK_GF136_AND_UNMERGED_TCITH"
+      },
+      "GUARD_5A_MR4_FullRankS": {
+        "rank0_and_rank2_rejected": true,
+        "derived_seed_rank": 3,
+        "verdict": "ENFORCED_RANK_S_EQ_3_ZERO_WEAK_KEYS"
+      }
+    },
+    "caught_bug_p5a_tcith_speed_calibration": {
+      "bug_id": "BUG-P5A-TCITH-SPEED-CALIBRATION",
+      "description": "Pre-patch calibrated_rust_ct_ms omitted the tau=12x multiplier for TCitH's tau independent GF(2^136) QuickSilver evaluations (which pushed pre-patch F2-MQ TCitH-Turbo to 59.83 ms 4x / 49.57 ms 8x > 30 ms) and omitted pk/chi/hchk Keccak permutations in exp_total_sign_perms. Patched via Option B (F16-MQ 52x52 TCitH-Turbo + empirical det_pre_grind_perms + tau*1.35 QS scaling).",
+      "pre_patch_claimed_f2_tcith_turbo_4x_ms": 25.9,
+      "pre_patch_honest_f2_tcith_turbo_4x_ms": 59.83,
+      "post_patch_f16_tcith_turbo_4x_ms": 28.27,
+      "post_patch_f16_tcith_turbo_8x_ms": 18.89,
+      "theorist_post_patch_4x_ms": 28.27,
+      "max_calibration_gap_ms_all_6_sets": 0.0,
+      "patch_reconciled": true
+    },
+    "production_128b_audit": {
+      "InkPool-v5-MQ16-Turbo-128": {
+        "engine": "merged_btree_vole",
+        "mode": "f16_mq",
+        "pk_bytes": 58,
+        "sig_bytes": 2832,
+        "pk_plus_sig_bytes": 2890,
+        "witness_classical_bits": 132.27,
+        "kz20_rom_bits": 128.0,
+        "p_open_mc20k": 0.10705,
+        "expected_grind_hashes": 4782.8,
+        "true_total_keccak_perms": 32567.8,
+        "honest_qs_core_ms": 0.531,
+        "honest_rust_4x_ms": 12.72,
+        "honest_rust_8x_ms": 7.5,
+        "theorist_cal_4x_ms": 12.72,
+        "calibration_gap_ms": 0.0,
+        "sub_30ms_4x_verified": true,
+        "sub_30ms_8x_verified": true,
+        "verdict": "SURVIVED_128B_AXIS5A"
+      },
+      "InkPool-v5-MQ2-Turbo-128": {
+        "engine": "merged_btree_vole",
+        "mode": "f2_mq",
+        "pk_bytes": 53,
+        "sig_bytes": 2772,
+        "pk_plus_sig_bytes": 2825,
+        "witness_classical_bits": 129.62,
+        "kz20_rom_bits": 128.0,
+        "p_open_mc20k": 0.1056,
+        "expected_grind_hashes": 4848.5,
+        "true_total_keccak_perms": 34562.5,
+        "honest_qs_core_ms": 2.989,
+        "honest_rust_4x_ms": 15.92,
+        "honest_rust_8x_ms": 10.39,
+        "theorist_cal_4x_ms": 15.92,
+        "calibration_gap_ms": 0.0,
+        "sub_30ms_4x_verified": true,
+        "sub_30ms_8x_verified": true,
+        "verdict": "SURVIVED_128B_AXIS5A"
+      },
+      "InkPool-v5-MR4-Turbo-128": {
+        "engine": "merged_btree_vole",
+        "mode": "f4_minrank",
+        "pk_bytes": 68,
+        "sig_bytes": 2952,
+        "pk_plus_sig_bytes": 3020,
+        "witness_classical_bits": 132.0,
+        "kz20_rom_bits": 128.0,
+        "p_open_mc20k": 0.1097,
+        "expected_grind_hashes": 4667.3,
+        "true_total_keccak_perms": 32324.3,
+        "honest_qs_core_ms": 0.464,
+        "honest_rust_4x_ms": 12.56,
+        "honest_rust_8x_ms": 7.38,
+        "theorist_cal_4x_ms": 12.56,
+        "calibration_gap_ms": 0.0,
+        "sub_30ms_4x_verified": true,
+        "sub_30ms_8x_verified": true,
+        "verdict": "SURVIVED_128B_AXIS5A"
+      },
+      "InkPool-v5-TCitH-Turbo-128": {
+        "engine": "tcith_subfield_qs",
+        "mode": "f16_mq",
+        "pk_bytes": 58,
+        "sig_bytes": 2792,
+        "pk_plus_sig_bytes": 2850,
+        "witness_classical_bits": 132.27,
+        "kz20_rom_bits": 128.0,
+        "p_open_mc20k": 0.0787,
+        "expected_grind_hashes": 3252.9,
+        "true_total_keccak_perms": 58538.9,
+        "honest_qs_core_ms": 6.367,
+        "honest_rust_4x_ms": 28.27,
+        "honest_rust_8x_ms": 18.89,
+        "theorist_cal_4x_ms": 28.27,
+        "calibration_gap_ms": 0.0,
+        "sub_30ms_4x_verified": true,
+        "sub_30ms_8x_verified": true,
+        "verdict": "SURVIVED_128B_AXIS5A"
+      },
+      "InkPool-v5-TCitH-Compact-128": {
+        "engine": "tcith_subfield_qs",
+        "mode": "f2_mq",
+        "pk_bytes": 53,
+        "sig_bytes": 2238,
+        "pk_plus_sig_bytes": 2291,
+        "witness_classical_bits": 129.62,
+        "kz20_rom_bits": 128.0,
+        "p_open_mc20k": 0.0315,
+        "expected_grind_hashes": 2080507.9,
+        "true_total_keccak_perms": 4133738.9,
+        "honest_qs_core_ms": 20.922,
+        "honest_rust_4x_ms": 1567.77,
+        "honest_rust_8x_ms": 905.54,
+        "theorist_cal_4x_ms": 1567.77,
+        "calibration_gap_ms": 0.0,
+        "sub_30ms_4x_verified": false,
+        "sub_30ms_8x_verified": false,
+        "verdict": "SURVIVED_128B_AXIS5A"
+      },
+      "InkPool-v5-MQ2-FloorBreaker-128": {
+        "engine": "tcith_subfield_qs",
+        "mode": "f2_mq",
+        "pk_bytes": 53,
+        "sig_bytes": 2120,
+        "pk_plus_sig_bytes": 2173,
+        "witness_classical_bits": 129.62,
+        "kz20_rom_bits": 128.0,
+        "p_open_mc20k": 0.04065,
+        "expected_grind_hashes": 25795227.6,
+        "true_total_keccak_perms": 32829173.6,
+        "honest_qs_core_ms": 17.933,
+        "honest_rust_4x_ms": 12302.61,
+        "honest_rust_8x_ms": 7043.38,
+        "theorist_cal_4x_ms": 12302.61,
+        "calibration_gap_ms": 0.0,
+        "sub_30ms_4x_verified": false,
+        "sub_30ms_8x_verified": false,
+        "verdict": "SURVIVED_128B_AXIS5A"
+      }
+    },
+    "live_prototype_audit": {
+      "InkPool-v5-MQ2-BTree-Toy": {
+        "sig_bytes": 884,
+        "observed_sign_perms": 442,
+        "observed_verify_perms": 411,
+        "tamper_rejections": "9/9",
+        "verdict": "LIVE_PASS"
+      },
+      "InkPool-v5-MQ2-TCitH-Toy": {
+        "sig_bytes": 776,
+        "observed_sign_perms": 519,
+        "observed_verify_perms": 462,
+        "tamper_rejections": "9/9",
+        "verdict": "LIVE_PASS"
+      },
+      "InkPool-v5-MQ2-K4-Toy": {
+        "sig_bytes": 1076,
+        "observed_sign_perms": 266,
+        "observed_verify_perms": 232,
+        "tamper_rejections": "9/9",
+        "verdict": "LIVE_PASS"
+      },
+      "InkPool-v5-MQ16-Turbo-128": {
+        "sig_bytes": 2832,
+        "observed_sign_perms": 32100,
+        "observed_verify_perms": 27695,
+        "tamper_rejections": "9/9",
+        "verdict": "LIVE_PASS"
+      },
+      "InkPool-v5-MQ2-Turbo-128": {
+        "sig_bytes": 2772,
+        "observed_sign_perms": 35855,
+        "observed_verify_perms": 29616,
+        "tamper_rejections": "9/9",
+        "verdict": "LIVE_PASS"
+      },
+      "InkPool-v5-MR4-Turbo-128": {
+        "sig_bytes": 2952,
+        "observed_sign_perms": 35529,
+        "observed_verify_perms": 27564,
+        "tamper_rejections": "9/9",
+        "verdict": "LIVE_PASS"
+      },
+      "InkPool-v5-TCitH-Turbo-128": {
+        "sig_bytes": 2792,
+        "observed_sign_perms": 57499,
+        "observed_verify_perms": 55160,
+        "tamper_rejections": "9/9",
+        "verdict": "LIVE_PASS"
+      }
+    }
+  },
+  "module_5b_dual_zerodfr_kem": {
+    "wall_ms": 43380.88,
+    "rabin_irreducible_moduli": {
+      "31": true,
+      "89": true,
+      "149": true,
+      "151": true,
+      "157": true,
+      "163": true,
+      "167": true,
+      "173": true,
+      "179": true
+    },
+    "axis1_lwr_v5_security": {
+      "name": "Aliquot-LWR-v5-s8",
+      "params": {
+        "n": 944,
+        "log_q": 17,
+        "log_p": 14,
+        "s": 8,
+        "h": [
+          299,
+          87,
+          25
+        ]
+      },
+      "sigma_e": 2.2913,
+      "sigma_s": 0.9611,
+      "h_coord_bits": 1.8821,
+      "primal_usvp_beta": 570,
+      "primal_usvp_c_bits": 166.44,
+      "primal_usvp_q265_bits": 151.05,
+      "plain_dual_c_bits": 165.63,
+      "hybrid_dual_matzov_c_bits": 151.26,
+      "gsa_babai_hybrid_primal_mitm_c_bits": 186.71,
+      "gsa_babai_hybrid_primal_q265_bits": 167.27,
+      "gsa_babai_hybrid_primal_q257_bits": 163.61,
+      "arora_ge_log2_monomials": 63.82,
+      "survives_128b": true
+    },
+    "axis1_lwr_dfr_boundary": {
+      "Hardened_L1_548": {
+        "err_4q": 16367,
+        "threshold_4q": 16384,
+        "corner_fails_out_of_32": 0
+      },
+      "TRAP_OverBudget_L1_550": {
+        "err_4q": 16423,
+        "threshold_4q": 16384,
+        "corner_fails_out_of_32": 32
+      }
+    },
+    "axis1_live_lll_bkz20_controls": {
+      "Scaled_LWRv5_n14_q8192_s8": {
+        "lll_recovery": "3/3",
+        "bkz20_recovery": "3/3"
+      },
+      "Scaled_LWRv5_n20_q8192_s8": {
+        "lll_recovery": "3/3",
+        "bkz20_recovery": "3/3"
+      }
+    },
+    "axis2_eliminated_pre_patch_zd_p5b": [
+      {
+        "label": "ELIM_PrePatch_CompactPK_m151_38x39_Alice",
+        "classical_min_bits": 147.44,
+        "quantum_reopt_pure_wied_bits": 124.78,
+        "pure_wied_cfg": {
+          "Np": 77,
+          "a": 8,
+          "b": 1,
+          "l_Mfull": 37.92
+        },
+        "survives_128b_quantum": false
+      },
+      {
+        "label": "ELIM_PrePatch_CompactPK_ZeroE2_s3",
+        "classical_min_bits": 142.75,
+        "quantum_reopt_pure_wied_bits": 122.42,
+        "pure_wied_cfg": {
+          "Np": 77,
+          "a": 4,
+          "b": 1,
+          "l_Mfull": 38.69
+        },
+        "survives_128b_quantum": false
+      },
+      {
+        "label": "ELIM_PrePatch_Bal_m151_40x41_Alice",
+        "classical_min_bits": 149.54,
+        "quantum_reopt_pure_wied_bits": 126.42,
+        "pure_wied_cfg": {
+          "Np": 81,
+          "a": 8,
+          "b": 1,
+          "l_Mfull": 38.69
+        },
+        "survives_128b_quantum": false
+      },
+      {
+        "label": "ELIM_PrePatch_Bal_ZeroE2_s2",
+        "classical_min_bits": 150.54,
+        "quantum_reopt_pure_wied_bits": 127.2,
+        "pure_wied_cfg": {
+          "Np": 81,
+          "a": 6,
+          "b": 1,
+          "l_Mfull": 39.06
+        },
+        "survives_128b_quantum": false
+      },
+      {
+        "label": "ELIM_PrePatch_StdE2_m163_36x44_H2",
+        "classical_min_bits": 146.16,
+        "quantum_reopt_pure_wied_bits": 125.95,
+        "pure_wied_cfg": {
+          "Np": 89,
+          "a": 7,
+          "b": 1,
+          "l_Mfull": 40.3
+        },
+        "survives_128b_quantum": false
+      }
+    ],
+    "axis2_live_algebraic_bb_zeroe2_exploit": {
+      "toy_params": {
+        "m": 16,
+        "n": 4,
+        "k": 5,
+        "d_b": 2,
+        "d_2": 2,
+        "l_a": 2,
+        "l_b": 4,
+        "s2": 1,
+        "l_eff": 3
+      },
+      "f2_vars": 108,
+      "f2_eqs": 160,
+      "avg_nullity": 2.8,
+      "exact_F_B_recovery": "5/5",
+      "verdict": "LIVE_ALGEBRAIC_BB_ZEROE2_100PCT_RECOVERY"
+    },
+    "axis2_patched_survivors_cleared": [
+      {
+        "label": "SURV_Patched_Bal_m151_43x44_d10_Alice",
+        "classical_min_bits": 152.48,
+        "quantum_reopt_pure_wied_bits": 128.71,
+        "pure_wied_cfg": {
+          "Np": 87,
+          "a": 8,
+          "b": 1,
+          "l_Mfull": 39.77
+        },
+        "survives_128b_quantum": true
+      },
+      {
+        "label": "SURV_Patched_Bal_m151_ZeroE2_s2",
+        "classical_min_bits": 157.41,
+        "quantum_reopt_pure_wied_bits": 131.43,
+        "pure_wied_cfg": {
+          "Np": 87,
+          "a": 6,
+          "b": 1,
+          "l_Mfull": 40.11
+        },
+        "survives_128b_quantum": true
+      },
+      {
+        "label": "SURV_Patched_Bal_m151_ZeroE2_s3",
+        "classical_min_bits": 153.29,
+        "quantum_reopt_pure_wied_bits": 129.14,
+        "pure_wied_cfg": {
+          "Np": 87,
+          "a": 4,
+          "b": 1,
+          "l_Mfull": 40.45
+        },
+        "survives_128b_quantum": true
+      },
+      {
+        "label": "SURV_Patched_CompactPK_m173_35x40_d11_Alice",
+        "classical_min_bits": 165.14,
+        "quantum_reopt_pure_wied_bits": 133.39,
+        "pure_wied_cfg": {
+          "Np": 75,
+          "a": 8,
+          "b": 1,
+          "l_Mfull": 40.12
+        },
+        "survives_128b_quantum": true
+      },
+      {
+        "label": "SURV_Patched_CompactPK_ZeroE2_s3_Full",
+        "classical_min_bits": 172.31,
+        "quantum_reopt_pure_wied_bits": 133.61,
+        "pure_wied_cfg": {
+          "Np": 75,
+          "a": 6,
+          "b": 1,
+          "l_Mfull": 37.96
+        },
+        "survives_128b_quantum": true
+      },
+      {
+        "label": "SURV_Patched_CompactPK_ZeroE2_s3_WeakCT",
+        "classical_min_bits": 168.44,
+        "quantum_reopt_pure_wied_bits": 131.68,
+        "pure_wied_cfg": {
+          "Np": 75,
+          "a": 6,
+          "b": 1,
+          "l_Mfull": 37.96
+        },
+        "survives_128b_quantum": true
+      },
+      {
+        "label": "SURV_Patched_StdE2_m173_38x45_Alice",
+        "classical_min_bits": 158.68,
+        "quantum_reopt_pure_wied_bits": 132.95,
+        "pure_wied_cfg": {
+          "Np": 83,
+          "a": 7,
+          "b": 1,
+          "l_Mfull": 42.05
+        },
+        "survives_128b_quantum": true
+      },
+      {
+        "label": "SURV_Patched_StdE2_m173_38x45_H2",
+        "classical_min_bits": 154.25,
+        "quantum_reopt_pure_wied_bits": 130.04,
+        "pure_wied_cfg": {
+          "Np": 90,
+          "a": 8,
+          "b": 1,
+          "l_Mfull": 40.3
+        },
+        "survives_128b_quantum": true
+      }
+    ],
+    "phase51_5b_rank_sampler_guards": {
+      "subspace_contains_one_verified": true,
+      "bin_planes_full_rank_verified": true,
+      "bal_m151_bad_events_log2": {
+        "log2_pr_1_in_FA": -143.006,
+        "log2_pr_1_in_FB": -143.006,
+        "log2_pr_1_in_F2": -141.001,
+        "log2_pr_E2_rank_def": -140.001,
+        "log2_pr_any_bad_event_union": -139.195
+      },
+      "compactpk_m173_bad_events_log2": {
+        "log2_pr_1_in_FA": -164.003,
+        "log2_pr_1_in_FB": -165.006,
+        "log2_pr_1_in_F2": -162.001,
+        "log2_pr_E2_rank_def": -157.001,
+        "log2_pr_any_bad_event_union": -156.94
+      },
+      "dual_qrom_ind_cca2_status": "Conditional (DFR=0 removes delta=0; concrete QROM combiner bound pending)"
+    },
+    "live_dual_zerodfr_audit": {
+      "Aliquot-v5-Dual-ZeroDFR-Toy": {
+        "pk_bytes": 1872,
+        "ct_bytes": 1996,
+        "pk_plus_ct_bytes": 3868,
+        "lwr_err_over_thresh": "4063/4096",
+        "rank_err_over_tgab": "6/10",
+        "bitsliced_roundtrip_pass": true,
+        "cca2_tail_spare_reject_all": true,
+        "verdict": "SURVIVED_QUAD_ORACLE_ZERO_DFR_CCA2"
+      },
+      "Aliquot-v5-Dual-CompactPK-128": {
+        "pk_bytes": 12727,
+        "ct_bytes": 48294,
+        "pk_plus_ct_bytes": 61021,
+        "lwr_err_over_thresh": "16367/16384",
+        "rank_err_over_tgab": "83/83",
+        "bitsliced_roundtrip_pass": true,
+        "cca2_tail_spare_reject_all": true,
+        "verdict": "SURVIVED_QUAD_ORACLE_ZERO_DFR_CCA2"
+      },
+      "Aliquot-v5-Dual-LowPK-128": {
+        "pk_bytes": 14977,
+        "ct_bytes": 41503,
+        "pk_plus_ct_bytes": 56480,
+        "lwr_err_over_thresh": "16367/16384",
+        "rank_err_over_tgab": "74/74",
+        "bitsliced_roundtrip_pass": true,
+        "cca2_tail_spare_reject_all": true,
+        "verdict": "SURVIVED_QUAD_ORACLE_ZERO_DFR_CCA2"
+      },
+      "Aliquot-v5-Dual-Balanced-128": {
+        "pk_bytes": 21585,
+        "ct_bytes": 28287,
+        "pk_plus_ct_bytes": 49872,
+        "lwr_err_over_thresh": "16367/16384",
+        "rank_err_over_tgab": "74/74",
+        "bitsliced_roundtrip_pass": true,
+        "cca2_tail_spare_reject_all": true,
+        "verdict": "SURVIVED_QUAD_ORACLE_ZERO_DFR_CCA2"
+      },
+      "Aliquot-v5-Dual-StdE2-128": {
+        "pk_bytes": 13484,
+        "ct_bytes": 49851,
+        "pk_plus_ct_bytes": 63335,
+        "lwr_err_over_thresh": "16367/16384",
+        "rank_err_over_tgab": "80/83",
+        "bitsliced_roundtrip_pass": true,
+        "cca2_tail_spare_reject_all": true,
+        "verdict": "SURVIVED_QUAD_ORACLE_ZERO_DFR_CCA2"
+      }
+    }
+  },
+  "module_5c_privacy_stack": {
+    "wall_ms": 59988.31,
+    "live_zd_p5c_mq_diffcoll": {
+      "trap": "TRAP_MQ2_48x48_DiffColl_DoubleSpend",
+      "trials_needed": 1,
+      "wall_ms": 2.9,
+      "collision_verified": true,
+      "remediation": "InkPool-LRS-128 uses F_CRS: F_2^264 -> F_2^424 (53 B PK), raising DiffColl to 424 - 263 = 161.0 bits!"
+    },
+    "live_zd_p5c_lrs_a3_singular_hotfix": {
+      "zero_day_id": "ZD-P5C-LRS-A3-SINGULAR",
+      "legacy_scopes_queried": 315,
+      "legacy_singular_scopes": 226,
+      "legacy_singular_fraction": 0.7175,
+      "exact_256bit_k_recovered": true,
+      "mod232_pr_zero_exact": "683/1024",
+      "mod232_walsh_bias_exact": "171/512",
+      "retired_square_colloid_vrf_128_blocked": true,
+      "colloid_vrf_128_v2_production_constructor_fullrank": "16/16",
+      "colloid_rect_256x1024_fullrank": "16/16",
+      "colloid_rect_uniform_hamming_vol_log2": -367.2714,
+      "colloid_rect_gv_dmin_81_indep_heuristic_bits": -128.154,
+      "colloid_rect_gv_dmin_81_bias_bits": -128.15,
+      "colloid_rect_overlapping_input_independence_caveat": "1024 Mod232 units share overlapping 10-subsets of 256-bit u_1 and fixed-weight-513 rows differ from i.i.d. uniform; Rain256DM is recommended for production PRF/VRF deployments.",
+      "rain256_dm_even_mansour_broken": true,
+      "wall_ms": 14060.49
+    },
+    "live_h34_orthogonality_and_oob_guard": {
+      "unpatched_weight3_forgery_passes_qs": true,
+      "patched_orthogonality_rejections": "64/64",
+      "patched_oob_zero_slot_rejections": "64/64"
+    },
+    "live_zd_p5c_rain128_evenmansour_carryreset": {
+      "zero_day_id": "ZD-P5C-RAIN128-EVENMANSOUR-CARRYRESET",
+      "pre_patch_p_wt64_to_127": 0.7798,
+      "pre_patch_expected_target_slots_M": 199.63,
+      "pre_patch_step_a_rain_bits": 120.36,
+      "pre_patch_step_b_carryreset_bits": 112.69,
+      "pre_patch_total_classical_omuf_bits": 120.37,
+      "live_pre_patch_r0_only_collapse_s0_eq_s137": true,
+      "live_patched_3round_tweak_pairs_broken": "3/3",
+      "live_patched_slot137_multi_vs_single_parity": true,
+      "post_patch_classical_omuf_bits": 128.0,
+      "wire_and_gate_overhead_bytes": 0,
+      "verdict": "PATCHED_3ROUND_SLOT_TWEAKS_128B_OMUF_RESTORED"
+    },
+    "algebraic_hybrid_xl_audit": [
+      {
+        "label": "TRAP_LRS_n168_m424",
+        "n_var": 168,
+        "m_eq": 424,
+        "classical_w2_bits": 116.19,
+        "classical_wied_bits": 131.46,
+        "quantum_grover_w2_bits": 87.34,
+        "quantum_grover_wied_bits": 93.96,
+        "survives_128b_both": false
+      },
+      {
+        "label": "TRAP_Rain128_r2_5m1280",
+        "n_var": 256,
+        "m_eq": 1280,
+        "classical_w2_bits": 116.02,
+        "classical_wied_bits": 132.61,
+        "quantum_grover_w2_bits": 111.8,
+        "quantum_grover_wied_bits": 127.2,
+        "survives_128b_both": false
+      },
+      {
+        "label": "Hardened_LRS_PK_n264_m424",
+        "n_var": 264,
+        "m_eq": 424,
+        "classical_w2_bits": 208.39,
+        "classical_wied_bits": 224.32,
+        "quantum_grover_w2_bits": 135.34,
+        "quantum_grover_wied_bits": 141.96,
+        "survives_128b_both": true
+      },
+      {
+        "label": "Hardened_LRS_QUAD_PRG_n264_m680",
+        "n_var": 264,
+        "m_eq": 680,
+        "classical_w2_bits": 167.77,
+        "classical_wied_bits": 184.45,
+        "quantum_grover_w2_bits": 130.44,
+        "quantum_grover_wied_bits": 141.96,
+        "survives_128b_both": true
+      },
+      {
+        "label": "Hardened_Rain128_r3_5m1920",
+        "n_var": 384,
+        "m_eq": 1920,
+        "classical_w2_bits": 166.64,
+        "classical_wied_bits": 184.33,
+        "quantum_grover_w2_bits": 157.8,
+        "quantum_grover_wied_bits": 174.57,
+        "survives_128b_both": true,
+        "classical_effective_cap_bits": 128.0,
+        "nist_cat1_symmetric_wots_cap_note": "Algebraic 5m-XSL = 166.64b (YZY ASIACRYPT 2025 = 167.6b), capped at 128.0b classical exhaustive search on 128-bit lane."
+      }
+    ],
+    "live_gadget_soundness": {
+      "nyberg_x0_checks": {
+        "Honest_X0_Y0_z1": true,
+        "Cheat_X0_Y0_z0": false,
+        "Cheat_X0_Y1_z1": false
+      },
+      "mod232_illegal_trit_11_rejected": true,
+      "popcount_136b_to_8b_qs_tree": "102/102"
+    },
+    "live_lrs_audit": {
+      "non_pow2_rings_2_3_5_7_pass": true,
+      "duplicate_pk_and_r1_rejected": true,
+      "linkability_and_cross_scope_pass": true,
+      "selector_wire_deanon_mean0": 0.4719,
+      "selector_wire_deanon_mean7": 0.5031,
+      "selector_wire_welch_t": -0.79,
+      "selector_wire_welch_p": 0.4298,
+      "a3_mask_welch_t": -0.0988,
+      "a3_mask_welch_p": 0.9213,
+      "tag_to_pk_pearson_r": -0.0134,
+      "tag_to_pk_pearson_p": 0.9165,
+      "exact_128b_sizes_bytes": {
+        "pk": 53,
+        "tag": 32,
+        "sig_R8": 3890,
+        "sig_R64": 3890,
+        "sig_R1024": 3890,
+        "sig_R1048576": 3890
+      },
+      "verdict": "SURVIVED_128B_ZERO_LATTICE_LRS_TENSOR_H34"
+    },
+    "live_blind_sign_audit": {
+      "malicious_signer_pre_unblind_rejections": "5/5",
+      "slot_exhaustion_enforced": true,
+      "wire_tamper_rejections": "7/7",
+      "blindness_distinguisher_hits": "1/4",
+      "exact_128b_sizes_bytes": {
+        "pk": 53,
+        "blind_req": 32,
+        "blind_resp": 2594,
+        "sig_tau8": 166364,
+        "sig_tau11": 228199
+      },
+      "verdict": "SURVIVED_128B_ABORT_FREE_ROS_IMMUNE_BLIND_SIGN"
+    }
+  }
+}

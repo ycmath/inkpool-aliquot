@@ -1,0 +1,54 @@
+% Three-flight handshake: message sequence and the initiator's state machine.
+\begin{tikzpicture}[
+    font=\small,
+    >={Stealth[length=2.2mm,width=1.6mm]},
+    party/.style={draw=ink, fill=white, line width=0.7pt, rounded corners=1.5pt, inner sep=4pt, minimum width=24mm, align=center},
+    life/.style={draw=rulegray, line width=0.5pt},
+    flight/.style={->, draw=ink, line width=0.9pt},
+    note/.style={font=\footnotesize, text=inksoft, align=left, inner sep=1.5pt},
+    bytes/.style={font=\footnotesize, text=inksoft, inner sep=1.5pt},
+    state/.style={draw=ink, fill=white, line width=0.6pt, rounded corners=1.5pt, inner sep=3pt, minimum height=6mm, font=\footnotesize\ttfamily},
+    gate/.style={draw=figblue, fill=tintblue, line width=0.8pt, rounded corners=1.5pt, inner sep=3pt, minimum height=6mm, font=\footnotesize, align=center},
+    fail/.style={draw=figred, fill=tintred, line width=0.6pt, rounded corners=1.5pt, inner sep=3pt, minimum height=6mm, font=\footnotesize\ttfamily},
+    trans/.style={->, draw=inksoft, line width=0.6pt},
+    err/.style={->, draw=figred, line width=0.5pt},
+  ]
+  % ---------------------------------------------------------------- lifelines
+  \node[party] (I) at (1.35,6.05) {\textbf{Initiator}};
+  \node[party] (R) at (12.65,6.05) {\textbf{Responder}};
+  \draw[life] (I.south) -- (1.35,0.55);
+  \draw[life] (R.south) -- (12.65,0.55);
+
+  % ---------------------------------------------------------------- flight 1
+  \node[note, anchor=west] at (1.50,5.50) {generate ephemeral KEM key pair $(\pk_e,\sk_e)$};
+  \draw[flight] (1.35,4.85) -- node[above, inner sep=2pt] {$\pk_e,\ \ \mathsf{payload}$} node[bytes, below] {flight 1\ \ \ $\nv{hs.low.f1}{14{,}981}$ / $\nv{hs.bal.f1}{18{,}285}$ B} (12.65,4.85);
+
+  % ---------------------------------------------------------------- flight 2
+  \node[note, anchor=east, align=right] at (12.50,4.15) {encapsulate to $\pk_e$ and sign the transcript hash};
+  \draw[flight] (12.65,3.40) -- node[above, inner sep=2pt] {$\mathsf{ct}_{\mathsf{ee}},\ \ \{\,\pk^{\mathsf{sig}}_R,\ \pk^{\mathsf{kem}}_R\,\},\ \ \{\,\sigma_R\,\},\ \ \{\,\mathsf{payload}\,\}$} node[bytes, below] {flight 2\ \ \ $\nv{hs.low.f2}{46{,}157}$ / $\nv{hs.bal.f2}{46{,}161}$ B} (1.35,3.40);
+
+  % ---------------------------------------------------------------- flight 3
+  \node[note, anchor=west] at (1.50,2.70) {decapsulate, verify $\sigma_R$, \textcolor{figblue}{\textbf{authorize responder}}, encapsulate to $\pk^{\mathsf{kem}}_R$, sign};
+  \draw[flight] (1.35,1.95) -- node[above, inner sep=2pt] {$\mathsf{ct}_{\mathsf{es}},\ \ \{\,\pk^{\mathsf{sig}}_I\,\},\ \ \{\,\sigma_I\,\},\ \ \{\,\mathsf{payload}\,\}$} node[bytes, below] {flight 3\ \ \ $\nv{hs.low.f3}{31{,}180}$ / $\nv{hs.bal.f3}{27{,}880}$ B} (12.65,1.95);
+  \node[note, anchor=east, align=right] at (12.50,1.18) {decapsulate, verify $\sigma_I$, authorize initiator};
+  \node[note, anchor=center] at (7.0,0.62) {both sides derive transport keys from the chaining key and the transcript hash};
+
+  % ---------------------------------------------------------------- initiator state machine
+  \begin{scope}[yshift=-0.75cm]
+    \node[state] (s1) at (1.25,0) {WriteMsg1};
+    \node[state] (s2) at (4.05,0) {ReadMsg2};
+    \node[gate]  (g)  at (7.25,0) {authorization callback};
+    \node[state] (s3) at (10.45,0) {WriteMsg3};
+    \node[state] (s4) at (12.95,0) {Done};
+    \node[fail]  (f)  at (7.25,-1.25) {Failed};
+    \draw[trans] (s1) -- (s2);
+    \draw[trans] (s2) -- (g);
+    \draw[trans] (g) -- node[font=\scriptsize, above, text=inksoft, inner sep=1.5pt] {accept} (s3);
+    \draw[trans] (s3) -- (s4);
+    \draw[err] (g.south) -- node[font=\scriptsize, right, text=inksoft, inner sep=2pt] {reject} (f.north);
+    \draw[err] (s1.south) |- (f.west);
+    \draw[err] (s2.south) |- ([yshift=1.2mm]f.west);
+    \draw[err] (s3.south) |- (f.east);
+    \node[note, anchor=west] at (8.35,-1.60) {any parse, decryption or signature error};
+  \end{scope}
+\end{tikzpicture}

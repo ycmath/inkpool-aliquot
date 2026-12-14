@@ -1,0 +1,149 @@
+% Standalone LNCS manuscript: Seed-Tree Signature Cover Floors, Layout Dominance, and Chunk-Streaming.
+% Build: python -B build_sig_paper.py
+\documentclass[runningheads,orivec]{llncs}
+
+% ---------------------------------------------------------------- encoding, fonts, ToUnicode
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\makeatletter
+\@for\@tempa:=big,Big,bigg,Bigg\do{%
+  \pdfglyphtounicode{parenleft\@tempa}{0028}\pdfglyphtounicode{parenright\@tempa}{0029}%
+  \pdfglyphtounicode{bracketleft\@tempa}{005B}\pdfglyphtounicode{bracketright\@tempa}{005D}%
+  \pdfglyphtounicode{braceleft\@tempa}{007B}\pdfglyphtounicode{braceright\@tempa}{007D}%
+  \pdfglyphtounicode{floorleft\@tempa}{230A}\pdfglyphtounicode{floorright\@tempa}{230B}%
+  \pdfglyphtounicode{ceilingleft\@tempa}{2308}\pdfglyphtounicode{ceilingright\@tempa}{2309}%
+  \pdfglyphtounicode{angbracketleft\@tempa}{27E8}\pdfglyphtounicode{angbracketright\@tempa}{27E9}}
+\makeatother
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{newtxtext}
+\usepackage[varvw]{newtxmath}
+\usepackage[scaled=0.92,varl]{inconsolata}
+\usepackage[final,protrusion=true,expansion=true,nopatch=footnote]{microtype}
+
+\emergencystretch=1.2em
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+
+% ---------------------------------------------------------------- colour, graphics, tables
+\usepackage{xcolor}
+\definecolor{accent}{HTML}{1B4F8F}
+\definecolor{figblue}{HTML}{1B64BE}
+\definecolor{figorange}{HTML}{F47230}
+\definecolor{figaqua}{HTML}{008A6E}
+\definecolor{figred}{HTML}{C53030}
+\definecolor{ink}{HTML}{191919}
+\definecolor{inksoft}{HTML}{4D4D4D}
+\definecolor{rulegray}{HTML}{9A9A9A}
+\definecolor{tintblue}{HTML}{EDF3FB}
+\definecolor{tintorange}{HTML}{FDF0E8}
+\definecolor{tintred}{HTML}{FBECEC}
+\usepackage{graphicx}
+\usepackage[section]{placeins}
+\usepackage{float}
+\usepackage{flafter}
+\graphicspath{{figures/}}
+\usepackage{tikz}
+\usetikzlibrary{positioning,fit,backgrounds}
+\usepackage{booktabs,array}
+\renewcommand{\arraystretch}{1.12}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage{enumitem}
+\setlist{leftmargin=1.55em,itemsep=2pt,topsep=3pt,parsep=0pt}
+
+% ---------------------------------------------------------------- hyperlinks & metadata hygiene
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+\usepackage[hyphens,obeyspaces]{url}
+\usepackage[
+  colorlinks=true,
+  linkcolor=accent,
+  citecolor=accent,
+  urlcolor=accent,
+  bookmarksnumbered=true,
+  pdfcreator={},
+  pdfproducer={}
+]{hyperref}
+\newif\ifanonymous
+\ifdefined\anonymousbuild\anonymoustrue\else\anonymousfalse\fi
+\hypersetup{
+  pdftitle={Universal Cover Floors, Layout Dominance, and Chunk-Streaming Seed-Tree Signatures},
+  pdfauthor={\ifanonymous\else Won Chul Yang\fi},
+  pdfsubject={Post-quantum seed-tree signatures},
+  pdfkeywords={post-quantum signatures, VOLE-in-the-head, TCitH, GGM seed trees, Lean 4, streaming verification, ROM}
+}
+\pdfstringdefDisableCommands{\def\,{ }\def\texttt#1{#1}\def\textbf#1{#1}\def\emph#1{#1}\def\sch#1{#1}}
+\usepackage[capitalize,noabbrev,nameinlink]{cleveref}
+
+\spnewtheorem{openproblem}{Open Problem}{\bfseries}{\itshape}
+\crefname{openproblem}{Open Problem}{Open Problems}
+
+% ---------------------------------------------------------------- macros
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calB}{\mathcal{B}}
+\newcommand{\calC}{\mathcal{C}}
+\newcommand{\calD}{\mathcal{D}}
+\newcommand{\calE}{\mathcal{E}}
+\newcommand{\calF}{\mathcal{F}}
+\newcommand{\calH}{\mathcal{H}}
+\newcommand{\calL}{\mathcal{L}}
+\newcommand{\calM}{\mathcal{M}}
+\newcommand{\calO}{\mathcal{O}}
+\newcommand{\calP}{\mathcal{P}}
+\newcommand{\calR}{\mathcal{R}}
+\newcommand{\calS}{\mathcal{S}}
+\newcommand{\calT}{\mathcal{T}}
+\newcommand{\bit}{\{0,1\}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\sample}{\mathrel{\leftarrow\mkern-3mu{\scriptstyle\$}}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\cov}{\mathsf{cov}}
+\newcommand{\XOF}{\mathsf{XOF}}
+\newcommand{\Hash}{\mathsf{H}}
+\newcommand{\pk}{\mathsf{pk}}
+\newcommand{\sk}{\mathsf{sk}}
+\newcommand{\KeyGen}{\mathsf{KeyGen}}
+\newcommand{\Sign}{\mathsf{Sign}}
+\newcommand{\Verify}{\mathsf{Verify}}
+\newcommand{\Topen}{T_{\mathsf{open}}}
+\newcommand{\wgrind}{w_{\mathsf{g}}}
+\newcommand{\Hchk}{H_{\mathsf{chk}}}
+\newcommand{\sch}[1]{\textsf{#1}}
+\DeclareUrlCommand\code{\def\UrlFont{\upshape\ttfamily}}
+\newcommand{\nv}[2]{#2}
+
+\begin{document}
+
+\input{sections/00_abstract_intro}
+\input{sections/01_model_universal_floor}
+\input{sections/02_layout_gap_theorem}
+\input{sections/03_dp_grid_lean_cert}
+\input{sections/04_engines_rom_security}
+\input{sections/05_streaming_cryptanalysis_eval}
+
+\begingroup
+\let\oldthebibliography\thebibliography
+\renewcommand{\thebibliography}[1]{\oldthebibliography{#1}\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}}
+\bibliographystyle{alphaurl}
+\ifanonymous\expandafter\def\expandafter\sigdobib\expandafter{\csname bibliography\endcsname{references_anon}}\else\def\sigdobib{\bibliography{references}}\fi\sigdobib
+\endgroup
+
+\clearpage
+\appendix
+\renewcommand{\theHsection}{A\arabic{section}}
+\crefalias{section}{appendix}
+\input{sections/A_op3_rom_proof}
+
+\end{document}

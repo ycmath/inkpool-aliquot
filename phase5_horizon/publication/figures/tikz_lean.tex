@@ -1,0 +1,42 @@
+% Assurance structure: what Lean proves, how it relates to the code, what stays outside.
+\begin{tikzpicture}[
+    font=\footnotesize,
+    every node/.append style={execute at begin node={\hyphenpenalty 10000 \exhyphenpenalty 10000 \relax}},
+    >={Stealth[length=2.0mm,width=1.5mm]},
+    lean/.style={draw=figblue, fill=tintblue, line width=0.6pt, rounded corners=1.5pt, inner sep=3.5pt, text width=44mm, minimum height=10.5mm, align=left},
+    code/.style={draw=ink, fill=white, line width=0.6pt, rounded corners=1.5pt, inner sep=3.5pt, text width=35mm, minimum height=10.5mm, align=left},
+    outside/.style={draw=inksoft, fill=tintgray, line width=0.6pt, rounded corners=1.5pt, inner sep=4pt, text width=25.5mm, align=left},
+    base/.style={draw=rulegray, fill=white, line width=0.5pt, rounded corners=1.5pt, inner sep=3pt, align=center, text=inksoft, minimum height=9mm},
+    head/.style={font=\small\bfseries, inner sep=1pt},
+    insp/.style={<->, draw=inksoft, line width=0.6pt, dashed},
+    gap/.style={<->, draw=figred, line width=0.9pt, dash pattern=on 2.5pt off 1.8pt},
+    lab/.style={font=\scriptsize, text=inksoft, inner sep=1.5pt, fill=white},
+  ]
+  % ---------------------------------------------------------------- column heads
+  \node[head] at (2.40,5.55) {Lean 4: machine-checked};
+  \node[head] at (9.05,5.55) {Implementation};
+  \node[head] at (12.90,5.55) {Not formalized};
+
+  % ---------------------------------------------------------------- rows
+  \node[lean] (l1) at (2.40,4.60) {\textbf{Size floor and opt.} Envelope up to $L=2^{30}$; uniform $L\le 2^{24}$ opt., pruning};
+  \node[lean] (l2) at (2.40,3.25) {\textbf{LWR \& Grassmann.} Overflow-free 32-bit LWR; $U_2 L U_1$ subspace TVD bounds};
+  \node[lean] (l3) at (2.40,1.90) {\textbf{Gabidulin codes.} Packed 4-word loop ($<255$ guard) equals decoder; $\mathsf{DFR}=0$};
+  \node[lean] (l4) at (2.40,0.55) {\textbf{Constraint algebra.} S-box gadget, selectors, range guard, masks};
+
+  \node[code] (c1) at (9.05,4.60) {Parameter search and size formulas (Python)};
+  \node[code] (c2) at (9.05,3.25) {LWR arithmetic (Rust)};
+  \node[code] (c3) at (9.05,1.90) {Bit-sliced decoder, 256 slots in $4\times 64$-bit planes (Rust)};
+  \node[code] (c4) at (9.05,0.55) {Constraint generators (Rust, Python)};
+
+  \draw[insp] (l1.east) -- node[lab] {inspection} (c1.west);
+  \draw[insp] (l2.east) -- node[lab] {transcription} (c2.west);
+  \draw[insp] (l3.east) -- node[lab] {transcription} (c3.west);
+  \draw[insp] (l4.east) -- node[lab] {inspection} (c4.west);
+
+  % ---------------------------------------------------------------- outside
+  \node[outside, minimum height=51mm, anchor=center] (o) at (12.90,2.575) {Rust MIR / LLVM semantics\\[4pt] Security reductions, ROM\\[4pt] Probability\\[4pt] Constant-time barriers\\[4pt] Zeroization, hardware};
+
+  % ---------------------------------------------------------------- trusted bases
+  \node[base, text width=44mm] at (2.40,-0.85) {trusted base is the Lean kernel, including its big-number arithmetic};
+  \node[base, text width=35mm] at (9.05,-0.85) {evidence from \nv{xl.p7total}{96} cross-language checks and timing screening};
+\end{tikzpicture}

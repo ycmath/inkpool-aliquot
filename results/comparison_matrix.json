@@ -1,0 +1,1260 @@
+{
+  "schema_version": "2.0.0",
+  "project": "InkPool / Aliquot Cryptography vs. Orthos Heritage & NIST PQC Quantitative Matrix",
+  "ledger_version_synced": "1.1.1",
+  "sources_verified": {
+    "theory_parameter_ledger": "theory/parameter_ledger.json (v1.1.1)",
+    "redteam_elimination": "results/redteam_elimination.json (v1.1.0)",
+    "python_benchmarks": "results/python_benchmarks.json",
+    "rust_ct_benchmarks": "results/rust_ct_benchmarks.json",
+    "orthos_benchmarks": "baselines/orthos/orthos_benchmarks.json",
+    "orthos_sign_benchmarks": "baselines/orthos/orthos_sign_benchmarks.json",
+    "orthos_rust_ct_benchmarks": "baselines/orthos/track3_rust_ct_benchmarks.json",
+    "orthos_redteam_benchmarks": "baselines/orthos/redteam_benchmarks.json",
+    "orthos_sign_redteam": "baselines/orthos/orthos_sign_redteam.json"
+  },
+  "executive_headline_comparisons": {
+    "algebraic_rings_inkpool_vs_orthos": "0 cyclic/cyclotomic rings in InkPool/Aliquot vs. 2 rings (dihedral x^n+1 + QC x^r-1) in Orthos",
+    "inkpool_sign_128_pk_reduction_vs_orthos_sign_128_r509": "12.50x smaller (128 B vs 1600 B)",
+    "inkpool_sign_128_pk_reduction_vs_mldsa44": "10.25x smaller (128 B vs 1312 B)",
+    "inkpool_sign_128_paired_sig_bytes": 41024,
+    "orthos_sign_128_r509_sig_mean_bytes_rust": 38796.44,
+    "inkpool_sign_doom_margin_gain_vs_qc_stern_r1257_bits": 5.15,
+    "aliquot_dual_kem_128_pk_expansion_vs_orthos_128": "165.88x larger (542272 B vs 3269 B — exact Alekhnovich Theta(lambda^2) price of eliminating all cyclic rings + Euclidean lattices)",
+    "aliquot_lwr_128_pk_ratio_vs_frodo640": "1.87x (17952 B vs 9616 B, achieving deterministic DFR=0 vs FrodoKEM non-zero DFR)",
+    "redteam_audit_summary": {
+      "total_candidates_audited": 23,
+      "eliminated": 15,
+      "survived": 8
+    },
+    "rust_ct_and_dudect_summary": {
+      "forbid_unsafe_code": true,
+      "external_dependencies": 0,
+      "python_rust_parity_pass": "6/6",
+      "dudect_suites_passed": "5/5",
+      "dudect_total_measurements": 25000,
+      "dudect_max_abs_t": 0.502,
+      "orthos_dudect_max_abs_t": 0.285
+    }
+  },
+  "kem_comparison_matrix": {
+    "Aliquot-Dual-KEM-128": {
+      "family": "InkPool / Aliquot (Primary Structure-Free Dual-Oracle KEM: Aliquot-LWR-128 + Aliquot-Bin-128)",
+      "tier": "Primary 128-bit Dual-Oracle",
+      "redteam_verdict": "SURVIVED",
+      "cyclic_or_cyclotomic_rings": 0,
+      "algebraic_trapdoors": 0,
+      "ring_structure_free": true,
+      "rings_used": [],
+      "oracle_survival": {
+        "O_Abelian": "SURVIVES",
+        "O_SVP": "SURVIVES (via Leg 2 Aliquot-Bin-128 Thm 5.7 2Z^n barrier)",
+        "O_CodeAlg": "SURVIVES (via Leg 1 Aliquot-LWR-128)",
+        "O_MQ": "COLLAPSES (P = NP)"
+      },
+      "security_bits": {
+        "leg1_lwr_classical_core_svp": 195.1,
+        "leg1_lwr_quantum_core_svp": 177.0,
+        "leg1_lwr_hybrid_primal_mitm": 132.0,
+        "leg2_bin_bjmm_doom_gate_free": 144.2,
+        "leg2_bin_bjmm_doom_ram": 146.17,
+        "leg2_bin_quantum_bjmm": 86.24,
+        "doom_penalty_bits": 3.5,
+        "doom_source": "Multi-column L_A=128 only (0 cyclic ring DOOM)"
+      },
+      "dfr": {
+        "leg1_exact_zero_dfr": true,
+        "log2_dfr_total": -151.45,
+        "empirical_dfr": 0.0
+      },
+      "sizes_bytes": {
+        "public_key_bytes": 542272,
+        "secret_key_bytes": 542400,
+        "ciphertext_bytes": 674720,
+        "shared_secret_bytes": 32
+      },
+      "python_latency_ms": {
+        "keygen_mean_ms": 2335.2902,
+        "encaps_mean_ms": 16360.7578,
+        "decaps_mean_ms": 22301.3498,
+        "total_roundtrip_mean_ms": 40997.3978,
+        "correctness_trials": "3/3",
+        "cca2_tamper_checks": {
+          "bitflip_rejected": "2/2",
+          "wrong_sk_rejected": "2/2",
+          "cross_leg_splice_rejected": "2/2"
+        }
+      },
+      "rust_ct_latency_ms": {
+        "keygen_mean_ms": 6799.451,
+        "encaps_mean_ms": 3385.871,
+        "decaps_mean_ms": 3838.49,
+        "speedup_vs_python": {
+          "keygen_x": 0.34,
+          "encaps_x": 4.83,
+          "decaps_x": 5.81
+        },
+        "correctness_trials": "3/3",
+        "cca2_tamper_rejections": "8/8"
+      },
+      "dudect_audit": {
+        "audited_target": "Aliquot-Dual-KEM-Med_Decaps (same CT codepath, valid vs cross-leg spliced)",
+        "total_measurements": 5000,
+        "welch_abs_t": 0.502,
+        "threshold_limit": 4.5,
+        "pass": true
+      }
+    },
+    "Aliquot-Bin-128": {
+      "family": "InkPool / Aliquot (Pure Unstructured F_2 Primal-Dual Matrix-LPN KEM)",
+      "tier": "Primary Pure F_2 128-bit (32B plaintext)",
+      "redteam_verdict": "SURVIVED",
+      "cyclic_or_cyclotomic_rings": 0,
+      "algebraic_trapdoors": 0,
+      "ring_structure_free": true,
+      "rings_used": [],
+      "oracle_survival": {
+        "O_Abelian": "SURVIVES",
+        "O_SVP": "SURVIVES (Thm 5.7: lambda_1 <= 2 < sqrt(w))",
+        "O_CodeAlg": "COLLAPSES (single F_2 axis; combine in Aliquot-Dual-KEM)",
+        "O_MQ": "COLLAPSES (P = NP)"
+      },
+      "security_bits": {
+        "prange_iters_bits": 148.24,
+        "bjmm_doom_gate_free": 144.2,
+        "bjmm_doom_ram": 146.17,
+        "quantum_bjmm": 86.24,
+        "bkw_unbounded_ref": 1824.61,
+        "doom_penalty_bits": 3.5,
+        "matrix_A_mb": 256.0
+      },
+      "dfr": {
+        "p_err_exact": 0.24453,
+        "log2_dfr": -151.45,
+        "empirical_dfr": 0.0
+      },
+      "sizes_bytes": {
+        "public_key_bytes": 524320,
+        "secret_key_bytes": 524416,
+        "ciphertext_bytes": 656640,
+        "shared_secret_bytes": 32
+      },
+      "python_latency_ms": {
+        "keygen_mean_ms": 3751.4762,
+        "encaps_mean_ms": 22509.5801,
+        "decaps_mean_ms": 21483.3174,
+        "total_roundtrip_mean_ms": 47744.3737,
+        "correctness_trials": "3/3",
+        "cca2_tamper_checks": {
+          "bitflip_rejected": "2/2",
+          "wrong_sk_rejected": "2/2"
+        }
+      },
+      "rust_ct_latency_ms": {
+        "keygen_mean_ms": 6743.383,
+        "encaps_mean_ms": 3223.892,
+        "decaps_mean_ms": 3030.246,
+        "speedup_vs_python": {
+          "keygen_x": 0.56,
+          "encaps_x": 6.98,
+          "decaps_x": 7.09
+        },
+        "correctness_trials": "3/3",
+        "cca2_tamper_rejections": "4/4"
+      },
+      "dudect_audit": {
+        "audited_target": "Aliquot-Bin-Med_Decaps (same CT RS+FWHT+M4RI+FO path)",
+        "total_measurements": 5000,
+        "welch_abs_t": 0.217,
+        "threshold_limit": 4.5,
+        "pass": true
+      }
+    },
+    "Aliquot-Bin-128-L1": {
+      "family": "InkPool / Aliquot (Pure Unstructured F_2 Primal-Dual Matrix-LPN KEM)",
+      "tier": "Compact Pure F_2 Classical NIST L1 (16B plaintext)",
+      "redteam_verdict": "SURVIVED",
+      "cyclic_or_cyclotomic_rings": 0,
+      "algebraic_trapdoors": 0,
+      "ring_structure_free": true,
+      "rings_used": [],
+      "oracle_survival": {
+        "O_Abelian": "SURVIVES",
+        "O_SVP": "SURVIVES (Thm 5.7: lambda_1 <= 2 < sqrt(w))",
+        "O_CodeAlg": "COLLAPSES (single F_2 axis; combine in Aliquot-Dual-KEM)",
+        "O_MQ": "COLLAPSES (P = NP)"
+      },
+      "security_bits": {
+        "prange_iters_bits": 138.24,
+        "bjmm_doom_gate_free": 134.6,
+        "bjmm_doom_ram": 136.2,
+        "quantum_bjmm": 80.36,
+        "bkw_unbounded_ref": 1690.68,
+        "doom_penalty_bits": 3.5,
+        "matrix_A_mb": 196.0
+      },
+      "dfr": {
+        "p_err_exact": 0.24348,
+        "log2_dfr": -137.17,
+        "empirical_dfr": 0.0
+      },
+      "sizes_bytes": {
+        "public_key_bytes": 458784,
+        "secret_key_bytes": 458880,
+        "ciphertext_bytes": 402304,
+        "shared_secret_bytes": 32
+      },
+      "python_latency_ms": {
+        "keygen_mean_ms": 2051.1976,
+        "encaps_mean_ms": 4593.2014,
+        "decaps_mean_ms": 4280.1085,
+        "total_roundtrip_mean_ms": 10924.5075,
+        "correctness_trials": "3/3",
+        "cca2_tamper_checks": {
+          "bitflip_rejected": "2/2",
+          "wrong_sk_rejected": "2/2"
+        }
+      },
+      "rust_ct_latency_ms": {
+        "keygen_mean_ms": 5392.951,
+        "encaps_mean_ms": 2818.108,
+        "decaps_mean_ms": 2700.927,
+        "speedup_vs_python": {
+          "keygen_x": 0.38,
+          "encaps_x": 1.63,
+          "decaps_x": 1.58
+        },
+        "correctness_trials": "3/3",
+        "cca2_tamper_rejections": "4/4"
+      },
+      "dudect_audit": {
+        "audited_target": "Aliquot-Bin-Med_Decaps (same CT RS+FWHT+M4RI+FO path)",
+        "total_measurements": 5000,
+        "welch_abs_t": 0.217,
+        "threshold_limit": 4.5,
+        "pass": true
+      }
+    },
+    "Aliquot-LWR-128": {
+      "family": "InkPool / Aliquot (Unstructured Matrix-LWR Zero-DFR Leg 1)",
+      "tier": "128-bit Structure-Free Deterministic Zero-DFR (Dual-Leg Only)",
+      "redteam_verdict": "ELIMINATED_UNDER_O_SVP (SURVIVES classical/quantum BKZ as Leg 1)",
+      "cyclic_or_cyclotomic_rings": 0,
+      "algebraic_trapdoors": 0,
+      "ring_structure_free": true,
+      "rings_used": [],
+      "oracle_survival": {
+        "O_Abelian": "SURVIVES",
+        "O_SVP": "COLLAPSES (q=16384 >> ||e||_2; 100% toy BKZ-20 confirmed)",
+        "O_CodeAlg": "SURVIVES",
+        "O_MQ": "COLLAPSES (P = NP)"
+      },
+      "security_bits": {
+        "primal_bkz_beta": 668,
+        "classical_core_svp": 195.1,
+        "quantum_core_svp": 177.0,
+        "hybrid_primal_mitm": 132.0,
+        "hybrid_k_guess": 250,
+        "matrix_A_mb": 1.531
+      },
+      "dfr": {
+        "exact_zero_dfr": true,
+        "worst_case_err": 240.0,
+        "err_threshold": 256.0,
+        "empirical_dfr": 0.0
+      },
+      "sizes_bytes": {
+        "public_key_bytes": 17952,
+        "secret_key_bytes": 18048,
+        "ciphertext_bytes": 18080,
+        "shared_secret_bytes": 32
+      },
+      "python_latency_ms": {
+        "keygen_mean_ms": 49.177,
+        "encaps_mean_ms": 50.2999,
+        "decaps_mean_ms": 64.9868,
+        "total_roundtrip_mean_ms": 164.4638,
+        "correctness_trials": "25/25",
+        "cca2_tamper_checks": {
+          "bitflip_rejected": "15/15",
+          "wrong_sk_rejected": "15/15"
+        }
+      },
+      "rust_ct_latency_ms": {
+        "keygen_mean_ms": 33.726,
+        "encaps_mean_ms": 32.454,
+        "decaps_mean_ms": 44.72,
+        "speedup_vs_python": {
+          "keygen_x": 1.46,
+          "encaps_x": 1.55,
+          "decaps_x": 1.45
+        },
+        "correctness_trials": "30/30",
+        "cca2_tamper_rejections": "30/30"
+      },
+      "dudect_audit": {
+        "audited_target": "Aliquot-LWR-128_Decaps (full 128-bit target)",
+        "total_measurements": 5000,
+        "welch_abs_t": 0.3449,
+        "threshold_limit": 4.5,
+        "pass": true
+      }
+    },
+    "Orthos-ZeroDFR": {
+      "family": "Orthos-KEM (Heritage Dual-Hardness: Dihedral D-MLWR + QC-BSD)",
+      "tier": "Heritage Baseline",
+      "redteam_verdict": "HERITAGE_BASELINE",
+      "cyclic_or_cyclotomic_rings": 2,
+      "algebraic_trapdoors": 0,
+      "ring_structure_free": false,
+      "rings_used": [
+        "Z_4096[x]/(x^256+1) rtimes <tau>",
+        "F_2[x]/(x^4157-1)"
+      ],
+      "oracle_survival": {
+        "O_Abelian": "SURVIVES",
+        "O_SVP": "SURVIVES (via Leg 2 QC-BSD Thm 5.7 2Z^n barrier)",
+        "O_CodeAlg": "SURVIVES (via Leg 1 D-MLWR)",
+        "O_MQ": "COLLAPSES (P = NP)"
+      },
+      "security_bits": {
+        "leg1_dmlwr_classical_core_svp": 141.6,
+        "leg1_dmlwr_quantum_core_svp": 128.5,
+        "leg2_qcbsd_r": 4157,
+        "qc_doom_penalty_bits": 6.5,
+        "leg2_full_scale_r17669_doom_adjusted_bits": 145.4
+      },
+      "dfr": {
+        "zero_dfr_guaranteed": true,
+        "dfr_upper_bound": 0.0,
+        "log2_dfr_upper_bound": null
+      },
+      "sizes_bytes": {
+        "public_key_bytes": 1736,
+        "secret_key_bytes": 1864,
+        "ciphertext_bytes": 2440,
+        "shared_secret_bytes": 32,
+        "breakdown": {
+          "leg1_pk_bytes": 1184,
+          "leg2_pk_bytes": 552,
+          "leg1_ct_bytes": 1408,
+          "leg2_ct_bytes": 1032
+        }
+      },
+      "python_latency_ms": {
+        "keygen_mean_ms": 3.9947,
+        "encaps_mean_ms": 6.8579,
+        "decaps_mean_ms": 10.5279,
+        "total_roundtrip_mean_ms": 21.3804,
+        "correctness_trials": "100/100"
+      },
+      "rust_ct_latency_ms": {
+        "keygen_mean_ms": 0.2687,
+        "encaps_mean_ms": 0.6473,
+        "decaps_mean_ms": 0.8075,
+        "speedup_vs_python": {
+          "keygen_x": 14.87,
+          "encaps_x": 10.59,
+          "decaps_x": 13.04
+        },
+        "correctness_trials": "100/100",
+        "cca2_tamper_rejections": "80/80"
+      },
+      "dudect_audit": {
+        "audited_target": "Orthos-ZeroDFR_Decaps",
+        "total_measurements": 5000,
+        "welch_abs_t": 0.2063,
+        "threshold_limit": 4.5,
+        "pass": true
+      }
+    },
+    "Orthos-Compact": {
+      "family": "Orthos-KEM (Heritage Dual-Hardness: Dihedral D-MLWR + QC-BSD)",
+      "tier": "Heritage Baseline",
+      "redteam_verdict": "HERITAGE_BASELINE",
+      "cyclic_or_cyclotomic_rings": 2,
+      "algebraic_trapdoors": 0,
+      "ring_structure_free": false,
+      "rings_used": [
+        "Z_4096[x]/(x^256+1) rtimes <tau>",
+        "F_2[x]/(x^8219-1)"
+      ],
+      "oracle_survival": {
+        "O_Abelian": "SURVIVES",
+        "O_SVP": "SURVIVES (via Leg 2 QC-BSD Thm 5.7 2Z^n barrier)",
+        "O_CodeAlg": "SURVIVES (via Leg 1 D-MLWR)",
+        "O_MQ": "COLLAPSES (P = NP)"
+      },
+      "security_bits": {
+        "leg1_dmlwr_classical_core_svp": 141.6,
+        "leg1_dmlwr_quantum_core_svp": 128.5,
+        "leg2_qcbsd_r": 8219,
+        "qc_doom_penalty_bits": 7.0,
+        "leg2_full_scale_r17669_doom_adjusted_bits": 145.4
+      },
+      "dfr": {
+        "zero_dfr_guaranteed": false,
+        "dfr_upper_bound": 8.001654298034249e-24,
+        "log2_dfr_upper_bound": -76.7259759771917
+      },
+      "sizes_bytes": {
+        "public_key_bytes": 2244,
+        "secret_key_bytes": 2372,
+        "ciphertext_bytes": 3524,
+        "shared_secret_bytes": 32,
+        "breakdown": {
+          "leg1_pk_bytes": 1184,
+          "leg2_pk_bytes": 1060,
+          "leg1_ct_bytes": 1472,
+          "leg2_ct_bytes": 2052
+        }
+      },
+      "python_latency_ms": {
+        "keygen_mean_ms": 4.9069,
+        "encaps_mean_ms": 8.8126,
+        "decaps_mean_ms": 13.9724,
+        "total_roundtrip_mean_ms": 27.692,
+        "correctness_trials": "100/100"
+      },
+      "rust_ct_latency_ms": null,
+      "dudect_audit": null
+    },
+    "Orthos-128": {
+      "family": "Orthos-KEM (Heritage Dual-Hardness: Dihedral D-MLWR + QC-BSD)",
+      "tier": "Heritage Baseline",
+      "redteam_verdict": "HERITAGE_BASELINE",
+      "cyclic_or_cyclotomic_rings": 2,
+      "algebraic_trapdoors": 0,
+      "ring_structure_free": false,
+      "rings_used": [
+        "Z_4096[x]/(x^256+1) rtimes <tau>",
+        "F_2[x]/(x^16421-1)"
+      ],
+      "oracle_survival": {
+        "O_Abelian": "SURVIVES",
+        "O_SVP": "SURVIVES (via Leg 2 QC-BSD Thm 5.7 2Z^n barrier)",
+        "O_CodeAlg": "SURVIVES (via Leg 1 D-MLWR)",
+        "O_MQ": "COLLAPSES (P = NP)"
+      },
+      "security_bits": {
+        "leg1_dmlwr_classical_core_svp": 141.6,
+        "leg1_dmlwr_quantum_core_svp": 128.5,
+        "leg2_qcbsd_r": 16421,
+        "qc_doom_penalty_bits": 7.5,
+        "leg2_full_scale_r17669_doom_adjusted_bits": 145.4
+      },
+      "dfr": {
+        "zero_dfr_guaranteed": false,
+        "dfr_upper_bound": 4.392140285312855e-40,
+        "log2_dfr_upper_bound": -130.7421996606202
+      },
+      "sizes_bytes": {
+        "public_key_bytes": 3269,
+        "secret_key_bytes": 3397,
+        "ciphertext_bytes": 5573,
+        "shared_secret_bytes": 32,
+        "breakdown": {
+          "leg1_pk_bytes": 1184,
+          "leg2_pk_bytes": 2085,
+          "leg1_ct_bytes": 1472,
+          "leg2_ct_bytes": 4101
+        }
+      },
+      "python_latency_ms": {
+        "keygen_mean_ms": 4.9486,
+        "encaps_mean_ms": 10.503,
+        "decaps_mean_ms": 13.893,
+        "total_roundtrip_mean_ms": 29.3445,
+        "correctness_trials": "100/100"
+      },
+      "rust_ct_latency_ms": {
+        "keygen_mean_ms": 0.4003,
+        "encaps_mean_ms": 1.586,
+        "decaps_mean_ms": 1.879,
+        "speedup_vs_python": {
+          "keygen_x": 12.36,
+          "encaps_x": 6.62,
+          "decaps_x": 7.39
+        },
+        "correctness_trials": "100/100",
+        "cca2_tamper_rejections": "80/80"
+      },
+      "dudect_audit": {
+        "audited_target": "Orthos-128_Decaps",
+        "total_measurements": 5000,
+        "welch_abs_t": 0.285,
+        "threshold_limit": 4.5,
+        "pass": true
+      }
+    },
+    "ML-KEM-512 (NIST FIPS 203)": {
+      "family": "NIST Standard (Cyclotomic Module-LWE)",
+      "tier": "NIST Category 1 Reference",
+      "cyclic_or_cyclotomic_rings": 1,
+      "algebraic_trapdoors": 0,
+      "ring_structure_free": false,
+      "rings_used": [
+        "Z_3329[x]/(x^256+1)"
+      ],
+      "oracle_survival": {
+        "O_Abelian": "SURVIVES",
+        "O_SVP": "COLLAPSES",
+        "O_CodeAlg": "SURVIVES",
+        "O_MQ": "COLLAPSES"
+      },
+      "sizes_bytes": {
+        "public_key_bytes": 800,
+        "secret_key_bytes": 1632,
+        "ciphertext_bytes": 768,
+        "shared_secret_bytes": 32
+      }
+    },
+    "ML-KEM-768 (NIST FIPS 203)": {
+      "family": "NIST Standard (Cyclotomic Module-LWE)",
+      "tier": "NIST Category 3 Reference",
+      "cyclic_or_cyclotomic_rings": 1,
+      "algebraic_trapdoors": 0,
+      "ring_structure_free": false,
+      "rings_used": [
+        "Z_3329[x]/(x^256+1)"
+      ],
+      "oracle_survival": {
+        "O_Abelian": "SURVIVES",
+        "O_SVP": "COLLAPSES",
+        "O_CodeAlg": "SURVIVES",
+        "O_MQ": "COLLAPSES"
+      },
+      "sizes_bytes": {
+        "public_key_bytes": 1184,
+        "secret_key_bytes": 2400,
+        "ciphertext_bytes": 1088,
+        "shared_secret_bytes": 32
+      }
+    },
+    "FrodoKEM-640-SHAKE (ISO Reference)": {
+      "family": "Unstructured Matrix-LWE Reference (Zero Rings, O_SVP Vulnerable)",
+      "tier": "NIST Category 1 Structure-Free LWE Reference",
+      "cyclic_or_cyclotomic_rings": 0,
+      "algebraic_trapdoors": 0,
+      "ring_structure_free": true,
+      "rings_used": [],
+      "oracle_survival": {
+        "O_Abelian": "SURVIVES",
+        "O_SVP": "COLLAPSES",
+        "O_CodeAlg": "SURVIVES",
+        "O_MQ": "COLLAPSES"
+      },
+      "sizes_bytes": {
+        "public_key_bytes": 9616,
+        "secret_key_bytes": 19888,
+        "ciphertext_bytes": 9720,
+        "shared_secret_bytes": 16
+      }
+    }
+  },
+  "signature_comparison_matrix": {
+    "InkPool-Sign-128": {
+      "family": "InkPool / Aliquot (Primary 3-Pass Unstructured Binary Reservoir ZK)",
+      "tier": "Primary 128-bit Structure-Free Signature",
+      "redteam_verdict": "SURVIVED",
+      "cyclic_or_cyclotomic_rings": 0,
+      "algebraic_trapdoors": 0,
+      "ring_structure_free": true,
+      "rings_used": [],
+      "rejection_sampling_aborts": 0,
+      "oracle_survival": {
+        "O_Abelian": "SURVIVES",
+        "O_SVP": "SURVIVES (Thm 5.7: lambda_1 <= 2 < sqrt(158) = 12.57)",
+        "O_CodeAlg": "COLLAPSES (standalone F_2; mitigated in InkPool-Dual-Sign-128)",
+        "O_MQ": "COLLAPSES (P = NP)"
+      },
+      "security_bits": {
+        "n": 1536,
+        "m": 768,
+        "w": 158,
+        "tau_rounds": 219,
+        "soundness_log2": -128.11,
+        "prange_iters_bits": 171.01,
+        "bjmm_conservative_bits": 148.5,
+        "bjmm_ram_bits": 152.85,
+        "both_may_asymp_bits": 136.9,
+        "quantum_bjmm_bits": 90.18,
+        "doom_penalty_bits": 0.0
+      },
+      "sizes_bytes": {
+        "public_key_bytes": 128,
+        "secret_key_bytes": 256,
+        "signature_mean_bytes_python": 43354.67,
+        "signature_mean_bytes_rust": 42884.27,
+        "constant_signature_length": false
+      },
+      "python_latency_ms": {
+        "keygen_mean_ms": 5.463,
+        "sign_mean_ms": 45.6675,
+        "verify_mean_ms": 32.1292,
+        "correctness_trials": "15/15",
+        "forgery_rejections": {
+          "message_tampering": "10/10",
+          "signature_bitflip": "10/10",
+          "wrong_public_key": "10/10",
+          "truncation": "10/10"
+        }
+      },
+      "rust_ct_latency_ms": {
+        "keygen_mean_ms": 1.129,
+        "sign_mean_ms": 64.81,
+        "verify_mean_ms": 39.129,
+        "speedup_vs_python": {
+          "keygen_x": 4.84,
+          "sign_x": 0.7,
+          "verify_x": 0.82
+        },
+        "correctness_trials": "30/30",
+        "forgery_rejections": "60/60",
+        "note": "Pure-Rust scalar FIPS-202 + branchless masked syndrome_ct (0 unsafe, 0 AVX2) vs OpenSSL AVX2 SHAKE256 in Python"
+      },
+      "dudect_audit": {
+        "audited_target": "InkPool-Sign-Toy-Paired_Sign (secret key A vs B)",
+        "total_measurements": 5000,
+        "welch_abs_t": 0.4214,
+        "threshold_limit": 4.5,
+        "pass": true
+      },
+      "zk_leakage_audit": {
+        "delta_sd_theoretical": 0.0,
+        "live_wire_signatures_audited": 150,
+        "ch1_pearson_r": 0.08614,
+        "ch1_chi2_p_value": 0.1695,
+        "ch1_mutual_info_bits": 3.594e-06,
+        "forgery_probes_rejected": "40/40"
+      }
+    },
+    "InkPool-Sign-128-Paired": {
+      "family": "InkPool / Aliquot (Primary Constant-Length Paired 2-Instance Reservoir ZK)",
+      "tier": "Primary 128-bit Structure-Free Signature",
+      "redteam_verdict": "SURVIVED",
+      "cyclic_or_cyclotomic_rings": 0,
+      "algebraic_trapdoors": 0,
+      "ring_structure_free": true,
+      "rings_used": [],
+      "rejection_sampling_aborts": 0,
+      "oracle_survival": {
+        "O_Abelian": "SURVIVES",
+        "O_SVP": "SURVIVES (Thm 5.7: lambda_1 <= 2 < sqrt(158) = 12.57)",
+        "O_CodeAlg": "COLLAPSES (standalone F_2; mitigated in InkPool-Dual-Sign-128)",
+        "O_MQ": "COLLAPSES (P = NP)"
+      },
+      "security_bits": {
+        "n": 1536,
+        "m": 768,
+        "w": 158,
+        "tau_rounds": 128,
+        "soundness_log2": -128.0,
+        "prange_iters_bits": 171.01,
+        "bjmm_conservative_bits": 148.5,
+        "bjmm_ram_bits": 152.85,
+        "both_may_asymp_bits": 136.9,
+        "quantum_bjmm_bits": 90.18,
+        "doom_penalty_bits": 0.0
+      },
+      "sizes_bytes": {
+        "public_key_bytes": 128,
+        "secret_key_bytes": 256,
+        "signature_mean_bytes_python": 41024.0,
+        "signature_mean_bytes_rust": 41024,
+        "constant_signature_length": true
+      },
+      "python_latency_ms": {
+        "keygen_mean_ms": 5.0015,
+        "sign_mean_ms": 51.5446,
+        "verify_mean_ms": 38.6117,
+        "correctness_trials": "15/15",
+        "forgery_rejections": {
+          "message_tampering": "10/10",
+          "signature_bitflip": "10/10",
+          "wrong_public_key": "10/10",
+          "truncation": "10/10"
+        }
+      },
+      "rust_ct_latency_ms": {
+        "keygen_mean_ms": 0.81,
+        "sign_mean_ms": 88.692,
+        "verify_mean_ms": 53.621,
+        "speedup_vs_python": {
+          "keygen_x": 6.18,
+          "sign_x": 0.58,
+          "verify_x": 0.72
+        },
+        "correctness_trials": "30/30",
+        "forgery_rejections": "60/60",
+        "note": "Pure-Rust scalar FIPS-202 + branchless masked syndrome_ct (0 unsafe, 0 AVX2) vs OpenSSL AVX2 SHAKE256 in Python"
+      },
+      "dudect_audit": {
+        "audited_target": "InkPool-Sign-Toy-Paired_Sign (secret key A vs B)",
+        "total_measurements": 5000,
+        "welch_abs_t": 0.4214,
+        "threshold_limit": 4.5,
+        "pass": true
+      },
+      "zk_leakage_audit": {
+        "delta_sd_theoretical": 0.0,
+        "live_wire_signatures_audited": 150,
+        "ch1_pearson_r": 0.08614,
+        "ch1_chi2_p_value": 0.1695,
+        "ch1_mutual_info_bits": 3.594e-06,
+        "forgery_probes_rejected": "40/40"
+      }
+    },
+    "InkPool-Sign-128-Conservative": {
+      "family": "InkPool / Aliquot (Ultra-Conservative Unstructured Binary Reservoir ZK)",
+      "tier": "128-bit Ultra-Conservative (Theory & Redteam Cleared)",
+      "redteam_verdict": "SURVIVED",
+      "cyclic_or_cyclotomic_rings": 0,
+      "algebraic_trapdoors": 0,
+      "ring_structure_free": true,
+      "rings_used": [],
+      "rejection_sampling_aborts": 0,
+      "oracle_survival": {
+        "O_Abelian": "SURVIVES",
+        "O_SVP": "SURVIVES (sqrt(172)=13.11 >> 2)",
+        "O_CodeAlg": "COLLAPSES",
+        "O_MQ": "COLLAPSES"
+      },
+      "security_bits": {
+        "n": 1664,
+        "m": 832,
+        "w": 172,
+        "bjmm_conservative_bits": 161.6,
+        "bjmm_ram_bits": 167.08,
+        "both_may_asymp_bits": 149.0,
+        "quantum_bjmm_bits": 98.58,
+        "doom_penalty_bits": 0.0
+      },
+      "sizes_bytes": {
+        "public_key_bytes": 136,
+        "signature_3pass_avg_bytes": 45616,
+        "signature_paired_bytes": 43072
+      }
+    },
+    "Orthos-Sign-Compact": {
+      "family": "Orthos-Sign (Heritage Dual-Hardness: Dihedral D-MLDSA + QC-Stern)",
+      "tier": "Heritage Baseline (Benchmarked r=509 mode; full-scale r=4157 spec is ~3.53 KB pk / ~170 KB sig)",
+      "redteam_verdict": "HERITAGE_BASELINE",
+      "cyclic_or_cyclotomic_rings": 2,
+      "algebraic_trapdoors": 0,
+      "ring_structure_free": false,
+      "rings_used": [
+        "Z_8380417[x]/(x^128+1) rtimes <tau>",
+        "F_2[x]/(x^509-1)"
+      ],
+      "rejection_sampling_mean_attempts": 1.76,
+      "oracle_survival": {
+        "O_Abelian": "SURVIVES",
+        "O_SVP": "SURVIVES (via Leg 2 QC-Stern 2Z^n barrier)",
+        "O_CodeAlg": "SURVIVES (via Leg 1 D-MLDSA)",
+        "O_MQ": "COLLAPSES (P = NP)"
+      },
+      "security_bits": {
+        "r": 509,
+        "w_stern": 56,
+        "tau_rounds": 132,
+        "soundness_log2": -77.22,
+        "qc_doom_ref_penalty_bits_at_r1257": 5.15
+      },
+      "sizes_bytes": {
+        "public_key_bytes": 1600,
+        "secret_key_bytes": 1728,
+        "signature_mean_bytes_python": 23576.52,
+        "signature_mean_bytes_rust": 23693.48,
+        "constant_signature_length": false
+      },
+      "python_latency_ms": {
+        "keygen_mean_ms": 3.0959,
+        "sign_mean_ms": 41.789,
+        "verify_mean_ms": 26.9908,
+        "correctness_trials": "100/100"
+      },
+      "rust_ct_latency_ms": {
+        "keygen_mean_ms": 0.627,
+        "sign_mean_ms": 6.693,
+        "verify_mean_ms": 4.313,
+        "speedup_vs_python": {
+          "keygen_x": 4.94,
+          "sign_x": 6.24,
+          "verify_x": 6.26
+        },
+        "correctness_trials": "100/100",
+        "forgery_rejections": "100/100"
+      },
+      "zk_leakage_audit": {
+        "delta_sd_theoretical": 0.0,
+        "chi2_p_value": 0.3847,
+        "ks_p_value": 0.4097,
+        "ols_key_recovery_rate": 0.0
+      }
+    },
+    "Orthos-Sign-128": {
+      "family": "Orthos-Sign (Heritage Dual-Hardness: Dihedral D-MLDSA + QC-Stern)",
+      "tier": "Heritage Baseline (Benchmarked r=509 mode; full-scale r=4157 spec is ~3.53 KB pk / ~170 KB sig)",
+      "redteam_verdict": "HERITAGE_BASELINE",
+      "cyclic_or_cyclotomic_rings": 2,
+      "algebraic_trapdoors": 0,
+      "ring_structure_free": false,
+      "rings_used": [
+        "Z_8380417[x]/(x^128+1) rtimes <tau>",
+        "F_2[x]/(x^509-1)"
+      ],
+      "rejection_sampling_mean_attempts": 1.88,
+      "oracle_survival": {
+        "O_Abelian": "SURVIVES",
+        "O_SVP": "SURVIVES (via Leg 2 QC-Stern 2Z^n barrier)",
+        "O_CodeAlg": "SURVIVES (via Leg 1 D-MLDSA)",
+        "O_MQ": "COLLAPSES (P = NP)"
+      },
+      "security_bits": {
+        "r": 509,
+        "w_stern": 56,
+        "tau_rounds": 219,
+        "soundness_log2": -128.11,
+        "qc_doom_ref_penalty_bits_at_r1257": 5.15
+      },
+      "sizes_bytes": {
+        "public_key_bytes": 1600,
+        "secret_key_bytes": 1728,
+        "signature_mean_bytes_python": 38457.4,
+        "signature_mean_bytes_rust": 38796.44,
+        "constant_signature_length": false
+      },
+      "python_latency_ms": {
+        "keygen_mean_ms": 3.421,
+        "sign_mean_ms": 75.5461,
+        "verify_mean_ms": 40.678,
+        "correctness_trials": "100/100"
+      },
+      "rust_ct_latency_ms": {
+        "keygen_mean_ms": 0.646,
+        "sign_mean_ms": 12.257,
+        "verify_mean_ms": 7.75,
+        "speedup_vs_python": {
+          "keygen_x": 5.3,
+          "sign_x": 6.16,
+          "verify_x": 5.25
+        },
+        "correctness_trials": "100/100",
+        "forgery_rejections": "100/100"
+      },
+      "zk_leakage_audit": {
+        "delta_sd_theoretical": 0.0,
+        "chi2_p_value": 0.3847,
+        "ks_p_value": 0.4097,
+        "ols_key_recovery_rate": 0.0
+      }
+    },
+    "ML-DSA-44 (NIST FIPS 204)": {
+      "family": "NIST Standard (Cyclotomic Module-LWE / Module-SIS)",
+      "tier": "NIST Category 2 Reference",
+      "cyclic_or_cyclotomic_rings": 1,
+      "algebraic_trapdoors": 0,
+      "ring_structure_free": false,
+      "rings_used": [
+        "Z_8380417[x]/(x^256+1)"
+      ],
+      "oracle_survival": {
+        "O_Abelian": "SURVIVES",
+        "O_SVP": "COLLAPSES",
+        "O_CodeAlg": "SURVIVES",
+        "O_MQ": "COLLAPSES"
+      },
+      "sizes_bytes": {
+        "public_key_bytes": 1312,
+        "secret_key_bytes": 2560,
+        "signature_bytes": 2420
+      }
+    },
+    "ML-DSA-65 (NIST FIPS 204)": {
+      "family": "NIST Standard (Cyclotomic Module-LWE / Module-SIS)",
+      "tier": "NIST Category 3 Reference",
+      "cyclic_or_cyclotomic_rings": 1,
+      "algebraic_trapdoors": 0,
+      "ring_structure_free": false,
+      "rings_used": [
+        "Z_8380417[x]/(x^256+1)"
+      ],
+      "oracle_survival": {
+        "O_Abelian": "SURVIVES",
+        "O_SVP": "COLLAPSES",
+        "O_CodeAlg": "SURVIVES",
+        "O_MQ": "COLLAPSES"
+      },
+      "sizes_bytes": {
+        "public_key_bytes": 1952,
+        "secret_key_bytes": 4032,
+        "signature_bytes": 3309
+      }
+    }
+  },
+  "track_c_symmetric_primitives_matrix": {
+    "Colloid-wPRF-Mod23-128 (and ROM-PRF)": {
+      "role": "Bare: Weak-PRF ONLY (uniform non-chosen inputs); ROM-hardened: Standard PRF via SHAKE256('Colloid-Dom|'||x) (NOT PKE/KEM)",
+      "redteam_history": "Bare chosen-input PRF ELIMINATED by @redteam #7 via t-order F_3 XOR-cube isolation (64/64b toy recovered, 2^27.58 full queries); hardened ROM mode re-audited with 0/12 zero cubes and 0% recovery.",
+      "cyclic_or_cyclotomic_rings": 0,
+      "oracle_survival": {
+        "O_Abelian": "SURVIVES (wPRF / ROM-PRF)",
+        "O_SVP": "SURVIVES (cross-modulus Z_2/Z_3 has no Euclidean lattice structure; mod-2/mod-3 wrap-around norms 2 and 3 << sqrt(m))",
+        "O_MQ": "BROKEN (P=NP)"
+      },
+      "parameters": {
+        "n": 384,
+        "m": 512,
+        "w_B": 512,
+        "r_trits": 162,
+        "out_entropy_bits": 256.8
+      },
+      "security_metrics": {
+        "log2_max_mod2_linear_bias": -106.25,
+        "log2_distinguishing_samples": 212.5,
+        "algebraic_degree_F3_avg": 192,
+        "algebraic_degree_F2_lb": 511,
+        "dinur_et_al_weak_prf_key_recovery_bits": 192.0
+      },
+      "live_uniformity": {
+        "total_trits": 82944,
+        "counts": [
+          27781,
+          27423,
+          27740
+        ],
+        "chi2_stat": 2.777,
+        "chi2_p_value": 0.2495
+      },
+      "python_eval_mean_us": 341.0,
+      "rust_ct_eval_mean_us": 27.52,
+      "rust_ct_eval_median_us": 23.35,
+      "speedup_vs_python_x": 12.39,
+      "dudect_audit": {
+        "total_measurements": 5000,
+        "welch_abs_t": 0.2288,
+        "threshold_limit": 4.5,
+        "pass": true
+      }
+    },
+    "Colloid-SubSum-128": {
+      "role": "High-density Impagliazzo-Naor OWF/PRG ONLY (d=1.50 > 0.94084 CJLOSS; NOT PKE/KEM)",
+      "cyclic_or_cyclotomic_rings": 0,
+      "oracle_survival": {
+        "O_Abelian": "SURVIVES",
+        "O_SVP": "COLLISION_BROKEN (short {-1,0,1}^n kernel vectors exist; binary preimage OWF still non-trivial under exact SVP)",
+        "O_MQ": "BROKEN (P=NP)"
+      },
+      "parameters": {
+        "n": 768,
+        "log2_M": 512,
+        "out_bits": 256,
+        "density_d": 1.5
+      },
+      "security_metrics": {
+        "lhl_statistical_distance_log2": -128.0,
+        "bcj_combinatorial_bits": 149.0,
+        "wagner_4list_bits": 170.7,
+        "cjloss_lll_bkz_inversion": "IMMUNE (d=1.50 > 0.9408; non-binary short vectors drown binary preimage)"
+      },
+      "live_audit": {
+        "density_d": 1.5,
+        "above_cjloss_09408": true,
+        "output_mean_z_score": 0.305
+      },
+      "python_eval_mean_us": 339.0
+    },
+    "Colloid-PRG-P5-128 (Hardened)": {
+      "role": "Goldreich P_5 linear-stretch PRG/OWF ONLY (2-resilient, 1024/1024 distinct quadratic pairs; NOT PKE/KEM)",
+      "cyclic_or_cyclotomic_rings": 0,
+      "oracle_survival": {
+        "O_Abelian": "SURVIVES",
+        "O_SVP": "SURVIVES (pure F_2 nonlinear local predicate; Theorem 5.7)",
+        "O_MQ": "BROKEN (P=NP)"
+      },
+      "parameters": {
+        "n": 512,
+        "m": 1024,
+        "stretch_ratio": 2.0,
+        "resilience_order": 2,
+        "algebraic_degree": 2
+      },
+      "live_audit": {
+        "distinct_quad_pairs": 1024,
+        "total_edges": 1024,
+        "zero_quadratic_collisions_verified": true,
+        "output_mean_z_score": -0.041
+      },
+      "python_eval_mean_us": 38.5
+    }
+  },
+  "redteam_elimination_summary": {
+    "schema_version": "1.1.0",
+    "total_candidates_audited": 23,
+    "total_eliminated": 15,
+    "total_survived": 8,
+    "entries": [
+      {
+        "id": "A0_naive_linear_scalar_dilution",
+        "track": "Baseline/A",
+        "verdict": "ELIMINATED",
+        "attack": "1st-Order Linear Mean Distinguisher",
+        "metric": "Z=+14.92, TVD=0.2568 (N=1024)",
+        "wall_time_ms": 7.099
+      },
+      {
+        "id": "A0_naive_binary_or_darkening",
+        "track": "Baseline/A",
+        "verdict": "ELIMINATED",
+        "attack": "Hamming Concentration Distinguisher",
+        "metric": "Z=+17.51, TVD=0.3018",
+        "wall_time_ms": 31.043
+      },
+      {
+        "id": "A0_naive_biased_solvent_xor",
+        "track": "Baseline/A",
+        "verdict": "ELIMINATED",
+        "attack": "Piling-Up Linear Distinguisher",
+        "metric": "Z=+5.08, TVD=0.1152 (p_y=0.40)",
+        "wall_time_ms": 18.571
+      },
+      {
+        "id": "A1_naive_subsqrt_weak_isd",
+        "track": "Track A",
+        "verdict": "ELIMINATED",
+        "attack": "BJMM-ISD + Multi-Column DOOM",
+        "metric": "Eff=46.94b (<128b)",
+        "wall_time_ms": 476.0
+      },
+      {
+        "id": "A1_alekhnovich_sqrt_n_le_16384",
+        "track": "Track A",
+        "verdict": "ELIMINATED",
+        "attack": "BJMM-ISD (n<=16384, w<=128)",
+        "metric": "BJMM=22.8b..125.7b (<128b)",
+        "wall_time_ms": 476.0
+      },
+      {
+        "id": "A2_unstructured_large_q_lwr_standalone",
+        "track": "Track A",
+        "verdict": "ELIMINATED_UNDER_O_SVP",
+        "attack": "Kannan Primal LLL/BKZ-20 uSVP",
+        "metric": "100% toy recovery (d=21..37); LWR-128 CoreSVP=195.1b, HybridMITM=132.0b (dual-leg only)",
+        "wall_time_ms": 3309.84
+      },
+      {
+        "id": "A_naive_glk_matrix_reservoir",
+        "track": "Track A/Alg",
+        "verdict": "ELIMINATED",
+        "attack": "Shpilrain Linear Centralizer",
+        "metric": "100% key recovery (k=8: 50.38 ms)",
+        "wall_time_ms": 50.381
+      },
+      {
+        "id": "A_naive_tropical_matrix_dilution",
+        "track": "Track A/Alg",
+        "verdict": "ELIMINATED",
+        "attack": "Kotov-Ushakov Tropical HiGHS LP",
+        "metric": "100% key recovery (k=8: 14.55 ms)",
+        "wall_time_ms": 14.547
+      },
+      {
+        "id": "B0_naive_unmasked_integer_reservoir",
+        "track": "Track B",
+        "verdict": "ELIMINATED",
+        "attack": "Signed Regression + Unsigned PCA",
+        "metric": "100% secret recovered at Q=1000, PCA cos=0.9457",
+        "wall_time_ms": 14.268
+      },
+      {
+        "id": "B0_naive_sparse_mask_binary_reservoir",
+        "track": "Track B",
+        "verdict": "ELIMINATED",
+        "attack": "Bitwise Majority Vote",
+        "metric": "100% secret recovered at Q=60 (p_r=0.344)",
+        "wall_time_ms": 0.911
+      },
+      {
+        "id": "B0_naive_subspace_reservoir_f2",
+        "track": "Track B",
+        "verdict": "ELIMINATED",
+        "attack": "F_2 Gaussian Elimination",
+        "metric": "100% subspace recovered at avg Q=17.95 (k=16)",
+        "wall_time_ms": 0.4601
+      },
+      {
+        "id": "C0_low_density_subsum_d_lt_094",
+        "track": "Track C",
+        "verdict": "ELIMINATED",
+        "attack": "CJLOSS LLL & BKZ-20",
+        "metric": "100% BKZ-20 recovery up to d=0.923 (dim-32 d=0.80: BKZ-20=True in 2311.33 ms)",
+        "wall_time_ms": 2311.33
+      },
+      {
+        "id": "C0_naive_mod3_to_mod2_truncation",
+        "track": "Track C",
+        "verdict": "ELIMINATED",
+        "attack": "1st-Order Bias Distinguisher",
+        "metric": "P(1)=0.3305, Z=-33.90",
+        "wall_time_ms": 1.0
+      },
+      {
+        "id": "C0_chosen_input_mod23_cube_broken",
+        "track": "Track C",
+        "verdict": "ELIMINATED",
+        "attack": "t-Order F_3 XOR-Cube Key Recovery",
+        "metric": "F(0)=0, secret-B zcubes=15/20, 64/64b row rec=True (full 128b: 2^27.58 queries)",
+        "wall_time_ms": 2871.24
+      },
+      {
+        "id": "C0_goldreich_p5_overstretched",
+        "track": "Track C",
+        "verdict": "ELIMINATED",
+        "attack": "Quadratic-Pair Collision F_2 GE",
+        "metric": "127 lin eqs, rank=63/64, 100% seed recovered",
+        "wall_time_ms": 65.742
+      },
+      {
+        "id": "Aliquot-Bin-128",
+        "track": "Track A1",
+        "verdict": "SURVIVED",
+        "attack": "BJMM-DOOM + Thm 5.7 BKZ-20 + Live Colloid",
+        "metric": "BJMM-DOOM=146.17b C / Q-BJMM=86.24b, Thm 5.7 BKZ-20=0.0% (20/20), live Walsh p=0.2954",
+        "wall_time_ms": 18692.56
+      },
+      {
+        "id": "Aliquot-Bin-128-L1",
+        "track": "Track A1",
+        "verdict": "SURVIVED",
+        "attack": "BJMM-DOOM + Thm 5.7 BKZ-20",
+        "metric": "BJMM-DOOM=136.2b C / Q-BJMM=80.36b (16B mu -> NIST L1 classical)",
+        "wall_time_ms": 18692.56
+      },
+      {
+        "id": "Aliquot-Dual-KEM-128",
+        "track": "Track A3",
+        "verdict": "SURVIVED",
+        "attack": "Dual-Oracle + Live CCA2 Tamper Audit",
+        "metric": "LWR CoreSVP=195.1b (Hybrid=132.0b) + Bin BJMM-DOOM=146.17b, live CCA2 rej=32/32",
+        "wall_time_ms": 2355.46
+      },
+      {
+        "id": "InkPool-Sign-128",
+        "track": "Track B",
+        "verdict": "SURVIVED",
+        "attack": "BJMM (0 DOOM) + Thm 5.7 BKZ-20 + Live 150-Sig Wire ZK & Forgery",
+        "metric": "BJMM=152.85b C / Q-BJMM=90.18b (0.0b DOOM), live r=+0.0861, chi2_p=0.1695, MI=3.59e-06, rej=40/40",
+        "wall_time_ms": 3342.91
+      },
+      {
+        "id": "InkPool-Sign-128-Conservative",
+        "track": "Track B",
+        "verdict": "SURVIVED",
+        "attack": "BJMM (0 DOOM) + Thm 5.7 BKZ-20",
+        "metric": "BJMM=167.08b C / Q-BJMM=98.58b (0.0b DOOM)",
+        "wall_time_ms": 3342.91
+      },
+      {
+        "id": "Colloid-wPRF-Mod23-128_and_ROM_PRF",
+        "track": "Track C",
+        "verdict": "SURVIVED_AS_WPRF_OR_ROM_PRF_ONLY",
+        "attack": "XOR-Cube Re-Audit on ROM-Hardened Live Code + Trit Chi2",
+        "metric": "ROM-hardened zcubes=0/12, row_rec=False, 128b chi2_p=0.2495 (NOT PKE/KEM)",
+        "wall_time_ms": 4177.5
+      },
+      {
+        "id": "Colloid-SubSum-128",
+        "track": "Track C",
+        "verdict": "SURVIVED_AS_OWF_PRG_ONLY",
+        "attack": "CJLOSS Density Margin + Live Uniformity",
+        "metric": "d=1.5 > 0.9408, live Z=+0.305 (NOT PKE/KEM)",
+        "wall_time_ms": 4177.5
+      },
+      {
+        "id": "Colloid-PRG-P5-128_Hardened",
+        "track": "Track C",
+        "verdict": "SURVIVED_AS_OWF_PRG_ONLY",
+        "attack": "Exact Walsh Resiliency + Distinct-Pair Collision Audit",
+        "metric": "2-resilient deg-2, 1024/1024 distinct quad pairs (0 collisions), live Z=-0.041 (NOT PKE/KEM)",
+        "wall_time_ms": 4177.5
+      }
+    ]
+  },
+  "dudect_side_channel_comparison": {
+    "inkpool_rs": {
+      "Aliquot-LWR-128_Decaps": {
+        "total_measurements": 5000,
+        "class0_mean_ns": 34697576.88,
+        "class1_mean_ns": 34916347.38,
+        "welch_t_statistic": -0.3449,
+        "welch_abs_t": 0.3449,
+        "welch_t_uncropped_raw": -1.1219,
+        "threshold_limit": 4.5,
+        "constant_time_pass": true
+      },
+      "Aliquot-Bin-Med_Decaps": {
+        "total_measurements": 5000,
+        "class0_mean_ns": 14268749.88,
+        "class1_mean_ns": 14339346.26,
+        "welch_t_statistic": -0.217,
+        "welch_abs_t": 0.217,
+        "welch_t_uncropped_raw": -0.8435,
+        "threshold_limit": 4.5,
+        "constant_time_pass": true
+      },
+      "Aliquot-Dual-KEM-Med_Decaps": {
+        "total_measurements": 5000,
+        "class0_mean_ns": 21886626.66,
+        "class1_mean_ns": 22132358.17,
+        "welch_t_statistic": -0.502,
+        "welch_abs_t": 0.502,
+        "welch_t_uncropped_raw": 0.0068,
+        "threshold_limit": 4.5,
+        "constant_time_pass": true
+      },
+      "InkPool-Sign-Toy-Paired_Sign": {
+        "total_measurements": 5000,
+        "class0_mean_ns": 1240265.31,
+        "class1_mean_ns": 1225165.36,
+        "welch_t_statistic": 0.4214,
+        "welch_abs_t": 0.4214,
+        "welch_t_uncropped_raw": 0.1472,
+        "threshold_limit": 4.5,
+        "constant_time_pass": true
+      },
+      "Colloid-PRF-Mod23-128_Eval": {
+        "total_measurements": 5000,
+        "class0_mean_ns": 26208.89,
+        "class1_mean_ns": 26054.04,
+        "welch_t_statistic": 0.2288,
+        "welch_abs_t": 0.2288,
+        "welch_t_uncropped_raw": -0.8495,
+        "threshold_limit": 4.5,
+        "constant_time_pass": true
+      }
+    },
+    "orthos_rs": {
+      "Orthos-ZeroDFR": {
+        "total_decaps_measurements": 5000,
+        "valid_ct_mean_ns": 895165.62,
+        "invalid_ct_mean_ns": 894125.41,
+        "welch_t_statistic": 0.2063,
+        "welch_abs_t": 0.2063,
+        "welch_t_uncropped_raw": -0.0218,
+        "threshold_limit": 4.5,
+        "constant_time_pass": true
+      },
+      "Orthos-128": {
+        "total_decaps_measurements": 5000,
+        "valid_ct_mean_ns": 2322260.97,
+        "invalid_ct_mean_ns": 2318968.01,
+        "welch_t_statistic": 0.285,
+        "welch_abs_t": 0.285,
+        "welch_t_uncropped_raw": 1.4043,
+        "threshold_limit": 4.5,
+        "constant_time_pass": true
+      }
+    }
+  }
+}

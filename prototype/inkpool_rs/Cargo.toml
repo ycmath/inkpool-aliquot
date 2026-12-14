@@ -1,0 +1,15 @@
+[package]
+name = "inkpool_rs"
+version = "0.1.0"
+edition = "2021"
+authors = ["Won Chul Yang <wcy0969@gmail.com>"]
+license = "MIT"
+repository = "https://github.com/ycmath/inkpool-aliquot"
+description = "Constant-time, zero-unsafe, zero-dependency Rust implementation of structure-free InkPool / Aliquot post-quantum cryptography"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

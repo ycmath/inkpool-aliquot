@@ -1,0 +1,123 @@
+{
+  "script": "phase2_track2_orthos_sign/redteam_orthos_sign.py",
+  "total_wall_time_s": 19.292,
+  "experiment_1_rejection_sampling_audit": {
+    "parameters": {
+      "dihedral_n": 6,
+      "ring_dim_2n": 12,
+      "q": 65537,
+      "gamma_1": 11,
+      "beta": 3,
+      "accepted_z_interval": [
+        -7,
+        7
+      ]
+    },
+    "naive_without_aborts": {
+      "num_signatures_per_trial": 400,
+      "independent_key_trials": 10,
+      "full_secret_key_recovery_rate": 1.0,
+      "coordinate_recovery_rate": 1.0,
+      "avg_regression_attack_ms": 126.233
+    },
+    "orthos_sign_with_rejection_sampling": {
+      "num_signatures_audited": 500,
+      "total_signing_attempts": 81803,
+      "empirical_acceptance_rate": 0.00611,
+      "theoretical_acceptance_rate": 0.00592,
+      "batch_signing_total_ms": 124.09,
+      "full_secret_key_recovery_rate": 0.0,
+      "nonzero_secret_support_recovery_rate": 0.0,
+      "max_abs_ols_estimate_vs_0_5_threshold": 0.1185,
+      "secret_estimate_pearson_r": 0.3812,
+      "chi_square_uniformity_stat": 14.905,
+      "chi_square_p_value": 0.3847,
+      "ks_uniformity_stat": 0.0114,
+      "ks_p_value": 0.4097
+    }
+  },
+  "experiment_2_stern_soundness_and_extraction": {
+    "special_soundness_extractor_2a": {
+      "code_params": {
+        "r": 67,
+        "N_2r": 134,
+        "weight_w": 12
+      },
+      "trials": 50,
+      "valid_witness_rate": 1.0,
+      "exact_secret_recovery_rate": 1.0,
+      "total_extraction_ms": 17.29
+    },
+    "cheating_soundness_decay_2b": {
+      "monte_carlo_trials_per_tau": 2000,
+      "decay_by_tau": [
+        {
+          "rounds_tau": 2,
+          "monte_carlo_trials": 2000,
+          "forgeries_accepted": 903,
+          "empirical_acceptance_prob": 0.4515,
+          "theoretical_2_over_3_pow_tau": 0.44444,
+          "abs_error": 0.00706,
+          "wall_time_ms": 777.16
+        },
+        {
+          "rounds_tau": 4,
+          "monte_carlo_trials": 2000,
+          "forgeries_accepted": 426,
+          "empirical_acceptance_prob": 0.213,
+          "theoretical_2_over_3_pow_tau": 0.19753,
+          "abs_error": 0.01547,
+          "wall_time_ms": 896.78
+        },
+        {
+          "rounds_tau": 6,
+          "monte_carlo_trials": 2000,
+          "forgeries_accepted": 179,
+          "empirical_acceptance_prob": 0.0895,
+          "theoretical_2_over_3_pow_tau": 0.08779,
+          "abs_error": 0.00171,
+          "wall_time_ms": 1350.27
+        },
+        {
+          "rounds_tau": 8,
+          "monte_carlo_trials": 2000,
+          "forgeries_accepted": 69,
+          "empirical_acceptance_prob": 0.0345,
+          "theoretical_2_over_3_pow_tau": 0.03902,
+          "abs_error": 0.00452,
+          "wall_time_ms": 1684.49
+        },
+        {
+          "rounds_tau": 10,
+          "monte_carlo_trials": 2000,
+          "forgeries_accepted": 31,
+          "empirical_acceptance_prob": 0.0155,
+          "theoretical_2_over_3_pow_tau": 0.01734,
+          "abs_error": 0.00184,
+          "wall_time_ms": 1193.96
+        },
+        {
+          "rounds_tau": 12,
+          "monte_carlo_trials": 2000,
+          "forgeries_accepted": 19,
+          "empirical_acceptance_prob": 0.0095,
+          "theoretical_2_over_3_pow_tau": 0.00771,
+          "abs_error": 0.00179,
+          "wall_time_ms": 1402.61
+        }
+      ],
+      "cryptographic_219_rounds_soundness_log2": -128.1068
+    }
+  },
+  "experiment_3_noncommutative_left_vs_right_trap": {
+    "dihedral_n": 16,
+    "ring_dim_2n": 32,
+    "q": 65537,
+    "trials": 500,
+    "right_mul_z_eq_y_plus_s1_c_accept_rate": 1.0,
+    "left_mul_z_eq_y_plus_c_s1_accept_rate": 0.0,
+    "left_mul_rejection_rate": 1.0,
+    "avg_right_mul_residual_inf_norm": 2.26,
+    "avg_left_mul_residual_inf_norm": 31712.64
+  }
+}

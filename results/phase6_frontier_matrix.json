@@ -1,0 +1,3470 @@
+{
+  "schema_version": "6.1.0",
+  "project": "InkPool / Aliquot Phase 6.1 Frontier Synthesis (H3.4, H3.1, H2.4/H2.1, H4.4 Noise_XX & Lean 4) + Phases 1-5.1 Grand Totals",
+  "platform_metadata": {
+    "schema": "D4-platform-metadata-v1",
+    "collected_utc": "2026-12-10T02:17:10Z",
+    "os_platform": "Windows-11-10.0.26300-SP0",
+    "os_system": "Windows",
+    "os_release": "11",
+    "machine_arch": "AMD64",
+    "cpu_model": "Intel(R) Core(TM) Ultra 7 155H",
+    "logical_cores": 22,
+    "total_physical_ram_bytes": 33851396096,
+    "total_physical_ram_gib": 31.53,
+    "rustc_version": "rustc 1.87.0 (17067e9ac 2025-05-09)",
+    "cargo_version": "cargo 1.87.0 (99624be96 2025-05-06)",
+    "rust_profile": "release (opt-level=3)",
+    "rustflags_env": "",
+    "python_version": "3.14.0",
+    "python_implementation": "CPython"
+  },
+  "sources_verified": {
+    "phase5_comparison_matrix": "results/phase5_comparison_matrix.json",
+    "phase5_rust_ct_benchmarks": "results/phase5_rust_ct_benchmarks.json",
+    "phase6_h3_4_lrs_tensor": "results/phase6_h3_4_lrs_tensor.json",
+    "phase6_h3_1_blind_2pc": "results/phase6_h3_1_blind_2pc.json",
+    "phase6_h2_4_dual_cat1": "results/phase6_h2_4_dual_cat1.json",
+    "phase6_h4_4_noise_xx_benchmarks": "results/phase6_h4_4_noise_xx_benchmarks.json",
+    "phase6_h4_4_lean4_verification": "results/phase6_h4_4_lean4_verification.json",
+    "phase6_redteam_audit": "results/phase6_redteam_audit.json",
+    "phase5_external_referee_audit_md": "phase5_horizon/redteam/phase5_external_referee_audit.md"
+  },
+  "sources_sha256": {
+    "phase5_comparison_matrix": {
+      "path": "results/phase5_comparison_matrix.json",
+      "bytes": 202632,
+      "sha256": "634c5312f0447708d727a61dd1125a512bacc2febfd35fe15e867aeced57b585"
+    },
+    "phase5_rust_ct_benchmarks": {
+      "path": "results/phase5_rust_ct_benchmarks.json",
+      "bytes": 44515,
+      "sha256": "83593149c85d7f87f533d61600b0a70818e7e82b6c87e6bd271a63d6e3891dc8"
+    },
+    "phase6_h3_4_lrs_tensor": {
+      "path": "results/phase6_h3_4_lrs_tensor.json",
+      "bytes": 13054,
+      "sha256": "31bbf5d12c7e97ff016554c51657bb9ef08b9335afa68affed65cb56a8fa3769"
+    },
+    "phase6_h3_1_blind_2pc": {
+      "path": "results/phase6_h3_1_blind_2pc.json",
+      "bytes": 21870,
+      "sha256": "7fd3d9612e7f4ace5bbdf4ccad1ff80839ce306e41f86fe8f4f4b58c6a5273a2"
+    },
+    "phase6_h2_4_dual_cat1": {
+      "path": "results/phase6_h2_4_dual_cat1.json",
+      "bytes": 13157,
+      "sha256": "b64da10a40e688793755fc10453254932b50607f922f6643af571c3e6b0faa52"
+    },
+    "phase6_h4_4_noise_xx_benchmarks": {
+      "path": "results/phase6_h4_4_noise_xx_benchmarks.json",
+      "bytes": 10855,
+      "sha256": "d9a524d340d140bbd97d69931e12ddb411e0366bb0cf0f9fce84927cf6cd4cb5"
+    },
+    "phase6_h4_4_lean4_verification": {
+      "path": "results/phase6_h4_4_lean4_verification.json",
+      "bytes": 100944,
+      "sha256": "dd015ec87ba66b42b40ab3173bc96e369ca2adf71b242541df89db3321e50542"
+    },
+    "phase6_redteam_audit": {
+      "path": "results/phase6_redteam_audit.json",
+      "bytes": 16114,
+      "sha256": "afb4dd81ebc865c9e721a7cd16f9f49b5aa4712c04d7617ca0806e567c93d358"
+    },
+    "phase5_external_referee_audit_md": {
+      "path": "phase5_horizon/redteam/phase5_external_referee_audit.md",
+      "bytes": 30281,
+      "sha256": "6770e031c166162e94f4c67cfaed14f7c2a109c8727263f08b84ba6d1e1574cd"
+    }
+  },
+  "grand_total_phases_1_to_6_executive_summary": {
+    "redteam_and_falsification_ledger": {
+      "phases_1_to_5_1_audited": 109,
+      "phase_6_audited": 13,
+      "grand_total_phases_1_to_6_audited": 122,
+      "grand_total_eliminated_or_patched": 79,
+      "grand_total_deferred_or_unverified": 1,
+      "grand_total_non_surviving_or_deferred": 80,
+      "phases_1_to_5_1_surviving_primitives": 36,
+      "phase_6_surviving_frontier_profiles": 6,
+      "grand_total_survivor_rows": 42,
+      "grand_total_distinct_survivor_primitives": 41
+    },
+    "safe_rust_and_dudect_across_6_crates": {
+      "crates_verified": [
+        "inkpool_rs",
+        "inkpool_v2_rs",
+        "inkpool_v3_rs",
+        "inkpool_v4_rs",
+        "inkpool_v5_rs",
+        "aliquot_noise_xx_rs (#![no_std] + alloc)"
+      ],
+      "forbid_unsafe_code_all_6_crates": true,
+      "external_dependencies_all_6_crates": 0,
+      "no_std_noise_lib_tu_div_idiv_instructions": 0,
+      "no_std_noise_bench_harness_bin_div_idiv_instructions": 12,
+      "phases_1_to_5_1_cross_language_vector_checks": "80/80",
+      "phase_6_cross_language_vector_checks": "4/4",
+      "phase_6_rust_handshake_integration_tests": "3/3",
+      "grand_total_cross_language_vector_checks": "84/84",
+      "grand_total_rust_handshake_integration_tests": "3/3",
+      "grand_total_verification_checks": "87/87",
+      "inkpool_dudect_timed_executions": 200000,
+      "inkpool_dudect_two_class_pairs": 100000,
+      "total_with_orthos_dudect_timed_executions": 210000,
+      "total_with_orthos_dudect_two_class_pairs": 105000,
+      "phase_5_1_v5_recorded_cropped_max_abs_t": 1.5537,
+      "phase_6_noise_xx_recorded_cropped_max_abs_t": 0.2966,
+      "phase_6_noise_xx_independent_nowrite_max_abs_t": 1.1068,
+      "global_recorded_cropped_max_abs_t": 1.5537,
+      "global_including_nowrite_max_abs_t": 2.5521,
+      "all_dudect_below_4_5": true
+    },
+    "lean4_machine_checked_formal_verification": {
+      "lean_version": "Lean 4.36.0 (leanprover/lean4:v4.36.0)",
+      "pinned_lean_semver": "4.36.0",
+      "mathlib_and_external_deps": 0,
+      "lean_modules_count": 40,
+      "lean_total_lines": 37248,
+      "lean_total_bytes": 9051459,
+      "theorems_verified": "160/160",
+      "core_non_bridge_theorems": 76,
+      "bridge_theorems": 84,
+      "sorry_count": 0,
+      "custom_axiom_count": 0,
+      "native_decide_count": 0,
+      "bridge_4_remaining_tcb_boundary": "Full loop-level packed 4-word refinement connecting Lane4/BitSliceVec/GfWords bit-plane operations (bsXor, bsMaskSelect, bsSelectVec, bsShl2, bsMulMod, bsSq, bsSq151Fast, gfWordsCtNz, gfWordsCtSelect), packed V/N/u loop updates, Frobenius normalization, and Ore q-division into klTruncDecode and concrete GF(2^151)/GF(2^173)/GF(2^31)/GF(2^5) zero-DFR recovery is proved in Bridge4PackedLayer4A/4B/Refinement. What remains in the TCB is Rust MIR/LLVM compilation lowering gabidulin_bitsliced_ct.rs to this Lean Lane4/BitSliceVec machine model, plus hardware side-channel execution."
+    }
+  },
+  "track_h3_4_constant_size_million_member_tensor_lrs": {
+    "scheme_name": "InkPool-LRS-Tensor-128",
+    "charter_invariants": {
+      "cyclotomic_rings": 0,
+      "lattices": 0,
+      "secret_trapdoors": 0,
+      "rejection_aborts": 0,
+      "mod232_singular_a3_exposure": 0,
+      "secret_indexed_ring_loads": 0,
+      "immutable_precomputed_ring_tensor_verified": true
+    },
+    "wire_invariants": {
+      "pk_bytes": 53,
+      "sk_bytes": 117,
+      "tag_bytes": 32,
+      "explicit_wit_bits": 1166,
+      "explicit_wit_bytes": 146,
+      "quicksilver_degree": 4,
+      "quicksilver_batching_algebra": "GF(2^128) x GF(2^128) (two independently weighted GF(2^128) lanes; product algebra with zero divisors)",
+      "quicksilver_batching_lanes": 2,
+      "quicksilver_batching_bits": 256,
+      "quicksilver_vole_masks": 6,
+      "a123_bytes": 96,
+      "h_chk_bits": 256,
+      "stage1_union_bits_compact_tau7": 251.1926,
+      "stage2_rom_bits_compact_tau7": 128.0,
+      "w_grind_compact_tau7": 15,
+      "sig_bytes_compact_tau7": 3890,
+      "sig_bytes_fast_tau11": 5162,
+      "max_ring_size_4d_radix32": 1048576,
+      "four_russians_step1_to_3_gf128_muls": 135296
+    },
+    "security_summary": {
+      "lrs_pk_53B_n264_m424": {
+        "pk_bytes": 53,
+        "sig_bytes_constant_up_to_2pow20": 3890,
+        "n_s_bits": 264,
+        "m_pk_bits": 424,
+        "dinur_2021_bits": 196.92,
+        "ultra_hybrid_xl_w2_bits": 208.39,
+        "quantum_grover_hybrid_xl_pk_bits": 135.34,
+        "quad_prg_264_to_680_hyb_xl_bits": 167.77,
+        "quantum_grover_hybrid_xl_quad_prg_bits": 130.44,
+        "diff_linearization_collision_bits": 161,
+        "generic_birthday_collision_bits": 212.0,
+        "honest_key_second_preimage_prob_log2": -160,
+        "rain256_dm_r3_5m_xsl_bits": 301.05,
+        "rain256_dm_tag_birthday_collision_bits": 128.0,
+        "h_chk_stage1_collision_bits": 251.61,
+        "chi_two_lane_gf128x2_residual_annihilation_bits": 253.19,
+        "stage1_total_union_bits": 251.19,
+        "rom_soundness_bits": 128
+      },
+      "rain_primitives_5m_xsl_audit": {
+        "trap_rain128_r2_5m_bits": 116.02,
+        "hardened_rain128_r3_5m_floor_bits": 128.0,
+        "rain256_dm_r3_5m_xsl_bits": 301.05,
+        "rainjive256_r3_birthday_collision_bits": 128.0,
+        "blind_etcr_multi_slot_bits": 128,
+        "blind_rom_soundness_bits": 128
+      }
+    },
+    "merkle_comparator_note": "R=2^20 (48,756 B) Merkle comparator is extrapolated from the Phase 5 O(log R) Merkle-in-QS formula",
+    "compression_vs_phase5_merkle_lrs": {
+      "R_8": 3.53,
+      "R_64": 5.12,
+      "R_1024": 7.24,
+      "R_1048576_2pow20_extrapolated": 12.53
+    },
+    "safe_rust_million_member_R1048576": {
+      "sig_bytes": 3890,
+      "ring_prepare_tensor_ms": 293.3,
+      "verifier_tensor_contraction_ms": 86.72,
+      "sign_mean_ms": 1239.868,
+      "verify_mean_ms": 1122.401,
+      "link_mean_us": 0.3,
+      "speedup_vs_python": {
+        "sign_x": 20.04,
+        "verify_x": 14.01
+      }
+    },
+    "scaling_benchmarks_python": [
+      {
+        "ring_size": 2,
+        "signer_idx": 1,
+        "pk_bytes": 53,
+        "tag_bytes": 32,
+        "wit_bits": 1166,
+        "wit_bytes": 146,
+        "sig_bytes_compact_tau7": 3890,
+        "sig_bytes_fast_tau11": 5162,
+        "phase5_merkle_lrs_bytes": 9604,
+        "phase5_merkle_comparator_extrapolated": true,
+        "compression_factor_vs_merkle": 2.47,
+        "prepare_ring_ms": 0.16,
+        "compact_tau7_sign_ms": null,
+        "compact_tau7_verify_ms": null,
+        "fast_tau11_sign_ms": 4622.62,
+        "fast_tau11_verify_ms": 2851.75
+      },
+      {
+        "ring_size": 3,
+        "signer_idx": 2,
+        "pk_bytes": 53,
+        "tag_bytes": 32,
+        "wit_bits": 1166,
+        "wit_bytes": 146,
+        "sig_bytes_compact_tau7": 3890,
+        "sig_bytes_fast_tau11": 5162,
+        "phase5_merkle_lrs_bytes": 11660,
+        "phase5_merkle_comparator_extrapolated": true,
+        "compression_factor_vs_merkle": 3.0,
+        "prepare_ring_ms": 0.17,
+        "compact_tau7_sign_ms": null,
+        "compact_tau7_verify_ms": null,
+        "fast_tau11_sign_ms": 4262.71,
+        "fast_tau11_verify_ms": 2118.82
+      },
+      {
+        "ring_size": 5,
+        "signer_idx": 4,
+        "pk_bytes": 53,
+        "tag_bytes": 32,
+        "wit_bits": 1166,
+        "wit_bytes": 146,
+        "sig_bytes_compact_tau7": 3890,
+        "sig_bytes_fast_tau11": 5162,
+        "phase5_merkle_lrs_bytes": 13724,
+        "phase5_merkle_comparator_extrapolated": true,
+        "compression_factor_vs_merkle": 3.53,
+        "prepare_ring_ms": 0.2,
+        "compact_tau7_sign_ms": null,
+        "compact_tau7_verify_ms": null,
+        "fast_tau11_sign_ms": 4231.7,
+        "fast_tau11_verify_ms": 2344.32
+      },
+      {
+        "ring_size": 7,
+        "signer_idx": 6,
+        "pk_bytes": 53,
+        "tag_bytes": 32,
+        "wit_bits": 1166,
+        "wit_bytes": 146,
+        "sig_bytes_compact_tau7": 3890,
+        "sig_bytes_fast_tau11": 5162,
+        "phase5_merkle_lrs_bytes": 13724,
+        "phase5_merkle_comparator_extrapolated": true,
+        "compression_factor_vs_merkle": 3.53,
+        "prepare_ring_ms": 0.16,
+        "compact_tau7_sign_ms": null,
+        "compact_tau7_verify_ms": null,
+        "fast_tau11_sign_ms": 4265.87,
+        "fast_tau11_verify_ms": 2216.55
+      },
+      {
+        "ring_size": 8,
+        "signer_idx": 5,
+        "pk_bytes": 53,
+        "tag_bytes": 32,
+        "wit_bits": 1166,
+        "wit_bytes": 146,
+        "sig_bytes_compact_tau7": 3890,
+        "sig_bytes_fast_tau11": 5162,
+        "phase5_merkle_lrs_bytes": 13724,
+        "phase5_merkle_comparator_extrapolated": true,
+        "compression_factor_vs_merkle": 3.53,
+        "prepare_ring_ms": 0.14,
+        "compact_tau7_sign_ms": 20184.41,
+        "compact_tau7_verify_ms": 15598.78,
+        "fast_tau11_sign_ms": 4483.35,
+        "fast_tau11_verify_ms": 2518.65
+      },
+      {
+        "ring_size": 64,
+        "signer_idx": 42,
+        "pk_bytes": 53,
+        "tag_bytes": 32,
+        "wit_bits": 1166,
+        "wit_bytes": 146,
+        "sig_bytes_compact_tau7": 3890,
+        "sig_bytes_fast_tau11": 5162,
+        "phase5_merkle_lrs_bytes": 19908,
+        "phase5_merkle_comparator_extrapolated": true,
+        "compression_factor_vs_merkle": 5.12,
+        "prepare_ring_ms": 0.17,
+        "compact_tau7_sign_ms": 24603.48,
+        "compact_tau7_verify_ms": 14923.71,
+        "fast_tau11_sign_ms": 4118.26,
+        "fast_tau11_verify_ms": 2113.79
+      },
+      {
+        "ring_size": 1024,
+        "signer_idx": 777,
+        "pk_bytes": 53,
+        "tag_bytes": 32,
+        "wit_bits": 1166,
+        "wit_bytes": 146,
+        "sig_bytes_compact_tau7": 3890,
+        "sig_bytes_fast_tau11": 5162,
+        "phase5_merkle_lrs_bytes": 28148,
+        "phase5_merkle_comparator_extrapolated": true,
+        "compression_factor_vs_merkle": 7.24,
+        "prepare_ring_ms": 0.86,
+        "compact_tau7_sign_ms": 28744.08,
+        "compact_tau7_verify_ms": 18563.32,
+        "fast_tau11_sign_ms": 4621.34,
+        "fast_tau11_verify_ms": 2823.34
+      },
+      {
+        "ring_size": 16384,
+        "signer_idx": 12345,
+        "pk_bytes": 53,
+        "tag_bytes": 32,
+        "wit_bits": 1166,
+        "wit_bytes": 146,
+        "sig_bytes_compact_tau7": 3890,
+        "sig_bytes_fast_tau11": 5162,
+        "phase5_merkle_lrs_bytes": 36396,
+        "phase5_merkle_comparator_extrapolated": true,
+        "compression_factor_vs_merkle": 9.36,
+        "prepare_ring_ms": 7.92,
+        "compact_tau7_sign_ms": null,
+        "compact_tau7_verify_ms": null,
+        "fast_tau11_sign_ms": 4751.45,
+        "fast_tau11_verify_ms": 2642.02
+      },
+      {
+        "ring_size": 1048576,
+        "signer_idx": 1048575,
+        "pk_bytes": 53,
+        "tag_bytes": 32,
+        "wit_bits": 1166,
+        "wit_bytes": 146,
+        "sig_bytes_compact_tau7": 3890,
+        "sig_bytes_fast_tau11": 5162,
+        "phase5_merkle_lrs_bytes": 48756,
+        "phase5_merkle_comparator_extrapolated": true,
+        "compression_factor_vs_merkle": 12.53,
+        "prepare_ring_ms": 2044.16,
+        "compact_tau7_sign_ms": 43804.9,
+        "compact_tau7_verify_ms": 31265.76,
+        "fast_tau11_sign_ms": 25800.16,
+        "fast_tau11_verify_ms": 12893.02
+      }
+    ],
+    "redteam_audit": {
+      "wall_ms": 76429.38,
+      "live_zd_p5c_lrs_a3_singular": {
+        "zero_day_id": "ZD-P5C-LRS-A3-SINGULAR",
+        "legacy_scopes_queried": 315,
+        "legacy_singular_scopes": 226,
+        "legacy_singular_fraction": 0.7175,
+        "exact_256bit_k_recovered": true,
+        "mod232_pr_zero_exact": "683/1024",
+        "mod232_walsh_bias_exact": "171/512",
+        "retired_square_colloid_vrf_128_blocked": true,
+        "colloid_vrf_128_v2_production_constructor_fullrank": "16/16",
+        "colloid_rect_256x1024_fullrank": "16/16",
+        "colloid_rect_uniform_hamming_vol_log2": -367.2714,
+        "colloid_rect_gv_dmin_81_indep_heuristic_bits": -128.154,
+        "colloid_rect_gv_dmin_81_bias_bits": -128.15,
+        "colloid_rect_overlapping_input_independence_caveat": "1024 Mod232 units share overlapping 10-subsets of 256-bit u_1 and fixed-weight-513 rows differ from i.i.d. uniform; Rain256DM is recommended for production PRF/VRF deployments.",
+        "rain256_dm_even_mansour_broken": true,
+        "wall_ms": 15840.38
+      },
+      "immutable_precomputed_ring_tensor_verified": true,
+      "exhaustive_lexicographic_bound_checks": "4096/4096",
+      "envoy_char2_orthogonality_and_oob": {
+        "unpatched_weight3_forgery_passes_qs": true,
+        "patched_orthogonality_rejections": "64/64",
+        "patched_oob_zero_slot_rejections": "64/64",
+        "live_128b_r33_oob_s0_rejected": true
+      },
+      "rain256_dm_and_nyberg_x0": {
+        "multi_scope_even_mansour_broken": "3/3",
+        "deg4qs_nyberg_x0_checks": {
+          "Honest_X0": true,
+          "Cheat_z0_to_0": false,
+          "Cheat_y0_to_1": false
+        }
+      },
+      "hvzk_and_deanonymization": {
+        "unmasked_b3_deanonymization_hits": "16/16",
+        "masked_3vole_deanonymization_hits": "0/16",
+        "e_wire_welch_t": -0.6324,
+        "e_wire_welch_p": 0.5271,
+        "a3_mask_welch_t": -2.203,
+        "a3_mask_welch_p": 0.0276,
+        "a3_bit_mean": 0.504,
+        "tag_to_pk_pearson_r": 0.0404,
+        "tag_to_pk_pearson_p": 0.7468
+      },
+      "full_span_128b_wire_tamper_rejections": "22/22",
+      "wire_and_soundness": {
+        "pk_bytes": 53,
+        "tag_bytes": 32,
+        "sig_bytes_compact_constant_to_2pow20": 3890,
+        "sig_bytes_fast_tau11": 5162,
+        "merkle_baseline_R1M_bytes": 48756,
+        "merkle_baseline_R1M_extrapolated": true,
+        "compression_vs_merkle_R1M_x": 12.53,
+        "h_chk_bits": 256,
+        "quicksilver_batching_algebra": "GF(2^128) x GF(2^128) (two independently weighted GF(2^128) lanes; product algebra with zero divisors)",
+        "quicksilver_batching_lanes": 2,
+        "quicksilver_batching_bits": 256,
+        "stage1_union_bits": 251.1926,
+        "h_chk_stage1_bits": 251.61,
+        "deg4_stage2_rom_bits": 128.0
+      },
+      "verdict": "SURVIVED_PHASE61_H34_GF128X2_CONSTANT_SIZE_ZERO_LATTICE_LRS"
+    }
+  },
+  "track_h3_1_stateless_abort_free_2pc_blind_signatures": {
+    "primitive_name": "InkPool-Blind-2PC-128",
+    "schema_version": "phase6-h3.1-v1.2-phase61-closure",
+    "primary_single_pass_profile": "InkPool-Blind-2PC-ZeroGrind-128",
+    "omuf_proof_status": "OPEN_RESEARCH_OBLIGATION_TOY_HARNESS_ONLY",
+    "preprocessing_model": "ideal_F_Prep_hybrid_preallocated_single_use_tapes",
+    "open_research_obligations": [
+      "black_box_concurrent_omuf_reduction_under_shared_programmable_rom_and_real_spdz_transcript",
+      "two_phase_c2_consistency_concurrent_omuf_reduction_for_compact_profiles",
+      "distributed_ot_svole_preprocessing_replacing_ideal_F_Prep_tapes",
+      "full_malicious_session_abort_inclusive_blindness_beyond_ideal_F_Prep_otp_uniformity"
+    ],
+    "charter_compliance": {
+      "cyclotomic_rings": 0,
+      "euclidean_lattices": 0,
+      "secret_trapdoors": 0,
+      "rejection_sampling_aborts": 0,
+      "stateless_signer": true,
+      "extra_unblinding_witness_bits": 0,
+      "gf256_lift_irreducible_verified": true,
+      "online_dealer_calls": 0,
+      "nyberg_public_zero_status_bits_leaked": 0
+    },
+    "baseline_comparison": {
+      "phase5_blind_sign_bytes": 166364,
+      "zerogrind_128_sig_bytes": 3348,
+      "zerogrind_128_compression_x": 49.69,
+      "turbo_128_sig_bytes": 2952,
+      "turbo_128_compression_x": 56.36,
+      "onlineopt_128_sig_bytes": 3684,
+      "onlineopt_128_compression_x": 45.16,
+      "online_bandwidth_scaling": {
+        "zerogrind_leaves": 21504,
+        "onlineopt_leaves": 4096,
+        "exact_leaf_reduction_factor": 5.25,
+        "measured_nyberg_inversion_reduction_factor": 5.177,
+        "measured_online_wire_reduction_factor": 4.775
+      }
+    },
+    "profiles": {
+      "InkPool-Blind-2PC-Toy": {
+        "security_profile_tier": "AUDIT_TOY",
+        "topology": "shared_heap",
+        "hchk_bits": 144,
+        "qs_field": "GF(2^256)=GF(2^128)[Z]/(Z^2+Z+X^127)",
+        "parameters": {
+          "m_dim": 40,
+          "n_dim": 40,
+          "tau": 6,
+          "k_depths": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "b_chal_bits": 24,
+          "total_leaves": 96,
+          "t_open": 22,
+          "w_grind": 1,
+          "p_open_exact": 0.864946,
+          "p_open_method": "exact_repetition_complete_heap_fsc_dp",
+          "p_open_details": {
+            "p_open_exact": 0.864946,
+            "p_open_incl_zero_exact": 0.864946,
+            "admitted_tuples_incl_zero": "14511392",
+            "total_tuples": "16777216",
+            "all_zero_cover_len": 4,
+            "method": "exact_repetition_complete_heap_fsc_dp"
+          }
+        },
+        "sizes_bytes": {
+          "public_key_bytes": 37,
+          "secret_key_bytes": 101,
+          "signature_bytes": 926,
+          "extra_unblinding_witness_bits": 0,
+          "compression_vs_phase5_166364B": 179.66
+        },
+        "online_2pc_metrics": {
+          "nyberg_protocol": "10_step_private_Frobenius_Beaver_Itoh_Tsujii_zero_leak",
+          "signer_to_user_bytes": 868208,
+          "user_to_signer_bytes": 868480,
+          "mean_per_party_bytes": 868344.0,
+          "total_bidirectional_wire_bytes": 1736688,
+          "wire_rounds": 717,
+          "nyberg_sbox_rounds": 600,
+          "nyberg_inversions": 3756,
+          "post_mu_sboxes_exact": 666,
+          "ch1xof_sboxes_exact": 258,
+          "public_zero_status_bits_leaked": 0,
+          "beaver_triples": 43513
+        },
+        "security_and_parity": {
+          "end_to_end_verify_pass": true,
+          "bit_exact_single_party_parity": true,
+          "dfr_aborts": 0,
+          "mq2_dinur_classical_bits": 38.68,
+          "stage1_pair_coll_bits": 140.09,
+          "stage1_multiwit_chi_bits": 253.42,
+          "stage1_union_bits": 140.09,
+          "stage2_k0_bits": 24,
+          "kz20_rom_bits": 24.0,
+          "quantum_regime": "Toy"
+        },
+        "python_runtime_ms": {
+          "keygen_ms": 0.32,
+          "single_party_sign_ms": 566.87,
+          "blind_2pc_issue_ms": 7362.37,
+          "standard_verify_ms": 438.63
+        }
+      },
+      "InkPool-Blind-2PC-OnlineOpt-128": {
+        "security_profile_tier": "EXPERIMENTAL_2PHASE_COMPACT",
+        "topology": "shared_heap",
+        "hchk_bits": 144,
+        "qs_field": "GF(2^256)=GF(2^128)[Z]/(Z^2+Z+X^127)",
+        "parameters": {
+          "m_dim": 168,
+          "n_dim": 168,
+          "tau": 16,
+          "k_depths": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+          ],
+          "b_chal_bits": 128,
+          "total_leaves": 4096,
+          "t_open": 124,
+          "w_grind": 1,
+          "p_open_exact": 0.996001,
+          "p_open_method": "exact_repetition_aut_orbit_partition_dp",
+          "p_open_details": {
+            "p_open_exact": 0.996001,
+            "p_open_incl_zero_exact": 0.996001,
+            "admitted_tuples_incl_zero": "338921674282202209676777094824335507456",
+            "total_tuples": "340282366920938463463374607431768211456",
+            "all_zero_cover_len": 8,
+            "method": "exact_repetition_aut_orbit_partition_dp"
+          }
+        },
+        "sizes_bytes": {
+          "public_key_bytes": 53,
+          "secret_key_bytes": 117,
+          "signature_bytes": 3684,
+          "extra_unblinding_witness_bits": 0,
+          "compression_vs_phase5_166364B": 45.16
+        },
+        "online_2pc_metrics": {
+          "nyberg_protocol": "10_step_private_Frobenius_Beaver_Itoh_Tsujii_zero_leak",
+          "signer_to_user_bytes": 29192304,
+          "user_to_signer_bytes": 29061408,
+          "mean_per_party_bytes": 29126856.0,
+          "total_bidirectional_wire_bytes": 58253712,
+          "wire_rounds": 1025,
+          "nyberg_sbox_rounds": 870,
+          "nyberg_inversions": 145866,
+          "post_mu_sboxes_exact": 2520,
+          "ch1xof_sboxes_exact": 1032,
+          "public_zero_status_bits_leaked": 0,
+          "beaver_triples": 1557650
+        },
+        "security_and_parity": {
+          "end_to_end_verify_pass": true,
+          "bit_exact_single_party_parity": true,
+          "dfr_aborts": 0,
+          "mq2_dinur_classical_bits": 129.62,
+          "stage1_pair_coll_bits": 137.09,
+          "stage1_multiwit_chi_bits": 252.0,
+          "stage1_union_bits": 137.09,
+          "stage2_k0_bits": 128,
+          "kz20_rom_bits": 128.0,
+          "quantum_regime": "NIST-Cat-1"
+        },
+        "python_runtime_ms": {
+          "keygen_ms": 6.94,
+          "single_party_sign_ms": 3141.97,
+          "blind_2pc_issue_ms": 52285.16,
+          "standard_verify_ms": 3269.02
+        }
+      },
+      "InkPool-Blind-2PC-Turbo-128": {
+        "security_profile_tier": "EXPERIMENTAL_2PHASE_COMPACT",
+        "topology": "shared_heap",
+        "hchk_bits": 144,
+        "qs_field": "GF(2^256)=GF(2^128)[Z]/(Z^2+Z+X^127)",
+        "parameters": {
+          "m_dim": 168,
+          "n_dim": 168,
+          "tau": 12,
+          "k_depths": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "b_chal_bits": 120,
+          "total_leaves": 12288,
+          "t_open": 104,
+          "w_grind": 9,
+          "p_open_exact": 0.104753,
+          "p_open_method": "exact_repetition_complete_heap_fsc_dp",
+          "p_open_details": {
+            "p_open_exact": 0.104753,
+            "p_open_incl_zero_exact": 0.104753,
+            "admitted_tuples_incl_zero": "139241095919447775592919280341764096",
+            "total_tuples": "1329227995784915872903807060280344576",
+            "all_zero_cover_len": 10,
+            "method": "exact_repetition_complete_heap_fsc_dp"
+          }
+        },
+        "sizes_bytes": {
+          "public_key_bytes": 53,
+          "secret_key_bytes": 117,
+          "signature_bytes": 2952,
+          "extra_unblinding_witness_bits": 0,
+          "compression_vs_phase5_166364B": 56.36
+        },
+        "online_2pc_metrics": {
+          "nyberg_protocol": "10_step_private_Frobenius_Beaver_Itoh_Tsujii_zero_leak",
+          "signer_to_user_bytes": 81851152,
+          "user_to_signer_bytes": 81458512,
+          "mean_per_party_bytes": 81654832.0,
+          "total_bidirectional_wire_bytes": 163309664,
+          "wire_rounds": 1128,
+          "nyberg_sbox_rounds": 960,
+          "nyberg_inversions": 432426,
+          "post_mu_sboxes_exact": 2352,
+          "ch1xof_sboxes_exact": 1032,
+          "public_zero_status_bits_leaked": 0,
+          "beaver_triples": 4472338
+        },
+        "security_and_parity": {
+          "end_to_end_verify_pass": true,
+          "bit_exact_single_party_parity": true,
+          "dfr_aborts": 0,
+          "mq2_dinur_classical_bits": 129.62,
+          "stage1_pair_coll_bits": 137.96,
+          "stage1_multiwit_chi_bits": 252.42,
+          "stage1_union_bits": 137.96,
+          "stage2_k0_bits": 128,
+          "kz20_rom_bits": 128.0,
+          "quantum_regime": "NIST-Cat-1"
+        },
+        "python_runtime_ms": {
+          "keygen_ms": 23.81,
+          "single_party_sign_ms": 12177.15,
+          "blind_2pc_issue_ms": 145337.12,
+          "standard_verify_ms": 10661.9
+        }
+      },
+      "InkPool-Blind-2PC-ZeroGrind-128": {
+        "security_profile_tier": "PRIMARY_SINGLE_PASS_FIXED_ITER_NONCE_OMUF_OPEN",
+        "topology": "disjoint",
+        "hchk_bits": 144,
+        "qs_field": "GF(2^256)=GF(2^128)[Z]/(Z^2+Z+X^127)",
+        "parameters": {
+          "m_dim": 168,
+          "n_dim": 168,
+          "tau": 12,
+          "k_depths": [
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            10,
+            10,
+            10
+          ],
+          "b_chal_bits": 129,
+          "total_leaves": 21504,
+          "t_open": 129,
+          "w_grind": 0,
+          "p_open_exact": 1.0,
+          "p_open_method": "exact_disjoint_trees_unit_probability",
+          "p_open_details": {
+            "p_open_exact": 1.0,
+            "p_open_incl_zero_exact": 1.0,
+            "method": "exact_disjoint_trees_unit_probability",
+            "all_zero_cover_len": 129
+          }
+        },
+        "sizes_bytes": {
+          "public_key_bytes": 53,
+          "secret_key_bytes": 117,
+          "signature_bytes": 3348,
+          "extra_unblinding_witness_bits": 0,
+          "compression_vs_phase5_166364B": 49.69
+        },
+        "online_2pc_metrics": {
+          "nyberg_protocol": "10_step_private_Frobenius_Beaver_Itoh_Tsujii_zero_leak",
+          "signer_to_user_bytes": 139081456,
+          "user_to_signer_bytes": 139079456,
+          "mean_per_party_bytes": 139080456.0,
+          "total_bidirectional_wire_bytes": 278160912,
+          "wire_rounds": 1029,
+          "nyberg_sbox_rounds": 900,
+          "nyberg_inversions": 755076,
+          "post_mu_sboxes_exact": 2424,
+          "ch1xof_sboxes_exact": 1032,
+          "public_zero_status_bits_leaked": 0,
+          "beaver_triples": 7732530
+        },
+        "security_and_parity": {
+          "end_to_end_verify_pass": true,
+          "bit_exact_single_party_parity": true,
+          "dfr_aborts": 0,
+          "mq2_dinur_classical_bits": 129.62,
+          "stage1_pair_coll_bits": 137.96,
+          "stage1_multiwit_chi_bits": 252.42,
+          "stage1_union_bits": 137.96,
+          "stage2_k0_bits": 128,
+          "kz20_rom_bits": 128.0,
+          "quantum_regime": "NIST-Cat-1"
+        },
+        "python_runtime_ms": {
+          "keygen_ms": 25.05,
+          "single_party_sign_ms": 12764.58,
+          "blind_2pc_issue_ms": 359224.47,
+          "standard_verify_ms": 12434.43
+        }
+      }
+    },
+    "redteam_audit": {
+      "wall_ms": 414417.54,
+      "caught_and_patched_phase6_findings": {
+        "ZD-P6-H31-OFFLINE-MULTIWIT-KZ20": {
+          "pre_patch_turbo_offline_bits": 124.45,
+          "pre_patch_onlineopt_offline_bits": 124.17,
+          "patched_stage1_union_bits_turbo_zerogrind": 137.96,
+          "patched_stage1_union_bits_onlineopt": 137.09,
+          "patched_toy_multiwit_rejections": "90/90",
+          "verdict": "CLOSED_144B_HCHK_GF256_STAGE1_GE_137B"
+        },
+        "CT-P6-H31-NONCE-TIMING": {
+          "independent_16trial_check": {
+            "InkPool-Blind-2PC-Turbo-128": {
+              "trials": 16,
+              "pearson_r_nonce_vs_grind_iters": -0.53147,
+              "normalized_nonce_u32_mean": 0.4842,
+              "pre_patch_sequential_r": 1.0
+            },
+            "InkPool-Blind-2PC-OnlineOpt-128": {
+              "trials": 16,
+              "pearson_r_nonce_vs_grind_iters": 0.01001,
+              "normalized_nonce_u32_mean": 0.5319,
+              "pre_patch_sequential_r": 1.0
+            }
+          },
+          "verdict": "CLOSED_RANDOMIZED_AFFINE_NONCE_BIJECTION"
+        },
+        "ARCH-P6-H31-ONLINE-DEALER": {
+          "preprocessing_model": "ideal_F_Prep_hybrid_preallocated_single_use_tapes",
+          "single_session_unbiased_mac_key": true,
+          "runner_holds_dealer_ref": false,
+          "single_use_tape_reuse_blocked": true,
+          "production_api_returns_only_sig_and_channel": true,
+          "pre_agreed_pk_s_mismatch_aborted": true,
+          "online_dealer_calls": 0,
+          "dealer_public_offline_api": [
+            "beaver_batch",
+            "frob_inv_chain_batch",
+            "input_masks_for_party",
+            "linear_op_batch",
+            "provision_custom_tapes",
+            "provision_session_tapes",
+            "unpack_bits_batch"
+          ],
+          "verdict": "CLOSED_PREALLOCATED_SINGLE_USE_F_PREP_TAPES"
+        }
+      },
+      "rain128_3round_multitweak_even_mansour_broken": true,
+      "symmetric_malicious_user_forged_opening_caught": true,
+      "nyberg_zero_and_branchless_suite": {
+        "mechanism": "10_step_Itoh_Tsujii_Frobenius_Beaver_chain_plus_fused_Frob1",
+        "public_W_Xrho_openings": 0,
+        "public_zero_status_bits_leaked": 0,
+        "host_zero_indicator_branches": 0,
+        "mixed_zero_and_nonzero_lanes": 64,
+        "exact_zero_lanes_verified": 4,
+        "lemma_p5c3_identities_verified": true,
+        "all_zero_256_otp_chi2_df255": 221.69,
+        "all_nonzero_256_otp_chi2_df255": 223.38,
+        "zero_otp_artifacts_on_all_zero_input": 0,
+        "corrupted_frob_triple_caught": true,
+        "dfr_aborts_on_honest_zero": 0
+      },
+      "malicious_spdz_tamper_catch_rate": "19/19 (100.0%)",
+      "blindness_indistinguishability": {
+        "profile_tested": "InkPool-Blind-2PC-ZeroGrind-Toy",
+        "paired_blind_sessions": 12,
+        "public_W_Xrho_openings": 0,
+        "opened_nyberg_otp_bytes_tested": 23040,
+        "opened_nyberg_otp_chi2_df255": 301.82,
+        "opened_nyberg_otp_bit_mean": 0.49829,
+        "signer_rx_chi2_df255": 223.19,
+        "signer_rx_bit_mean": 0.49948,
+        "max_abs_view_to_sig_corr": 0.0196,
+        "max_abs_view_to_msg_corr": 0.08469,
+        "greedy_corr_distinguisher_win_rate": 0.4167,
+        "scope_note": "Empirical sanity check complementing formal Theorem P6-H3.1-1 (0-bit OTP TVD in F_Prep-hybrid)",
+        "blindness_verdict": "PASS_ZERO_LEAK_OTP_AND_RX_UNIFORM"
+      },
+      "concurrent_omuf_and_ros": {
+        "profile_tested": "InkPool-Blind-2PC-ZeroGrind-Toy",
+        "harness_role": "ZeroGrind-Toy single-process interleaving and output-consistency harness (NOT a black-box concurrent OMUF reduction or loss_factor=1 proof)",
+        "omuf_proof_status": "OPEN_RESEARCH_OBLIGATION_TOY_HARNESS_ONLY",
+        "black_box_concurrent_omuf_proven": false,
+        "loss_factor_1_proven": false,
+        "interleaved_concurrent_honest_sessions": 8,
+        "interleaved_malicious_aborted_zero_oracle_queries": 2,
+        "pre_unlock_fault_note": "Counts the 2 pre-unlock SimPhase2 fault test cases only; oracle call at step_2 precedes abort-capable post-unlock SimUnlock2 check, so universal 0-query abort bound is unproved",
+        "custom_arbitrary_mac_forgery_aborted_zero_queries": true,
+        "asymmetric_wire_view_divergence_caught": true,
+        "prehash_oracle_queries_consumed": 8,
+        "simulator_sk_access": false,
+        "harness_reads_in_process_user_state": true,
+        "harness_omits_pre_unlock_circuit_gate_transcript": true,
+        "harness_uses_per_session_lock_dict": true,
+        "harness_calls_oracle_before_post_unlock_mac_check": true,
+        "stateless_signer_key_reused": true,
+        "distinct_joint_salts": 8,
+        "ros_and_splice_forgeries_rejected": "27/27",
+        "zerogrind_prehash_omuf_scope": "CONJECTURED_TARGET_OPEN_RESEARCH_OBLIGATION_TOY_HARNESS_ONLY",
+        "two_phase_modes_omuf_scope": "EXPERIMENTAL_OPEN_RESEARCH_OBLIGATION_PENDING_2PHASE_C2_SIMULATOR",
+        "disclosed_simulator_limitations": [
+          "reads_in_process_user_fields_salt_u_seed_u_mu_and_fault_mode",
+          "omits_real_pre_unlock_spdz_circuit_gate_messages",
+          "uses_deterministic_com_lock_and_per_session_rom_lock_table_instead_of_shared_rom_with_q_h_bound",
+          "calls_prehash_sign_oracle_before_abort_capable_post_unlock_simunlock2_mac_check"
+        ]
+      },
+      "live_2pc_parity_verified": {
+        "InkPool-Blind-2PC-Toy": {
+          "pk_bytes": 37,
+          "sig_bytes": 926,
+          "compression_vs_p5_166364B": 179.66,
+          "production_api_verified": true,
+          "bit_exact_single_party_parity": true,
+          "upper_16b_hchk_and_upper_128b_a1_tamper_rejected": true,
+          "online_bidir_wire_bytes": 1736688,
+          "nyberg_inversions": 3756,
+          "nyberg_sbox_rounds": 600,
+          "public_zero_status_bits_leaked": 0
+        },
+        "InkPool-Blind-2PC-OnlineOpt-128": {
+          "pk_bytes": 53,
+          "sig_bytes": 3684,
+          "compression_vs_p5_166364B": 45.16,
+          "production_api_verified": true,
+          "bit_exact_single_party_parity": true,
+          "upper_16b_hchk_and_upper_128b_a1_tamper_rejected": true,
+          "online_bidir_wire_bytes": 58253712,
+          "nyberg_inversions": 145866,
+          "nyberg_sbox_rounds": 870,
+          "public_zero_status_bits_leaked": 0
+        }
+      },
+      "locked_128b_profiles_summary": {
+        "InkPool-Blind-2PC-Turbo-128": {
+          "pk_bytes": 53,
+          "sig_bytes": 2952,
+          "compression_vs_p5_x": 56.36,
+          "stage1_union_bits": 137.96,
+          "kz20_rom_bits": 128.0,
+          "online_bidir_bytes": 163309664,
+          "verdict": "SURVIVED_PHASE6_H31_BLIND_2PC"
+        },
+        "InkPool-Blind-2PC-ZeroGrind-128": {
+          "pk_bytes": 53,
+          "sig_bytes": 3348,
+          "compression_vs_p5_x": 49.69,
+          "w_grind": 0,
+          "p_open_exact": 1.0,
+          "stage1_union_bits": 137.96,
+          "kz20_rom_bits": 128.0,
+          "online_bidir_bytes": 278160912,
+          "omuf_proof_status": "OPEN_RESEARCH_OBLIGATION_TOY_HARNESS_ONLY",
+          "verdict": "SURVIVED_PHASE6_H31_BLIND_2PC_SINGLE_PASS_OMUF_OPEN"
+        },
+        "InkPool-Blind-2PC-OnlineOpt-128": {
+          "pk_bytes": 53,
+          "sig_bytes": 3684,
+          "compression_vs_p5_x": 45.16,
+          "total_leaves": 4096,
+          "leaf_reduction_vs_zerogrind_x": 5.25,
+          "stage1_union_bits": 137.09,
+          "kz20_rom_bits": 128.0,
+          "online_bidir_bytes": 58253712,
+          "verdict": "SURVIVED_PHASE6_H31_BLIND_2PC"
+        }
+      },
+      "verdict": "SURVIVED_PHASE6_H31_STATELESS_ABORT_FREE_BLIND_2PC"
+    }
+  },
+  "track_h2_4_cat1_dual_kem_and_h2_1_falsification": {
+    "security_model_boundary": {
+      "aliquot_v6_dual_cat1": {
+        "target_level": "NIST Category 1 (AES-128 Grover gate equivalence, matching FrodoKEM-640 128-bit payload)",
+        "per_leg_payload_bits": 128,
+        "combined_payload_bits": 256,
+        "single_oracle_residual": "128-bit FO preimage search (~2^64 Grover iterations of SHAKE256 + full PKE re-encryption, exceeding AES-128 gate depth)",
+        "suite_id_domain_separated": true,
+        "qrom_ind_cca2_status": "Conditional (exact DFR=0 eliminates failure term delta=0; concrete QROM split-PRF combiner bound pending)"
+      },
+      "aliquot_v5_dual_balanced_q128": {
+        "target_level": "Literal Q128 query-count QROM (256-bit per-leg payload -> 2^128 Grover even after one oracle breaks a leg)",
+        "pk_bytes": 21585,
+        "ct_bytes": 28287,
+        "pk_plus_ct_bytes": 49872
+      }
+    },
+    "suite_id_isolation_verified": true,
+    "lwr_v6_cat1_dfr0_audit": {
+      "Aliquot-LWR-v6-Cat1-Toy": {
+        "params": "Aliquot-LWR-v6-Cat1-Toy",
+        "l1_norm": 136,
+        "worst_case_delta_4q": 4063,
+        "threshold_4q": 4096,
+        "exact_margin_4q": 33,
+        "all_16_nibbles_plus_minus_worst_case_ok": true,
+        "pk_bytes": 800,
+        "ct_bytes": 1568,
+        "u_bytes": 1536,
+        "v_bytes": 32,
+        "nbar_a": 4,
+        "nbar_b": 8,
+        "payload_bits": 128,
+        "tail_zero_nibbles": 0
+      },
+      "Aliquot-LWR-v6-Cat1-LowPK-128": {
+        "params": "Aliquot-LWR-v6-Cat1-LowPK-128",
+        "l1_norm": 548,
+        "worst_case_delta_4q": 16367,
+        "threshold_4q": 16384,
+        "exact_margin_4q": 17,
+        "all_16_nibbles_plus_minus_worst_case_ok": true,
+        "pk_bytes": 6640,
+        "ct_bytes": 13248,
+        "u_bytes": 13216,
+        "v_bytes": 32,
+        "nbar_a": 4,
+        "nbar_b": 8,
+        "payload_bits": 128,
+        "tail_zero_nibbles": 0
+      },
+      "Aliquot-LWR-v6-Cat1-Bal-128": {
+        "params": "Aliquot-LWR-v6-Cat1-Bal-128",
+        "l1_norm": 548,
+        "worst_case_delta_4q": 16367,
+        "threshold_4q": 16384,
+        "exact_margin_4q": 17,
+        "all_16_nibbles_plus_minus_worst_case_ok": true,
+        "pk_bytes": 9944,
+        "ct_bytes": 9948,
+        "u_bytes": 9912,
+        "v_bytes": 36,
+        "nbar_a": 6,
+        "nbar_b": 6,
+        "payload_bits": 128,
+        "tail_zero_nibbles": 4
+      }
+    },
+    "cat1_dual_profiles": {
+      "Aliquot-v6-Dual-Cat1-Toy": {
+        "pk_bytes": 1104,
+        "ct_bytes": 1964,
+        "pk_plus_ct_bytes": 3068,
+        "delta_vs_p5_balanced_pct": null,
+        "delta_vs_p4_dual_pct": null,
+        "lwr_shape": "4x8",
+        "rank_params": "m=31,n=12,k=14,d=(2,2,2),L=(5,6)",
+        "exact_dfr0_both_legs": true,
+        "python_mean_ms": {
+          "keygen": 6.83,
+          "encaps": 8.52,
+          "decaps": 23.05
+        },
+        "no_std_rust_latency_ms": null
+      },
+      "Aliquot-v6-Dual-Cat1-LowPK": {
+        "pk_bytes": 14977,
+        "ct_bytes": 28255,
+        "pk_plus_ct_bytes": 43232,
+        "delta_vs_p5_balanced_pct": -13.31,
+        "delta_vs_p4_dual_pct": -33.51,
+        "lwr_shape": "4x8",
+        "rank_params": "m=151,n=43,k=44,d=(8,8,10),L=(10,15)",
+        "exact_dfr0_both_legs": true,
+        "python_mean_ms": {
+          "keygen": 200.03,
+          "encaps": 294.19,
+          "decaps": 1269.24
+        },
+        "no_std_rust_latency_ms": {
+          "pk_bytes": 14977,
+          "sk_bytes": 15105,
+          "ct_bytes": 28255,
+          "pk_plus_ct_bytes": 43232,
+          "keygen": {
+            "mean_ms": 5.092,
+            "median_ms": 4.876,
+            "p95_ms": 7.234,
+            "stdev_ms": 1.205
+          },
+          "encaps": {
+            "mean_ms": 5.162,
+            "median_ms": 4.934,
+            "p95_ms": 8.209,
+            "stdev_ms": 1.438
+          },
+          "decaps_ct": {
+            "mean_ms": 8.437,
+            "median_ms": 8.499,
+            "p95_ms": 11.439,
+            "stdev_ms": 1.783
+          },
+          "decaps_under_7ms_target": false
+        }
+      },
+      "Aliquot-v6-Dual-Cat1-Balanced": {
+        "pk_bytes": 18281,
+        "ct_bytes": 24955,
+        "pk_plus_ct_bytes": 43236,
+        "delta_vs_p5_balanced_pct": -13.31,
+        "delta_vs_p4_dual_pct": -33.5,
+        "lwr_shape": "6x6",
+        "rank_params": "m=151,n=43,k=44,d=(8,8,10),L=(10,15)",
+        "exact_dfr0_both_legs": true,
+        "python_mean_ms": {
+          "keygen": 197.29,
+          "encaps": 285.94,
+          "decaps": 1218.42
+        },
+        "no_std_rust_latency_ms": {
+          "pk_bytes": 18281,
+          "sk_bytes": 18409,
+          "ct_bytes": 24955,
+          "pk_plus_ct_bytes": 43236,
+          "keygen": {
+            "mean_ms": 5.875,
+            "median_ms": 5.487,
+            "p95_ms": 9.104,
+            "stdev_ms": 1.717
+          },
+          "encaps": {
+            "mean_ms": 5.926,
+            "median_ms": 5.306,
+            "p95_ms": 9.222,
+            "stdev_ms": 2.023
+          },
+          "decaps_ct": {
+            "mean_ms": 9.924,
+            "median_ms": 9.209,
+            "p95_ms": 17.709,
+            "stdev_ms": 3.351
+          },
+          "decaps_under_7ms_target": false
+        }
+      }
+    },
+    "h2_1_voronoi_e8_kappa_probe": {
+      "theorist_20key_probe": {
+        "n_keys": 20,
+        "n_restarts": 64,
+        "params": "Aliquot-LWR-v5-Bal-128",
+        "block_columns_probed": 8,
+        "reference_lattice_thresholds": {
+          "E8": 0.5,
+          "BW16": 0.4205,
+          "Leech24": 0.408
+        },
+        "kappa_B_feasible_lo": {
+          "min": 0.37186,
+          "median": 0.3778,
+          "mean": 0.37877,
+          "p90": 0.3851,
+          "max": 0.39052
+        },
+        "kappa_S_feasible_lo": {
+          "min": 0.48577,
+          "median": 0.49596,
+          "mean": 0.49603,
+          "p90": 0.50173,
+          "max": 0.50984
+        },
+        "kappa_S_svd_upper_bound": {
+          "min": 0.61358,
+          "median": 0.62456,
+          "mean": 0.62501,
+          "p90": 0.63297,
+          "max": 0.63772
+        },
+        "separate_side_triangle_midpoint_heuristic": {
+          "min": 0.43048,
+          "median": 0.43657,
+          "mean": 0.4374,
+          "p90": 0.44272,
+          "max": 0.448
+        },
+        "separate_side_with_eV_heuristic": {
+          "min": 0.46608,
+          "median": 0.47178,
+          "mean": 0.47257,
+          "p90": 0.47755,
+          "max": 0.4825
+        },
+        "single_coord_linf_B_max": 0.91955,
+        "single_coord_linf_S_max": 1.0,
+        "certified_bits_per_coord_gain": 0.0,
+        "formal_shor_sdp_solved": false,
+        "formal_shor_sdp_impossibility_claimed": false,
+        "verdict": "DEFERRED_0_0_BITS_PER_COORD_CERTIFIED_UNDER_HEURISTIC_PROBE",
+        "scope_statement": "0.0 bits/coord certified under heuristic probe; Voronoi shaping deferred on lack of demonstrated deterministic gain vs KeyGen certification complexity. Neither a formal Shor-SDP optimum nor 16/24-D impossibility is claimed.",
+        "elapsed_seconds": 7.27
+      },
+      "redteam_independent_audit": {
+        "e8_exact_threshold_kappa_star": 0.5,
+        "independent_5key_128restart_kappa_S_lo_median": 0.49628,
+        "independent_5key_128restart_kappa_S_lo_range": [
+          0.49003,
+          0.50087
+        ],
+        "independent_spectral_upper_bound_median": 0.62561,
+        "theorist_20key_kappa_B_feasible_lo_median": 0.3778,
+        "theorist_20key_kappa_S_feasible_lo_median": 0.49596,
+        "theorist_20key_kappa_S_svd_upper_bound_median": 0.62456,
+        "formal_shor_sdp_solved": false,
+        "certified_bits_per_coord_gain": 0.0,
+        "verdict": "DEFERRED_0_0_BITS_PER_COORD_CERTIFIED_UNDER_HEURISTIC_PROBE"
+      }
+    }
+  },
+  "track_h4_4_no_std_post_oracle_noise_xx": {
+    "hard_gates": {
+      "forbid_unsafe_code": true,
+      "no_std_lib_with_alloc": true,
+      "external_crates_count": 0,
+      "algorithmic_design_scope": "unstructured Matrix-LWR (Z_q) + Rank-Metric Gabidulin (GF(2^m)); zero cyclotomic/structured ideal lattices, zero trapdoors, zero rejection-sampling aborts; honest-input DFR=0 (audited separately in Lean 4 and Phase 5/6 theory)",
+      "peer_auth_before_flight3_enforced": true,
+      "peer_auth_api_scope": "enforced_in_callback_api_read_message_2_authorize_and_write_message_3; caller_enforced_in_split_read_message_2_write_message_3; responder_read_message_3_is_open_peer",
+      "failure_tombstoning_enforced": true,
+      "failure_tombstoning_scope": "in_flight_parse_auth_errors_tombstone_to_Failed; out_of_order_calls_return_InvalidState_before_state_mutation",
+      "rank_sampler_mode": "total_panic_free_u2lu1_bad_event_2^-139.195",
+      "rank_sampler_guards": [
+        "total_panic_free_u2lu1",
+        "diagnostic_subspace_contains_one",
+        "diagnostic_bin_planes_full_rank"
+      ],
+      "asm_scan_scope": "h4_4_noise_xx_rs #![no_std] library TU only (target/release/deps/aliquot_noise_xx_rs-*.s); std benchmark harness binary TU excluded from crate div/idiv count",
+      "asm_emit_command": "cargo rustc --release --lib -- --emit=asm -C llvm-args=-x86-asm-syntax=intel",
+      "asm_scan_performed": true,
+      "lib_asm_files_scanned_count": 1,
+      "lib_asm_file_name": "aliquot_noise_xx_rs-d5628558c8437146.s",
+      "lib_asm_line_count": 101361,
+      "lib_asm_digest_shake256_32": "082cac7c83c7e35b26413f6143915c456c4e9a7f95209c9b9ac3be789c13ed58",
+      "bench_harness_bin_div_idiv_count": 12,
+      "release_asm_crate_div_idiv_count": 0
+    },
+    "parity_verification": {
+      "cross_language_vector_checks": 4,
+      "cross_language_vector_checks_passed": 4,
+      "cross_language_vector_breakdown": "3 Aliquot-v6-Dual-Cat1 KEM vectors + 1 Post-5.1 InkPool-v5-MQ2-Turbo-128 vector",
+      "rust_handshake_integration_tests": 3,
+      "rust_handshake_integration_tests_passed": 3,
+      "rust_handshake_integration_scope": "Same-implementation Rust Initiator<->Responder Noise_XX round-trip + tamper/peer-auth rejection across Toy/LowPK/Balanced (NOT cross-language parity)",
+      "total_checks": 7,
+      "total_checks_passed": 7,
+      "dual_cat1_vectors_passed": 3,
+      "dual_cat1_vectors_total": 3,
+      "dual_cat1_profiles": [
+        "Aliquot-v6-Dual-Cat1-Toy",
+        "Aliquot-v6-Dual-Cat1-LowPK",
+        "Aliquot-v6-Dual-Cat1-Balanced"
+      ],
+      "suite_id_isolation_verified": true,
+      "mq2_turbo_128_post51_2772b_bit_exact": true,
+      "mq2_turbo_128_sig_shake256_32": "a699f2b6899707611e317e77b26843c3de6e9be297b7299cf1ad705896530b5b",
+      "mq2_phase5_parity_json_2772b_crosschecked": true,
+      "noise_xx_profiles_verified": 3,
+      "all_parity_passed": true
+    },
+    "kem_benchmarks": {
+      "Aliquot-v6-Dual-Cat1-LowPK": {
+        "pk_bytes": 14977,
+        "sk_bytes": 15105,
+        "ct_bytes": 28255,
+        "pk_plus_ct_bytes": 43232,
+        "keygen": {
+          "mean_ms": 5.092,
+          "median_ms": 4.876,
+          "p95_ms": 7.234,
+          "stdev_ms": 1.205
+        },
+        "encaps": {
+          "mean_ms": 5.162,
+          "median_ms": 4.934,
+          "p95_ms": 8.209,
+          "stdev_ms": 1.438
+        },
+        "decaps_ct": {
+          "mean_ms": 8.437,
+          "median_ms": 8.499,
+          "p95_ms": 11.439,
+          "stdev_ms": 1.783
+        },
+        "decaps_under_7ms_target": false
+      },
+      "Aliquot-v6-Dual-Cat1-Balanced": {
+        "pk_bytes": 18281,
+        "sk_bytes": 18409,
+        "ct_bytes": 24955,
+        "pk_plus_ct_bytes": 43236,
+        "keygen": {
+          "mean_ms": 5.875,
+          "median_ms": 5.487,
+          "p95_ms": 9.104,
+          "stdev_ms": 1.717
+        },
+        "encaps": {
+          "mean_ms": 5.926,
+          "median_ms": 5.306,
+          "p95_ms": 9.222,
+          "stdev_ms": 2.023
+        },
+        "decaps_ct": {
+          "mean_ms": 9.924,
+          "median_ms": 9.209,
+          "p95_ms": 17.709,
+          "stdev_ms": 3.351
+        },
+        "decaps_under_7ms_target": false
+      }
+    },
+    "signature_benchmarks": {
+      "InkPool-v5-MQ2-Turbo-128": {
+        "pk_bytes": 53,
+        "sk_bytes": 149,
+        "sig_bytes": 2772,
+        "h_chk_bits": 144,
+        "quicksilver_field": "GF(2^136)",
+        "keygen": {
+          "mean_ms": 1.293,
+          "median_ms": 1.422,
+          "p95_ms": 1.962,
+          "stdev_ms": 0.373
+        },
+        "sign": {
+          "mean_ms": 16.505,
+          "median_ms": 15.901,
+          "p95_ms": 25.104,
+          "stdev_ms": 3.736
+        },
+        "verify": {
+          "mean_ms": 14.009,
+          "median_ms": 13.468,
+          "p95_ms": 22.676,
+          "stdev_ms": 2.855
+        }
+      }
+    },
+    "noise_xx_handshakes": {
+      "LowPK": {
+        "protocol_name": "Noise_XX_AliquotV6DualCat1LowPK+InkPoolV5MQ2Turbo128_SHAKE256AEAD",
+        "pattern": "Noise_XX (3 flights: -> e, <- e ee s es, -> s se)",
+        "wire_bytes_empty_payload": {
+          "flight1_e_bytes": 14981,
+          "flight2_e_ee_s_es_bytes": 46157,
+          "flight3_s_se_bytes": 31180,
+          "total_handshake_bytes": 92318,
+          "kem_wire_bytes": 86464,
+          "sig_wire_bytes": 5650,
+          "aead_tags_and_framing_bytes": 204
+        },
+        "latency": {
+          "flight1_initiator": {
+            "mean_ms": 5.793,
+            "median_ms": 4.778,
+            "p95_ms": 10.335,
+            "stdev_ms": 2.211
+          },
+          "flight2_responder": {
+            "mean_ms": 21.248,
+            "median_ms": 20.611,
+            "p95_ms": 28.879,
+            "stdev_ms": 4.314
+          },
+          "flight3_initiator": {
+            "mean_ms": 45.394,
+            "median_ms": 46.239,
+            "p95_ms": 51.306,
+            "stdev_ms": 4.552
+          },
+          "flight3_responder": {
+            "mean_ms": 23.284,
+            "median_ms": 23.545,
+            "p95_ms": 31.732,
+            "stdev_ms": 4.402
+          },
+          "initiator_total_cpu": {
+            "mean_ms": 51.187,
+            "median_ms": 51.407,
+            "p95_ms": 59.93,
+            "stdev_ms": 5.657
+          },
+          "responder_total_cpu": {
+            "mean_ms": 44.532,
+            "median_ms": 42.452,
+            "p95_ms": 55.233,
+            "stdev_ms": 7.098
+          },
+          "end_to_end_cpu": {
+            "mean_ms": 95.72,
+            "median_ms": 99.233,
+            "p95_ms": 106.453,
+            "stdev_ms": 10.513
+          }
+        },
+        "transcript_hash_agreement": true,
+        "mutual_static_identity_agreement": true,
+        "bidirectional_transport_verified": true,
+        "active_mitm_and_tamper_tests": "11/11"
+      },
+      "Balanced": {
+        "protocol_name": "Noise_XX_AliquotV6DualCat1Balanced+InkPoolV5MQ2Turbo128_SHAKE256AEAD",
+        "pattern": "Noise_XX (3 flights: -> e, <- e ee s es, -> s se)",
+        "wire_bytes_empty_payload": {
+          "flight1_e_bytes": 18285,
+          "flight2_e_ee_s_es_bytes": 46161,
+          "flight3_s_se_bytes": 27880,
+          "total_handshake_bytes": 92326,
+          "kem_wire_bytes": 86472,
+          "sig_wire_bytes": 5650,
+          "aead_tags_and_framing_bytes": 204
+        },
+        "latency": {
+          "flight1_initiator": {
+            "mean_ms": 7.014,
+            "median_ms": 5.974,
+            "p95_ms": 11.414,
+            "stdev_ms": 2.614
+          },
+          "flight2_responder": {
+            "mean_ms": 25.889,
+            "median_ms": 24.86,
+            "p95_ms": 46.671,
+            "stdev_ms": 11.055
+          },
+          "flight3_initiator": {
+            "mean_ms": 54.476,
+            "median_ms": 48.399,
+            "p95_ms": 89.469,
+            "stdev_ms": 21.486
+          },
+          "flight3_responder": {
+            "mean_ms": 32.907,
+            "median_ms": 27.289,
+            "p95_ms": 57.954,
+            "stdev_ms": 13.982
+          },
+          "initiator_total_cpu": {
+            "mean_ms": 61.49,
+            "median_ms": 55.996,
+            "p95_ms": 99.209,
+            "stdev_ms": 22.065
+          },
+          "responder_total_cpu": {
+            "mean_ms": 58.797,
+            "median_ms": 58.21,
+            "p95_ms": 96.371,
+            "stdev_ms": 20.051
+          },
+          "end_to_end_cpu": {
+            "mean_ms": 120.287,
+            "median_ms": 111.385,
+            "p95_ms": 195.58,
+            "stdev_ms": 40.208
+          }
+        },
+        "transcript_hash_agreement": true,
+        "mutual_static_identity_agreement": true,
+        "bidirectional_transport_verified": true,
+        "active_mitm_and_tamper_tests": "11/11"
+      }
+    },
+    "transport_aead_throughput": {
+      "cipher": "SHAKE256-Encrypt-then-MAC-256bTag",
+      "tag_bytes": 32,
+      "msg_4096B": {
+        "msg_bytes": 4096,
+        "seal_us": 41.87,
+        "open_us": 26.36,
+        "seal_mib_per_sec": 93.29,
+        "open_mib_per_sec": 148.21
+      },
+      "msg_16384B": {
+        "msg_bytes": 16384,
+        "seal_us": 127.9,
+        "open_us": 187.67,
+        "seal_mib_per_sec": 122.17,
+        "open_mib_per_sec": 83.26
+      }
+    },
+    "dudect_recorded": {
+      "total_paired_measurements": 10000,
+      "total_two_class_pairs": 5000,
+      "measurement_accounting_note": "10,000 timed executions arranged as 5,000 two-class pairs (2,500 pairs = 5,000 executions per Cat-1 profile)",
+      "threshold_abs_t": 4.5,
+      "max_observed_abs_t": 0.2966,
+      "all_passed": true,
+      "targets": [
+        {
+          "label": "Aliquot-v6-Dual-Cat1-LowPK::decaps_ct (valid vs tampered LWR/Rank CT)",
+          "total_measurements": 5000,
+          "paired_trials": 2500,
+          "class0_mean_ns": 10775280.88,
+          "class1_mean_ns": 10733512.49,
+          "welch_t_cropped": 0.2342,
+          "welch_abs_t": 0.2342,
+          "welch_t_raw": 1.0165,
+          "passed_threshold_4_5": true
+        },
+        {
+          "label": "Aliquot-v6-Dual-Cat1-Balanced::decaps_ct (valid vs tampered LWR/Rank CT)",
+          "total_measurements": 5000,
+          "paired_trials": 2500,
+          "class0_mean_ns": 12901818.74,
+          "class1_mean_ns": 12970625.76,
+          "welch_t_cropped": -0.2966,
+          "welch_abs_t": 0.2966,
+          "welch_t_raw": 0.3919,
+          "passed_threshold_4_5": true
+        }
+      ]
+    },
+    "dudect_independent_nowrite": {
+      "audit_report_path": "phase5_horizon/redteam/phase5_external_referee_audit.md",
+      "audit_report_bytes": 30281,
+      "audit_report_sha256": "6770e031c166162e94f4c67cfaed14f7c2a109c8727263f08b84ba6d1e1574cd",
+      "total_paired_measurements": 10000,
+      "lowpk_nowrite_abs_t": 0.3452,
+      "balanced_nowrite_abs_t": 1.1068,
+      "max_nowrite_abs_t": 1.1068,
+      "recorded_json_max_abs_t": 0.2966,
+      "all_passed": true
+    }
+  },
+  "track_h4_4_lean4_formal_verification": {
+    "toolchain": {
+      "lean_toolchain_file": "leanprover/lean4:v4.36.0",
+      "pinned_lean_semver": "4.36.0",
+      "lean_version": "Lean 4.36.0 (leanprover/lean4:v4.36.0)",
+      "mathlib_dependencies": 0,
+      "external_lake_packages": 0
+    },
+    "hard_gates": {
+      "lake_build_exit_code": 0,
+      "built_olean_count": 40,
+      "sorry_count": 0,
+      "custom_axiom_count": 0,
+      "native_decide_count": 0,
+      "admit_count": 0,
+      "opaque_count": 0,
+      "extern_count": 0,
+      "implemented_by_count": 0,
+      "unsafe_count": 0,
+      "allowed_standard_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpected_axioms_found": [],
+      "all_theorems_verified": true
+    },
+    "timings_sec": {
+      "cached_lake_build_recheck_sec": 0.293,
+      "print_axioms_160_theorems_sec": 1.146
+    },
+    "source_inventory_summary": {
+      "lean_module_count": 40,
+      "total_lines": 37248,
+      "total_bytes": 9051459
+    },
+    "verified_pillars": {
+      "pillar_1_theorem_p5_5a1": {
+        "module": "InkPoolProofs.TheoremP5_5A1",
+        "certificate_modules": [
+          "InkPoolProofs.SteinerCertData",
+          "InkPoolProofs.SteinerKDefs",
+          "InkPoolProofs.SteinerFPDefs",
+          "InkPoolProofs.SteinerV0A",
+          "InkPoolProofs.SteinerV0B",
+          "InkPoolProofs.SteinerV0C",
+          "InkPoolProofs.SteinerV0D",
+          "InkPoolProofs.SteinerV0E",
+          "InkPoolProofs.SteinerVerify0",
+          "InkPoolProofs.SteinerVerify1",
+          "InkPoolProofs.SteinerVerify2",
+          "InkPoolProofs.SteinerVerify3",
+          "InkPoolProofs.SteinerVerify4",
+          "InkPoolProofs.SteinerVerify5"
+        ],
+        "cost_model": {
+          "salt_plus_c2_plus_pow_fixed_bytes": 52,
+          "ggm_seed_bytes": 16,
+          "leaf_crhf_commitment_bytes": 32,
+          "tcith_per_rep_overhead_bytes": 49,
+          "merged_per_rep_overhead_bytes": 64,
+          "merged_v5_1_upgraded_per_rep_overhead_bytes": 67,
+          "w_grind_cap_log2": 25,
+          "steiner_threshold_tcith": "2^tau * 2^103",
+          "steiner_threshold_merged": "2 * 2^103"
+        },
+        "universal_lower_bounds_proved": {
+          "L_le_2_pow_20": {
+            "dyadic_intervals_certified": 23,
+            "quantifier_scope": "forall L in [1, 2^20], forall tau >= 1, forall tOpen >= 0",
+            "w_ge_0": {
+              "TCitH_bytes": 1820,
+              "Merged64_bytes": 1828,
+              "Merged67_bytes": 1828
+            },
+            "w_ge_16": {
+              "TCitH_bytes": 1948,
+              "Merged64_bytes": 1956,
+              "Merged67_bytes": 1956
+            },
+            "w_ge_21": {
+              "TCitH_bytes": 1988,
+              "Merged64_bytes": 1991,
+              "Merged67_bytes": 1991
+            }
+          },
+          "L_le_2_pow_30": {
+            "dyadic_intervals_certified": 33,
+            "quantifier_scope": "forall L in [1, 2^30], forall tau >= 1, forall tOpen >= 0",
+            "w_ge_0": {
+              "TCitH_bytes": 1786,
+              "Merged64_bytes": 1796
+            },
+            "w_ge_16": {
+              "TCitH_bytes": 1881,
+              "Merged64_bytes": 1892,
+              "exceeds_1_8_KiB_1843B": true,
+              "exceeds_1800B": true
+            },
+            "w_ge_21": {
+              "TCitH_bytes": 1906,
+              "Merged64_bytes": 1917
+            }
+          }
+        },
+        "lemma_p5_5a3_k_ary_efficiency": {
+          "exponential_form": "forall k >= 2, k <= 2^(k - 1)",
+          "strict_binary_optimality": "forall k >= 3, k < 2^(k - 1)",
+          "integer_log2_form": "forall k >= 2, 16 * Nat.log2 k <= 16 * (k - 1)",
+          "rational_cross_multiplied_form": "forall k >= 2, 2^a <= k^b -> 16 * a <= 16 * b * (k - 1)"
+        },
+        "uniform_grid_optimality_L20": {
+          "module": "InkPoolProofs.UniformGridOptL20",
+          "certificate_modules": [
+            "InkPoolProofs.SteinerInterleaved",
+            "InkPoolProofs.SteinerSymHelpers",
+            "InkPoolProofs.SteinerGrid13_14",
+            "InkPoolProofs.SteinerGrid7",
+            "InkPoolProofs.SteinerGrid8",
+            "InkPoolProofs.SteinerGrid9",
+            "InkPoolProofs.SteinerGrid10",
+            "InkPoolProofs.SteinerGrid11",
+            "InkPoolProofs.SteinerGrid12"
+          ],
+          "quantifier_scope": "forall tau >= 1, K >= 1, tOpen >= 0 with K * 2^tau <= 2^20 and interleaved Steiner threshold >= 2^103",
+          "steiner_grid_13_14_scope": "SteinerGrid13_14 Layer 1a/1b: w >= 21 handles tau >= 14, w >= 16 handles tau >= 15",
+          "w_ge_21_TCitH_bytes": 2142,
+          "w_ge_16_TCitH_bytes": 2107,
+          "tight_witness": {
+            "tau": 7,
+            "K": 17,
+            "tOpen": 100,
+            "L": 917504
+          }
+        },
+        "random_subtree_pruning": {
+          "module": "InkPoolProofs.RandomSubtreePruning",
+          "pruning_inequality": "A_T * tau^tau * a^(T + tau - 1) * b^(H * tau) <= momentR a b H tau * b^(T + tau - 1) for z = a/b in [1/2, 1)",
+          "certified_arbitrary_partition_floors": {
+            "L_le_2_pow_20": {
+              "w_ge_21_TCitH_bytes": 2062,
+              "w_ge_16_TCitH_bytes": 2027,
+              "uniform_vs_arbitrary_gap_bytes": 80
+            },
+            "L_le_2_pow_24": {
+              "w_ge_21_TCitH_bytes": 1976,
+              "w_ge_16_TCitH_bytes": 1946
+            }
+          },
+          "unavoidable_coloring_loss_17_8": {
+            "M_2pow20_8_86": "2744470056250970054305056175292416",
+            "strict_loss_gt_bits": "4.2328 (5291/1250)",
+            "certified_inequality": "2^5291 * A_86(tr)^1250 < M_{2^20, 8}(86)^1250 for all 8-colorings of height <= 20 binary trees"
+          }
+        },
+        "uniform_grid_optimality_L24": {
+          "module": "InkPoolProofs.UniformGridOptL24",
+          "quantifier_scope": "forall tau >= 1, K >= 1, tOpen >= 0 with tau * 2^K <= 2^24 and interleaved Steiner threshold >= 2^103",
+          "w_ge_21_TCitH_bytes": 2056,
+          "w_ge_16_TCitH_bytes": 2026,
+          "tight_witness": {
+            "tau": 6,
+            "K": 21,
+            "tOpen": 99,
+            "L": 12582912
+          },
+          "pruning_checks_certified": 5,
+          "residual_dp_exclusions_certified": [
+            "(6, 19, 98)",
+            "(6, 20, 98)",
+            "(6, 21, 98)",
+            "(7, 18, 94)",
+            "(7, 19, 94)"
+          ]
+        }
+      },
+      "pillar_2_aliquot_zero_dfr": {
+        "module": "InkPoolProofs.AliquotZeroDFR",
+        "additional_modules": [
+          "InkPoolProofs.GrassmannU2LU1"
+        ],
+        "lwr_zero_dfr": {
+          "parameters": {
+            "s": 8,
+            "q": 131072,
+            "p": 16384,
+            "p_v": 256,
+            "l1_weight_cap": 548
+          },
+          "worst_case_delta_tot_bound": 16367,
+          "half_decision_cell_4q": 16384,
+          "deterministic_margin_units": 17,
+          "nibble_alphabet_size": 16,
+          "dfr": 0
+        },
+        "rank_gabidulin_zero_dfr": {
+          "profiles_verified": {
+            "Aliquot-Rank-v5-Bal": {
+              "err_rank_bound": 74,
+              "t_gab": 74,
+              "m": 151,
+              "dfr": 0
+            },
+            "Aliquot-Rank-v5-CompactPK": {
+              "err_rank_bound": 83,
+              "t_gab": 83,
+              "m": 173,
+              "dfr": 0
+            },
+            "Aliquot-Rank-v5-StdE2": {
+              "err_rank_bound": 80,
+              "t_gab": 83,
+              "m": 173,
+              "dfr": 0
+            },
+            "Aliquot-v6-Dual-Cat1-Rank": {
+              "err_rank_bound": 74,
+              "t_gab": 74,
+              "m": 151,
+              "dfr": 0
+            },
+            "Aliquot-Rank-v7-Bal-Lane4": {
+              "err_rank_bound": 83,
+              "t_gab": 83,
+              "m": 173,
+              "N_gab": 168,
+              "K_gab": 2,
+              "slot_usage": 253,
+              "dfr": 0
+            }
+          },
+          "opus_lemma_6_2_floor": {
+            "general_m_lower_bound": 149,
+            "prime_m_lower_bound": 151
+          }
+        },
+        "grassmann_u2lu1_linear_algebra": {
+          "module": "InkPoolProofs.GrassmannU2LU1",
+          "unconditional_full_rank": true,
+          "analytic_tv_bound": "Delta(D_d, U_d) <= 1 - prod_{i=0}^{d-1}(1 - 2^{i-(m-d)}) <= (2^d - 1)/2^{m-d} < 2^{2d-m}",
+          "exact_first_coordinate_bias": "Pr[e_0 in F] = (2^d - 1)/2^m + 2^{d - 2m} > (2^d - 1)/(2^m - 1) for 2 <= d <= m",
+          "m4_d2_exhaustive_decide": {
+            "gr_card": 35,
+            "u2lu1_total_weight": 262144,
+            "pr_1_in_F": "53248/262144 = 13/64",
+            "exact_tv": "61/2240 <= 5/8",
+            "l1_sum": 499712
+          },
+          "production_m173_certificates": {
+            "d9_r164": {
+              "dyadic_bound": "< 2^{-155}",
+              "tight_bound": "< 2^{-155.0028}",
+              "weierstrass_exceeds": "2^{-155.003}"
+            },
+            "d8_r165": {
+              "dyadic_bound": "< 2^{-157}",
+              "tight_bound": "< 2^{-157.0056}",
+              "weierstrass_exceeds": "2^{-157.006}"
+            },
+            "d11_r162": {
+              "dyadic_bound": "< 2^{-151}",
+              "tight_bound": "< 2^{-151.0007}",
+              "weierstrass_exceeds": "2^{-151.001}"
+            },
+            "joint_union_bound": "<= 17653 / 2^165 < 2^{-150.892}"
+          }
+        }
+      },
+      "pillar_3_nyberg_and_tensor": {
+        "module": "InkPoolProofs.NybergAndTensor",
+        "lemma_p5c_3_nyberg_gadget": {
+          "arbitrary_field_proved": true,
+          "char2_field_proved": true,
+          "unique_witness_for_every_X_proved": true
+        },
+        "h3_4_tensor_onehot_orthogonality": {
+          "char2_unique_selector_proved": true,
+          "char2_odd_weight3_forgery_impossible_proved": true,
+          "without_orthogonality_weight3_counterexample_proved": true,
+          "rank4_tensor_fin32_pow_4_R_1048576_unique_proved": true
+        }
+      },
+      "pillar_4_implementation_bridges": {
+        "modules": [
+          "InkPoolProofs.Bridge1PrefixGuard",
+          "InkPoolProofs.Bridge2VoleMaskHVZK",
+          "InkPoolProofs.Bridge3LwrMachineRefinement",
+          "InkPoolProofs.Bridge4FrobOrder",
+          "InkPoolProofs.Bridge4GabidulinDecoder",
+          "InkPoolProofs.Bridge4GF2Instances",
+          "InkPoolProofs.Bridge4PackedLayer4A",
+          "InkPoolProofs.Bridge4PackedLayer4B",
+          "InkPoolProofs.Bridge4PackedRefinement"
+        ],
+        "bridge_1_nonfull_ring_prefix_guard": {
+          "module": "InkPoolProofs.Bridge1PrefixGuard",
+          "rust_python_targets": [
+            "phase5_horizon/analysis/axis5c_privacy_design.py:2682-2696",
+            "phase5_horizon/prototype/inkpool_v5_rs/src/axis5c_privacy.rs:3857-3885"
+          ],
+          "ring_size_range_proved": "forall R in [1, 32^4 = 1,048,576]",
+          "bitmask_radix32_equivalence_proved": true,
+          "lexicographic_prefix_iff_proved": true,
+          "soundness_completeness_and_oob_rejection_proved": true,
+          "padded_ring_tensor_contraction_authenticity_proved": true
+        },
+        "bridge_2_deg4_qs_3vole_and_2lane_6mask_hvzk": {
+          "module": "InkPoolProofs.Bridge2VoleMaskHVZK",
+          "rust_python_targets": [
+            "phase5_horizon/analysis/axis5c_privacy_design.py:1555-1615",
+            "phase5_horizon/prototype/inkpool_v5_rs/src/axis5c_privacy.rs:2241-2304"
+          ],
+          "batching_algebra": "F_{2^128} x F_{2^128} (two independently weighted GF(2^128) lanes)",
+          "even_order_b3_deanonymization_obstruction_proved": true,
+          "even_order_b3_derived_from_4d_poly_coeff3_proved": true,
+          "single_lane_3vole_upper_triangular_bijection_U_and_V_proved": true,
+          "single_lane_witness_hiding_transcript_bijection_proved": true,
+          "phase61_two_independent_f2_128_lanes_6mask_bijection_and_V_completeness_proved": true,
+          "phase61_two_independent_f2_128_lanes_6mask_witness_hiding_transcript_bijection_proved": true,
+          "stage1_two_lane_union_bound_exceeds_128b_proved": true
+        },
+        "bridge_3_lwr_signed_i32_i64_machine_refinement": {
+          "module": "InkPoolProofs.Bridge3LwrMachineRefinement",
+          "rust_python_targets": [
+            "phase5_horizon/prototype/inkpool_v5_rs/src/aliquot_lwr_v5.rs",
+            "phase6_frontier/h4_4_noise_xx_rs/src/aliquot_lwr_v6.rs",
+            "phase5_horizon/analysis/axis5b_kem_design.py:486-548"
+          ],
+          "machine_types_verified": [
+            "Int32",
+            "UInt32",
+            "Int64"
+          ],
+          "prefix_acc_max_abs": 71826908,
+          "midpoint_16rb_plus_7c_max_abs": 143649980,
+          "i32_limit": 2147483647,
+          "worst_case_lwr_error_lt_threshold": "16367 < 16384",
+          "axpy4_i32_single_block_and_full_loop_no_overflow_proved": true,
+          "twos_complement_i32_u32_and_i64_bitmask_shift_refines_euclidean_proved": true,
+          "rust_i32_u32_with_explicit_in_i32_range_and_v6_axpy4_parity_proved": true,
+          "i64_bitwise_refines_exact_zero_dfr_proved": true,
+          "v6_cat1_tail_padding_zero_nibble_proved": true
+        },
+        "bridge_4_bitsliced_kotter_loidreau_mrd_decoder": {
+          "modules": [
+            "InkPoolProofs.Bridge4FrobOrder",
+            "InkPoolProofs.Bridge4GabidulinDecoder",
+            "InkPoolProofs.Bridge4GF2Instances",
+            "InkPoolProofs.Bridge4PackedLayer4A",
+            "InkPoolProofs.Bridge4PackedLayer4B",
+            "InkPoolProofs.Bridge4PackedRefinement"
+          ],
+          "rust_targets": [
+            "phase5_horizon/prototype/inkpool_v5_rs/src/gabidulin_bitsliced_ct.rs",
+            "phase6_frontier/h4_4_noise_xx_rs/src/gabidulin_bitsliced_ct.rs"
+          ],
+          "lane4_256_slot_non_overlap_bound": "2 * k_g + 3 * t < 256 (226, 253, 48 < 256) + strict < 255 guard soundness (maxVn <= 253, keepMask[u_off + i] = false, dst.and(keepMask)[u_off + i] = 0) with sharp boundary witness at K=3, t=83 (2K+3t = 255)",
+          "lane4_shl2_cross_word_bit_spec_proved": true,
+          "karatsuba_even_odd_and_zero_pad_f2_exact_proved": true,
+          "kernel_frobenius_orders_and_rabin_irreducibility_certified_without_native_decide": [
+            "GF(2^31)/(X^31 + X^3 + 1) [0x9], t=10, inv_shift=21",
+            "GF(2^151)/(X^151 + X^3 + 1) [0x9], t=74, inv_shift=77",
+            "GF(2^173)/(X^173 + X^8 + X^5 + X^2 + 1) [0x125], t=83, inv_shift=90"
+          ],
+          "concrete_is_char_two_field_quotient_instances_constructed": [
+            "GF2_31",
+            "GF2_151",
+            "GF2_173",
+            "GF2_5"
+          ],
+          "canonical_basis_f2_linear_independence_proved": true,
+          "gabidulin_is_mrd_code_discharged_from_first_principles": true,
+          "kl_loop_invariant_and_key_equation_uniqueness_proved": true,
+          "truncated_bitsliced_tracked_u_loop_refinement_proved": true,
+          "frob_left_shift_normalization_and_ore_qdiv_exact_proved": true,
+          "packed_layer4a_bitplane_homomorphisms_proved": true,
+          "packed_layer4b_karatsuba_schoolbook_sq151fast_ct_select_proved": true,
+          "packed_layer4c_full_decode_ct_refines_klTruncDecode_proved": true,
+          "concrete_production_mrd_zero_dfr_bridges_instantiated": [
+            "GF(2^151) [150, 2], t=74 + Aliquot-v6-Dual-Cat1 K=1 subcode (klTruncDecode + packedDecode + bsSq151Fast)",
+            "GF(2^173) [168, 2], t=83 (CompactPK + Aliquot-Rank-v7-Bal-Lane4, klTruncDecode + packedDecode)",
+            "GF(2^31) [30, 9], t=10 (klTruncDecode + packedDecode)"
+          ],
+          "live_kernel_nonzero_error_gf2_5_decode_verified": true,
+          "remaining_tcb_boundary": "Full loop-level packed 4-word refinement connecting Lane4/BitSliceVec/GfWords bit-plane operations (bsXor, bsMaskSelect, bsSelectVec, bsShl2, bsMulMod, bsSq, bsSq151Fast, gfWordsCtNz, gfWordsCtSelect), packed V/N/u loop updates, Frobenius normalization, and Ore q-division into klTruncDecode and concrete GF(2^151)/GF(2^173)/GF(2^31)/GF(2^5) zero-DFR recovery is proved in Bridge4PackedLayer4A/4B/Refinement. What remains in the TCB is Rust MIR/LLVM compilation lowering gabidulin_bitsliced_ct.rs to this Lean Lane4/BitSliceVec machine model, plus hardware side-channel execution."
+        }
+      }
+    },
+    "theorem_count": 160,
+    "core_non_bridge_theorems": 76,
+    "bridge_theorems": 84,
+    "zero_axiom_theorems": [
+      "InkPoolProofs.RandomSubtreePruning.arb_vs_uniform_L20_gap_80B",
+      "InkPoolProofs.AliquotZeroDFR.aliquot_lwr_worst_case_numeric",
+      "InkPoolProofs.AliquotZeroDFR.aliquot_rank_v5_all_profiles_verified",
+      "InkPoolProofs.NybergAndTensor.instIsCharTwoFieldBool",
+      "InkPoolProofs.NybergAndTensor.char2_without_orthogonality_weight3_trap",
+      "InkPoolProofs.Bridge2VoleMaskHVZK.deg4_qs_single_lane_verifier_completeness",
+      "InkPoolProofs.Bridge2VoleMaskHVZK.deg4_qs_3vole_bijection_U",
+      "InkPoolProofs.Bridge2VoleMaskHVZK.deg4_qs_3vole_bijection_V",
+      "InkPoolProofs.Bridge2VoleMaskHVZK.deg4_qs_perfect_hvzk_witness_hiding",
+      "InkPoolProofs.Bridge2VoleMaskHVZK.deg4_qs_two_lane_6mask_hvzk_bijection",
+      "InkPoolProofs.Bridge2VoleMaskHVZK.h34_stage1_two_lane_union_bound_verified",
+      "InkPoolProofs.Bridge3LwrMachineRefinement.aliquot_lwr_production_i32_i64_bounds_numeric",
+      "InkPoolProofs.Bridge4GabidulinDecoder.lane4_all_production_profiles_disjoint"
+    ],
+    "theorem_axiom_audit": [
+      {
+        "theorem": "InkPoolProofs.TheoremP5_5A1.two_pow_pred_ge_self",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.TheoremP5_5A1.two_pow_pred_gt_self",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.TheoremP5_5A1.lemma_p5_5a3_integer_log2",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.TheoremP5_5A1.lemma_p5_5a3_rational_cross_mul",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.TheoremP5_5A1.treeDP_eq_steinerSubsetCount",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.TheoremP5_5A1.brute_vs_dp_crosscheck_L5_L16",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.TheoremP5_5A1.kLimb_mul_conv",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.TheoremP5_5A1.kCheckCombLeSimple_sound",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.TheoremP5_5A1.topOctave_4way_sound",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.TheoremP5_5A1.fpComb_sound",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.TheoremP5_5A1.fpDom_prefixSum_bound",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.TheoremP5_5A1.kz20_and_grinding_imply_steinerThreshold",
+        "axioms": [
+          "propext"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.TheoremP5_5A1.theorem_p5_5a1_universal_floor_L20",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.TheoremP5_5A1.theorem_p5_5a1_universal_floor_L30",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.TheoremP5_5A1.corollary_p5_5a5_merged67_floor_L20",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.SteinerInterleaved.repTreeDP_eq_repSubsetCount",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.SteinerInterleaved.interleavedCumCount_le_steinerCumCount",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.UniformGridOptL20.uniform_grid_opt_L20_w21",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.UniformGridOptL20.uniform_grid_opt_L20_w16",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.UniformGridOptL20.uniform_grid_opt_L20_witness",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.UniformGridOptL20.uniform_grid_opt_L20_verified",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.RandomSubtreePruning.unionInternal_eq_steinerCover_add",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.RandomSubtreePruning.small_tau_count_le",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.RandomSubtreePruning.pruning_inequality_universal",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.RandomSubtreePruning.pruning_inequality_half",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.RandomSubtreePruning.arbitrary_partition_floor_L20_w21",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.RandomSubtreePruning.arbitrary_partition_floor_L20_w21_canonicalHeap",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.RandomSubtreePruning.arbitrary_partition_floor_L20_w16",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.RandomSubtreePruning.arbitrary_partition_floor_L24_w21",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.RandomSubtreePruning.arbitrary_partition_floor_L24_w21_canonicalHeap",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.RandomSubtreePruning.arbitrary_partition_floor_L24_w16",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.RandomSubtreePruning.arb_vs_uniform_L20_gap_80B",
+        "axioms": [],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.RandomSubtreePruning.perfectTree20_m8_T86_exact",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.RandomSubtreePruning.unavoidable_coloring_loss_17_8",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.RandomSubtreePruning.unavoidable_coloring_loss_17_8_canonical",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.UniformGridOptL24.uniform_grid_opt_L24_5pruning_checks",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.UniformGridOptL24.uniform_grid_opt_L24_5dp_checks",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.UniformGridOptL24.uniform_grid_opt_L24_w21",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.UniformGridOptL24.uniform_grid_opt_L24_w16",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.UniformGridOptL24.uniform_grid_opt_L24_w21_any",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.UniformGridOptL24.uniform_grid_opt_L24_w16_any",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.UniformGridOptL24.uniform_grid_opt_L24_witness",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.UniformGridOptL24.uniform_grid_opt_L24_verified",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.AliquotZeroDFR.holder_l1_linf_bound",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.AliquotZeroDFR.aliquot_lwr_worst_case_numeric",
+        "axioms": [],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.AliquotZeroDFR.aliquot_lwr_total_error_bound",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.AliquotZeroDFR.decodeNibble4q_exact_all_16",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.AliquotZeroDFR.aliquot_lwr_end_to_end_exact_dfr_zero",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.AliquotZeroDFR.aliquot_rank_v5_error_subspace_bound",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.AliquotZeroDFR.gabidulin_unique_decoding_zero_dfr",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.AliquotZeroDFR.aliquot_rank_v5_all_profiles_verified",
+        "axioms": [],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.AliquotZeroDFR.opus_lemma_6_2_extension_degree_floor",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.AliquotZeroDFR.aliquot_rank_v7_bal_lane4_verified",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.GrassmannU2LU1.u2lu1_fullRank",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.GrassmannU2LU1.grassmann_u2lu1_tv_bound",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.GrassmannU2LU1.grassmann_u2lu1_pr_e0",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.GrassmannU2LU1.grassmann_u2lu1_pr_e0_excess",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.GrassmannU2LU1.u2lu1_pr_e0_m4_d2",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.GrassmannU2LU1.u2lu1_pr_e0_m4_d2_excess",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.GrassmannU2LU1.u2lu1_tv_m4_d2_analytic",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.GrassmannU2LU1.u2lu1_m4_d2_exhaustive_decide",
+        "axioms": [
+          "propext"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.GrassmannU2LU1.grassmann_m173_d9_tv_bound",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.GrassmannU2LU1.grassmann_m173_d8_tv_bound",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.GrassmannU2LU1.grassmann_m173_d11_tv_bound",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.GrassmannU2LU1.grassmann_m173_joint_tv_bound",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.GrassmannU2LU1.grassmann_m173_prose_3dec_reverse_bounds",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.NybergAndTensor.instIsCharTwoFieldBool",
+        "axioms": [],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.NybergAndTensor.nyberg_sbox_gadget_any_field",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.NybergAndTensor.nyberg_sbox_gadget_char2",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.NybergAndTensor.nyberg_sbox_gadget_plus_one_any_field",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.NybergAndTensor.nyberg_sbox_unique_witness_char2",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.NybergAndTensor.h34_onehot_orthogonality_any_field",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.NybergAndTensor.h34_onehot_orthogonality_soundness_char2",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.NybergAndTensor.char2_odd_weight3_forgery_impossible",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.NybergAndTensor.char2_without_orthogonality_weight3_trap",
+        "axioms": [],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.NybergAndTensor.h34_rank4_tensor_selector_unique",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge1PrefixGuard.radix32_digits_bitmask_eq_rust",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge1PrefixGuard.lex_prefix_4d_radix32_iff",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge1PrefixGuard.h34_nonfull_ring_prefix_guard_iff",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge1PrefixGuard.h34_nonfull_ring_tensor_end_to_end_soundness",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge1PrefixGuard.h34_nonfull_ring_completeness_and_oob_rejection",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge1PrefixGuard.h34_nonfull_ring_tensor_contraction_eq_pk",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge2VoleMaskHVZK.even_order_b3_deanonymization_leak",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge2VoleMaskHVZK.even_order_b3_poly_coeff3_leak",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge2VoleMaskHVZK.deg4_qs_single_lane_verifier_completeness",
+        "axioms": [],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge2VoleMaskHVZK.deg4_qs_3vole_bijection_U",
+        "axioms": [],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge2VoleMaskHVZK.deg4_qs_3vole_bijection_V",
+        "axioms": [],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge2VoleMaskHVZK.deg4_qs_perfect_hvzk_witness_hiding",
+        "axioms": [],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge2VoleMaskHVZK.deg4_qs_two_lane_6mask_hvzk_bijection",
+        "axioms": [],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge2VoleMaskHVZK.deg4_qs_two_lane_perfect_hvzk_witness_hiding",
+        "axioms": [
+          "propext"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge2VoleMaskHVZK.h34_stage1_two_lane_union_bound_verified",
+        "axioms": [],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge3LwrMachineRefinement.int32_toUInt32_and_mask_eq_emod",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge3LwrMachineRefinement.uint32_sub_and_mask_eq_emod",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge3LwrMachineRefinement.int64_and_mask_eq_emod",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge3LwrMachineRefinement.int64_nonneg_shiftRight_eq_ediv",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge3LwrMachineRefinement.prefixDotI32_no_overflow_and_eq",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge3LwrMachineRefinement.axpy4_i32_block_no_overflow",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge3LwrMachineRefinement.axpy4_i32_loop_no_overflow_and_eq",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge3LwrMachineRefinement.aliquot_lwr_production_i32_i64_bounds_numeric",
+        "axioms": [],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge3LwrMachineRefinement.aliquot_lwr_rust_i32_u32_refines_zero_dfr",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge3LwrMachineRefinement.aliquot_lwr_i64_refines_zero_dfr",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge3LwrMachineRefinement.aliquot_v6_cat1_tail_padding_zero_rust",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge4FrobOrder.gf2_31_frobenius_order_verified",
+        "axioms": [
+          "propext"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge4FrobOrder.gf2_151_frobenius_order_verified",
+        "axioms": [
+          "propext"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge4FrobOrder.gf2_173_frobenius_order_verified",
+        "axioms": [
+          "propext"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge4GabidulinDecoder.lane4_interleaved_slot_disjointness",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge4GabidulinDecoder.lane4_all_production_profiles_disjoint",
+        "axioms": [],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge4GabidulinDecoder.lane4Shl2_getBit_spec",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge4GabidulinDecoder.f2PolyMul_zero_pad",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge4GabidulinDecoder.karatsuba_split_exact_f2",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge4GabidulinDecoder.karatsuba_split_general_exact_f2",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge4GabidulinDecoder.frobPow_inv_shift",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge4GabidulinDecoder.linPoly_zero_of_indep_roots",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge4GabidulinDecoder.gabidulinCode_isMRDCode",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge4GabidulinDecoder.kl_run_invariant",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge4GabidulinDecoder.kl_win_key_equation_and_nonzero",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge4GabidulinDecoder.frobNormalize_sound",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge4GabidulinDecoder.oreQDivBacksub_exact",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge4GabidulinDecoder.gabidulin_kl_decoder_mrd_bridge_zero_dfr",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge4GabidulinDecoder.aliquot_v6_cat1_k1_in_150_2_subcode_bridge",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge4GabidulinDecoder.klTruncRun_win_eq_klRun_win",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge4GF2Instances.instIsCharTwoFieldGF2Mod",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge4GF2Instances.gfBasis_f2LinIndep",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge4GF2Instances.gfMod_frobPow_deg_eq_self",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge4GF2Instances.rabin_prime_deg_irreducible",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge4GF2Instances.polyF31_irreducible",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge4GF2Instances.polyF151_irreducible",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge4GF2Instances.polyF173_irreducible",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge4GF2Instances.gf2_151_gabidulin_150_2_concrete_mrd_bridge",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge4GF2Instances.gf2_173_gabidulin_168_2_concrete_mrd_bridge",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge4GF2Instances.gf2_31_gabidulin_30_9_concrete_mrd_bridge",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge4GF2Instances.klTruncDecodeExec_eq_klTruncDecode",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge4GF2Instances.gf2_5_nonzero_error_live_decode_verified",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge4Packed.getSlot_bsXor",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge4Packed.getSlot_bsMaskSelect",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge4Packed.getSlot_bsSelectVec",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge4Packed.getSlot_bsShl2",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge4Packed.getSlotMod_bsMulMod",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge4Packed.getSlotMod_bsSq",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge4Packed.bsSq151Fast_eq_bsSq",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge4Packed.gfWordsCtNz_iff",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge4Packed.gfWordsCtSelect_eq",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge4Packed.lane4_strict_slot_disjointness",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge4Packed.lane4_rust_tight_slot_bound",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge4Packed.lane4_keepMask_boundary_255_sharp",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge4Packed.lane4_keepMask_guard_255_sound",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge4Packed.packedInit_clean_and_refines",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge4Packed.packedStep_clean_and_refines",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge4Packed.packedRun_clean_and_refines",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge4Packed.packedSelectWin_refines",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge4Packed.packedFrobNormalize_refines",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge4Packed.oreQDivBacksubPacked_eq",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge4Packed.packedDecode_eq_klTruncDecode",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge4Packed.packedDecode151_exact_zero_dfr",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge4Packed.packedDecode151Fast_exact_zero_dfr",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge4Packed.packedDecode151_cat1_k1_subcode_zero_dfr",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge4Packed.packedDecode173_exact_zero_dfr",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge4Packed.packedDecode173_rank_v7_bal_lane4_zero_dfr",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge4Packed.packedDecode31_exact_zero_dfr",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      },
+      {
+        "theorem": "InkPoolProofs.Bridge4Packed.packedDecode_gf2_5_live_verified",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "uses_only_standard_lean_axioms": true,
+        "uses_reduce_bool_or_trust_compiler": false
+      }
+    ]
+  },
+  "phase6_redteam_summary": {
+    "summary_counts": {
+      "phase6_rows_audited": 13,
+      "phase6_traps_and_zero_days_eliminated_or_patched": 6,
+      "phase6_hypotheses_deferred_or_falsified": 1,
+      "phase6_surviving_128b_frontier_profiles": 6
+    },
+    "eliminated_patched_or_falsified_list": [
+      "ZD-P5C-LRS-A3-SINGULAR, APP-P3-COLLOID-PROD-UNPATCHED & CT-P5C-LRS-SIGNER-IDX-LOAD (live ~315-scope exact 256b k recovery; retired COLLOID_VRF_128 replaced by rectangular 256x1024 COLLOID_VRF_128_V2; cured via Rain256DM + H3.4 Tensor LRS)",
+      "TRAP-P6-H34-CHAR2-WEIGHT3-AND-OOB & APP-P6-H34-STAGE1-CHI128 (char-2 weight-3 & OOB cured + lifted Deg4QS to two independently weighted GF(2^128) lanes [GF(2^128) x GF(2^128)] Stage-1 251.19b + immutable PrecomputedRingTensor)",
+      "TRAP-P6-H34-DEG4-B3-DEANON (unmasked Degree-4 B_3 16/16 deanonymization; cured via 6-VOLE-mask GF(2^128) x GF(2^128) upper-triangular bijection 0/16 leaks)",
+      "HYP-P6-H2.1-VORONOI-E8-KAPPA (DEFERRED: 0.0 bits/coord certified under heuristic alternating-maximization probe & SVD bound > 0.62; formal Shor-SDP unsolved)",
+      "ZD-P6-H31-OFFLINE-MULTIWIT-KZ20 & APP-P6-H31-NYBERG-ZERO-LEAK (144b H_chk + GF(2^256) Stage-1 >= 137.09b; private 10-step Frobenius-Beaver Nyberg chain with 0 public W=X*rho openings & 0 zero-status bits leaked)",
+      "CT-P6-H31-NONCE-TIMING & APP-P6-H31-AFFINE-NONCE-DENSITY (ZeroGrind-128 elevated as primary single-pass fixed-iter-1 nonce profile with prehash oracle + pre-agreed pk_s binding + ZeroGrind-Toy interleaving harness; black-box concurrent OMUF open research obligation [APP-P6-H31-OMUF-SIMULATOR-GAP])",
+      "ARCH-P6-H31-ONLINE-DEALER & APP-P6-H31-HARNESS-IDEAL-PREP (strict preallocated single-use per-party offline tapes in ideal F_Prep-hybrid; 0 online dealer calls; 19/19 active tamper catch)"
+    ],
+    "surviving_phase6_128b_frontier_profiles": [
+      "InkPool-LRS-Tensor-128 (H3.4: 53B PK, 32B Tag, 3,890B constant R=2..2^20 [12.53x vs extrapolated 48,756B Merkle, 7.24x at R=1024], GF(2^128) x GF(2^128) Stage-1 251.19b, 0 lattices, 0 aborts)",
+      "Aliquot-v6-Dual-Cat1-LowPK (H2.4: 14,977B PK, 28,255B CT, Sum 43,232B [-13.31% vs P5, -33.51% vs P4], DFR=0, NIST Cat-1)",
+      "Aliquot-v6-Dual-Cat1-Balanced (H2.4: 18,281B PK, 24,955B CT, Sum 43,236B [-13.31% vs P5, -33.50% vs P4], DFR=0, NIST Cat-1)",
+      "InkPool-Blind-2PC-ZeroGrind-128 (H3.1 PRIMARY Single-Pass: 53B PK, 3,348B Sig [49.69x], w_grind=0, p_open=1.0, disjoint L=21,504, fixed-iter-1 nonce, 278.16MB BiDir / 1,029 rnds ideal F_Prep; concurrent OMUF open research obligation)",
+      "InkPool-Blind-2PC-Turbo-128 (H3.1 2-Phase Experimental: 53B PK, 2,952B Sig [56.36x vs P5 166,364B], exact p_open=0.104753, 144b H_chk/GF256, 0 aborts)",
+      "InkPool-Blind-2PC-OnlineOpt-128 (H3.1 2-Phase Experimental: 53B PK, 3,684B Sig [45.16x], exact p_open=0.996001, tau=16 K=8 L=4,096 [5.25x fewer leaves], 0 aborts)"
+    ]
+  }
+}

@@ -1,0 +1,689 @@
+{
+  "schema_version": "phase7-track7a-v1.0",
+  "track": "7A (H3.1 Blind Issuance Concurrent OMUF & Commit-First Redesign)",
+  "verdict": {
+    "current_zerogrind_128_audit": "INFEASIBLE_AS_WRITTEN_POST_RELEASE_UNLOCK2_AND_MAC_TRAP",
+    "selected_redesign": "ZeroGrind-CF-128 (Route A Modular + Commit-First Input|U + DV-sVOLE-Lock)",
+    "omuf_proof_status": "PROVED_IN_F_PREP_HYBRID_AND_SINGLE_ROM (ZeroGrind-CF-128)",
+    "blindness_status": "PROVED_ABORT_INCLUSIVE_IN_F_PREP_HYBRID (ZeroGrind-CF-128)",
+    "signature_bytes": 3348,
+    "w_grind": 0,
+    "p_open": 1.0,
+    "dfr": 0,
+    "public_W_Xrho_openings": 0,
+    "online_rounds_cf_128": 1024,
+    "online_bytes_cf_128": 278167344
+  },
+  "prep_cost_models": {
+    "InkPool-Blind-2PC-ZeroGrind-128": {
+      "profile": "InkPool-Blind-2PC-ZeroGrind-128",
+      "manifest_breakdown": {
+        "profile": "InkPool-Blind-2PC-ZeroGrind-128",
+        "w_grind": 0,
+        "tau": 12,
+        "total_leaves": 21504,
+        "out_n_lanes": 211,
+        "sbox_stats": {
+          "pre_mu_sboxes": 752652,
+          "ch1_sboxes": 264,
+          "ch1xof_sboxes": 1032,
+          "hv_sboxes": 1104,
+          "ch2_sboxes": 24,
+          "grind_sboxes": 0,
+          "post_mu_sboxes_exact": 2424,
+          "total_sboxes_exact": 755076
+        },
+        "frob_tuples": 7550760,
+        "standard_beaver_triples": 181770,
+        "total_gf128_mul_triples": 7732530,
+        "input_S_lanes": 635,
+        "input_U_lanes": 723,
+        "linear_in_lanes": 776716,
+        "linear_by_dim": {
+          "128x128": {
+            "blocks": 603244,
+            "in_lanes": 603244,
+            "out_lanes": 603244
+          },
+          "1024x1024": {
+            "blocks": 21684,
+            "in_lanes": 173472,
+            "out_lanes": 173472
+          }
+        },
+        "unpack_lanes": 709,
+        "auth_bits_linear_and_unpack": 99510400,
+        "auth_bits_input_masks": 173824,
+        "auth_bits_frob_masks": 966497280,
+        "total_auth_bits_for_svole": 1066181504,
+        "dv_svole_lock_lanes_per_key": 211
+      },
+      "cf_online_delta": {
+        "lock_keys": 2,
+        "lock_soundness_bits": 256,
+        "out_n_lanes": 211,
+        "lock_tag_bytes": 6752,
+        "delta_rounds": -5,
+        "delta_s_to_u_bytes": 6576,
+        "delta_u_to_s_bytes": -144,
+        "delta_total_online_bytes": 6432
+      },
+      "mascot_single_correction_sensitivity": {
+        "conservative_double_correction_tau3": {
+          "tau_mascot": 3,
+          "derand_bytes_per_triple": 24576,
+          "bytes_per_gf128_triple": 24816.64,
+          "total_bytes": 192012979011,
+          "total_MB": 192012.98,
+          "total_GB": 192.013
+        },
+        "single_correction_tau3": {
+          "tau_mascot": 3,
+          "cot_count_per_triple": 768,
+          "derand_bytes_per_triple": 12288,
+          "bytes_per_gf128_triple": 12528.64,
+          "total_bytes": 96995650371,
+          "total_MB": 96995.65,
+          "total_GB": 96.9957
+        },
+        "single_correction_tau4": {
+          "tau_mascot": 4,
+          "cot_count_per_triple": 1024,
+          "derand_bytes_per_triple": 16384,
+          "bytes_per_gf128_triple": 16638.72,
+          "total_bytes": 128776967273,
+          "total_MB": 128776.97,
+          "total_GB": 128.777
+        }
+      },
+      "preprocessing_regimes": {
+        "IKNP_MASCOT_0LPN_0Ring": {
+          "assumptions": [
+            "RO/CCR hash + Base-OT (0 LPN, 0 rings)"
+          ],
+          "bits_per_svole": 128.0,
+          "bytes_per_gf128_triple": 57408,
+          "svole_bits_and_lock_MB": 34118.674,
+          "mul_triples_GB": 443.9091,
+          "total_bytes": 478027789440,
+          "total_MB": 478027.79,
+          "total_GB": 478.0278,
+          "prep_rounds": 9
+        },
+        "SoftSpokenOT_v8_MASCOT_0LPN_0Ring": {
+          "assumptions": [
+            "RO/CCR hash + Base-OT (0 LPN, 0 rings; v=8 -> 16 bits/COT)"
+          ],
+          "bits_per_svole": 16.0,
+          "bytes_per_gf128_triple": 28800,
+          "svole_bits_and_lock_MB": 4264.834,
+          "mul_triples_GB": 222.6969,
+          "total_bytes": 226961731072,
+          "total_MB": 226961.73,
+          "total_GB": 226.9617,
+          "prep_rounds": 9
+        },
+        "Ferret_sVOLE_SilentMASCOT_0Ring": {
+          "assumptions": [
+            "Regular-LPN (Ferret CCS 2020, 0 rings; Silver excluded per CRYPTO 2023 cryptanalysis) + RO + Base-OT"
+          ],
+          "bits_per_svole": 0.44,
+          "bytes_per_gf128_triple": 24816.64,
+          "svole_bits_and_lock_MB": 117.533,
+          "mul_triples_GB": 191.8954,
+          "total_bytes": 192012979011,
+          "total_MB": 192012.98,
+          "total_GB": 192.013,
+          "prep_rounds": 11,
+          "single_correction_sensitivity": {
+            "conservative_double_correction_tau3": {
+              "tau_mascot": 3,
+              "derand_bytes_per_triple": 24576,
+              "bytes_per_gf128_triple": 24816.64,
+              "total_bytes": 192012979011,
+              "total_MB": 192012.98,
+              "total_GB": 192.013
+            },
+            "single_correction_tau3": {
+              "tau_mascot": 3,
+              "cot_count_per_triple": 768,
+              "derand_bytes_per_triple": 12288,
+              "bytes_per_gf128_triple": 12528.64,
+              "total_bytes": 96995650371,
+              "total_MB": 96995.65,
+              "total_GB": 96.9957
+            },
+            "single_correction_tau4": {
+              "tau_mascot": 4,
+              "cot_count_per_triple": 1024,
+              "derand_bytes_per_triple": 16384,
+              "bytes_per_gf128_triple": 16638.72,
+              "total_bytes": 128776967273,
+              "total_MB": 128776.97,
+              "total_GB": 128.777
+            }
+          }
+        },
+        "RingLPN_PCG_OLE_Reference_NonCharter": {
+          "assumptions": [
+            "Ring-LPN over F_{2^128}[X]/(X^N-1) (WARNING: polynomial-ring LPN; outside strict 0-ring conservatism)"
+          ],
+          "bits_per_svole": 0.44,
+          "bytes_per_gf128_triple_amortized": 4.62,
+          "svole_bits_and_lock_MB": 117.533,
+          "total_bytes": 153298241,
+          "total_MB": 153.3,
+          "total_GB": 0.1533,
+          "prep_rounds": 12
+        }
+      }
+    },
+    "InkPool-Blind-2PC-OnlineOpt-128": {
+      "profile": "InkPool-Blind-2PC-OnlineOpt-128",
+      "manifest_breakdown": {
+        "profile": "InkPool-Blind-2PC-OnlineOpt-128",
+        "w_grind": 1,
+        "tau": 16,
+        "total_leaves": 4096,
+        "out_n_lanes": 8295,
+        "sbox_stats": {
+          "pre_mu_sboxes": 143346,
+          "ch1_sboxes": 336,
+          "ch1xof_sboxes": 1032,
+          "hv_sboxes": 1104,
+          "ch2_sboxes": 24,
+          "grind_sboxes": 24,
+          "post_mu_sboxes_exact": 2520,
+          "total_sboxes_exact": 145866
+        },
+        "frob_tuples": 1458660,
+        "standard_beaver_triples": 98990,
+        "total_gf128_mul_triples": 1557650,
+        "input_S_lanes": 8721,
+        "input_U_lanes": 8841,
+        "linear_in_lanes": 150097,
+        "linear_by_dim": {
+          "128x128": {
+            "blocks": 115849,
+            "in_lanes": 115849,
+            "out_lanes": 115849
+          },
+          "1024x1024": {
+            "blocks": 4281,
+            "in_lanes": 34248,
+            "out_lanes": 34248
+          }
+        },
+        "unpack_lanes": 724,
+        "auth_bits_linear_and_unpack": 19305088,
+        "auth_bits_input_masks": 2247936,
+        "auth_bits_frob_masks": 186708480,
+        "total_auth_bits_for_svole": 208261504,
+        "dv_svole_lock_lanes_per_key": 8295
+      },
+      "cf_online_delta": {
+        "lock_keys": 2,
+        "lock_soundness_bits": 256,
+        "out_n_lanes": 8295,
+        "lock_tag_bytes": 265440,
+        "delta_rounds": -5,
+        "delta_s_to_u_bytes": 265264,
+        "delta_u_to_s_bytes": -144,
+        "delta_total_online_bytes": 265120
+      },
+      "mascot_single_correction_sensitivity": {
+        "conservative_double_correction_tau3": {
+          "tau_mascot": 3,
+          "derand_bytes_per_triple": 24576,
+          "bytes_per_gf128_triple": 24816.64,
+          "total_bytes": 38678947630,
+          "total_MB": 38678.95,
+          "total_GB": 38.6789
+        },
+        "single_correction_tau3": {
+          "tau_mascot": 3,
+          "cot_count_per_triple": 768,
+          "derand_bytes_per_triple": 12288,
+          "bytes_per_gf128_triple": 12528.64,
+          "total_bytes": 19538544430,
+          "total_MB": 19538.54,
+          "total_GB": 19.5385
+        },
+        "single_correction_tau4": {
+          "tau_mascot": 4,
+          "cot_count_per_triple": 1024,
+          "derand_bytes_per_triple": 16384,
+          "bytes_per_gf128_triple": 16638.72,
+          "total_bytes": 25940610542,
+          "total_MB": 25940.61,
+          "total_GB": 25.9406
+        }
+      },
+      "preprocessing_regimes": {
+        "IKNP_MASCOT_0LPN_0Ring": {
+          "assumptions": [
+            "RO/CCR hash + Base-OT (0 LPN, 0 rings)"
+          ],
+          "bits_per_svole": 128.0,
+          "bytes_per_gf128_triple": 57408,
+          "svole_bits_and_lock_MB": 6698.346,
+          "mul_triples_GB": 89.4216,
+          "total_bytes": 96119950464,
+          "total_MB": 96119.95,
+          "total_GB": 96.12,
+          "prep_rounds": 9
+        },
+        "SoftSpokenOT_v8_MASCOT_0LPN_0Ring": {
+          "assumptions": [
+            "RO/CCR hash + Base-OT (0 LPN, 0 rings; v=8 -> 16 bits/COT)"
+          ],
+          "bits_per_svole": 16.0,
+          "bytes_per_gf128_triple": 28800,
+          "svole_bits_and_lock_MB": 837.293,
+          "mul_triples_GB": 44.8603,
+          "total_bytes": 45697646080,
+          "total_MB": 45697.65,
+          "total_GB": 45.6976,
+          "prep_rounds": 9
+        },
+        "Ferret_sVOLE_SilentMASCOT_0Ring": {
+          "assumptions": [
+            "Regular-LPN (Ferret CCS 2020, 0 rings; Silver excluded per CRYPTO 2023 cryptanalysis) + RO + Base-OT"
+          ],
+          "bits_per_svole": 0.44,
+          "bytes_per_gf128_triple": 24816.64,
+          "svole_bits_and_lock_MB": 23.276,
+          "mul_triples_GB": 38.6556,
+          "total_bytes": 38678947630,
+          "total_MB": 38678.95,
+          "total_GB": 38.6789,
+          "prep_rounds": 11,
+          "single_correction_sensitivity": {
+            "conservative_double_correction_tau3": {
+              "tau_mascot": 3,
+              "derand_bytes_per_triple": 24576,
+              "bytes_per_gf128_triple": 24816.64,
+              "total_bytes": 38678947630,
+              "total_MB": 38678.95,
+              "total_GB": 38.6789
+            },
+            "single_correction_tau3": {
+              "tau_mascot": 3,
+              "cot_count_per_triple": 768,
+              "derand_bytes_per_triple": 12288,
+              "bytes_per_gf128_triple": 12528.64,
+              "total_bytes": 19538544430,
+              "total_MB": 19538.54,
+              "total_GB": 19.5385
+            },
+            "single_correction_tau4": {
+              "tau_mascot": 4,
+              "cot_count_per_triple": 1024,
+              "derand_bytes_per_triple": 16384,
+              "bytes_per_gf128_triple": 16638.72,
+              "total_bytes": 25940610542,
+              "total_MB": 25940.61,
+              "total_GB": 25.9406
+            }
+          }
+        },
+        "RingLPN_PCG_OLE_Reference_NonCharter": {
+          "assumptions": [
+            "Ring-LPN over F_{2^128}[X]/(X^N-1) (WARNING: polynomial-ring LPN; outside strict 0-ring conservatism)"
+          ],
+          "bits_per_svole": 0.44,
+          "bytes_per_gf128_triple_amortized": 18.98,
+          "svole_bits_and_lock_MB": 23.276,
+          "total_bytes": 52865984,
+          "total_MB": 52.87,
+          "total_GB": 0.0529,
+          "prep_rounds": 12
+        }
+      }
+    },
+    "InkPool-Blind-2PC-Turbo-128": {
+      "profile": "InkPool-Blind-2PC-Turbo-128",
+      "manifest_breakdown": {
+        "profile": "InkPool-Blind-2PC-Turbo-128",
+        "w_grind": 9,
+        "tau": 12,
+        "total_leaves": 12288,
+        "out_n_lanes": 24654,
+        "sbox_stats": {
+          "pre_mu_sboxes": 430074,
+          "ch1_sboxes": 264,
+          "ch1xof_sboxes": 1032,
+          "hv_sboxes": 1008,
+          "ch2_sboxes": 24,
+          "grind_sboxes": 24,
+          "post_mu_sboxes_exact": 2352,
+          "total_sboxes_exact": 432426
+        },
+        "frob_tuples": 4324260,
+        "standard_beaver_triples": 148078,
+        "total_gf128_mul_triples": 4472338,
+        "input_S_lanes": 25080,
+        "input_U_lanes": 25200,
+        "linear_in_lanes": 444841,
+        "linear_by_dim": {
+          "128x128": {
+            "blocks": 345217,
+            "in_lanes": 345217,
+            "out_lanes": 345217
+          },
+          "1024x1024": {
+            "blocks": 12453,
+            "in_lanes": 99624,
+            "out_lanes": 99624
+          }
+        },
+        "unpack_lanes": 664,
+        "auth_bits_linear_and_unpack": 57024640,
+        "auth_bits_input_masks": 6435840,
+        "auth_bits_frob_masks": 553505280,
+        "total_auth_bits_for_svole": 616965760,
+        "dv_svole_lock_lanes_per_key": 24654
+      },
+      "cf_online_delta": {
+        "lock_keys": 2,
+        "lock_soundness_bits": 256,
+        "out_n_lanes": 24654,
+        "lock_tag_bytes": 788928,
+        "delta_rounds": -5,
+        "delta_s_to_u_bytes": 788752,
+        "delta_u_to_s_bytes": -144,
+        "delta_total_online_bytes": 788608
+      },
+      "mascot_single_correction_sensitivity": {
+        "conservative_double_correction_tau3": {
+          "tau_mascot": 3,
+          "derand_bytes_per_triple": 24576,
+          "bytes_per_gf128_triple": 24816.64,
+          "total_bytes": 111056898241,
+          "total_MB": 111056.9,
+          "total_GB": 111.0569
+        },
+        "single_correction_tau3": {
+          "tau_mascot": 3,
+          "cot_count_per_triple": 768,
+          "derand_bytes_per_triple": 12288,
+          "bytes_per_gf128_triple": 12528.64,
+          "total_bytes": 56100808897,
+          "total_MB": 56100.81,
+          "total_GB": 56.1008
+        },
+        "single_correction_tau4": {
+          "tau_mascot": 4,
+          "cot_count_per_triple": 1024,
+          "derand_bytes_per_triple": 16384,
+          "bytes_per_gf128_triple": 16638.72,
+          "total_bytes": 74482475864,
+          "total_MB": 74482.48,
+          "total_GB": 74.4825
+        }
+      },
+      "preprocessing_regimes": {
+        "IKNP_MASCOT_0LPN_0Ring": {
+          "assumptions": [
+            "RO/CCR hash + Base-OT (0 LPN, 0 rings)"
+          ],
+          "bits_per_svole": 128.0,
+          "bytes_per_gf128_triple": 57408,
+          "svole_bits_and_lock_MB": 19843.889,
+          "mul_triples_GB": 256.748,
+          "total_bytes": 276591901824,
+          "total_MB": 276591.9,
+          "total_GB": 276.5919,
+          "prep_rounds": 9
+        },
+        "SoftSpokenOT_v8_MASCOT_0LPN_0Ring": {
+          "assumptions": [
+            "RO/CCR hash + Base-OT (0 LPN, 0 rings; v=8 -> 16 bits/COT)"
+          ],
+          "bits_per_svole": 16.0,
+          "bytes_per_gf128_triple": 28800,
+          "svole_bits_and_lock_MB": 2480.486,
+          "mul_triples_GB": 128.8033,
+          "total_bytes": 131283853312,
+          "total_MB": 131283.85,
+          "total_GB": 131.2839,
+          "prep_rounds": 9
+        },
+        "Ferret_sVOLE_SilentMASCOT_0Ring": {
+          "assumptions": [
+            "Regular-LPN (Ferret CCS 2020, 0 rings; Silver excluded per CRYPTO 2023 cryptanalysis) + RO + Base-OT"
+          ],
+          "bits_per_svole": 0.44,
+          "bytes_per_gf128_triple": 24816.64,
+          "svole_bits_and_lock_MB": 68.463,
+          "mul_triples_GB": 110.9884,
+          "total_bytes": 111056898241,
+          "total_MB": 111056.9,
+          "total_GB": 111.0569,
+          "prep_rounds": 11,
+          "single_correction_sensitivity": {
+            "conservative_double_correction_tau3": {
+              "tau_mascot": 3,
+              "derand_bytes_per_triple": 24576,
+              "bytes_per_gf128_triple": 24816.64,
+              "total_bytes": 111056898241,
+              "total_MB": 111056.9,
+              "total_GB": 111.0569
+            },
+            "single_correction_tau3": {
+              "tau_mascot": 3,
+              "cot_count_per_triple": 768,
+              "derand_bytes_per_triple": 12288,
+              "bytes_per_gf128_triple": 12528.64,
+              "total_bytes": 56100808897,
+              "total_MB": 56100.81,
+              "total_GB": 56.1008
+            },
+            "single_correction_tau4": {
+              "tau_mascot": 4,
+              "cot_count_per_triple": 1024,
+              "derand_bytes_per_triple": 16384,
+              "bytes_per_gf128_triple": 16638.72,
+              "total_bytes": 74482475864,
+              "total_MB": 74482.48,
+              "total_GB": 74.4825
+            }
+          }
+        },
+        "RingLPN_PCG_OLE_Reference_NonCharter": {
+          "assumptions": [
+            "Ring-LPN over F_{2^128}[X]/(X^N-1) (WARNING: polynomial-ring LPN; outside strict 0-ring conservatism)"
+          ],
+          "bits_per_svole": 0.44,
+          "bytes_per_gf128_triple_amortized": 7.26,
+          "svole_bits_and_lock_MB": 68.463,
+          "total_bytes": 100968475,
+          "total_MB": 100.97,
+          "total_GB": 0.101,
+          "prep_rounds": 12
+        }
+      }
+    },
+    "InkPool-Blind-2PC-ZeroGrind-Toy": {
+      "profile": "InkPool-Blind-2PC-ZeroGrind-Toy",
+      "manifest_breakdown": {
+        "profile": "InkPool-Blind-2PC-ZeroGrind-Toy",
+        "w_grind": 0,
+        "tau": 6,
+        "total_leaves": 96,
+        "out_n_lanes": 61,
+        "sbox_stats": {
+          "pre_mu_sboxes": 3078,
+          "ch1_sboxes": 120,
+          "ch1xof_sboxes": 258,
+          "hv_sboxes": 240,
+          "ch2_sboxes": 24,
+          "grind_sboxes": 0,
+          "post_mu_sboxes_exact": 642,
+          "total_sboxes_exact": 3720
+        },
+        "frob_tuples": 37200,
+        "standard_beaver_triples": 5793,
+        "total_gf128_mul_triples": 42993,
+        "input_S_lanes": 357,
+        "input_U_lanes": 573,
+        "linear_in_lanes": 3847,
+        "linear_by_dim": {
+          "128x128": {
+            "blocks": 2671,
+            "in_lanes": 2671,
+            "out_lanes": 2671
+          },
+          "1024x1024": {
+            "blocks": 147,
+            "in_lanes": 1176,
+            "out_lanes": 1176
+          }
+        },
+        "unpack_lanes": 124,
+        "auth_bits_linear_and_unpack": 508288,
+        "auth_bits_input_masks": 119040,
+        "auth_bits_frob_masks": 4761600,
+        "total_auth_bits_for_svole": 5388928,
+        "dv_svole_lock_lanes_per_key": 61
+      },
+      "cf_online_delta": {
+        "lock_keys": 2,
+        "lock_soundness_bits": 256,
+        "out_n_lanes": 61,
+        "lock_tag_bytes": 1952,
+        "delta_rounds": -5,
+        "delta_s_to_u_bytes": 1776,
+        "delta_u_to_s_bytes": -144,
+        "delta_total_online_bytes": 1632
+      },
+      "mascot_single_correction_sensitivity": {
+        "conservative_double_correction_tau3": {
+          "tau_mascot": 3,
+          "derand_bytes_per_triple": 24576,
+          "bytes_per_gf128_triple": 24816.64,
+          "total_bytes": 1067818220,
+          "total_MB": 1067.82,
+          "total_GB": 1.0678
+        },
+        "single_correction_tau3": {
+          "tau_mascot": 3,
+          "cot_count_per_triple": 768,
+          "derand_bytes_per_triple": 12288,
+          "bytes_per_gf128_triple": 12528.64,
+          "total_bytes": 539520236,
+          "total_MB": 539.52,
+          "total_GB": 0.5395
+        },
+        "single_correction_tau4": {
+          "tau_mascot": 4,
+          "cot_count_per_triple": 1024,
+          "derand_bytes_per_triple": 16384,
+          "bytes_per_gf128_triple": 16638.72,
+          "total_bytes": 716224905,
+          "total_MB": 716.22,
+          "total_GB": 0.7162
+        }
+      },
+      "preprocessing_regimes": {
+        "IKNP_MASCOT_0LPN_0Ring": {
+          "assumptions": [
+            "RO/CCR hash + Base-OT (0 LPN, 0 rings)"
+          ],
+          "bits_per_svole": 128.0,
+          "bytes_per_gf128_triple": 57408,
+          "svole_bits_and_lock_MB": 172.698,
+          "mul_triples_GB": 2.4681,
+          "total_bytes": 2640872512,
+          "total_MB": 2640.87,
+          "total_GB": 2.6409,
+          "prep_rounds": 9
+        },
+        "SoftSpokenOT_v8_MASCOT_0LPN_0Ring": {
+          "assumptions": [
+            "RO/CCR hash + Base-OT (0 LPN, 0 rings; v=8 -> 16 bits/COT)"
+          ],
+          "bits_per_svole": 16.0,
+          "bytes_per_gf128_triple": 28800,
+          "svole_bits_and_lock_MB": 21.587,
+          "mul_triples_GB": 1.2382,
+          "total_bytes": 1259818368,
+          "total_MB": 1259.82,
+          "total_GB": 1.2598,
+          "prep_rounds": 9
+        },
+        "Ferret_sVOLE_SilentMASCOT_0Ring": {
+          "assumptions": [
+            "Regular-LPN (Ferret CCS 2020, 0 rings; Silver excluded per CRYPTO 2023 cryptanalysis) + RO + Base-OT"
+          ],
+          "bits_per_svole": 0.44,
+          "bytes_per_gf128_triple": 24816.64,
+          "svole_bits_and_lock_MB": 0.844,
+          "mul_triples_GB": 1.0669,
+          "total_bytes": 1067818220,
+          "total_MB": 1067.82,
+          "total_GB": 1.0678,
+          "prep_rounds": 11,
+          "single_correction_sensitivity": {
+            "conservative_double_correction_tau3": {
+              "tau_mascot": 3,
+              "derand_bytes_per_triple": 24576,
+              "bytes_per_gf128_triple": 24816.64,
+              "total_bytes": 1067818220,
+              "total_MB": 1067.82,
+              "total_GB": 1.0678
+            },
+            "single_correction_tau3": {
+              "tau_mascot": 3,
+              "cot_count_per_triple": 768,
+              "derand_bytes_per_triple": 12288,
+              "bytes_per_gf128_triple": 12528.64,
+              "total_bytes": 539520236,
+              "total_MB": 539.52,
+              "total_GB": 0.5395
+            },
+            "single_correction_tau4": {
+              "tau_mascot": 4,
+              "cot_count_per_triple": 1024,
+              "derand_bytes_per_triple": 16384,
+              "bytes_per_gf128_triple": 16638.72,
+              "total_bytes": 716224905,
+              "total_MB": 716.22,
+              "total_GB": 0.7162
+            }
+          }
+        },
+        "RingLPN_PCG_OLE_Reference_NonCharter": {
+          "assumptions": [
+            "Ring-LPN over F_{2^128}[X]/(X^N-1) (WARNING: polynomial-ring LPN; outside strict 0-ring conservatism)"
+          ],
+          "bits_per_svole": 0.44,
+          "bytes_per_gf128_triple_amortized": 652.27,
+          "svole_bits_and_lock_MB": 0.844,
+          "total_bytes": 28919409,
+          "total_MB": 28.92,
+          "total_GB": 0.0289,
+          "prep_rounds": 12
+        }
+      }
+    }
+  },
+  "sanity_check_results": {
+    "disclaimer": "SANITY_CHECK_ONLY_NOT_A_SECURITY_PROOF",
+    "profile_tested": "InkPool-Blind-2PC-ZeroGrind-Toy",
+    "bit_exact_parity_with_zerogrind_sig": true,
+    "cf_online_round_delta_verified": -5,
+    "cf_online_byte_delta_verified": 1632,
+    "tamper_vectors_caught": "7/7",
+    "black_box_concurrent_simulator": {
+      "user_internal_state_accessed": false,
+      "full_pre_unlock_spdz_gates_executed": true,
+      "post_release_rounds": 0,
+      "honest_interleaved_valid_sigs": 4,
+      "malicious_aborted_zero_oracle_queries": 4,
+      "total_oracle_queries_consumed": 4
+    },
+    "single_instance_hvzk_rom_verify_pass": true,
+    "two_fork_witness_extraction_pass": true
+  }
+}

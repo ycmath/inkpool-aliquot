@@ -1,0 +1,60 @@
+% Covers in a complete binary heap with 16 leaves: clustered versus spread hidden leaves.
+% Node (l, j): level l = 0 (root) .. 4 (leaves), index j = 0 .. 2^l - 1.
+\begin{tikzpicture}[
+    x=0.365cm, y=0.74cm,
+    plain/.style={circle, draw=rulegray, fill=white, line width=0.4pt, inner sep=0pt, minimum size=4.2pt},
+    onpath/.style={circle, draw=inksoft, fill=inksoft, line width=0.4pt, inner sep=0pt, minimum size=4.2pt},
+    cover/.style={rectangle, draw=figblue, fill=figblue, line width=0.4pt, inner sep=0pt, minimum size=5.6pt},
+    hidden/.style={circle, draw=figorange, fill=figorange, line width=0.4pt, inner sep=0pt, minimum size=6.2pt},
+    edge/.style={draw=rulegray, line width=0.4pt},
+    pathedge/.style={draw=inksoft, line width=1.0pt},
+  ]
+  \newcommand{\heapxy}[2]{({(#2+0.5)*pow(2,4-#1)-0.5},{4-#1})}
+  \newcommand{\heapedges}{%
+    \foreach \l in {0,1,2,3} {
+      \pgfmathtruncatemacro{\last}{pow(2,\l)-1}
+      \pgfmathtruncatemacro{\ln}{\l+1}
+      \foreach \j in {0,...,\last} {
+        \pgfmathtruncatemacro{\ca}{2*\j}
+        \pgfmathtruncatemacro{\cb}{2*\j+1}
+        \draw[edge] \heapxy{\l}{\j} -- \heapxy{\ln}{\ca};
+        \draw[edge] \heapxy{\l}{\j} -- \heapxy{\ln}{\cb};
+      }
+    }}
+  \newcommand{\heapnodes}{%
+    \foreach \l in {0,1,2,3,4} {
+      \pgfmathtruncatemacro{\last}{pow(2,\l)-1}
+      \foreach \j in {0,...,\last} { \node[plain] at \heapxy{\l}{\j} {}; }
+    }}
+
+  % ---------------- (a) clustered hidden leaves {5, 6}
+  \begin{scope}
+    \heapedges
+    \foreach \la/\ja/\lb/\jb in {0/0/1/0, 1/0/2/1, 2/1/3/2, 2/1/3/3, 3/2/4/5, 3/3/4/6}
+      { \draw[pathedge] \heapxy{\la}{\ja} -- \heapxy{\lb}{\jb}; }
+    \heapnodes
+    \foreach \l/\j in {0/0, 1/0, 2/1, 3/2, 3/3} { \node[onpath] at \heapxy{\l}{\j} {}; }
+    \foreach \l/\j in {1/1, 2/0, 4/4, 4/7} { \node[cover] at \heapxy{\l}{\j} {}; }
+    \foreach \l/\j in {4/5, 4/6} { \node[hidden] at \heapxy{\l}{\j} {}; }
+    \node[font=\small, anchor=north] at (7.5,-0.55) {(a) clustered: $\cov(S)=4$};
+  \end{scope}
+
+  % ---------------- (b) spread hidden leaves {2, 13}
+  \begin{scope}[xshift=7.3cm]
+    \heapedges
+    \foreach \la/\ja/\lb/\jb in {0/0/1/0, 1/0/2/0, 2/0/3/1, 3/1/4/2, 0/0/1/1, 1/1/2/3, 2/3/3/6, 3/6/4/13}
+      { \draw[pathedge] \heapxy{\la}{\ja} -- \heapxy{\lb}{\jb}; }
+    \heapnodes
+    \foreach \l/\j in {0/0, 1/0, 2/0, 3/1, 1/1, 2/3, 3/6} { \node[onpath] at \heapxy{\l}{\j} {}; }
+    \foreach \l/\j in {2/1, 3/0, 4/3, 2/2, 3/7, 4/12} { \node[cover] at \heapxy{\l}{\j} {}; }
+    \foreach \l/\j in {4/2, 4/13} { \node[hidden] at \heapxy{\l}{\j} {}; }
+    \node[font=\small, anchor=north] at (7.5,-0.55) {(b) spread: $\cov(S)=6$};
+  \end{scope}
+
+  % ---------------- legend
+  \begin{scope}[yshift=-1.55cm, xshift=0.9cm, font=\footnotesize]
+    \node[hidden] (lh) at (0,0) {};  \node[anchor=west] at (0.5,0) {hidden leaf (commitment sent)};
+    \node[cover]  (lc) at (14.2,0) {}; \node[anchor=west] at (14.7,0) {cover node (seed sent)};
+    \node[onpath] (lp) at (25.6,0) {}; \node[anchor=west] at (26.1,0) {on a hidden path};
+  \end{scope}
+\end{tikzpicture}

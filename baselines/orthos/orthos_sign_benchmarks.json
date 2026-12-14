@@ -1,0 +1,192 @@
+{
+  "scheme": "Orthos-Sign",
+  "architecture": "Dual-Hardness Non-Commutative Dihedral Module Fiat-Shamir with Aborts (D-MLDSA) + Quasi-Cyclic Binary Syndrome Stern ZK Proof (QC-Stern) with Joint SHAKE256 FS Challenge",
+  "environment": {
+    "python_version": "3.14.0",
+    "numpy_version": "2.4.1",
+    "platform": "win32",
+    "total_suite_wall_seconds": 29.423
+  },
+  "verification": {
+    "primitive_root_primes": {
+      "509": {
+        "r": 509,
+        "two_r": 1018,
+        "ord_r_of_2": 508,
+        "r_minus_1_factors": [
+          2,
+          127
+        ],
+        "cyclotomic_irreducible_over_F2": true
+      },
+      "523": {
+        "r": 523,
+        "two_r": 1046,
+        "ord_r_of_2": 522,
+        "r_minus_1_factors": [
+          2,
+          3,
+          29
+        ],
+        "cyclotomic_irreducible_over_F2": true
+      },
+      "541": {
+        "r": 541,
+        "two_r": 1082,
+        "ord_r_of_2": 540,
+        "r_minus_1_factors": [
+          2,
+          3,
+          5
+        ],
+        "cyclotomic_irreducible_over_F2": true
+      }
+    },
+    "noncommutative_right_associativity": {
+      "non_commutative_c_s1_rate": "40/40",
+      "right_associative_exact_trials": 40,
+      "naive_left_mul_mismatch_rate": "40/40",
+      "dilithium_q_minus_1_wrap_verified": true
+    }
+  },
+  "benchmarks": {
+    "Orthos-Sign-Compact": {
+      "parameter_set": "Orthos-Sign-Compact",
+      "parameters": {
+        "n": 128,
+        "k": 2,
+        "ell": 2,
+        "q": 8380417,
+        "eta": 2,
+        "gamma1": 131072,
+        "gamma2": 95232,
+        "kappa": 32,
+        "beta": 64,
+        "r": 509,
+        "ord_r_2": 508,
+        "w_stern": 56,
+        "tau_stern": 132,
+        "stern_soundness_log2": -77.22
+      },
+      "correctness_and_forgery": {
+        "valid_roundtrips": "100/100",
+        "pass_rate_percent": 100.0,
+        "deterministic_hedged_verified": true,
+        "forgery_rejections": {
+          "message_tampering": "20/20",
+          "leg1_z_tampering": "20/20",
+          "leg2_stern_response_tampering": "20/20",
+          "cross_signature_splicing": "20/20",
+          "wrong_public_key": "20/20"
+        }
+      },
+      "sizes_bytes": {
+        "public_key_bytes": 1600,
+        "secret_key_bytes": 1728,
+        "signature_mean_bytes": 23576.52,
+        "signature_min_bytes": 21121,
+        "signature_max_bytes": 26337,
+        "breakdown": {
+          "leg1_pk_bytes": 1504,
+          "leg2_pk_bytes": 96,
+          "leg1_sig_fixed_bytes": 1184,
+          "leg2_sig_mean_bytes": 22392.52
+        }
+      },
+      "rejection_sampling": {
+        "mean_leg1_attempts": 1.76,
+        "max_leg1_attempts": 6
+      },
+      "latency_ms": {
+        "iterations": 100,
+        "keygen": {
+          "mean_ms": 3.0959,
+          "median_ms": 1.3366,
+          "p95_ms": 7.8389,
+          "stdev_ms": 2.9947
+        },
+        "sign": {
+          "mean_ms": 41.789,
+          "median_ms": 35.0418,
+          "p95_ms": 86.8216,
+          "stdev_ms": 28.5985
+        },
+        "verify": {
+          "mean_ms": 26.9908,
+          "median_ms": 20.5097,
+          "p95_ms": 61.7402,
+          "stdev_ms": 21.645
+        }
+      }
+    },
+    "Orthos-Sign-128": {
+      "parameter_set": "Orthos-Sign-128",
+      "parameters": {
+        "n": 128,
+        "k": 2,
+        "ell": 2,
+        "q": 8380417,
+        "eta": 2,
+        "gamma1": 131072,
+        "gamma2": 95232,
+        "kappa": 32,
+        "beta": 64,
+        "r": 509,
+        "ord_r_2": 508,
+        "w_stern": 56,
+        "tau_stern": 219,
+        "stern_soundness_log2": -128.11
+      },
+      "correctness_and_forgery": {
+        "valid_roundtrips": "100/100",
+        "pass_rate_percent": 100.0,
+        "deterministic_hedged_verified": true,
+        "forgery_rejections": {
+          "message_tampering": "20/20",
+          "leg1_z_tampering": "20/20",
+          "leg2_stern_response_tampering": "20/20",
+          "cross_signature_splicing": "20/20",
+          "wrong_public_key": "20/20"
+        }
+      },
+      "sizes_bytes": {
+        "public_key_bytes": 1600,
+        "secret_key_bytes": 1728,
+        "signature_mean_bytes": 38457.4,
+        "signature_min_bytes": 34919,
+        "signature_max_bytes": 42631,
+        "breakdown": {
+          "leg1_pk_bytes": 1504,
+          "leg2_pk_bytes": 96,
+          "leg1_sig_fixed_bytes": 1184,
+          "leg2_sig_mean_bytes": 37273.4
+        }
+      },
+      "rejection_sampling": {
+        "mean_leg1_attempts": 1.88,
+        "max_leg1_attempts": 7
+      },
+      "latency_ms": {
+        "iterations": 100,
+        "keygen": {
+          "mean_ms": 3.421,
+          "median_ms": 1.846,
+          "p95_ms": 8.7329,
+          "stdev_ms": 3.0127
+        },
+        "sign": {
+          "mean_ms": 75.5461,
+          "median_ms": 73.8277,
+          "p95_ms": 129.2934,
+          "stdev_ms": 36.8013
+        },
+        "verify": {
+          "mean_ms": 40.678,
+          "median_ms": 37.8159,
+          "p95_ms": 83.4772,
+          "stdev_ms": 27.8288
+        }
+      }
+    }
+  }
+}

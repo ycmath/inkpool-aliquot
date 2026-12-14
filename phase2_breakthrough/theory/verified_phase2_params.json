@@ -1,0 +1,748 @@
+{
+  "schema_version": "2.2.0",
+  "title": "InkPool / Aliquot Phase 2 \u2014 Mathematically & Red-Team Verified Parameter Ledger",
+  "authors": [
+    "@formal-prover (Neon XHigh Exact Bounds)",
+    "Synced with @horizon-ideator, @adversary (#30), @rust-optimizer (#29)"
+  ],
+  "strict_mandates": {
+    "cyclic_or_cyclotomic_rings": 0,
+    "algebraic_trapdoors": 0,
+    "unsafe_rust_blocks": 0,
+    "external_rust_crates": 0,
+    "rejection_aborts_sign": 0,
+    "doom_ring_penalty_bits": 0.0
+  },
+  "theorem_p2_1_small_prime_paradox_and_f2_optimality": {
+    "headline_result": "Naive full-dim q < sqrt(w) is FALSIFIED by Systematic-Row-Punctured Sub-Lattice O_SVP (q=11 -> 0.0b, q=7 -> 18.7b, q=5 -> 58.4b). Exact Kannan competitor analysis including (0, q*M) proves t + M^2 < min(q^2, q^2*M^2) is uniquely maximized at M* = 1 with strict cutoff t <= q^2 - 2 (no positive diagonal rescaling beats t <= q^2 - 2!). Hardening w(q) >= w_min(q) = Omega(q^2) for true 128b SubLat-O_SVP cancels the 2/(1-cos(2pi/q)) Rademacher tolerance gain, proving q=2 is the unique global Shannon-bandwidth optimum among all primes.",
+    "exact_constants": {
+      "cjloss_theta3_density_constant": 0.94084,
+      "f2_rademacher_attenuation": 2.0,
+      "f2_shannon_fom_optimum": 139804.0,
+      "exact_kannan_strict_cutoff_rule": "t + M^2 < min(q^2, q^2 * M^2) => uniquely maximized at M* = 1 with strict cutoff t <= q^2 - 2 (t <= 2 for q = 2; M=1/2 allows only t=0 due to (0, 2M) competitor!)",
+      "oracle_scope_qualification": "O_SVP denotes direct q-ary / Kannan / punctured-sublattice / dual-lattice / rescaled Bai-Galbraith SVP embeddings (Ajtai STOC 1998 randomized Cook-reduction from arbitrary poly-dim exact L2-SVP to NP is asymptotically in O_MQ and gives no concrete attack at finite cryptographic dimensions)."
+    },
+    "prime_sweep_q2_to_q13": [
+      {
+        "q": 2,
+        "rademacher_attenuation_1_minus_cos": 2.0,
+        "variance_gain_vs_f2": 1.0,
+        "naive_w": 148,
+        "naive_n": 65536,
+        "naive_sqrt_w": 12.17,
+        "naive_sublat_svp_M1_bits": 135.02,
+        "naive_sublat_svp_Mhalf_bits": 129.49,
+        "true_w_min_128b_M1": 141,
+        "true_w_min_128b_Mhalf": 147,
+        "shannon_optimal_Fq": {
+          "n_opt": 49152,
+          "w_opt": 148,
+          "C_Fq_bits": 0.1236,
+          "C_bin_bits": 0.1236,
+          "FOM_Fq": 139804.0
+        },
+        "shannon_optimal_FOM_bin": 139804.0,
+        "verdict": "GLOBAL_OPTIMUM_SURVIVED"
+      },
+      {
+        "q": 3,
+        "rademacher_attenuation_1_minus_cos": 1.5,
+        "variance_gain_vs_f2": 1.333,
+        "naive_w": 148,
+        "naive_n": 49152,
+        "naive_sqrt_w": 12.17,
+        "naive_sublat_svp_M1_bits": 110.74,
+        "naive_sublat_svp_Mhalf_bits": 106.64,
+        "true_w_min_128b_M1": 167,
+        "true_w_min_128b_Mhalf": 171,
+        "shannon_optimal_Fq": {
+          "n_opt": 40960,
+          "w_opt": 171,
+          "C_Fq_bits": 0.1558,
+          "C_bin_bits": 0.1108,
+          "FOM_Fq": 164499.0
+        },
+        "shannon_optimal_FOM_bin": 194997.4,
+        "verdict": "ELIMINATED_SMALL_PRIME_PARADOX"
+      },
+      {
+        "q": 5,
+        "rademacher_attenuation_1_minus_cos": 0.690983,
+        "variance_gain_vs_f2": 2.894,
+        "naive_w": 148,
+        "naive_n": 22528,
+        "naive_sqrt_w": 12.17,
+        "naive_sublat_svp_M1_bits": 60.8,
+        "naive_sublat_svp_Mhalf_bits": 58.41,
+        "true_w_min_128b_M1": 231,
+        "true_w_min_128b_Mhalf": 234,
+        "shannon_optimal_Fq": {
+          "n_opt": 40960,
+          "w_opt": 234,
+          "C_Fq_bits": 0.2352,
+          "C_bin_bits": 0.2057,
+          "FOM_Fq": 196094.8
+        },
+        "shannon_optimal_FOM_bin": 209721.4,
+        "verdict": "ELIMINATED_SMALL_PRIME_PARADOX"
+      },
+      {
+        "q": 7,
+        "rademacher_attenuation_1_minus_cos": 0.37651,
+        "variance_gain_vs_f2": 5.312,
+        "naive_w": 148,
+        "naive_n": 12288,
+        "naive_sqrt_w": 12.17,
+        "naive_sublat_svp_M1_bits": 19.87,
+        "naive_sublat_svp_Mhalf_bits": 18.72,
+        "true_w_min_128b_M1": 312,
+        "true_w_min_128b_Mhalf": 315,
+        "shannon_optimal_Fq": {
+          "n_opt": 40960,
+          "w_opt": 315,
+          "C_Fq_bits": 0.2441,
+          "C_bin_bits": 0.2291,
+          "FOM_Fq": 232730.8
+        },
+        "shannon_optimal_FOM_bin": 240239.7,
+        "verdict": "ELIMINATED_SMALL_PRIME_PARADOX"
+      },
+      {
+        "q": 11,
+        "rademacher_attenuation_1_minus_cos": 0.158746,
+        "variance_gain_vs_f2": 12.599,
+        "naive_w": 148,
+        "naive_n": 5120,
+        "naive_sqrt_w": 12.17,
+        "naive_sublat_svp_M1_bits": 0.0,
+        "naive_sublat_svp_Mhalf_bits": 0.0,
+        "true_w_min_128b_M1": 519,
+        "true_w_min_128b_Mhalf": 522,
+        "shannon_optimal_Fq": {
+          "n_opt": 40960,
+          "w_opt": 522,
+          "C_Fq_bits": 0.1826,
+          "C_bin_bits": 0.1785,
+          "FOM_Fq": 331578.8
+        },
+        "shannon_optimal_FOM_bin": 335382.7,
+        "verdict": "ELIMINATED_SMALL_PRIME_PARADOX"
+      },
+      {
+        "q": 13,
+        "rademacher_attenuation_1_minus_cos": 0.114544,
+        "variance_gain_vs_f2": 17.461,
+        "naive_w": 170,
+        "naive_n": 4864,
+        "naive_sqrt_w": 13.04,
+        "naive_sublat_svp_M1_bits": 0.0,
+        "naive_sublat_svp_Mhalf_bits": 0.0,
+        "true_w_min_128b_M1": 645,
+        "true_w_min_128b_Mhalf": 647,
+        "shannon_optimal_Fq": {
+          "n_opt": 49152,
+          "w_opt": 650,
+          "C_Fq_bits": 0.2127,
+          "C_bin_bits": 0.2089,
+          "FOM_Fq": 394385.7
+        },
+        "shannon_optimal_FOM_bin": 397925.6,
+        "verdict": "ELIMINATED_SMALL_PRIME_PARADOX"
+      }
+    ],
+    "phase1_binary_regression": {
+      "Aliquot-Bin-128-L1_w138": {
+        "sublat_osvp_strict_M1_t2_bits": 125.23,
+        "sublat_osvp_conservative_t3_bits": 119.81,
+        "note": "Zero-Day #1 refines w=138 to 125.23b (<128b) even under strict M*=1 (t<=2); confirms w=148 is strictly required."
+      },
+      "Aliquot-Bin-128_w148": {
+        "sublat_osvp_strict_M1_t2_bits": 135.02,
+        "sublat_osvp_conservative_t3_bits": 129.49,
+        "verdict": "SURVIVES_STRICT_AND_CONSERVATIVE_BOUNDS"
+      }
+    }
+  },
+  "theorem_p2_2_expander_cascade_and_spin_glass_fwht": {
+    "headline_result": "1-hop sparse A is provably eliminated for d_r < 19,600 (Krawtchouk bias + BP); square-H1, even-degree, and fixed-bucket sampling (Zero-Day #3: weight-814 dual codewords) are eliminated. Unsegregated odd 2-hop A = H_1*H_2 (d1=d2=165, t=n) + Spin-Glass Confidence-Erasure FWHT (tau_conf=44, Forney RS[68,32]) cuts XOF stream 8.27x (256 MB -> 30.94 MB), bit-XORs 66.1x, and CT by 98,496 B (656,640 B -> 558,144 B) at exact DFR <= 2^-143.61 while keeping q=2 O_SVP immunity.",
+    "one_hop_krawtchouk_nogo_n65536_w148": [
+      {
+        "row_degree_d": 8,
+        "density": 0.00012,
+        "log2_single_row_bias": -0.05,
+        "distinguishing_samples_log2": 0.1,
+        "survives_2_neg128_bias": false
+      },
+      {
+        "row_degree_d": 16,
+        "density": 0.00024,
+        "log2_single_row_bias": -0.1,
+        "distinguishing_samples_log2": 0.2,
+        "survives_2_neg128_bias": false
+      },
+      {
+        "row_degree_d": 32,
+        "density": 0.00049,
+        "log2_single_row_bias": -0.21,
+        "distinguishing_samples_log2": 0.4,
+        "survives_2_neg128_bias": false
+      },
+      {
+        "row_degree_d": 64,
+        "density": 0.00098,
+        "log2_single_row_bias": -0.42,
+        "distinguishing_samples_log2": 0.8,
+        "survives_2_neg128_bias": false
+      },
+      {
+        "row_degree_d": 128,
+        "density": 0.00195,
+        "log2_single_row_bias": -0.84,
+        "distinguishing_samples_log2": 1.7,
+        "survives_2_neg128_bias": false
+      },
+      {
+        "row_degree_d": 512,
+        "density": 0.00781,
+        "log2_single_row_bias": -3.37,
+        "distinguishing_samples_log2": 6.7,
+        "survives_2_neg128_bias": false
+      },
+      {
+        "row_degree_d": 2048,
+        "density": 0.03125,
+        "log2_single_row_bias": -13.81,
+        "distinguishing_samples_log2": 27.6,
+        "survives_2_neg128_bias": false
+      },
+      {
+        "row_degree_d": 4096,
+        "density": 0.0625,
+        "log2_single_row_bias": -28.59,
+        "distinguishing_samples_log2": 57.2,
+        "survives_2_neg128_bias": false
+      },
+      {
+        "row_degree_d": 8192,
+        "density": 0.125,
+        "log2_single_row_bias": -61.61,
+        "distinguishing_samples_log2": 123.2,
+        "survives_2_neg128_bias": false
+      },
+      {
+        "row_degree_d": 9822,
+        "density": 0.14987,
+        "log2_single_row_bias": -76.33,
+        "distinguishing_samples_log2": 152.7,
+        "survives_2_neg128_bias": false
+      },
+      {
+        "row_degree_d": 16384,
+        "density": 0.25,
+        "log2_single_row_bias": -148.73,
+        "distinguishing_samples_log2": 297.5,
+        "survives_2_neg128_bias": true
+      },
+      {
+        "row_degree_d": 19644,
+        "density": 0.29974,
+        "log2_single_row_bias": -196.64,
+        "distinguishing_samples_log2": 393.3,
+        "survives_2_neg128_bias": true
+      }
+    ],
+    "zero_day_3_bucket_bounds_postmortem": {
+      "flaw": "Fixed contiguous bucket partition of H_2 rows puts every pair indicator v = 1_{B_i} xor 1_{B_j} (weight 814 at n=65536, d2=161) in ker(H_2) <= ker(A), creating binom(161, 2) = 12,880 public dual codewords with Krawtchouk bias (1 - 2*814/65536)^148 = 0.0241 (2^-5.37) and live Toy dual_Z = 10.01.",
+      "fix": "Unsegregated Robert Floyd distinct odd-weight subset sampling per row across all n columns -> live dual_Z = 0.56, H2*v==0: False, CLEARED.",
+      "mathematical_disclaimers": {
+        "all_ones_parity_invariant": "Because every row of H_1 and H_2 is odd, A*1_n = 1_m deterministically, so U*1_n = R*1_m leaks exactly 1 linear parity bit out of Bob's 32,768-bit uniform mask R (reducing R entropy from 32,768 to 32,767 bits; U*1_n remains strictly uniform Bern(1/2) for IND-CPA).",
+        "exact_hypergeom_intermediate_density": {
+          "d161": 0.259193,
+          "d165": 0.263536
+        },
+        "exact_expected_product_row_weight": {
+          "d161": 17940.9,
+          "d165": 18521.48
+        },
+        "isd_equivalence_disclaimer": "2-hop expander security is backed by exact single-row Krawtchouk bias (2^-176.4), zero-column tail (<2^-103), empirical live dual/Walsh clearance, and absence of low-weight duals, rather than a formal worst-case reduction to dense-A ISD; Floyd's 16-bit (u16*(i+1))>>16 carries <2^-16 per-draw modulo bias while preserving exact distinct odd degree."
+      }
+    },
+    "spin_glass_erasure_fwht_exact_verification": {
+      "p_err_exact_n65536_w148": 0.24452545,
+      "tau_conf_44_RS68_32": {
+        "tau_conf": 44,
+        "log2_q1_erasure": -6.32,
+        "log2_q2_undetected_err": -12.32,
+        "log2_dfr": -143.61
+      },
+      "tau_conf_44_RS66_32": {
+        "tau_conf": 44,
+        "log2_q1_erasure": -6.32,
+        "log2_q2_undetected_err": -12.32,
+        "log2_dfr": -134.83
+      },
+      "hard_decision_RS74_32": {
+        "log2_p_byte": -8.78,
+        "log2_dfr": -131.73
+      },
+      "hard_decision_RS80_32_phase1": {
+        "log2_p_byte": -8.78,
+        "log2_dfr": -151.45
+      }
+    },
+    "parameter_sets": {
+      "Aliquot-v2-Expander-Toy": {
+        "n": 1024,
+        "m": 512,
+        "w_A": 14,
+        "w_B": 14,
+        "d1_odd": 25,
+        "d2_odd": 25,
+        "sampler": "Unsegregated Robert Floyd distinct odd-weight subset per row (zero fixed buckets, zero parity nullspace)",
+        "expected_eff_row_weight": 366,
+        "expected_eff_density": 0.357,
+        "exact_single_row_krawtchouk_bias_log2": -27.09,
+        "distinguishing_samples_log2": 54.2,
+        "intermediate_H2x_density": 0.2519,
+        "zero_column_prob_H1_log2": -8.0,
+        "alon_boppana_spectral_ratio": 0.3919,
+        "L_A": 128,
+        "L_B": 64,
+        "rs_N": 64,
+        "rs_K": 32,
+        "p_err_exact": 0.162587,
+        "decoding_dfr": {
+          "tau_conf": 36,
+          "log2_q1_erasure": -25.72,
+          "log2_q2_undetected_err": -23.22,
+          "log2_dfr": -342.43
+        },
+        "pk_bytes": 8224,
+        "ct_bytes": 9216,
+        "streamed_xof_mb": 0.073,
+        "dense_xof_mb": 0.062,
+        "xof_reduction_factor": 0.85,
+        "xor_ops_reduction_factor": 6.83
+      },
+      "Aliquot-v2-Expander-Med": {
+        "n": 4096,
+        "m": 2048,
+        "w_A": 34,
+        "w_B": 34,
+        "d1_odd": 45,
+        "d2_odd": 45,
+        "sampler": "Unsegregated Robert Floyd distinct odd-weight subset per row (zero fixed buckets, zero parity nullspace)",
+        "expected_eff_row_weight": 1294,
+        "expected_eff_density": 0.316,
+        "exact_single_row_krawtchouk_bias_log2": -50.36,
+        "distinguishing_samples_log2": 100.7,
+        "intermediate_H2x_density": 0.2651,
+        "zero_column_prob_H1_log2": -20.5,
+        "alon_boppana_spectral_ratio": 0.2948,
+        "L_A": 128,
+        "L_B": 64,
+        "rs_N": 64,
+        "rs_K": 32,
+        "p_err_exact": 0.21834,
+        "decoding_dfr": {
+          "tau_conf": 40,
+          "log2_q1_erasure": -11.34,
+          "log2_q2_undetected_err": -13.93,
+          "log2_dfr": -179.39
+        },
+        "pk_bytes": 32800,
+        "ct_bytes": 33792,
+        "streamed_xof_mb": 0.527,
+        "dense_xof_mb": 1.0,
+        "xof_reduction_factor": 1.9,
+        "xor_ops_reduction_factor": 15.17
+      },
+      "Aliquot-v2-Expander-128": {
+        "n": 65536,
+        "m": 32768,
+        "w_A": 148,
+        "w_B": 148,
+        "d1_odd": 165,
+        "d2_odd": 165,
+        "sampler": "Unsegregated Robert Floyd distinct odd-weight subset per row (zero fixed buckets, zero parity nullspace)",
+        "expected_eff_row_weight": 18521,
+        "expected_eff_density": 0.2826,
+        "exact_single_row_krawtchouk_bias_log2": -178.88,
+        "distinguishing_samples_log2": 357.8,
+        "intermediate_H2x_density": 0.2631,
+        "zero_column_prob_H1_log2": -103.0,
+        "alon_boppana_spectral_ratio": 0.1552,
+        "L_A": 128,
+        "L_B": 68,
+        "rs_N": 68,
+        "rs_K": 32,
+        "p_err_exact": 0.244525,
+        "decoding_dfr": {
+          "tau_conf": 44,
+          "log2_q1_erasure": -6.32,
+          "log2_q2_undetected_err": -12.32,
+          "log2_dfr": -143.61
+        },
+        "pk_bytes": 524320,
+        "ct_bytes": 558144,
+        "streamed_xof_mb": 30.938,
+        "dense_xof_mb": 256.0,
+        "xof_reduction_factor": 8.27,
+        "xor_ops_reduction_factor": 66.2,
+        "sublat_osvp_M1_bits": 135.02,
+        "sublat_osvp_Mhalf_bits": 129.49,
+        "bjmm_gate_free_doom_bits": 144.2,
+        "bjmm_ram_doom_bits": 146.17,
+        "quantum_bjmm_bits": 86.2,
+        "ct_bytes_saved_vs_phase1": 98496
+      },
+      "Aliquot-v2-Expander-128-RS74": {
+        "n": 65536,
+        "m": 32768,
+        "w_A": 148,
+        "w_B": 148,
+        "d1_odd": 161,
+        "d2_odd": 161,
+        "sampler": "Unsegregated Robert Floyd distinct odd-weight subset per row (zero fixed buckets, zero parity nullspace)",
+        "expected_eff_row_weight": 17941,
+        "expected_eff_density": 0.2738,
+        "exact_single_row_krawtchouk_bias_log2": -170.26,
+        "distinguishing_samples_log2": 340.5,
+        "intermediate_H2x_density": 0.2588,
+        "zero_column_prob_H1_log2": -100.1,
+        "alon_boppana_spectral_ratio": 0.1571,
+        "L_A": 128,
+        "L_B": 74,
+        "rs_N": 74,
+        "rs_K": 32,
+        "p_err_exact": 0.244525,
+        "decoding_dfr": {
+          "tau_conf": 0,
+          "log2_p_byte_hard": -8.78,
+          "log2_dfr": -131.73
+        },
+        "pk_bytes": 524320,
+        "ct_bytes": 607392,
+        "streamed_xof_mb": 30.188,
+        "dense_xof_mb": 256.0,
+        "xof_reduction_factor": 8.48,
+        "xor_ops_reduction_factor": 67.84,
+        "sublat_osvp_M1_bits": 135.02,
+        "sublat_osvp_Mhalf_bits": 129.49,
+        "bjmm_ram_doom_bits": 146.17,
+        "ct_bytes_saved_vs_phase1": 49248
+      },
+      "Aliquot-v2-Dual-KEM-128": {
+        "leg1": "Aliquot-LWR-128 (pk=17,952 B, ct=18,080 B, DFR=0, Core-SVP=195.1b C / 177.0b Q, Hybrid=132.0b)",
+        "leg2": "Aliquot-v2-Expander-128 (pk=524,320 B, ct=558,144 B, DFR<=2^-143.61, BJMM=146.17b, SubLat-SVP=135.02b/129.49b)",
+        "pk_bytes": 542272,
+        "ct_bytes": 576224,
+        "ct_bytes_saved_vs_phase1_dual": 98496,
+        "log2_dfr_total": -143.61,
+        "oracle_survival": {
+          "O_Abelian": "SURVIVES",
+          "O_SVP": "SURVIVES",
+          "O_CodeAlg": "SURVIVES",
+          "O_MQ": "BROKEN"
+        },
+        "redteam_verdict": "SURVIVED (CLEARED, 32/32 live CCA2 tampers rejected with 32 unique k_rej)"
+      }
+    }
+  },
+  "theorem_p2_3_inkpool_hypercube_sign": {
+    "headline_result": "All-in-One VOLE-in-the-Head over Rabin-verified irreducible F_{2^136} = F_{2^8}[Y]/(Y^17 + Y + 0x02) with independent SHAKE128/256 batching weights chi_quad/chi_lin, Spread-Block SubLat-O_SVP hardened Regular-SD (n=1664, m=832, w=208, B=8), and right-half block-parity compression achieves exact constant signature size 4,941 B (4.83 KB \u2014 8.30x smaller than Phase 1 41,024 B, 7.85x smaller than Orthos-Sign-128), 136 B PK, KZ-grinding-proof soundness <= 2^-134, Delta_SD = 0 HVZK, 0 cyclic rings, 0 DOOM, 0 aborts.",
+    "extension_field": {
+      "base_field": "AES GF(2^8) = F_2[x]/(x^8 + x^4 + x^3 + x + 1) (0x11B)",
+      "modulus_poly": "g_17(Y) = Y^17 + Y + 0x02 (Rabin-verified irreducible over GF(2^8))",
+      "companion_deg18_poly": "g_18(Y) = Y^18 + Y^9 + 0x20 (Rabin-verified irreducible over GF(2^8))",
+      "reduction_ops_per_high_byte": "1 XOR + 1 xtime (zero full GF(256) multiplies in reduction)"
+    },
+    "soundness_and_grinding": {
+      "tau_trees": 17,
+      "depth_D": 8,
+      "N_vats": 256,
+      "L_bits": 136,
+      "B_chk_bits": 136,
+      "independent_chi_expansion": true,
+      "exact_interactive_soundness_error": "2/q + 153/(256*q) + 1/q = 921/(256 * 2^136) < 2^-134.15 (accounting for adaptive Round-2 slope selection across all 17 trees; q = 2^136)",
+      "interactive_soundness_bits": 134.15,
+      "fiat_shamir_rom_forging_bound": "Adv_EUF-CMA <= Adv_RegSD + Q_1*(153/q) + Q_2*(2/q) + Q_H^2/2^256 + delta_sim (FAEST Sec 9 online-extractable ROM binding; no Kales-Zaverucha multi-round splitting)",
+      "hvzk_ideal_vole_statistical_distance": 0.0,
+      "hvzk_concrete_ggm_computational_bound": "Delta_SD = 0 in ideal-VOLE hybrid; concrete 128-bit leaf-seed GGM tree achieves computational HVZK up to Q_H / 2^128 in the ROM",
+      "five_pass_kz_grinding_comparison": [
+        {
+          "N": 256,
+          "field_bits": 8,
+          "tau": 19,
+          "kz_bits": 71.8,
+          "t_star": 11
+        },
+        {
+          "N": 256,
+          "field_bits": 16,
+          "tau": 18,
+          "kz_bits": 96.0,
+          "t_star": 6
+        },
+        {
+          "N": 256,
+          "field_bits": 64,
+          "tau": 16,
+          "kz_bits": 120.0,
+          "t_star": 1
+        },
+        {
+          "N": 256,
+          "field_bits": 64,
+          "tau": 18,
+          "kz_bits": 128.01,
+          "t_star": 2
+        },
+        {
+          "N": 256,
+          "field_bits": 128,
+          "tau": 17,
+          "kz_bits": 128.08,
+          "t_star": 1
+        }
+      ]
+    },
+    "zero_day_2_spread_block_postmortem": {
+      "pre_patch_params": {
+        "n": 1536,
+        "m": 768,
+        "w": 192,
+        "B": 8,
+        "sig_bytes_no_comp": 5026
+      },
+      "pre_patch_reg_sd": {
+        "k_eff": 576,
+        "reg_prange_bits": 192.0,
+        "reg_stern_gf_bits": 172.4,
+        "reg_stern_ram_bits": 181.99,
+        "q_reg_isd_gf_bits": 97.36,
+        "briaud_oygarden_d_reg": 12,
+        "briaud_oygarden_strassen_bits": 227.5,
+        "briaud_oygarden_cw_bits": 192.29,
+        "uniqueness_gap_bits": -192.0
+      },
+      "pre_patch_spread_block_strict_M1_t2": {
+        "spread_block_bits": 124.97,
+        "hypergeom_block_parity_bits": 136.08,
+        "d": 600,
+        "dm": 24,
+        "w_cap": 2,
+        "s_lo": 3,
+        "n_blocks_s_hi": 24
+      },
+      "pre_patch_spread_block_conservative_t3": {
+        "spread_block_bits": 122.37,
+        "hypergeom_block_parity_bits": 133.28,
+        "d": 609,
+        "dm": 33,
+        "w_cap": 3,
+        "s_lo": 3,
+        "n_blocks_s_hi": 33
+      },
+      "proof_of_worst_case": "Exact Hoeffding (1956) pairwise-product exchange proof: holding p_i + p_j fixed and increasing p_i*p_j by delta shifts Pr[W_S <= t] by exactly delta*(a_t - a_{t-1}). Since E[T] >= 76 >> t for t in {2,3}, t*a_t >= (E[T] - t + 1)*a_{t-1} => a_t > a_{t-1}, so maximally spread s_j in {floor(d/w), ceil(d/w)} uniquely maximizes Pr[W_S <= t] (including over dropping whole blocks), dropping n=1536,w=192 to 124.97b (strict t<=2) / 122.37b (t<=3) < 128b!",
+      "remediation": "Bump 1 u64 word to n=1664, m=832, w=208, B=8 AND apply right-half block-parity compression -> simultaneously raises Spread-Block SubLat-O_SVP to 135.61b (strict M*=1, t<=2; 140.63b at dm=40) / 132.91b (conservative t<=3; 137.87b at dm=49) AND shrinks signature from 5,026 B to 4,941 B!"
+    },
+    "parameter_sets": {
+      "InkPool-Hypercube-Sign-Toy": {
+        "n": 256,
+        "m": 128,
+        "w": 32,
+        "B": 8,
+        "tau": 17,
+        "depth": 4,
+        "N_vats": 16,
+        "compress_right_parity": true,
+        "wire": {
+          "pk_bytes": 48,
+          "k_vole_bits": 112,
+          "k_vole_bytes": 14,
+          "ell_vole_bits": 384,
+          "ell_vole_bytes": 48,
+          "header_bytes": 96,
+          "d0_utilde_a1tilde_bytes": 48,
+          "c_corrs_bytes": 768,
+          "ggm_openings_bytes": 1632,
+          "total_sig_bytes": 2544,
+          "sig_kb": 2.48
+        },
+        "security": {
+          "k_eff": 96,
+          "reg_prange_bits": 32.0,
+          "reg_stern_gf_bits": 28.86,
+          "reg_stern_ram_bits": 35.86,
+          "q_reg_isd_gf_bits": 17.36,
+          "briaud_oygarden_d_reg": 4,
+          "briaud_oygarden_strassen_bits": 60.82,
+          "briaud_oygarden_cw_bits": 51.4,
+          "uniqueness_gap_bits": -32.0
+        }
+      },
+      "InkPool-Hypercube-Sign-128": {
+        "n": 1664,
+        "m": 832,
+        "w": 208,
+        "B": 8,
+        "tau": 17,
+        "depth": 8,
+        "N_vats": 256,
+        "compress_right_parity": true,
+        "wire": {
+          "pk_bytes": 136,
+          "k_vole_bits": 728,
+          "k_vole_bytes": 91,
+          "ell_vole_bits": 1000,
+          "ell_vole_bytes": 125,
+          "header_bytes": 96,
+          "d0_utilde_a1tilde_bytes": 125,
+          "c_corrs_bytes": 2000,
+          "ggm_openings_bytes": 2720,
+          "total_sig_bytes": 4941,
+          "sig_kb": 4.83
+        },
+        "wire_without_right_compression": {
+          "pk_bytes": 136,
+          "k_vole_bits": 832,
+          "k_vole_bytes": 104,
+          "ell_vole_bits": 1104,
+          "ell_vole_bytes": 138,
+          "header_bytes": 96,
+          "d0_utilde_a1tilde_bytes": 138,
+          "c_corrs_bytes": 2208,
+          "ggm_openings_bytes": 2720,
+          "total_sig_bytes": 5162,
+          "sig_kb": 5.04
+        },
+        "size_reduction_vs_phase1_paired_x": 8.3,
+        "size_reduction_vs_orthos_sign_x": 7.85,
+        "security": {
+          "k_eff": 624,
+          "reg_prange_bits": 208.0,
+          "reg_stern_gf_bits": 186.67,
+          "reg_stern_ram_bits": 196.37,
+          "q_reg_isd_gf_bits": 105.36,
+          "briaud_oygarden_d_reg": 13,
+          "briaud_oygarden_strassen_bits": 247.03,
+          "briaud_oygarden_cw_bits": 208.79,
+          "uniqueness_gap_bits": -208.0,
+          "adversary_reg_bjmm_bits": 190.68,
+          "spread_block_sublat_osvp_M1": {
+            "spread_block_bits": 135.61,
+            "hypergeom_block_parity_bits": 147.68,
+            "d": 648,
+            "dm": 24,
+            "w_cap": 2,
+            "s_lo": 3,
+            "n_blocks_s_hi": 24
+          },
+          "spread_block_sublat_osvp_Mhalf": {
+            "spread_block_bits": 132.91,
+            "hypergeom_block_parity_bits": 144.78,
+            "d": 657,
+            "dm": 33,
+            "w_cap": 3,
+            "s_lo": 3,
+            "n_blocks_s_hi": 33
+          },
+          "adversary_spread_block_osvp_bits": 137.87,
+          "kz_soundness_bits": 134.0,
+          "doom_penalty_bits": 0.0
+        },
+        "oracle_survival": {
+          "O_Abelian": "SURVIVES",
+          "O_SVP": "SURVIVES",
+          "O_CodeAlg": "BROKEN (standalone; dual-sign extension available)",
+          "O_MQ": "BROKEN"
+        },
+        "redteam_verdict": "SURVIVED (CLEARED: 44/44 live tamper, 4/4 algebraic cheat, Q=60 HVZK r=-0.0372, chi2_p=0.7322)"
+      }
+    }
+  },
+  "theorem_p2_4_standard_model_colloid_v2_prf": {
+    "headline_result": "Dense 2-layer cross-modulus cascades with full-column-rank K1 (deterministic U2*L*U1, det=1 mod 2), dense K2 in {1,2}, wide odd-weight K3 (fixing Zero-Day #4 square/even-K3 rank collapse), and nonzero secret shifts c1,c2,c3 saturate exact ANF degree 256 and resist all chosen-input higher-order XOR-cube attacks WITHOUT ROM. Provably Minicrypt-only due to non-commuting coprime modular carries.",
+    "exact_single_term_biases": {
+      "mod2_to_mod3_fourier_base": 0.8660254,
+      "mod2_to_mod3_log2": -0.207519,
+      "mod3_to_mod2_bias_base": 0.33333333,
+      "mod3_to_mod2_log2": -1.584963,
+      "mod3_to_mod5_fourier_base": 0.53934466,
+      "mod3_to_mod5_log2": -0.890721
+    },
+    "zero_day_4_square_even_k3_postmortem": {
+      "flaw": "Pre-patch Mod232-128 had m2=256 == r_out=256 and even w3=162 => K3*1 = 0 mod 2 (100% rank <= 255; even odd w3 is singular on 71.12% of square keys), broken on 5/5 random keys in Q=304 uniform random queries via output-difference F_2 GE.",
+      "fix": "Require m2 >= r_out + 128 (m2=384 for r_out=256) and odd w3=163 => Pr[rank(K3)<256] <= 2^-128, bias 3^-163 = 2^-258.35, 0/5 live rank collapse, CLEARED."
+    },
+    "parameter_sets": {
+      "Colloid-v2-PRF-Mod232-Toy": {
+        "n": 64,
+        "m1": 128,
+        "m2": 192,
+        "w3_odd": 97,
+        "r_out_bits": 64,
+        "out_mod": 2,
+        "log2_l3_bias": -153.74
+      },
+      "Colloid-v2-PRF-Mod232-128": {
+        "n": 256,
+        "m1": 384,
+        "m2": 384,
+        "w3_odd": 163,
+        "r_out_bits": 256,
+        "out_mod": 2,
+        "rom_required": false,
+        "pke_kem_viable": false,
+        "k1_rank_guarantee": "Top 256x256 = U2*L*U1 (det=1 mod 2 deterministically, all rows/cols dense, 0 kernel differentials)",
+        "anf_degree_f2": 256,
+        "l2_mod23_bias_log2": -79.69,
+        "l2_distinguishing_samples_log2": 159.4,
+        "z3_internal_birthday_bits": 304.3,
+        "l3_mod32_bias_log2": -258.35,
+        "k3_rank_defect_prob_log2": -128.0,
+        "oracle_survival": {
+          "O_Abelian": "SURVIVES",
+          "O_SVP": "SURVIVES",
+          "O_CodeAlg": "SURVIVES",
+          "O_MQ": "BROKEN"
+        },
+        "redteam_verdict": "SURVIVED (CLEARED: 0/5 rank collapse 256/256, 0/8 cubes t=4..9, chi2_p=0.806, sac_dev=0.0046)"
+      },
+      "Colloid-v2-PRF-Mod235-Toy": {
+        "n": 64,
+        "m1": 128,
+        "m2": 192,
+        "w3": 192,
+        "r_out_pentits": 32,
+        "out_mod": 5,
+        "log2_l3_bias": -171.02
+      },
+      "Colloid-v2-PRF-Mod235-128": {
+        "n": 256,
+        "m1": 384,
+        "m2": 256,
+        "w3": 256,
+        "r_out_pentits": 112,
+        "out_mod": 5,
+        "out_entropy_bits": 260.1,
+        "rom_required": false,
+        "pke_kem_viable": false,
+        "anf_degree_f2": 256,
+        "l2_mod23_bias_log2": -79.69,
+        "l2_distinguishing_samples_log2": 159.4,
+        "z3_internal_birthday_bits": 202.9,
+        "l3_mod35_bias_log2": -228.02,
+        "k3_rank_defect_prob_log2": -334.4,
+        "oracle_survival": {
+          "O_Abelian": "SURVIVES",
+          "O_SVP": "SURVIVES",
+          "O_CodeAlg": "SURVIVES",
+          "O_MQ": "BROKEN"
+        },
+        "redteam_verdict": "SURVIVED (CLEARED: 0/5 rank collapse 112/112, 0/8 cubes t=4..9, chi2_p=0.949, sac_dev=0.0065)"
+      }
+    }
+  }
+}

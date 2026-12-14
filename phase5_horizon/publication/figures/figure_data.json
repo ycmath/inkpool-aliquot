@@ -1,0 +1,549 @@
+{
+  "sig_pareto": {
+    "points": [
+      {
+        "ledger_name": "InkPool-v5-MR4-Turbo-128",
+        "label": "MR4-Turbo (25x25)",
+        "group": "merged",
+        "sig_bytes": 2952,
+        "sign_mean_ms": 13.954,
+        "trials": 15
+      },
+      {
+        "ledger_name": "InkPool-v5-MQ16-Turbo-128",
+        "label": "MQ16-Turbo",
+        "group": "merged",
+        "sig_bytes": 2832,
+        "sign_mean_ms": 16.889,
+        "trials": 15
+      },
+      {
+        "ledger_name": "InkPool-v5-MQ2-Turbo-128",
+        "label": "MQ2-Turbo",
+        "group": "merged",
+        "sig_bytes": 2772,
+        "sign_mean_ms": 23.799,
+        "trials": 15
+      },
+      {
+        "ledger_name": "InkPool-v5-TCitH-Turbo-128",
+        "label": "TCitH-Turbo",
+        "group": "tcith",
+        "sig_bytes": 2792,
+        "sign_mean_ms": 30.813,
+        "trials": 15
+      },
+      {
+        "ledger_name": "InkPool-v5-TCitH-Compact-128",
+        "label": "TCitH-Compact",
+        "group": "tcith",
+        "sig_bytes": 2238,
+        "sign_mean_ms": 1667.574,
+        "trials": 3
+      },
+      {
+        "ledger_name": "InkPool-v5-MQ2-FloorBreaker-128",
+        "label": "FloorBreaker",
+        "group": "tcith",
+        "sig_bytes": 2120,
+        "sign_mean_ms": 9229.588,
+        "trials": 3
+      },
+      {
+        "ledger_name": "InkPool-Rank-VOLE-Sign-128",
+        "label": "P3 Rank-VOLE",
+        "group": "earlier",
+        "sig_bytes": 2930,
+        "sign_mean_ms": 91.013,
+        "trials": 10
+      },
+      {
+        "ledger_name": "InkPool-v4-MQ2-VOLE-Sign-128",
+        "label": "P4 MQ2",
+        "group": "earlier",
+        "sig_bytes": 2364,
+        "sign_mean_ms": 358.026,
+        "trials": 5
+      },
+      {
+        "ledger_name": "InkPool-v4-MQ2-VOLE-Sign-128xs",
+        "label": "P4 MQ2-xs",
+        "group": "earlier",
+        "sig_bytes": 2300,
+        "sign_mean_ms": 1743.274,
+        "trials": 5
+      },
+      {
+        "ledger_name": "InkPool-v4-MQ16-VOLE-Sign-128",
+        "label": "P4 MQ16",
+        "group": "earlier",
+        "sig_bytes": 2404,
+        "sign_mean_ms": 333.209,
+        "trials": 5
+      },
+      {
+        "ledger_name": "InkPool-v4-MR4-VOLE-Sign-128",
+        "label": "P4 MR4",
+        "group": "earlier",
+        "sig_bytes": 2484,
+        "sign_mean_ms": 363.423,
+        "trials": 5
+      },
+      {
+        "ledger_name": "InkPool-v7-MR4-Cat1-Turbo",
+        "label": "P7 MR4-v7 (28x28)",
+        "group": "p7merged",
+        "sig_bytes": 3000,
+        "sign_mean_ms": 24.929,
+        "trials": 10
+      },
+      {
+        "ledger_name": "InkPool-v7-MQ2-Merged67-6x19-2116",
+        "label": "M67-6x19 (streamed)",
+        "group": "p8stream",
+        "sig_bytes": 2116,
+        "sign_mean_ms": 6300.804,
+        "trials": 3
+      },
+      {
+        "ledger_name": "InkPool-v7-MQ2-7x18-2110",
+        "label": "7x18 (streamed)",
+        "group": "p8stream",
+        "sig_bytes": 2110,
+        "sign_mean_ms": 3452.497,
+        "trials": 3
+      },
+      {
+        "ledger_name": "InkPool-v7-MQ2-7x19-2094",
+        "label": "7x19 (streamed)",
+        "group": "p8stream",
+        "sig_bytes": 2094,
+        "sign_mean_ms": 5423.348,
+        "trials": 3
+      },
+      {
+        "ledger_name": "InkPool-v7-MQ2-6x20-2088",
+        "label": "6x20 (streamed)",
+        "group": "p8stream",
+        "sig_bytes": 2088,
+        "sign_mean_ms": 10878.688,
+        "trials": 3
+      },
+      {
+        "ledger_name": "InkPool-v7-MQ2-6x21-2056",
+        "label": "6x21 (streamed)",
+        "group": "p8stream",
+        "sig_bytes": 2056,
+        "sign_mean_ms": 13107.826,
+        "trials": 3
+      },
+      {
+        "ledger_name": "InkPool-v8-MQ2-7x19-T98",
+        "label": "v8 7x19-T98",
+        "group": "p8new",
+        "sig_bytes": 2110,
+        "sign_mean_ms": 11024.138,
+        "trials": 3
+      },
+      {
+        "ledger_name": "InkPool-v8-MQ2-6x21-T101",
+        "label": "v8 6x21-T101",
+        "group": "p8new",
+        "sig_bytes": 2088,
+        "sign_mean_ms": 7596.119,
+        "trials": 3
+      },
+      {
+        "ledger_name": "InkPool-v8-MQ2-192var",
+        "label": "v8 192var",
+        "group": "p8new",
+        "sig_bytes": 2106,
+        "sign_mean_ms": 9200.674,
+        "trials": 3
+      }
+    ],
+    "ml_dsa_44_sig_bytes": 2420,
+    "slh_dsa_128s_sig_bytes": 7856,
+    "floor_L20_w16_arb_bytes": 2027,
+    "floor_L20_w16_bytes": 1948,
+    "floor_L30_w16_bytes": 1881
+  },
+  "kem_evolution": {
+    "rows": [
+      {
+        "ledger_name": "Aliquot-Dual-KEM-128",
+        "label": "P1 Dual",
+        "group": "earlier",
+        "pk_bytes": 542272,
+        "ct_bytes": 674720,
+        "decaps_mean_ms": 3838.49
+      },
+      {
+        "ledger_name": "Aliquot-v2-Dual-KEM-128",
+        "label": "P2 v2-Dual",
+        "group": "earlier",
+        "pk_bytes": 542272,
+        "ct_bytes": 576224,
+        "decaps_mean_ms": 1127.756
+      },
+      {
+        "ledger_name": "Aliquot-v4-Dual-ZeroDFR-KEM-128",
+        "label": "P4 v4-Dual",
+        "group": "earlier",
+        "pk_bytes": 30916,
+        "ct_bytes": 34105,
+        "decaps_mean_ms": 31.602
+      },
+      {
+        "ledger_name": "Aliquot-v5-Dual-CompactPK-128",
+        "label": "P5.1 CompactPK (Q128)",
+        "group": "earlier",
+        "pk_bytes": 12727,
+        "ct_bytes": 48294,
+        "decaps_mean_ms": 15.598
+      },
+      {
+        "ledger_name": "Aliquot-v5-Dual-Balanced-128",
+        "label": "P5.1 Balanced (Q128)",
+        "group": "earlier",
+        "pk_bytes": 21585,
+        "ct_bytes": 28287,
+        "decaps_mean_ms": 11.748
+      },
+      {
+        "ledger_name": "Aliquot-v6-Dual-Cat1-LowPK",
+        "label": "P6.1 LowPK (Cat-1)",
+        "group": "this",
+        "pk_bytes": 14977,
+        "ct_bytes": 28255,
+        "decaps_mean_ms": 8.437
+      },
+      {
+        "ledger_name": "Aliquot-v6-Dual-Cat1-Balanced",
+        "label": "P6.1 Balanced (Cat-1)",
+        "group": "this",
+        "pk_bytes": 18281,
+        "ct_bytes": 24955,
+        "decaps_mean_ms": 9.924
+      },
+      {
+        "ledger_name": "Aliquot-v7-Dual-Q128-Balanced-Hardened",
+        "label": "P7/8 Hardened Bal (Q128)",
+        "group": "this",
+        "pk_bytes": 22103,
+        "ct_bytes": 36895,
+        "decaps_mean_ms": 52.64
+      },
+      {
+        "ledger_name": "Aliquot-v7-Dual-Cat1-LowPK-Hardened",
+        "label": "P7/8 Hardened LowPK (Cat-1)",
+        "group": "this",
+        "pk_bytes": 15495,
+        "ct_bytes": 36863,
+        "decaps_mean_ms": 46.34
+      },
+      {
+        "ledger_name": "Aliquot-v7-Dual-Cat1-Balanced-Hardened",
+        "label": "P7/8 Hardened Bal (Cat-1)",
+        "group": "this",
+        "pk_bytes": 18799,
+        "ct_bytes": 33563,
+        "decaps_mean_ms": 41.15
+      },
+      {
+        "ledger_name": "Aliquot-v8-Dual-Sub30KB-LWR-944",
+        "label": "P8 Sub-30KB 944 (Cat-1 expl.)",
+        "group": "expl",
+        "pk_bytes": 12166,
+        "ct_bytes": 16199,
+        "decaps_mean_ms": null
+      },
+      {
+        "ledger_name": "Aliquot-v8-Dual-Sub30KB-LWR-912",
+        "label": "P8 Sub-30KB 912 (Cat-1 expl.)",
+        "group": "expl",
+        "pk_bytes": 11886,
+        "ct_bytes": 15919,
+        "decaps_mean_ms": null
+      },
+      {
+        "ledger_name": "FrodoKEM-640-SHAKE",
+        "label": "FrodoKEM-640",
+        "group": "ref",
+        "pk_bytes": 9616,
+        "ct_bytes": 9720,
+        "decaps_mean_ms": null
+      },
+      {
+        "ledger_name": "Orthos-ZeroDFR",
+        "label": "Orthos-ZeroDFR (rings)",
+        "group": "ref",
+        "pk_bytes": 1736,
+        "ct_bytes": 2440,
+        "decaps_mean_ms": 0.8075
+      },
+      {
+        "ledger_name": "ML-KEM-768",
+        "label": "ML-KEM-768 (ring)",
+        "group": "ref",
+        "pk_bytes": 1184,
+        "ct_bytes": 1088,
+        "decaps_mean_ms": null
+      }
+    ]
+  },
+  "lrs_scaling": {
+    "size": [
+      {
+        "ring_size": 2,
+        "tensor_compact_bytes": 3890,
+        "tensor_fast_bytes": 5162,
+        "merkle_formula_bytes": 9604
+      },
+      {
+        "ring_size": 3,
+        "tensor_compact_bytes": 3890,
+        "tensor_fast_bytes": 5162,
+        "merkle_formula_bytes": 11660
+      },
+      {
+        "ring_size": 5,
+        "tensor_compact_bytes": 3890,
+        "tensor_fast_bytes": 5162,
+        "merkle_formula_bytes": 13724
+      },
+      {
+        "ring_size": 7,
+        "tensor_compact_bytes": 3890,
+        "tensor_fast_bytes": 5162,
+        "merkle_formula_bytes": 13724
+      },
+      {
+        "ring_size": 8,
+        "tensor_compact_bytes": 3890,
+        "tensor_fast_bytes": 5162,
+        "merkle_formula_bytes": 13724
+      },
+      {
+        "ring_size": 64,
+        "tensor_compact_bytes": 3890,
+        "tensor_fast_bytes": 5162,
+        "merkle_formula_bytes": 19908
+      },
+      {
+        "ring_size": 1024,
+        "tensor_compact_bytes": 3890,
+        "tensor_fast_bytes": 5162,
+        "merkle_formula_bytes": 28148
+      },
+      {
+        "ring_size": 16384,
+        "tensor_compact_bytes": 3890,
+        "tensor_fast_bytes": 5162,
+        "merkle_formula_bytes": 36396
+      },
+      {
+        "ring_size": 1048576,
+        "tensor_compact_bytes": 3890,
+        "tensor_fast_bytes": 5162,
+        "merkle_formula_bytes": 48756
+      }
+    ],
+    "rust_time": [
+      {
+        "ring_size": 8,
+        "sign_mean_ms": 1041.239,
+        "verify_mean_ms": 921.757,
+        "ring_prepare_ms": 0.007,
+        "trials": 3
+      },
+      {
+        "ring_size": 64,
+        "sign_mean_ms": 1378.786,
+        "verify_mean_ms": 998.074,
+        "ring_prepare_ms": 0.024,
+        "trials": 2
+      },
+      {
+        "ring_size": 1024,
+        "sign_mean_ms": 1191.039,
+        "verify_mean_ms": 1162.227,
+        "ring_prepare_ms": 0.25,
+        "trials": 2
+      },
+      {
+        "ring_size": 1048576,
+        "sign_mean_ms": 1239.868,
+        "verify_mean_ms": 1122.401,
+        "ring_prepare_ms": 293.3,
+        "trials": 2
+      }
+    ]
+  },
+  "dudect": {
+    "threshold_abs_t": 4.5,
+    "rows": [
+      {
+        "ledger_label": "Axis5A InkPool-v5-MQ2-Turbo-128::quicksilver_merged_core_ct (GF2^136 sk_A vs sk_B)",
+        "label": "MQ2-Turbo QuickSilver core",
+        "executions": 5000,
+        "recorded_abs_t": 0.1524,
+        "second_run_abs_t": 2.5521
+      },
+      {
+        "ledger_label": "Axis5A InkPool-v5-MQ16-Turbo-128::quicksilver_merged_core_ct (GF2^136 sk_A vs sk_B)",
+        "label": "MQ16-Turbo QuickSilver core",
+        "executions": 5000,
+        "recorded_abs_t": 0.5316,
+        "second_run_abs_t": 0.8277
+      },
+      {
+        "ledger_label": "Axis5A InkPool-v5-TCitH-Turbo-128::quicksilver_tcith_core_ct (sk_A vs sk_B)",
+        "label": "TCitH-Turbo QuickSilver core",
+        "executions": 5000,
+        "recorded_abs_t": 0.705,
+        "second_run_abs_t": 1.0184
+      },
+      {
+        "ledger_label": "Axis5B Aliquot-LWR-v5-Bal-128::decaps_ct (valid CT vs tampered implicit-rej CT)",
+        "label": "LWR-v5-Bal decapsulation",
+        "executions": 5000,
+        "recorded_abs_t": 0.6874,
+        "second_run_abs_t": 1.1191
+      },
+      {
+        "ledger_label": "Axis5B GabidulinBitSlicedCt<151,0x9>(N=150,t=74)::decode_ct (rank=0 vs rank=74)",
+        "label": "Gabidulin decoder (m=151)",
+        "executions": 5000,
+        "recorded_abs_t": 1.5537,
+        "second_run_abs_t": 0.4566
+      },
+      {
+        "ledger_label": "Axis5B Aliquot-Rank-v5-Bal-128::decaps_ct (valid CT vs tampered implicit-rej CT)",
+        "label": "Rank-v5-Bal decapsulation",
+        "executions": 5000,
+        "recorded_abs_t": 0.1383,
+        "second_run_abs_t": 0.4603
+      },
+      {
+        "ledger_label": "Axis5B Aliquot-v5-Dual-Balanced-128::decaps_ct (valid CT vs cross-leg tampered CT)",
+        "label": "v5-Dual-Balanced decapsulation",
+        "executions": 5000,
+        "recorded_abs_t": 0.0227,
+        "second_run_abs_t": 1.4851
+      },
+      {
+        "ledger_label": "Axis5C InkPool-LRS-Tensor-Toy(R=64)::sign_with_tensor (oblivious secret idx=0 vs idx=63)",
+        "label": "LRS-Tensor signing (toy, R=64)",
+        "executions": 5000,
+        "recorded_abs_t": 0.4063,
+        "second_run_abs_t": 0.237
+      },
+      {
+        "ledger_label": "Axis5C InkPool-Blind-Sign-128::signer_sign_slot_ct (secret sk_A vs sk_B)",
+        "label": "Blind-Sign signer slot",
+        "executions": 5000,
+        "recorded_abs_t": 1.0811,
+        "second_run_abs_t": 0.9945
+      },
+      {
+        "ledger_label": "Axis5A MR4::rank_f4_matrix (25x3 top-row pivots vs bottom-row pivots)",
+        "label": "MR4 rank function (25x25)",
+        "executions": 5000,
+        "recorded_abs_t": 0.5286,
+        "second_run_abs_t": 0.5619
+      },
+      {
+        "ledger_label": "Aliquot-v6-Dual-Cat1-LowPK::decaps_ct (valid vs tampered LWR/Rank CT)",
+        "label": "v6-Dual-Cat1-LowPK decapsulation",
+        "executions": 5000,
+        "recorded_abs_t": 0.2342,
+        "second_run_abs_t": 0.3452
+      },
+      {
+        "ledger_label": "Aliquot-v6-Dual-Cat1-Balanced::decaps_ct (valid vs tampered LWR/Rank CT)",
+        "label": "v6-Dual-Cat1-Balanced decapsulation",
+        "executions": 5000,
+        "recorded_abs_t": 0.2966,
+        "second_run_abs_t": 1.1068
+      },
+      {
+        "ledger_label": "Phase7E InkPool-v7-MR4-Cat1-Turbo::quicksilver_merged_core_ct (GF2^136 sk_A vs sk_B)",
+        "label": "P7 MR4-v7 QuickSilver core",
+        "executions": 5000,
+        "recorded_abs_t": 1.4262,
+        "second_run_abs_t": null
+      },
+      {
+        "ledger_label": "Phase7E InkPool-v7-MR4-Cat1-Turbo::rank_f4_matrix (28x3 top-row vs bottom-row pivots)",
+        "label": "P7 MR4-v7 rank function (28x28)",
+        "executions": 5000,
+        "recorded_abs_t": 0.1125,
+        "second_run_abs_t": null
+      },
+      {
+        "ledger_label": "Phase7E Aliquot-Rank-v7-Bal-Lane4::decaps_ct (valid CT vs tampered implicit-rej CT)",
+        "label": "P7 Rank-v7-Bal-Lane4 decapsulation",
+        "executions": 5000,
+        "recorded_abs_t": 0.9054,
+        "second_run_abs_t": null
+      },
+      {
+        "ledger_label": "Phase7E Aliquot-v7-Dual-Q128-Balanced-Hardened::decaps_ct (valid CT vs tampered CT)",
+        "label": "P7 v7-Dual-Q128 decapsulation",
+        "executions": 5000,
+        "recorded_abs_t": 1.3469,
+        "second_run_abs_t": null
+      },
+      {
+        "ledger_label": "Phase7E GabidulinBitSlicedCt<173,0x125>(N=168,t=83)::decode_ct (rank=0 vs rank=83)",
+        "label": "P7 Gabidulin decoder (m=173)",
+        "executions": 5000,
+        "recorded_abs_t": 0.2843,
+        "second_run_abs_t": null
+      },
+      {
+        "ledger_label": "Aliquot-v7-Dual-Cat1-LowPK-Hardened::decaps_ct (valid vs tampered LWR/Rank CT)",
+        "label": "P7 v7-Dual-Cat1-LowPK decapsulation",
+        "executions": 5000,
+        "recorded_abs_t": 0.6831,
+        "second_run_abs_t": null
+      },
+      {
+        "ledger_label": "Aliquot-v7-Dual-Cat1-Balanced-Hardened::decaps_ct (valid vs tampered LWR/Rank CT)",
+        "label": "P7 v7-Dual-Cat1-Bal decapsulation",
+        "executions": 5000,
+        "recorded_abs_t": 0.6197,
+        "second_run_abs_t": null
+      },
+      {
+        "ledger_label": "Phase8 S1a-B1 Aliquot-v7-Dual-Q128-Balanced-Hardened::decaps_v8_ct (valid vs tampered CT)",
+        "label": "P8 v8-Dual-Q128 full-CT decapsulation",
+        "executions": 5000,
+        "recorded_abs_t": 0.8492,
+        "second_run_abs_t": null
+      },
+      {
+        "ledger_label": "Phase8 S3-A6 sample_fixed_histogram_l1_shell_ct_192bit (944-dim class A vs B)",
+        "label": "P8 192-bit LWR sort (944-dim)",
+        "executions": 5000,
+        "recorded_abs_t": 0.2741,
+        "second_run_abs_t": null
+      },
+      {
+        "ledger_label": "Phase8 S3-A9 GabidulinBitSlicedCt<173,0x125>(N=168,t=83)::decode_ct (rank=0 vs rank=83)",
+        "label": "P8 Gabidulin decoder (m=173, <255)",
+        "executions": 5000,
+        "recorded_abs_t": 0.3271,
+        "second_run_abs_t": null
+      },
+      {
+        "ledger_label": "Phase8 InkPool-v8-MQ2-192var::quicksilver_tcith_core_ct (sk_A vs sk_B)",
+        "label": "P8 MQ2-192var QuickSilver core",
+        "executions": 5000,
+        "recorded_abs_t": 0.2255,
+        "second_run_abs_t": null
+      }
+    ]
+  }
+}

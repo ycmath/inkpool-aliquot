@@ -1,0 +1,15 @@
+[package]
+name = "aliquot_noise_xx_rs"
+version = "0.6.0"
+edition = "2021"
+authors = ["Won Chul Yang <wcy0969@gmail.com>"]
+license = "MIT"
+repository = "https://github.com/ycmath/inkpool-aliquot"
+description = "Phase 6.1 H2.4 (Aliquot-v6-Dual-Cat1) + H4.4 (#![no_std] Constant-Time Split-Auth Post-Oracle Noise_XX Handshake) pure safe-Rust crate with zero external dependencies"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+codegen-units = 1
+lto = false

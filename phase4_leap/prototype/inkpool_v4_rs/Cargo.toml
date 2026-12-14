@@ -1,0 +1,15 @@
+[package]
+name = "inkpool_v4_rs"
+version = "0.4.0"
+edition = "2021"
+authors = ["Won Chul Yang <wcy0969@gmail.com>"]
+license = "MIT"
+repository = "https://github.com/ycmath/inkpool-aliquot"
+description = "Phase 4 constant-time, zero-dependency pure safe-Rust crate: O(N^2) Fast-CT Aliquot-Rank-KEM (<25ms Decaps), Aliquot-v4-Dual-ZeroDFR-KEM (30.9KB PK / DFR=0 / <70ms), and Sub-ML-DSA-44 InkPool-v4-VOLE-Sign (2,300-2,484 B)"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+codegen-units = 1
+lto = "thin"

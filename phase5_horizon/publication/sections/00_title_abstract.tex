@@ -1,0 +1,40 @@
+% ============================================================================
+% Title block, abstract and contents
+% ============================================================================
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries InkPool/Aliquot\par}
+  \vspace{0.55em}
+  {\Large\bfseries Ring-Free Post-Quantum Cryptography without Trapdoors\\[0.2em] or Secret-Dependent Signing Restarts\par}
+  \vspace{0.9em}
+  {\large Seed-Tree Signature Floors, Zero-Failure Dual KEMs,\\[0.1em] Privacy Protocols, and a Machine-Checked Algebraic Core\par}
+  \vspace{1.5em}
+  {\large Won Chul Yang\par}
+  \vspace{0.3em}
+  {\normalsize Independent Researcher\par}
+  \vspace{0.15em}
+  {\normalsize\href{mailto:wcy0969@gmail.com}{\texttt{wcy0969@gmail.com}}\par}
+  \vspace{1.0em}
+  {\normalsize December 2026\par}
+\end{center}
+\vspace{1.2em}
+
+\begin{center}
+\begin{minipage}{0.88\textwidth}
+\small\setlength{\parindent}{1.25em}
+\begin{center}\textbf{Abstract}\end{center}
+\vspace{0pt}
+\noindent
+Standard post-quantum schemes rely on module lattices over polynomial quotient rings. This work quantifies the concrete cost of enforcing unstructured hard instances, zero secret trapdoors, deterministic correctness, and zero secret-dependent restarts across signatures, encryption, linkable ring signatures, blind issuance, and a signed handshake. First, for complete-binary seed trees we prove universal floors of $\nv{fl.20.16.u}{1{,}948}$ and $\nv{fl.30.16.u}{1{,}881}$ bytes ($w\ge 16$), tighten arbitrary-partition floors via random subtree pruning to $\nv{arb.20.16}{2{,}027}$ bytes at $L\le 2^{20}$ ($\nv{arb.20.21}{2{,}062}$ bytes for $w\ge 21$, halving the gap to uniform $\nv{opt.min20}{2{,}142}$ bytes to $\nv{arb.gap}{80}$ bytes) and $\nv{arb.24.16}{1{,}946}$ bytes at $L\le 2^{24}$, verify uniform optimality up to $L\le 2^{24}$ at $\nv{opt.min24}{2{,}056}$ bytes in Lean~4, evaluate $\nv{dp.total}{1{,}193}$ integer dynamic-programming schedules, accelerate streaming Safe-Rust execution by $\nv{p8.tot.min}{8.34}\times$ to $\nv{p8.tot.max}{17.69}\times$ under $200$ KiB working-set memory ($\nv{v7.6x21.sig}{2{,}056}$-byte signing in $\nv{p8.6x21.sign.s}{13.11}$ s alongside three Phase~8 profiles including a $192$-variable variant), and prove query-dependent ROM unforgeability. Second, we harden zero-failure dual KEMs ($\nv{v7.dcat1.low.sum}{52{,}358}$--$\nv{v7.dq128.bal.sum}{58{,}998}$ bytes) with zero-overhead full-ciphertext rejection ($\nv{v8.rej.pct}{0.81}\%$ runtime cost, eliminating $\varepsilon_{\mathrm{ct}}=0$), establish factor-$1$ classical ROM and restricted-six-RO IND-CCA security alongside machine-checked subspace uniformity bounds ($<2^{-\nv{u2lu1.joint}{150.892}}$), and report an exploratory Category-1 sub-$30$\,kB prototype ($\nv{sub30.944.sum}{28{,}365}$ / $\nv{sub30.912.sum}{27{,}805}$ bytes) together with its algebraic cryptanalysis and conditional Q128 rank barrier. Third, we tighten linkable ring signature proofs to $2q_U$ anonymity and adaptive-scope non-frameability ($\nv{lrs.sig}{3{,}890}$ bytes), and audit and compress Commit-First blind-issuance preprocessing by $\nv{h2.comp.drop}{211}\times$ from $\nv{prep.zg.ferret}{192.01}$ GB to $\nv{h2.comp.gb}{0.911}$ GB via protocol triple reduction and Rank-$\nv{h2.rank}{837}$ bilinear tensor OT extensions. Fourth, a $\nv{lean.lines}{37{,}248}$-line Mathlib-free Lean~4 suite verifies $\nv{lean.audited}{160}$ declarations.
+
+\medskip
+\noindent\textbf{Keywords.} Post-quantum cryptography, VOLE-in-the-head, learning with rounding, rank metric, Gabidulin codes, linkable ring signatures, blind signatures, formal verification, constant-time implementation.
+
+\medskip
+\noindent\textbf{Artefacts.} \url{https://github.com/ycmath/inkpool-aliquot} (MIT licence).
+\end{minipage}
+\end{center}
+\clearpage
+
+{\hypersetup{linkcolor=ink}\small\tableofcontents}
+\clearpage

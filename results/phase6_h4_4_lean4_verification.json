@@ -1,0 +1,2492 @@
+{
+  "schema_version": "6.0.0",
+  "track": "H4.4",
+  "deliverable": "InkPoolProofs \u2014 Machine-Checked Lean 4 Formal Verification Suite (4 Pillars: Core + 4 Implementation Bridges)",
+  "project_dir": "phase6_frontier/h4_4_lean4",
+  "portable_verification_keys": [
+    "schema_version",
+    "track",
+    "deliverable",
+    "project_dir",
+    "toolchain",
+    "hard_gates",
+    "source_inventory",
+    "verified_pillars",
+    "theorem_axiom_audit"
+  ],
+  "toolchain": {
+    "lean_toolchain_file": "leanprover/lean4:v4.36.0",
+    "pinned_lean_semver": "4.36.0",
+    "lean_version": "Lean 4.36.0 (leanprover/lean4:v4.36.0)",
+    "mathlib_dependencies": 0,
+    "external_lake_packages": 0
+  },
+  "hard_gates": {
+    "lake_build_exit_code": 0,
+    "built_olean_count": 40,
+    "sorry_count": 0,
+    "custom_axiom_count": 0,
+    "native_decide_count": 0,
+    "admit_count": 0,
+    "opaque_count": 0,
+    "extern_count": 0,
+    "implemented_by_count": 0,
+    "unsafe_count": 0,
+    "allowed_standard_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "unexpected_axioms_found": [],
+    "all_theorems_verified": true
+  },
+  "source_inventory": {
+    "line_ending_normalization": "LF",
+    "lean_module_count": 40,
+    "total_lines": 37248,
+    "total_bytes": 9051459,
+    "modules": [
+      {
+        "path": "InkPoolProofs.lean",
+        "lines": 94,
+        "bytes": 6861,
+        "sha256": "c6ede3fc6c9c37cbf0cba1933437637f324e4fa86dd4953abdc2abc47b364012",
+        "non_comment_sorry_count": 0,
+        "non_comment_axiom_count": 0,
+        "non_comment_native_decide_count": 0,
+        "non_comment_admit_count": 0,
+        "non_comment_opaque_count": 0,
+        "non_comment_extern_count": 0,
+        "non_comment_implemented_by_count": 0,
+        "non_comment_unsafe_count": 0
+      },
+      {
+        "path": "InkPoolProofs/AliquotZeroDFR.lean",
+        "lines": 953,
+        "bytes": 50002,
+        "sha256": "5caeb821bd7905250754a14a25c6587fbfc5c87ac3688ee6c742d01822de8e33",
+        "non_comment_sorry_count": 0,
+        "non_comment_axiom_count": 0,
+        "non_comment_native_decide_count": 0,
+        "non_comment_admit_count": 0,
+        "non_comment_opaque_count": 0,
+        "non_comment_extern_count": 0,
+        "non_comment_implemented_by_count": 0,
+        "non_comment_unsafe_count": 0
+      },
+      {
+        "path": "InkPoolProofs/Bridge1PrefixGuard.lean",
+        "lines": 447,
+        "bytes": 22652,
+        "sha256": "03ecaa48e2e00855333fd93c02b2e6556d503f2ada9b64653281cf7d7fc7323e",
+        "non_comment_sorry_count": 0,
+        "non_comment_axiom_count": 0,
+        "non_comment_native_decide_count": 0,
+        "non_comment_admit_count": 0,
+        "non_comment_opaque_count": 0,
+        "non_comment_extern_count": 0,
+        "non_comment_implemented_by_count": 0,
+        "non_comment_unsafe_count": 0
+      },
+      {
+        "path": "InkPoolProofs/Bridge2VoleMaskHVZK.lean",
+        "lines": 764,
+        "bytes": 43875,
+        "sha256": "ecb152e7ef2e143ace115d9aa0efd900c84c8c4af70ab2dce5d7bf651bb9d571",
+        "non_comment_sorry_count": 0,
+        "non_comment_axiom_count": 0,
+        "non_comment_native_decide_count": 0,
+        "non_comment_admit_count": 0,
+        "non_comment_opaque_count": 0,
+        "non_comment_extern_count": 0,
+        "non_comment_implemented_by_count": 0,
+        "non_comment_unsafe_count": 0
+      },
+      {
+        "path": "InkPoolProofs/Bridge3LwrMachineRefinement.lean",
+        "lines": 1571,
+        "bytes": 87352,
+        "sha256": "9d1dd95977a13a18660110c620d0111369427c5e39a418efb2afb86aba3c19cc",
+        "non_comment_sorry_count": 0,
+        "non_comment_axiom_count": 0,
+        "non_comment_native_decide_count": 0,
+        "non_comment_admit_count": 0,
+        "non_comment_opaque_count": 0,
+        "non_comment_extern_count": 0,
+        "non_comment_implemented_by_count": 0,
+        "non_comment_unsafe_count": 0
+      },
+      {
+        "path": "InkPoolProofs/Bridge4FrobOrder.lean",
+        "lines": 85,
+        "bytes": 3695,
+        "sha256": "c8190dc37bff1529aa1f1d671d18a4a08cbb71e1a1a5c36bddfd39110d973dec",
+        "non_comment_sorry_count": 0,
+        "non_comment_axiom_count": 0,
+        "non_comment_native_decide_count": 0,
+        "non_comment_admit_count": 0,
+        "non_comment_opaque_count": 0,
+        "non_comment_extern_count": 0,
+        "non_comment_implemented_by_count": 0,
+        "non_comment_unsafe_count": 0
+      },
+      {
+        "path": "InkPoolProofs/Bridge4GF2Instances.lean",
+        "lines": 2411,
+        "bytes": 115954,
+        "sha256": "78d25af5ad7721d721ed54d18a482ef11fcbe406104a68ca36b5078a74edc0dc",
+        "non_comment_sorry_count": 0,
+        "non_comment_axiom_count": 0,
+        "non_comment_native_decide_count": 0,
+        "non_comment_admit_count": 0,
+        "non_comment_opaque_count": 0,
+        "non_comment_extern_count": 0,
+        "non_comment_implemented_by_count": 0,
+        "non_comment_unsafe_count": 0
+      },
+      {
+        "path": "InkPoolProofs/Bridge4GabidulinDecoder.lean",
+        "lines": 2577,
+        "bytes": 128340,
+        "sha256": "a5c884e5b00e802b7bf9ea981cc2961f5c1bf7189b5b314cffb4c5cdd6fc1a79",
+        "non_comment_sorry_count": 0,
+        "non_comment_axiom_count": 0,
+        "non_comment_native_decide_count": 0,
+        "non_comment_admit_count": 0,
+        "non_comment_opaque_count": 0,
+        "non_comment_extern_count": 0,
+        "non_comment_implemented_by_count": 0,
+        "non_comment_unsafe_count": 0
+      },
+      {
+        "path": "InkPoolProofs/Bridge4PackedLayer4A.lean",
+        "lines": 532,
+        "bytes": 24459,
+        "sha256": "12de230d65bd193c0b4a0619cf22004b58524004c055697a0fe9342c25dd2551",
+        "non_comment_sorry_count": 0,
+        "non_comment_axiom_count": 0,
+        "non_comment_native_decide_count": 0,
+        "non_comment_admit_count": 0,
+        "non_comment_opaque_count": 0,
+        "non_comment_extern_count": 0,
+        "non_comment_implemented_by_count": 0,
+        "non_comment_unsafe_count": 0
+      },
+      {
+        "path": "InkPoolProofs/Bridge4PackedLayer4B.lean",
+        "lines": 1608,
+        "bytes": 74203,
+        "sha256": "89da7f8953624f94748cdbb1653162ea916f66eca1eb8be4d5bdb211610cdd45",
+        "non_comment_sorry_count": 0,
+        "non_comment_axiom_count": 0,
+        "non_comment_native_decide_count": 0,
+        "non_comment_admit_count": 0,
+        "non_comment_opaque_count": 0,
+        "non_comment_extern_count": 0,
+        "non_comment_implemented_by_count": 0,
+        "non_comment_unsafe_count": 0
+      },
+      {
+        "path": "InkPoolProofs/Bridge4PackedRefinement.lean",
+        "lines": 2467,
+        "bytes": 128683,
+        "sha256": "8d796058c4d99a33ebb5e8e9254b95efd32071e2181be2ed490424e1a16140da",
+        "non_comment_sorry_count": 0,
+        "non_comment_axiom_count": 0,
+        "non_comment_native_decide_count": 0,
+        "non_comment_admit_count": 0,
+        "non_comment_opaque_count": 0,
+        "non_comment_extern_count": 0,
+        "non_comment_implemented_by_count": 0,
+        "non_comment_unsafe_count": 0
+      },
+      {
+        "path": "InkPoolProofs/GrassmannU2LU1.lean",
+        "lines": 4748,
+        "bytes": 238375,
+        "sha256": "2dcc280db6de58bc07b0047c7a61d2fe2928915ed3bc9f0148124183bb2c3e37",
+        "non_comment_sorry_count": 0,
+        "non_comment_axiom_count": 0,
+        "non_comment_native_decide_count": 0,
+        "non_comment_admit_count": 0,
+        "non_comment_opaque_count": 0,
+        "non_comment_extern_count": 0,
+        "non_comment_implemented_by_count": 0,
+        "non_comment_unsafe_count": 0
+      },
+      {
+        "path": "InkPoolProofs/NybergAndTensor.lean",
+        "lines": 409,
+        "bytes": 18784,
+        "sha256": "7d69a453aaf891378083670c78551123dc38a1b9efa5fc38361bbe5df1ad100b",
+        "non_comment_sorry_count": 0,
+        "non_comment_axiom_count": 0,
+        "non_comment_native_decide_count": 0,
+        "non_comment_admit_count": 0,
+        "non_comment_opaque_count": 0,
+        "non_comment_extern_count": 0,
+        "non_comment_implemented_by_count": 0,
+        "non_comment_unsafe_count": 0
+      },
+      {
+        "path": "InkPoolProofs/RandomSubtreePruning.lean",
+        "lines": 2490,
+        "bytes": 130142,
+        "sha256": "dd24c19250c093d381bcad6d3d6859204d849636b1a3cdbb57b917464f6ed66e",
+        "non_comment_sorry_count": 0,
+        "non_comment_axiom_count": 0,
+        "non_comment_native_decide_count": 0,
+        "non_comment_admit_count": 0,
+        "non_comment_opaque_count": 0,
+        "non_comment_extern_count": 0,
+        "non_comment_implemented_by_count": 0,
+        "non_comment_unsafe_count": 0
+      },
+      {
+        "path": "InkPoolProofs/SteinerCertData.lean",
+        "lines": 170,
+        "bytes": 1052592,
+        "sha256": "d8c7ecc9ab09032f632ea4751e154fcde0d5e9177ce49b0c9f3c75c63ad596c9",
+        "non_comment_sorry_count": 0,
+        "non_comment_axiom_count": 0,
+        "non_comment_native_decide_count": 0,
+        "non_comment_admit_count": 0,
+        "non_comment_opaque_count": 0,
+        "non_comment_extern_count": 0,
+        "non_comment_implemented_by_count": 0,
+        "non_comment_unsafe_count": 0
+      },
+      {
+        "path": "InkPoolProofs/SteinerFPDefs.lean",
+        "lines": 147,
+        "bytes": 5474,
+        "sha256": "0845e72767fee22864861ecb5375e2527cf1dabcbe55e1dac4edea2173688d37",
+        "non_comment_sorry_count": 0,
+        "non_comment_axiom_count": 0,
+        "non_comment_native_decide_count": 0,
+        "non_comment_admit_count": 0,
+        "non_comment_opaque_count": 0,
+        "non_comment_extern_count": 0,
+        "non_comment_implemented_by_count": 0,
+        "non_comment_unsafe_count": 0
+      },
+      {
+        "path": "InkPoolProofs/SteinerGrid10.lean",
+        "lines": 371,
+        "bytes": 187804,
+        "sha256": "89d3faa7a4d92a26947dbb2e913b0e7bff6d5d31a9f91855d08294cbac1bcf30",
+        "non_comment_sorry_count": 0,
+        "non_comment_axiom_count": 0,
+        "non_comment_native_decide_count": 0,
+        "non_comment_admit_count": 0,
+        "non_comment_opaque_count": 0,
+        "non_comment_extern_count": 0,
+        "non_comment_implemented_by_count": 0,
+        "non_comment_unsafe_count": 0
+      },
+      {
+        "path": "InkPoolProofs/SteinerGrid11.lean",
+        "lines": 395,
+        "bytes": 85479,
+        "sha256": "7033cb9e801e840480cdf9cadb1fb10d0994b87c7034462f344e4a172e83b3e6",
+        "non_comment_sorry_count": 0,
+        "non_comment_axiom_count": 0,
+        "non_comment_native_decide_count": 0,
+        "non_comment_admit_count": 0,
+        "non_comment_opaque_count": 0,
+        "non_comment_extern_count": 0,
+        "non_comment_implemented_by_count": 0,
+        "non_comment_unsafe_count": 0
+      },
+      {
+        "path": "InkPoolProofs/SteinerGrid12.lean",
+        "lines": 346,
+        "bytes": 65524,
+        "sha256": "b3b9c816fc2168ef2dd818f0ddec66f2f285178736f333858816026fbae32238",
+        "non_comment_sorry_count": 0,
+        "non_comment_axiom_count": 0,
+        "non_comment_native_decide_count": 0,
+        "non_comment_admit_count": 0,
+        "non_comment_opaque_count": 0,
+        "non_comment_extern_count": 0,
+        "non_comment_implemented_by_count": 0,
+        "non_comment_unsafe_count": 0
+      },
+      {
+        "path": "InkPoolProofs/SteinerGrid13_14.lean",
+        "lines": 866,
+        "bytes": 339455,
+        "sha256": "df6f4fc3e9489e3bd4beb70735c64ba30e4db4a3a1857bb11d88dd427765a5fa",
+        "non_comment_sorry_count": 0,
+        "non_comment_axiom_count": 0,
+        "non_comment_native_decide_count": 0,
+        "non_comment_admit_count": 0,
+        "non_comment_opaque_count": 0,
+        "non_comment_extern_count": 0,
+        "non_comment_implemented_by_count": 0,
+        "non_comment_unsafe_count": 0
+      },
+      {
+        "path": "InkPoolProofs/SteinerGrid7.lean",
+        "lines": 533,
+        "bytes": 2555613,
+        "sha256": "0199ca161789be61e421117ceae8d34ea50ed2748bbd8878dcb307e9dcb8c1db",
+        "non_comment_sorry_count": 0,
+        "non_comment_axiom_count": 0,
+        "non_comment_native_decide_count": 0,
+        "non_comment_admit_count": 0,
+        "non_comment_opaque_count": 0,
+        "non_comment_extern_count": 0,
+        "non_comment_implemented_by_count": 0,
+        "non_comment_unsafe_count": 0
+      },
+      {
+        "path": "InkPoolProofs/SteinerGrid8.lean",
+        "lines": 192,
+        "bytes": 708849,
+        "sha256": "e33ccf369899523463195e6d2defdc1dbd041943785f8a529cf4c0eb9fb5d365",
+        "non_comment_sorry_count": 0,
+        "non_comment_axiom_count": 0,
+        "non_comment_native_decide_count": 0,
+        "non_comment_admit_count": 0,
+        "non_comment_opaque_count": 0,
+        "non_comment_extern_count": 0,
+        "non_comment_implemented_by_count": 0,
+        "non_comment_unsafe_count": 0
+      },
+      {
+        "path": "InkPoolProofs/SteinerGrid9.lean",
+        "lines": 406,
+        "bytes": 1110176,
+        "sha256": "98c9efaf008f788480222aabbbfca32c7d490d15eae62d9205ea98459774201a",
+        "non_comment_sorry_count": 0,
+        "non_comment_axiom_count": 0,
+        "non_comment_native_decide_count": 0,
+        "non_comment_admit_count": 0,
+        "non_comment_opaque_count": 0,
+        "non_comment_extern_count": 0,
+        "non_comment_implemented_by_count": 0,
+        "non_comment_unsafe_count": 0
+      },
+      {
+        "path": "InkPoolProofs/SteinerInterleaved.lean",
+        "lines": 4252,
+        "bytes": 215605,
+        "sha256": "56ed1a8c2d8d08cb492a9b09c07f86f9c6414b0ca3629c6019a57c72e144ecf0",
+        "non_comment_sorry_count": 0,
+        "non_comment_axiom_count": 0,
+        "non_comment_native_decide_count": 0,
+        "non_comment_admit_count": 0,
+        "non_comment_opaque_count": 0,
+        "non_comment_extern_count": 0,
+        "non_comment_implemented_by_count": 0,
+        "non_comment_unsafe_count": 0
+      },
+      {
+        "path": "InkPoolProofs/SteinerKDefs.lean",
+        "lines": 252,
+        "bytes": 8559,
+        "sha256": "a4378d7d5888e459c8817108a816ed2bece4ef61adf21620dd958862a87bb91a",
+        "non_comment_sorry_count": 0,
+        "non_comment_axiom_count": 0,
+        "non_comment_native_decide_count": 0,
+        "non_comment_admit_count": 0,
+        "non_comment_opaque_count": 0,
+        "non_comment_extern_count": 0,
+        "non_comment_implemented_by_count": 0,
+        "non_comment_unsafe_count": 0
+      },
+      {
+        "path": "InkPoolProofs/SteinerSymHelpers.lean",
+        "lines": 3520,
+        "bytes": 184873,
+        "sha256": "db775cff96490a845d6085e175813228bc03678a46fba2dbe8e34e4576fab811",
+        "non_comment_sorry_count": 0,
+        "non_comment_axiom_count": 0,
+        "non_comment_native_decide_count": 0,
+        "non_comment_admit_count": 0,
+        "non_comment_opaque_count": 0,
+        "non_comment_extern_count": 0,
+        "non_comment_implemented_by_count": 0,
+        "non_comment_unsafe_count": 0
+      },
+      {
+        "path": "InkPoolProofs/SteinerV0A.lean",
+        "lines": 34,
+        "bytes": 1276,
+        "sha256": "b9b3d0cb6806df5b81d7005507aa10037aefff430447d2baaca5d41b53ea4ea3",
+        "non_comment_sorry_count": 0,
+        "non_comment_axiom_count": 0,
+        "non_comment_native_decide_count": 0,
+        "non_comment_admit_count": 0,
+        "non_comment_opaque_count": 0,
+        "non_comment_extern_count": 0,
+        "non_comment_implemented_by_count": 0,
+        "non_comment_unsafe_count": 0
+      },
+      {
+        "path": "InkPoolProofs/SteinerV0B.lean",
+        "lines": 17,
+        "bytes": 605,
+        "sha256": "74532c69cd27f9a7696e41895712553622db5b80501210ab7cc405717ddd05d4",
+        "non_comment_sorry_count": 0,
+        "non_comment_axiom_count": 0,
+        "non_comment_native_decide_count": 0,
+        "non_comment_admit_count": 0,
+        "non_comment_opaque_count": 0,
+        "non_comment_extern_count": 0,
+        "non_comment_implemented_by_count": 0,
+        "non_comment_unsafe_count": 0
+      },
+      {
+        "path": "InkPoolProofs/SteinerV0C.lean",
+        "lines": 16,
+        "bytes": 648,
+        "sha256": "45a488aaf85caa46948865c2cbed364c745fe9397560f00003e999766b6e9f83",
+        "non_comment_sorry_count": 0,
+        "non_comment_axiom_count": 0,
+        "non_comment_native_decide_count": 0,
+        "non_comment_admit_count": 0,
+        "non_comment_opaque_count": 0,
+        "non_comment_extern_count": 0,
+        "non_comment_implemented_by_count": 0,
+        "non_comment_unsafe_count": 0
+      },
+      {
+        "path": "InkPoolProofs/SteinerV0D.lean",
+        "lines": 74,
+        "bytes": 2622,
+        "sha256": "b126ae241c68180eef351c9def5609d7e275142c10dd0b7efef2a5014a811e2b",
+        "non_comment_sorry_count": 0,
+        "non_comment_axiom_count": 0,
+        "non_comment_native_decide_count": 0,
+        "non_comment_admit_count": 0,
+        "non_comment_opaque_count": 0,
+        "non_comment_extern_count": 0,
+        "non_comment_implemented_by_count": 0,
+        "non_comment_unsafe_count": 0
+      },
+      {
+        "path": "InkPoolProofs/SteinerV0E.lean",
+        "lines": 30,
+        "bytes": 1414,
+        "sha256": "0cf98e59b3c81d1866b9eeec0fad740a75d295a0d09b14260fca4182ee3891f0",
+        "non_comment_sorry_count": 0,
+        "non_comment_axiom_count": 0,
+        "non_comment_native_decide_count": 0,
+        "non_comment_admit_count": 0,
+        "non_comment_opaque_count": 0,
+        "non_comment_extern_count": 0,
+        "non_comment_implemented_by_count": 0,
+        "non_comment_unsafe_count": 0
+      },
+      {
+        "path": "InkPoolProofs/SteinerVerify0.lean",
+        "lines": 156,
+        "bytes": 7704,
+        "sha256": "1476a9a98375c233334617d8bc79d85a3f573f9eda4971810bdb05dfb2d54253",
+        "non_comment_sorry_count": 0,
+        "non_comment_axiom_count": 0,
+        "non_comment_native_decide_count": 0,
+        "non_comment_admit_count": 0,
+        "non_comment_opaque_count": 0,
+        "non_comment_extern_count": 0,
+        "non_comment_implemented_by_count": 0,
+        "non_comment_unsafe_count": 0
+      },
+      {
+        "path": "InkPoolProofs/SteinerVerify1.lean",
+        "lines": 16,
+        "bytes": 547,
+        "sha256": "cd7e52e3d1f42f5835f130283d0a9aa7effd80b7f6caf1183f0c6dbed232c485",
+        "non_comment_sorry_count": 0,
+        "non_comment_axiom_count": 0,
+        "non_comment_native_decide_count": 0,
+        "non_comment_admit_count": 0,
+        "non_comment_opaque_count": 0,
+        "non_comment_extern_count": 0,
+        "non_comment_implemented_by_count": 0,
+        "non_comment_unsafe_count": 0
+      },
+      {
+        "path": "InkPoolProofs/SteinerVerify2.lean",
+        "lines": 21,
+        "bytes": 781,
+        "sha256": "675d23062d756697d1cc6df37a13df8fa00b6e94653492519929e31103b47ade",
+        "non_comment_sorry_count": 0,
+        "non_comment_axiom_count": 0,
+        "non_comment_native_decide_count": 0,
+        "non_comment_admit_count": 0,
+        "non_comment_opaque_count": 0,
+        "non_comment_extern_count": 0,
+        "non_comment_implemented_by_count": 0,
+        "non_comment_unsafe_count": 0
+      },
+      {
+        "path": "InkPoolProofs/SteinerVerify3.lean",
+        "lines": 16,
+        "bytes": 517,
+        "sha256": "a1a9e75da7fbcfa210cb527c013e05d653741ad4d155beeb572203094df38669",
+        "non_comment_sorry_count": 0,
+        "non_comment_axiom_count": 0,
+        "non_comment_native_decide_count": 0,
+        "non_comment_admit_count": 0,
+        "non_comment_opaque_count": 0,
+        "non_comment_extern_count": 0,
+        "non_comment_implemented_by_count": 0,
+        "non_comment_unsafe_count": 0
+      },
+      {
+        "path": "InkPoolProofs/SteinerVerify4.lean",
+        "lines": 16,
+        "bytes": 517,
+        "sha256": "ccb6d00bbf91b1f82a3e44fec8e332a5d1273d4d03638a568b39045eee0cdbb7",
+        "non_comment_sorry_count": 0,
+        "non_comment_axiom_count": 0,
+        "non_comment_native_decide_count": 0,
+        "non_comment_admit_count": 0,
+        "non_comment_opaque_count": 0,
+        "non_comment_extern_count": 0,
+        "non_comment_implemented_by_count": 0,
+        "non_comment_unsafe_count": 0
+      },
+      {
+        "path": "InkPoolProofs/SteinerVerify5.lean",
+        "lines": 21,
+        "bytes": 731,
+        "sha256": "6a591c2d51f043d2d9ff4d3b5ce06c952503f70099e202bc7b65377876b5f9e0",
+        "non_comment_sorry_count": 0,
+        "non_comment_axiom_count": 0,
+        "non_comment_native_decide_count": 0,
+        "non_comment_admit_count": 0,
+        "non_comment_opaque_count": 0,
+        "non_comment_extern_count": 0,
+        "non_comment_implemented_by_count": 0,
+        "non_comment_unsafe_count": 0
+      },
+      {
+        "path": "InkPoolProofs/TheoremP5_5A1.lean",
+        "lines": 2824,
+        "bytes": 150345,
+        "sha256": "48613f6667402fe4f42b97a037f008a61f0856edbb83a95dd0a121724482393b",
+        "non_comment_sorry_count": 0,
+        "non_comment_axiom_count": 0,
+        "non_comment_native_decide_count": 0,
+        "non_comment_admit_count": 0,
+        "non_comment_opaque_count": 0,
+        "non_comment_extern_count": 0,
+        "non_comment_implemented_by_count": 0,
+        "non_comment_unsafe_count": 0
+      },
+      {
+        "path": "InkPoolProofs/UniformGridOptL20.lean",
+        "lines": 94,
+        "bytes": 4152,
+        "sha256": "3c6ff09f757c9b4350eae372ec578cb9283da4b8222ea7070c27be4c734cfa54",
+        "non_comment_sorry_count": 0,
+        "non_comment_axiom_count": 0,
+        "non_comment_native_decide_count": 0,
+        "non_comment_admit_count": 0,
+        "non_comment_opaque_count": 0,
+        "non_comment_extern_count": 0,
+        "non_comment_implemented_by_count": 0,
+        "non_comment_unsafe_count": 0
+      },
+      {
+        "path": "InkPoolProofs/UniformGridOptL24.lean",
+        "lines": 1307,
+        "bytes": 1286220,
+        "sha256": "b5d904bd2ca532e15e3bc0ad23b6edd99014eb3a8c42353cfec0e357abc800a0",
+        "non_comment_sorry_count": 0,
+        "non_comment_axiom_count": 0,
+        "non_comment_native_decide_count": 0,
+        "non_comment_admit_count": 0,
+        "non_comment_opaque_count": 0,
+        "non_comment_extern_count": 0,
+        "non_comment_implemented_by_count": 0,
+        "non_comment_unsafe_count": 0
+      }
+    ]
+  },
+  "verified_pillars": {
+    "pillar_1_theorem_p5_5a1": {
+      "module": "InkPoolProofs.TheoremP5_5A1",
+      "certificate_modules": [
+        "InkPoolProofs.SteinerCertData",
+        "InkPoolProofs.SteinerKDefs",
+        "InkPoolProofs.SteinerFPDefs",
+        "InkPoolProofs.SteinerV0A",
+        "InkPoolProofs.SteinerV0B",
+        "InkPoolProofs.SteinerV0C",
+        "InkPoolProofs.SteinerV0D",
+        "InkPoolProofs.SteinerV0E",
+        "InkPoolProofs.SteinerVerify0",
+        "InkPoolProofs.SteinerVerify1",
+        "InkPoolProofs.SteinerVerify2",
+        "InkPoolProofs.SteinerVerify3",
+        "InkPoolProofs.SteinerVerify4",
+        "InkPoolProofs.SteinerVerify5"
+      ],
+      "cost_model": {
+        "salt_plus_c2_plus_pow_fixed_bytes": 52,
+        "ggm_seed_bytes": 16,
+        "leaf_crhf_commitment_bytes": 32,
+        "tcith_per_rep_overhead_bytes": 49,
+        "merged_per_rep_overhead_bytes": 64,
+        "merged_v5_1_upgraded_per_rep_overhead_bytes": 67,
+        "w_grind_cap_log2": 25,
+        "steiner_threshold_tcith": "2^tau * 2^103",
+        "steiner_threshold_merged": "2 * 2^103"
+      },
+      "universal_lower_bounds_proved": {
+        "L_le_2_pow_20": {
+          "dyadic_intervals_certified": 23,
+          "quantifier_scope": "forall L in [1, 2^20], forall tau >= 1, forall tOpen >= 0",
+          "w_ge_0": {
+            "TCitH_bytes": 1820,
+            "Merged64_bytes": 1828,
+            "Merged67_bytes": 1828
+          },
+          "w_ge_16": {
+            "TCitH_bytes": 1948,
+            "Merged64_bytes": 1956,
+            "Merged67_bytes": 1956
+          },
+          "w_ge_21": {
+            "TCitH_bytes": 1988,
+            "Merged64_bytes": 1991,
+            "Merged67_bytes": 1991
+          }
+        },
+        "L_le_2_pow_30": {
+          "dyadic_intervals_certified": 33,
+          "quantifier_scope": "forall L in [1, 2^30], forall tau >= 1, forall tOpen >= 0",
+          "w_ge_0": {
+            "TCitH_bytes": 1786,
+            "Merged64_bytes": 1796
+          },
+          "w_ge_16": {
+            "TCitH_bytes": 1881,
+            "Merged64_bytes": 1892,
+            "exceeds_1_8_KiB_1843B": true,
+            "exceeds_1800B": true
+          },
+          "w_ge_21": {
+            "TCitH_bytes": 1906,
+            "Merged64_bytes": 1917
+          }
+        }
+      },
+      "lemma_p5_5a3_k_ary_efficiency": {
+        "exponential_form": "forall k >= 2, k <= 2^(k - 1)",
+        "strict_binary_optimality": "forall k >= 3, k < 2^(k - 1)",
+        "integer_log2_form": "forall k >= 2, 16 * Nat.log2 k <= 16 * (k - 1)",
+        "rational_cross_multiplied_form": "forall k >= 2, 2^a <= k^b -> 16 * a <= 16 * b * (k - 1)"
+      },
+      "uniform_grid_optimality_L20": {
+        "module": "InkPoolProofs.UniformGridOptL20",
+        "certificate_modules": [
+          "InkPoolProofs.SteinerInterleaved",
+          "InkPoolProofs.SteinerSymHelpers",
+          "InkPoolProofs.SteinerGrid13_14",
+          "InkPoolProofs.SteinerGrid7",
+          "InkPoolProofs.SteinerGrid8",
+          "InkPoolProofs.SteinerGrid9",
+          "InkPoolProofs.SteinerGrid10",
+          "InkPoolProofs.SteinerGrid11",
+          "InkPoolProofs.SteinerGrid12"
+        ],
+        "quantifier_scope": "forall tau >= 1, K >= 1, tOpen >= 0 with K * 2^tau <= 2^20 and interleaved Steiner threshold >= 2^103",
+        "steiner_grid_13_14_scope": "SteinerGrid13_14 Layer 1a/1b: w >= 21 handles tau >= 14, w >= 16 handles tau >= 15",
+        "w_ge_21_TCitH_bytes": 2142,
+        "w_ge_16_TCitH_bytes": 2107,
+        "tight_witness": {
+          "tau": 7,
+          "K": 17,
+          "tOpen": 100,
+          "L": 917504
+        }
+      },
+      "random_subtree_pruning": {
+        "module": "InkPoolProofs.RandomSubtreePruning",
+        "pruning_inequality": "A_T * tau^tau * a^(T + tau - 1) * b^(H * tau) <= momentR a b H tau * b^(T + tau - 1) for z = a/b in [1/2, 1)",
+        "certified_arbitrary_partition_floors": {
+          "L_le_2_pow_20": {
+            "w_ge_21_TCitH_bytes": 2062,
+            "w_ge_16_TCitH_bytes": 2027,
+            "uniform_vs_arbitrary_gap_bytes": 80
+          },
+          "L_le_2_pow_24": {
+            "w_ge_21_TCitH_bytes": 1976,
+            "w_ge_16_TCitH_bytes": 1946
+          }
+        },
+        "unavoidable_coloring_loss_17_8": {
+          "M_2pow20_8_86": "2744470056250970054305056175292416",
+          "strict_loss_gt_bits": "4.2328 (5291/1250)",
+          "certified_inequality": "2^5291 * A_86(tr)^1250 < M_{2^20, 8}(86)^1250 for all 8-colorings of height <= 20 binary trees"
+        }
+      },
+      "uniform_grid_optimality_L24": {
+        "module": "InkPoolProofs.UniformGridOptL24",
+        "quantifier_scope": "forall tau >= 1, K >= 1, tOpen >= 0 with tau * 2^K <= 2^24 and interleaved Steiner threshold >= 2^103",
+        "w_ge_21_TCitH_bytes": 2056,
+        "w_ge_16_TCitH_bytes": 2026,
+        "tight_witness": {
+          "tau": 6,
+          "K": 21,
+          "tOpen": 99,
+          "L": 12582912
+        },
+        "pruning_checks_certified": 5,
+        "residual_dp_exclusions_certified": [
+          "(6, 19, 98)",
+          "(6, 20, 98)",
+          "(6, 21, 98)",
+          "(7, 18, 94)",
+          "(7, 19, 94)"
+        ]
+      }
+    },
+    "pillar_2_aliquot_zero_dfr": {
+      "module": "InkPoolProofs.AliquotZeroDFR",
+      "additional_modules": [
+        "InkPoolProofs.GrassmannU2LU1"
+      ],
+      "lwr_zero_dfr": {
+        "parameters": {
+          "s": 8,
+          "q": 131072,
+          "p": 16384,
+          "p_v": 256,
+          "l1_weight_cap": 548
+        },
+        "worst_case_delta_tot_bound": 16367,
+        "half_decision_cell_4q": 16384,
+        "deterministic_margin_units": 17,
+        "nibble_alphabet_size": 16,
+        "dfr": 0
+      },
+      "rank_gabidulin_zero_dfr": {
+        "profiles_verified": {
+          "Aliquot-Rank-v5-Bal": {
+            "err_rank_bound": 74,
+            "t_gab": 74,
+            "m": 151,
+            "dfr": 0
+          },
+          "Aliquot-Rank-v5-CompactPK": {
+            "err_rank_bound": 83,
+            "t_gab": 83,
+            "m": 173,
+            "dfr": 0
+          },
+          "Aliquot-Rank-v5-StdE2": {
+            "err_rank_bound": 80,
+            "t_gab": 83,
+            "m": 173,
+            "dfr": 0
+          },
+          "Aliquot-v6-Dual-Cat1-Rank": {
+            "err_rank_bound": 74,
+            "t_gab": 74,
+            "m": 151,
+            "dfr": 0
+          },
+          "Aliquot-Rank-v7-Bal-Lane4": {
+            "err_rank_bound": 83,
+            "t_gab": 83,
+            "m": 173,
+            "N_gab": 168,
+            "K_gab": 2,
+            "slot_usage": 253,
+            "dfr": 0
+          }
+        },
+        "opus_lemma_6_2_floor": {
+          "general_m_lower_bound": 149,
+          "prime_m_lower_bound": 151
+        }
+      },
+      "grassmann_u2lu1_linear_algebra": {
+        "module": "InkPoolProofs.GrassmannU2LU1",
+        "unconditional_full_rank": true,
+        "analytic_tv_bound": "Delta(D_d, U_d) <= 1 - prod_{i=0}^{d-1}(1 - 2^{i-(m-d)}) <= (2^d - 1)/2^{m-d} < 2^{2d-m}",
+        "exact_first_coordinate_bias": "Pr[e_0 in F] = (2^d - 1)/2^m + 2^{d - 2m} > (2^d - 1)/(2^m - 1) for 2 <= d <= m",
+        "m4_d2_exhaustive_decide": {
+          "gr_card": 35,
+          "u2lu1_total_weight": 262144,
+          "pr_1_in_F": "53248/262144 = 13/64",
+          "exact_tv": "61/2240 <= 5/8",
+          "l1_sum": 499712
+        },
+        "production_m173_certificates": {
+          "d9_r164": {
+            "dyadic_bound": "< 2^{-155}",
+            "tight_bound": "< 2^{-155.0028}",
+            "weierstrass_exceeds": "2^{-155.003}"
+          },
+          "d8_r165": {
+            "dyadic_bound": "< 2^{-157}",
+            "tight_bound": "< 2^{-157.0056}",
+            "weierstrass_exceeds": "2^{-157.006}"
+          },
+          "d11_r162": {
+            "dyadic_bound": "< 2^{-151}",
+            "tight_bound": "< 2^{-151.0007}",
+            "weierstrass_exceeds": "2^{-151.001}"
+          },
+          "joint_union_bound": "<= 17653 / 2^165 < 2^{-150.892}"
+        }
+      }
+    },
+    "pillar_3_nyberg_and_tensor": {
+      "module": "InkPoolProofs.NybergAndTensor",
+      "lemma_p5c_3_nyberg_gadget": {
+        "arbitrary_field_proved": true,
+        "char2_field_proved": true,
+        "unique_witness_for_every_X_proved": true
+      },
+      "h3_4_tensor_onehot_orthogonality": {
+        "char2_unique_selector_proved": true,
+        "char2_odd_weight3_forgery_impossible_proved": true,
+        "without_orthogonality_weight3_counterexample_proved": true,
+        "rank4_tensor_fin32_pow_4_R_1048576_unique_proved": true
+      }
+    },
+    "pillar_4_implementation_bridges": {
+      "modules": [
+        "InkPoolProofs.Bridge1PrefixGuard",
+        "InkPoolProofs.Bridge2VoleMaskHVZK",
+        "InkPoolProofs.Bridge3LwrMachineRefinement",
+        "InkPoolProofs.Bridge4FrobOrder",
+        "InkPoolProofs.Bridge4GabidulinDecoder",
+        "InkPoolProofs.Bridge4GF2Instances",
+        "InkPoolProofs.Bridge4PackedLayer4A",
+        "InkPoolProofs.Bridge4PackedLayer4B",
+        "InkPoolProofs.Bridge4PackedRefinement"
+      ],
+      "bridge_1_nonfull_ring_prefix_guard": {
+        "module": "InkPoolProofs.Bridge1PrefixGuard",
+        "rust_python_targets": [
+          "phase5_horizon/analysis/axis5c_privacy_design.py:2682-2696",
+          "phase5_horizon/prototype/inkpool_v5_rs/src/axis5c_privacy.rs:3857-3885"
+        ],
+        "ring_size_range_proved": "forall R in [1, 32^4 = 1,048,576]",
+        "bitmask_radix32_equivalence_proved": true,
+        "lexicographic_prefix_iff_proved": true,
+        "soundness_completeness_and_oob_rejection_proved": true,
+        "padded_ring_tensor_contraction_authenticity_proved": true
+      },
+      "bridge_2_deg4_qs_3vole_and_2lane_6mask_hvzk": {
+        "module": "InkPoolProofs.Bridge2VoleMaskHVZK",
+        "rust_python_targets": [
+          "phase5_horizon/analysis/axis5c_privacy_design.py:1555-1615",
+          "phase5_horizon/prototype/inkpool_v5_rs/src/axis5c_privacy.rs:2241-2304"
+        ],
+        "batching_algebra": "F_{2^128} x F_{2^128} (two independently weighted GF(2^128) lanes)",
+        "even_order_b3_deanonymization_obstruction_proved": true,
+        "even_order_b3_derived_from_4d_poly_coeff3_proved": true,
+        "single_lane_3vole_upper_triangular_bijection_U_and_V_proved": true,
+        "single_lane_witness_hiding_transcript_bijection_proved": true,
+        "phase61_two_independent_f2_128_lanes_6mask_bijection_and_V_completeness_proved": true,
+        "phase61_two_independent_f2_128_lanes_6mask_witness_hiding_transcript_bijection_proved": true,
+        "stage1_two_lane_union_bound_exceeds_128b_proved": true
+      },
+      "bridge_3_lwr_signed_i32_i64_machine_refinement": {
+        "module": "InkPoolProofs.Bridge3LwrMachineRefinement",
+        "rust_python_targets": [
+          "phase5_horizon/prototype/inkpool_v5_rs/src/aliquot_lwr_v5.rs",
+          "phase6_frontier/h4_4_noise_xx_rs/src/aliquot_lwr_v6.rs",
+          "phase5_horizon/analysis/axis5b_kem_design.py:486-548"
+        ],
+        "machine_types_verified": [
+          "Int32",
+          "UInt32",
+          "Int64"
+        ],
+        "prefix_acc_max_abs": 71826908,
+        "midpoint_16rb_plus_7c_max_abs": 143649980,
+        "i32_limit": 2147483647,
+        "worst_case_lwr_error_lt_threshold": "16367 < 16384",
+        "axpy4_i32_single_block_and_full_loop_no_overflow_proved": true,
+        "twos_complement_i32_u32_and_i64_bitmask_shift_refines_euclidean_proved": true,
+        "rust_i32_u32_with_explicit_in_i32_range_and_v6_axpy4_parity_proved": true,
+        "i64_bitwise_refines_exact_zero_dfr_proved": true,
+        "v6_cat1_tail_padding_zero_nibble_proved": true
+      },
+      "bridge_4_bitsliced_kotter_loidreau_mrd_decoder": {
+        "modules": [
+          "InkPoolProofs.Bridge4FrobOrder",
+          "InkPoolProofs.Bridge4GabidulinDecoder",
+          "InkPoolProofs.Bridge4GF2Instances",
+          "InkPoolProofs.Bridge4PackedLayer4A",
+          "InkPoolProofs.Bridge4PackedLayer4B",
+          "InkPoolProofs.Bridge4PackedRefinement"
+        ],
+        "rust_targets": [
+          "phase5_horizon/prototype/inkpool_v5_rs/src/gabidulin_bitsliced_ct.rs",
+          "phase6_frontier/h4_4_noise_xx_rs/src/gabidulin_bitsliced_ct.rs"
+        ],
+        "lane4_256_slot_non_overlap_bound": "2 * k_g + 3 * t < 256 (226, 253, 48 < 256) + strict < 255 guard soundness (maxVn <= 253, keepMask[u_off + i] = false, dst.and(keepMask)[u_off + i] = 0) with sharp boundary witness at K=3, t=83 (2K+3t = 255)",
+        "lane4_shl2_cross_word_bit_spec_proved": true,
+        "karatsuba_even_odd_and_zero_pad_f2_exact_proved": true,
+        "kernel_frobenius_orders_and_rabin_irreducibility_certified_without_native_decide": [
+          "GF(2^31)/(X^31 + X^3 + 1) [0x9], t=10, inv_shift=21",
+          "GF(2^151)/(X^151 + X^3 + 1) [0x9], t=74, inv_shift=77",
+          "GF(2^173)/(X^173 + X^8 + X^5 + X^2 + 1) [0x125], t=83, inv_shift=90"
+        ],
+        "concrete_is_char_two_field_quotient_instances_constructed": [
+          "GF2_31",
+          "GF2_151",
+          "GF2_173",
+          "GF2_5"
+        ],
+        "canonical_basis_f2_linear_independence_proved": true,
+        "gabidulin_is_mrd_code_discharged_from_first_principles": true,
+        "kl_loop_invariant_and_key_equation_uniqueness_proved": true,
+        "truncated_bitsliced_tracked_u_loop_refinement_proved": true,
+        "frob_left_shift_normalization_and_ore_qdiv_exact_proved": true,
+        "packed_layer4a_bitplane_homomorphisms_proved": true,
+        "packed_layer4b_karatsuba_schoolbook_sq151fast_ct_select_proved": true,
+        "packed_layer4c_full_decode_ct_refines_klTruncDecode_proved": true,
+        "concrete_production_mrd_zero_dfr_bridges_instantiated": [
+          "GF(2^151) [150, 2], t=74 + Aliquot-v6-Dual-Cat1 K=1 subcode (klTruncDecode + packedDecode + bsSq151Fast)",
+          "GF(2^173) [168, 2], t=83 (CompactPK + Aliquot-Rank-v7-Bal-Lane4, klTruncDecode + packedDecode)",
+          "GF(2^31) [30, 9], t=10 (klTruncDecode + packedDecode)"
+        ],
+        "live_kernel_nonzero_error_gf2_5_decode_verified": true,
+        "remaining_tcb_boundary": "Full loop-level packed 4-word refinement connecting Lane4/BitSliceVec/GfWords bit-plane operations (bsXor, bsMaskSelect, bsSelectVec, bsShl2, bsMulMod, bsSq, bsSq151Fast, gfWordsCtNz, gfWordsCtSelect), packed V/N/u loop updates, Frobenius normalization, and Ore q-division into klTruncDecode and concrete GF(2^151)/GF(2^173)/GF(2^31)/GF(2^5) zero-DFR recovery is proved in Bridge4PackedLayer4A/4B/Refinement. What remains in the TCB is Rust MIR/LLVM compilation lowering gabidulin_bitsliced_ct.rs to this Lean Lane4/BitSliceVec machine model, plus hardware side-channel execution."
+      }
+    }
+  },
+  "theorem_axiom_audit": [
+    {
+      "theorem": "InkPoolProofs.TheoremP5_5A1.two_pow_pred_ge_self",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.TheoremP5_5A1.two_pow_pred_gt_self",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.TheoremP5_5A1.lemma_p5_5a3_integer_log2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.TheoremP5_5A1.lemma_p5_5a3_rational_cross_mul",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.TheoremP5_5A1.treeDP_eq_steinerSubsetCount",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.TheoremP5_5A1.brute_vs_dp_crosscheck_L5_L16",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.TheoremP5_5A1.kLimb_mul_conv",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.TheoremP5_5A1.kCheckCombLeSimple_sound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.TheoremP5_5A1.topOctave_4way_sound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.TheoremP5_5A1.fpComb_sound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.TheoremP5_5A1.fpDom_prefixSum_bound",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.TheoremP5_5A1.kz20_and_grinding_imply_steinerThreshold",
+      "axioms": [
+        "propext"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.TheoremP5_5A1.theorem_p5_5a1_universal_floor_L20",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.TheoremP5_5A1.theorem_p5_5a1_universal_floor_L30",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.TheoremP5_5A1.corollary_p5_5a5_merged67_floor_L20",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.SteinerInterleaved.repTreeDP_eq_repSubsetCount",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.SteinerInterleaved.interleavedCumCount_le_steinerCumCount",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.UniformGridOptL20.uniform_grid_opt_L20_w21",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.UniformGridOptL20.uniform_grid_opt_L20_w16",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.UniformGridOptL20.uniform_grid_opt_L20_witness",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.UniformGridOptL20.uniform_grid_opt_L20_verified",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.RandomSubtreePruning.unionInternal_eq_steinerCover_add",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.RandomSubtreePruning.small_tau_count_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.RandomSubtreePruning.pruning_inequality_universal",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.RandomSubtreePruning.pruning_inequality_half",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.RandomSubtreePruning.arbitrary_partition_floor_L20_w21",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.RandomSubtreePruning.arbitrary_partition_floor_L20_w21_canonicalHeap",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.RandomSubtreePruning.arbitrary_partition_floor_L20_w16",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.RandomSubtreePruning.arbitrary_partition_floor_L24_w21",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.RandomSubtreePruning.arbitrary_partition_floor_L24_w21_canonicalHeap",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.RandomSubtreePruning.arbitrary_partition_floor_L24_w16",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.RandomSubtreePruning.arb_vs_uniform_L20_gap_80B",
+      "axioms": [],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.RandomSubtreePruning.perfectTree20_m8_T86_exact",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.RandomSubtreePruning.unavoidable_coloring_loss_17_8",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.RandomSubtreePruning.unavoidable_coloring_loss_17_8_canonical",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.UniformGridOptL24.uniform_grid_opt_L24_5pruning_checks",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.UniformGridOptL24.uniform_grid_opt_L24_5dp_checks",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.UniformGridOptL24.uniform_grid_opt_L24_w21",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.UniformGridOptL24.uniform_grid_opt_L24_w16",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.UniformGridOptL24.uniform_grid_opt_L24_w21_any",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.UniformGridOptL24.uniform_grid_opt_L24_w16_any",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.UniformGridOptL24.uniform_grid_opt_L24_witness",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.UniformGridOptL24.uniform_grid_opt_L24_verified",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.AliquotZeroDFR.holder_l1_linf_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.AliquotZeroDFR.aliquot_lwr_worst_case_numeric",
+      "axioms": [],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.AliquotZeroDFR.aliquot_lwr_total_error_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.AliquotZeroDFR.decodeNibble4q_exact_all_16",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.AliquotZeroDFR.aliquot_lwr_end_to_end_exact_dfr_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.AliquotZeroDFR.aliquot_rank_v5_error_subspace_bound",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.AliquotZeroDFR.gabidulin_unique_decoding_zero_dfr",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.AliquotZeroDFR.aliquot_rank_v5_all_profiles_verified",
+      "axioms": [],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.AliquotZeroDFR.opus_lemma_6_2_extension_degree_floor",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.AliquotZeroDFR.aliquot_rank_v7_bal_lane4_verified",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.GrassmannU2LU1.u2lu1_fullRank",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.GrassmannU2LU1.grassmann_u2lu1_tv_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.GrassmannU2LU1.grassmann_u2lu1_pr_e0",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.GrassmannU2LU1.grassmann_u2lu1_pr_e0_excess",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.GrassmannU2LU1.u2lu1_pr_e0_m4_d2",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.GrassmannU2LU1.u2lu1_pr_e0_m4_d2_excess",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.GrassmannU2LU1.u2lu1_tv_m4_d2_analytic",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.GrassmannU2LU1.u2lu1_m4_d2_exhaustive_decide",
+      "axioms": [
+        "propext"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.GrassmannU2LU1.grassmann_m173_d9_tv_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.GrassmannU2LU1.grassmann_m173_d8_tv_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.GrassmannU2LU1.grassmann_m173_d11_tv_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.GrassmannU2LU1.grassmann_m173_joint_tv_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.GrassmannU2LU1.grassmann_m173_prose_3dec_reverse_bounds",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.NybergAndTensor.instIsCharTwoFieldBool",
+      "axioms": [],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.NybergAndTensor.nyberg_sbox_gadget_any_field",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.NybergAndTensor.nyberg_sbox_gadget_char2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.NybergAndTensor.nyberg_sbox_gadget_plus_one_any_field",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.NybergAndTensor.nyberg_sbox_unique_witness_char2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.NybergAndTensor.h34_onehot_orthogonality_any_field",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.NybergAndTensor.h34_onehot_orthogonality_soundness_char2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.NybergAndTensor.char2_odd_weight3_forgery_impossible",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.NybergAndTensor.char2_without_orthogonality_weight3_trap",
+      "axioms": [],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.NybergAndTensor.h34_rank4_tensor_selector_unique",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge1PrefixGuard.radix32_digits_bitmask_eq_rust",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge1PrefixGuard.lex_prefix_4d_radix32_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge1PrefixGuard.h34_nonfull_ring_prefix_guard_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge1PrefixGuard.h34_nonfull_ring_tensor_end_to_end_soundness",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge1PrefixGuard.h34_nonfull_ring_completeness_and_oob_rejection",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge1PrefixGuard.h34_nonfull_ring_tensor_contraction_eq_pk",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge2VoleMaskHVZK.even_order_b3_deanonymization_leak",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge2VoleMaskHVZK.even_order_b3_poly_coeff3_leak",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge2VoleMaskHVZK.deg4_qs_single_lane_verifier_completeness",
+      "axioms": [],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge2VoleMaskHVZK.deg4_qs_3vole_bijection_U",
+      "axioms": [],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge2VoleMaskHVZK.deg4_qs_3vole_bijection_V",
+      "axioms": [],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge2VoleMaskHVZK.deg4_qs_perfect_hvzk_witness_hiding",
+      "axioms": [],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge2VoleMaskHVZK.deg4_qs_two_lane_6mask_hvzk_bijection",
+      "axioms": [],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge2VoleMaskHVZK.deg4_qs_two_lane_perfect_hvzk_witness_hiding",
+      "axioms": [
+        "propext"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge2VoleMaskHVZK.h34_stage1_two_lane_union_bound_verified",
+      "axioms": [],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge3LwrMachineRefinement.int32_toUInt32_and_mask_eq_emod",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge3LwrMachineRefinement.uint32_sub_and_mask_eq_emod",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge3LwrMachineRefinement.int64_and_mask_eq_emod",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge3LwrMachineRefinement.int64_nonneg_shiftRight_eq_ediv",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge3LwrMachineRefinement.prefixDotI32_no_overflow_and_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge3LwrMachineRefinement.axpy4_i32_block_no_overflow",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge3LwrMachineRefinement.axpy4_i32_loop_no_overflow_and_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge3LwrMachineRefinement.aliquot_lwr_production_i32_i64_bounds_numeric",
+      "axioms": [],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge3LwrMachineRefinement.aliquot_lwr_rust_i32_u32_refines_zero_dfr",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge3LwrMachineRefinement.aliquot_lwr_i64_refines_zero_dfr",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge3LwrMachineRefinement.aliquot_v6_cat1_tail_padding_zero_rust",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge4FrobOrder.gf2_31_frobenius_order_verified",
+      "axioms": [
+        "propext"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge4FrobOrder.gf2_151_frobenius_order_verified",
+      "axioms": [
+        "propext"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge4FrobOrder.gf2_173_frobenius_order_verified",
+      "axioms": [
+        "propext"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge4GabidulinDecoder.lane4_interleaved_slot_disjointness",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge4GabidulinDecoder.lane4_all_production_profiles_disjoint",
+      "axioms": [],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge4GabidulinDecoder.lane4Shl2_getBit_spec",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge4GabidulinDecoder.f2PolyMul_zero_pad",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge4GabidulinDecoder.karatsuba_split_exact_f2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge4GabidulinDecoder.karatsuba_split_general_exact_f2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge4GabidulinDecoder.frobPow_inv_shift",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge4GabidulinDecoder.linPoly_zero_of_indep_roots",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge4GabidulinDecoder.gabidulinCode_isMRDCode",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge4GabidulinDecoder.kl_run_invariant",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge4GabidulinDecoder.kl_win_key_equation_and_nonzero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge4GabidulinDecoder.frobNormalize_sound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge4GabidulinDecoder.oreQDivBacksub_exact",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge4GabidulinDecoder.gabidulin_kl_decoder_mrd_bridge_zero_dfr",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge4GabidulinDecoder.aliquot_v6_cat1_k1_in_150_2_subcode_bridge",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge4GabidulinDecoder.klTruncRun_win_eq_klRun_win",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge4GF2Instances.instIsCharTwoFieldGF2Mod",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge4GF2Instances.gfBasis_f2LinIndep",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge4GF2Instances.gfMod_frobPow_deg_eq_self",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge4GF2Instances.rabin_prime_deg_irreducible",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge4GF2Instances.polyF31_irreducible",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge4GF2Instances.polyF151_irreducible",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge4GF2Instances.polyF173_irreducible",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge4GF2Instances.gf2_151_gabidulin_150_2_concrete_mrd_bridge",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge4GF2Instances.gf2_173_gabidulin_168_2_concrete_mrd_bridge",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge4GF2Instances.gf2_31_gabidulin_30_9_concrete_mrd_bridge",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge4GF2Instances.klTruncDecodeExec_eq_klTruncDecode",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge4GF2Instances.gf2_5_nonzero_error_live_decode_verified",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge4Packed.getSlot_bsXor",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge4Packed.getSlot_bsMaskSelect",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge4Packed.getSlot_bsSelectVec",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge4Packed.getSlot_bsShl2",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge4Packed.getSlotMod_bsMulMod",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge4Packed.getSlotMod_bsSq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge4Packed.bsSq151Fast_eq_bsSq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge4Packed.gfWordsCtNz_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge4Packed.gfWordsCtSelect_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge4Packed.lane4_strict_slot_disjointness",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge4Packed.lane4_rust_tight_slot_bound",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge4Packed.lane4_keepMask_boundary_255_sharp",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge4Packed.lane4_keepMask_guard_255_sound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge4Packed.packedInit_clean_and_refines",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge4Packed.packedStep_clean_and_refines",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge4Packed.packedRun_clean_and_refines",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge4Packed.packedSelectWin_refines",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge4Packed.packedFrobNormalize_refines",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge4Packed.oreQDivBacksubPacked_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge4Packed.packedDecode_eq_klTruncDecode",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge4Packed.packedDecode151_exact_zero_dfr",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge4Packed.packedDecode151Fast_exact_zero_dfr",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge4Packed.packedDecode151_cat1_k1_subcode_zero_dfr",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge4Packed.packedDecode173_exact_zero_dfr",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge4Packed.packedDecode173_rank_v7_bal_lane4_zero_dfr",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge4Packed.packedDecode31_exact_zero_dfr",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    },
+    {
+      "theorem": "InkPoolProofs.Bridge4Packed.packedDecode_gf2_5_live_verified",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_only_standard_lean_axioms": true,
+      "uses_reduce_bool_or_trust_compiler": false
+    }
+  ],
+  "timings_sec": {
+    "cached_lake_build_recheck_sec": 0.293,
+    "print_axioms_160_theorems_sec": 1.146
+  },
+  "host_runtime_metadata": {
+    "note": "Host-specific runtime diagnostics recorded at ledger generation time; intentionally excluded from portable `--verify-only` equality checks across Linux, macOS, and Windows.",
+    "lean_version_banner": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "lake_version_banner": "Lake version 5.0.0-src+611c117 (Lean version 4.36.0)",
+    "lake_build_jobs": 82,
+    "timings_sec": {
+      "cached_lake_build_recheck_sec": 0.293,
+      "print_axioms_160_theorems_sec": 1.146
+    }
+  },
+  "verbatim_print_axioms_stdout": "'InkPoolProofs.TheoremP5_5A1.two_pow_pred_ge_self' depends on axioms: [propext, Quot.sound]\n'InkPoolProofs.TheoremP5_5A1.two_pow_pred_gt_self' depends on axioms: [propext, Quot.sound]\n'InkPoolProofs.TheoremP5_5A1.lemma_p5_5a3_integer_log2' depends on axioms: [propext, Classical.choice, Quot.sound]\n'InkPoolProofs.TheoremP5_5A1.lemma_p5_5a3_rational_cross_mul' depends on axioms: [propext, Quot.sound]\n'InkPoolProofs.TheoremP5_5A1.treeDP_eq_steinerSubsetCount' depends on axioms: [propext, Classical.choice, Quot.sound]\n'InkPoolProofs.TheoremP5_5A1.brute_vs_dp_crosscheck_L5_L16' depends on axioms: [propext, Quot.sound]\n'InkPoolProofs.TheoremP5_5A1.kLimb_mul_conv' depends on axioms: [propext, Quot.sound]\n'InkPoolProofs.TheoremP5_5A1.kCheckCombLeSimple_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'InkPoolProofs.TheoremP5_5A1.topOctave_4way_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'InkPoolProofs.TheoremP5_5A1.fpComb_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'InkPoolProofs.TheoremP5_5A1.fpDom_prefixSum_bound' depends on axioms: [propext, Quot.sound]\n'InkPoolProofs.TheoremP5_5A1.kz20_and_grinding_imply_steinerThreshold' depends on axioms: [propext]\n'InkPoolProofs.TheoremP5_5A1.theorem_p5_5a1_universal_floor_L20' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.TheoremP5_5A1.theorem_p5_5a1_universal_floor_L30' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.TheoremP5_5A1.corollary_p5_5a5_merged67_floor_L20' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.SteinerInterleaved.repTreeDP_eq_repSubsetCount' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.SteinerInterleaved.interleavedCumCount_le_steinerCumCount' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.UniformGridOptL20.uniform_grid_opt_L20_w21' depends on axioms: [propext, Classical.choice, Quot.sound]\n'InkPoolProofs.UniformGridOptL20.uniform_grid_opt_L20_w16' depends on axioms: [propext, Classical.choice, Quot.sound]\n'InkPoolProofs.UniformGridOptL20.uniform_grid_opt_L20_witness' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.UniformGridOptL20.uniform_grid_opt_L20_verified' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.RandomSubtreePruning.unionInternal_eq_steinerCover_add' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.RandomSubtreePruning.small_tau_count_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'InkPoolProofs.RandomSubtreePruning.pruning_inequality_universal' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.RandomSubtreePruning.pruning_inequality_half' depends on axioms: [propext, Classical.choice, Quot.sound]\n'InkPoolProofs.RandomSubtreePruning.arbitrary_partition_floor_L20_w21' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.RandomSubtreePruning.arbitrary_partition_floor_L20_w21_canonicalHeap' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.RandomSubtreePruning.arbitrary_partition_floor_L20_w16' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.RandomSubtreePruning.arbitrary_partition_floor_L24_w21' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.RandomSubtreePruning.arbitrary_partition_floor_L24_w21_canonicalHeap' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.RandomSubtreePruning.arbitrary_partition_floor_L24_w16' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.RandomSubtreePruning.arb_vs_uniform_L20_gap_80B' does not depend on any axioms\n'InkPoolProofs.RandomSubtreePruning.perfectTree20_m8_T86_exact' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.RandomSubtreePruning.unavoidable_coloring_loss_17_8' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.RandomSubtreePruning.unavoidable_coloring_loss_17_8_canonical' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.UniformGridOptL24.uniform_grid_opt_L24_5pruning_checks' depends on axioms: [propext, Quot.sound]\n'InkPoolProofs.UniformGridOptL24.uniform_grid_opt_L24_5dp_checks' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.UniformGridOptL24.uniform_grid_opt_L24_w21' depends on axioms: [propext, Classical.choice, Quot.sound]\n'InkPoolProofs.UniformGridOptL24.uniform_grid_opt_L24_w16' depends on axioms: [propext, Classical.choice, Quot.sound]\n'InkPoolProofs.UniformGridOptL24.uniform_grid_opt_L24_w21_any' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.UniformGridOptL24.uniform_grid_opt_L24_w16_any' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.UniformGridOptL24.uniform_grid_opt_L24_witness' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.UniformGridOptL24.uniform_grid_opt_L24_verified' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.AliquotZeroDFR.holder_l1_linf_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'InkPoolProofs.AliquotZeroDFR.aliquot_lwr_worst_case_numeric' does not depend on any axioms\n'InkPoolProofs.AliquotZeroDFR.aliquot_lwr_total_error_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'InkPoolProofs.AliquotZeroDFR.decodeNibble4q_exact_all_16' depends on axioms: [propext, Quot.sound]\n'InkPoolProofs.AliquotZeroDFR.aliquot_lwr_end_to_end_exact_dfr_zero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.AliquotZeroDFR.aliquot_rank_v5_error_subspace_bound' depends on axioms: [propext, Quot.sound]\n'InkPoolProofs.AliquotZeroDFR.gabidulin_unique_decoding_zero_dfr' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.AliquotZeroDFR.aliquot_rank_v5_all_profiles_verified' does not depend on any axioms\n'InkPoolProofs.AliquotZeroDFR.opus_lemma_6_2_extension_degree_floor' depends on axioms: [propext, Quot.sound]\n'InkPoolProofs.AliquotZeroDFR.aliquot_rank_v7_bal_lane4_verified' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.GrassmannU2LU1.u2lu1_fullRank' depends on axioms: [propext, Quot.sound]\n'InkPoolProofs.GrassmannU2LU1.grassmann_u2lu1_tv_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'InkPoolProofs.GrassmannU2LU1.grassmann_u2lu1_pr_e0' depends on axioms: [propext, Quot.sound]\n'InkPoolProofs.GrassmannU2LU1.grassmann_u2lu1_pr_e0_excess' depends on axioms: [propext, Quot.sound]\n'InkPoolProofs.GrassmannU2LU1.u2lu1_pr_e0_m4_d2' depends on axioms: [propext, Quot.sound]\n'InkPoolProofs.GrassmannU2LU1.u2lu1_pr_e0_m4_d2_excess' depends on axioms: [propext, Quot.sound]\n'InkPoolProofs.GrassmannU2LU1.u2lu1_tv_m4_d2_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]\n'InkPoolProofs.GrassmannU2LU1.u2lu1_m4_d2_exhaustive_decide' depends on axioms: [propext]\n'InkPoolProofs.GrassmannU2LU1.grassmann_m173_d9_tv_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'InkPoolProofs.GrassmannU2LU1.grassmann_m173_d8_tv_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'InkPoolProofs.GrassmannU2LU1.grassmann_m173_d11_tv_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'InkPoolProofs.GrassmannU2LU1.grassmann_m173_joint_tv_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'InkPoolProofs.GrassmannU2LU1.grassmann_m173_prose_3dec_reverse_bounds' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.NybergAndTensor.instIsCharTwoFieldBool' does not depend on any axioms\n'InkPoolProofs.NybergAndTensor.nyberg_sbox_gadget_any_field' depends on axioms: [propext, Classical.choice, Quot.sound]\n'InkPoolProofs.NybergAndTensor.nyberg_sbox_gadget_char2' depends on axioms: [propext, Classical.choice, Quot.sound]\n'InkPoolProofs.NybergAndTensor.nyberg_sbox_gadget_plus_one_any_field' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.NybergAndTensor.nyberg_sbox_unique_witness_char2' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.NybergAndTensor.h34_onehot_orthogonality_any_field' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.NybergAndTensor.h34_onehot_orthogonality_soundness_char2' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.NybergAndTensor.char2_odd_weight3_forgery_impossible' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.NybergAndTensor.char2_without_orthogonality_weight3_trap' does not depend on any axioms\n'InkPoolProofs.NybergAndTensor.h34_rank4_tensor_selector_unique' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.Bridge1PrefixGuard.radix32_digits_bitmask_eq_rust' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.Bridge1PrefixGuard.lex_prefix_4d_radix32_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'InkPoolProofs.Bridge1PrefixGuard.h34_nonfull_ring_prefix_guard_iff' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.Bridge1PrefixGuard.h34_nonfull_ring_tensor_end_to_end_soundness' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.Bridge1PrefixGuard.h34_nonfull_ring_completeness_and_oob_rejection' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.Bridge1PrefixGuard.h34_nonfull_ring_tensor_contraction_eq_pk' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.Bridge2VoleMaskHVZK.even_order_b3_deanonymization_leak' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.Bridge2VoleMaskHVZK.even_order_b3_poly_coeff3_leak' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.Bridge2VoleMaskHVZK.deg4_qs_single_lane_verifier_completeness' does not depend on any axioms\n'InkPoolProofs.Bridge2VoleMaskHVZK.deg4_qs_3vole_bijection_U' does not depend on any axioms\n'InkPoolProofs.Bridge2VoleMaskHVZK.deg4_qs_3vole_bijection_V' does not depend on any axioms\n'InkPoolProofs.Bridge2VoleMaskHVZK.deg4_qs_perfect_hvzk_witness_hiding' does not depend on any axioms\n'InkPoolProofs.Bridge2VoleMaskHVZK.deg4_qs_two_lane_6mask_hvzk_bijection' does not depend on any axioms\n'InkPoolProofs.Bridge2VoleMaskHVZK.deg4_qs_two_lane_perfect_hvzk_witness_hiding' depends on axioms: [propext]\n'InkPoolProofs.Bridge2VoleMaskHVZK.h34_stage1_two_lane_union_bound_verified' does not depend on any axioms\n'InkPoolProofs.Bridge3LwrMachineRefinement.int32_toUInt32_and_mask_eq_emod' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.Bridge3LwrMachineRefinement.uint32_sub_and_mask_eq_emod' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.Bridge3LwrMachineRefinement.int64_and_mask_eq_emod' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.Bridge3LwrMachineRefinement.int64_nonneg_shiftRight_eq_ediv' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.Bridge3LwrMachineRefinement.prefixDotI32_no_overflow_and_eq' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.Bridge3LwrMachineRefinement.axpy4_i32_block_no_overflow' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.Bridge3LwrMachineRefinement.axpy4_i32_loop_no_overflow_and_eq' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.Bridge3LwrMachineRefinement.aliquot_lwr_production_i32_i64_bounds_numeric' does not depend on any axioms\n'InkPoolProofs.Bridge3LwrMachineRefinement.aliquot_lwr_rust_i32_u32_refines_zero_dfr' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.Bridge3LwrMachineRefinement.aliquot_lwr_i64_refines_zero_dfr' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.Bridge3LwrMachineRefinement.aliquot_v6_cat1_tail_padding_zero_rust' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.Bridge4FrobOrder.gf2_31_frobenius_order_verified' depends on axioms: [propext]\n'InkPoolProofs.Bridge4FrobOrder.gf2_151_frobenius_order_verified' depends on axioms: [propext]\n'InkPoolProofs.Bridge4FrobOrder.gf2_173_frobenius_order_verified' depends on axioms: [propext]\n'InkPoolProofs.Bridge4GabidulinDecoder.lane4_interleaved_slot_disjointness' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.Bridge4GabidulinDecoder.lane4_all_production_profiles_disjoint' does not depend on any axioms\n'InkPoolProofs.Bridge4GabidulinDecoder.lane4Shl2_getBit_spec' depends on axioms: [propext, Quot.sound]\n'InkPoolProofs.Bridge4GabidulinDecoder.f2PolyMul_zero_pad' depends on axioms: [propext, Classical.choice, Quot.sound]\n'InkPoolProofs.Bridge4GabidulinDecoder.karatsuba_split_exact_f2' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.Bridge4GabidulinDecoder.karatsuba_split_general_exact_f2' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.Bridge4GabidulinDecoder.frobPow_inv_shift' depends on axioms: [propext, Quot.sound]\n'InkPoolProofs.Bridge4GabidulinDecoder.linPoly_zero_of_indep_roots' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.Bridge4GabidulinDecoder.gabidulinCode_isMRDCode' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.Bridge4GabidulinDecoder.kl_run_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]\n'InkPoolProofs.Bridge4GabidulinDecoder.kl_win_key_equation_and_nonzero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.Bridge4GabidulinDecoder.frobNormalize_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'InkPoolProofs.Bridge4GabidulinDecoder.oreQDivBacksub_exact' depends on axioms: [propext, Quot.sound]\n'InkPoolProofs.Bridge4GabidulinDecoder.gabidulin_kl_decoder_mrd_bridge_zero_dfr' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.Bridge4GabidulinDecoder.aliquot_v6_cat1_k1_in_150_2_subcode_bridge' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.Bridge4GabidulinDecoder.klTruncRun_win_eq_klRun_win' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.Bridge4GF2Instances.instIsCharTwoFieldGF2Mod' depends on axioms: [propext, Quot.sound]\n'InkPoolProofs.Bridge4GF2Instances.gfBasis_f2LinIndep' depends on axioms: [propext, Classical.choice, Quot.sound]\n'InkPoolProofs.Bridge4GF2Instances.gfMod_frobPow_deg_eq_self' depends on axioms: [propext, Classical.choice, Quot.sound]\n'InkPoolProofs.Bridge4GF2Instances.rabin_prime_deg_irreducible' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.Bridge4GF2Instances.polyF31_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]\n'InkPoolProofs.Bridge4GF2Instances.polyF151_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]\n'InkPoolProofs.Bridge4GF2Instances.polyF173_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]\n'InkPoolProofs.Bridge4GF2Instances.gf2_151_gabidulin_150_2_concrete_mrd_bridge' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.Bridge4GF2Instances.gf2_173_gabidulin_168_2_concrete_mrd_bridge' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.Bridge4GF2Instances.gf2_31_gabidulin_30_9_concrete_mrd_bridge' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.Bridge4GF2Instances.klTruncDecodeExec_eq_klTruncDecode' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.Bridge4GF2Instances.gf2_5_nonzero_error_live_decode_verified' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.Bridge4Packed.getSlot_bsXor' depends on axioms: [propext, Quot.sound]\n'InkPoolProofs.Bridge4Packed.getSlot_bsMaskSelect' depends on axioms: [propext, Classical.choice, Quot.sound]\n'InkPoolProofs.Bridge4Packed.getSlot_bsSelectVec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'InkPoolProofs.Bridge4Packed.getSlot_bsShl2' depends on axioms: [propext, Quot.sound]\n'InkPoolProofs.Bridge4Packed.getSlotMod_bsMulMod' depends on axioms: [propext, Classical.choice, Quot.sound]\n'InkPoolProofs.Bridge4Packed.getSlotMod_bsSq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'InkPoolProofs.Bridge4Packed.bsSq151Fast_eq_bsSq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'InkPoolProofs.Bridge4Packed.gfWordsCtNz_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'InkPoolProofs.Bridge4Packed.gfWordsCtSelect_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'InkPoolProofs.Bridge4Packed.lane4_strict_slot_disjointness' depends on axioms: [propext, Quot.sound]\n'InkPoolProofs.Bridge4Packed.lane4_rust_tight_slot_bound' depends on axioms: [propext, Quot.sound]\n'InkPoolProofs.Bridge4Packed.lane4_keepMask_boundary_255_sharp' depends on axioms: [propext, Quot.sound]\n'InkPoolProofs.Bridge4Packed.lane4_keepMask_guard_255_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'InkPoolProofs.Bridge4Packed.packedInit_clean_and_refines' depends on axioms: [propext, Classical.choice, Quot.sound]\n'InkPoolProofs.Bridge4Packed.packedStep_clean_and_refines' depends on axioms: [propext, Classical.choice, Quot.sound]\n'InkPoolProofs.Bridge4Packed.packedRun_clean_and_refines' depends on axioms: [propext, Classical.choice, Quot.sound]\n'InkPoolProofs.Bridge4Packed.packedSelectWin_refines' depends on axioms: [propext, Classical.choice, Quot.sound]\n'InkPoolProofs.Bridge4Packed.packedFrobNormalize_refines' depends on axioms: [propext, Classical.choice, Quot.sound]\n'InkPoolProofs.Bridge4Packed.oreQDivBacksubPacked_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'InkPoolProofs.Bridge4Packed.packedDecode_eq_klTruncDecode' depends on axioms: [propext, Classical.choice, Quot.sound]\n'InkPoolProofs.Bridge4Packed.packedDecode151_exact_zero_dfr' depends on axioms: [propext, Classical.choice, Quot.sound]\n'InkPoolProofs.Bridge4Packed.packedDecode151Fast_exact_zero_dfr' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.Bridge4Packed.packedDecode151_cat1_k1_subcode_zero_dfr' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.Bridge4Packed.packedDecode173_exact_zero_dfr' depends on axioms: [propext, Classical.choice, Quot.sound]\n'InkPoolProofs.Bridge4Packed.packedDecode173_rank_v7_bal_lane4_zero_dfr' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'InkPoolProofs.Bridge4Packed.packedDecode31_exact_zero_dfr' depends on axioms: [propext, Classical.choice, Quot.sound]\n'InkPoolProofs.Bridge4Packed.packedDecode_gf2_5_live_verified' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+}

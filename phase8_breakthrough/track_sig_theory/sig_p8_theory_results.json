@@ -1,0 +1,209 @@
+{
+  "status": "PHASE8_SIG_THEORY_VERIFIED",
+  "dyadic_top_octave_split": {
+    "H20_tau7_T90_unmerged": {
+      "required_lt": 110.0,
+      "equal_quarters_log2": 110.056986,
+      "dyadic_0_10_110_111_log2": 109.992358,
+      "equal_fails": true,
+      "dyadic_passes": true
+    },
+    "H30_tau5_T89_merged": {
+      "required_lt": 104.0,
+      "equal_quarters_log2": 104.014149,
+      "dyadic_0_10_110_111_log2": 103.987621,
+      "equal_fails": true,
+      "dyadic_passes": true
+    }
+  },
+  "layout_16leaf_pareto_and_12leaf": {
+    "16_leaf_layouts": {
+      "interleaved_0123012301230123": {
+        "A4": 32,
+        "A5": 72,
+        "A6": 136
+      },
+      "dominates_3210312032103120": {
+        "A4": 32,
+        "A5": 76,
+        "A6": 136
+      },
+      "sampled_max78_3210302132103120": {
+        "A4": 30,
+        "A5": 78,
+        "A6": 136
+      },
+      "optimal_T5_80_3120312032103021": {
+        "A4": 26,
+        "A5": 80,
+        "A6": 136
+      }
+    },
+    "16_leaf_pareto_frontier_T4_5_6": [
+      [
+        32,
+        76,
+        136
+      ],
+      [
+        30,
+        78,
+        136
+      ],
+      [
+        26,
+        80,
+        136
+      ]
+    ],
+    "12_leaf_balanced_partitions_count": 5775,
+    "12_leaf_max_T4_T5": [
+      24,
+      48
+    ],
+    "12_leaf_interleaved_T4_T5": [
+      24,
+      48
+    ]
+  },
+  "gf256_deg17_modulus": {
+    "0x11b_aes": {
+      "irreducible": true,
+      "roots": []
+    },
+    "0x11d": {
+      "irreducible": false,
+      "roots": [
+        "0x08",
+        "0x47"
+      ]
+    }
+  },
+  "exact_reexpansion_count": {
+    "7x19": {
+      "L": 3670016,
+      "t": 7,
+      "cap_C": 97,
+      "max_post_grind_expansions": 103
+    },
+    "6x21": {
+      "L": 12582912,
+      "t": 6,
+      "cap_C": 99,
+      "max_post_grind_expansions": 104
+    }
+  },
+  "random_subtree_pruning_and_dp": {
+    "lean_integer_certificates": [
+      {
+        "H": 20,
+        "t": 7,
+        "z": "3/5",
+        "excluded_cap_T": 94,
+        "log2_ub": 109.407993,
+        "required_exp": 110,
+        "lean_int_cert_pass": true
+      },
+      {
+        "H": 20,
+        "t": 8,
+        "z": "8/15",
+        "excluded_cap_T": 90,
+        "log2_ub": 110.474844,
+        "required_exp": 111,
+        "lean_int_cert_pass": true
+      },
+      {
+        "H": 24,
+        "t": 5,
+        "z": "4/5",
+        "excluded_cap_T": 102,
+        "log2_ub": 107.862453,
+        "required_exp": 108,
+        "lean_int_cert_pass": true
+      },
+      {
+        "H": 24,
+        "t": 6,
+        "z": "6/11",
+        "excluded_cap_T": 93,
+        "log2_ub": 108.599723,
+        "required_exp": 109,
+        "lean_int_cert_pass": true
+      }
+    ],
+    "eq2_large_t_thresholds": {
+      "H20_t9_min_T": 87,
+      "H24_t7_min_T": 90
+    },
+    "arbitrary_partition_floors": {
+      "L_le_2_20_w21": {
+        "floor_B": 2062,
+        "uniform_opt_B": 2142,
+        "gap_B": 80
+      },
+      "L_le_2_20_w16": {
+        "floor_B": 2027,
+        "uniform_opt_B": 2107,
+        "gap_B": 80
+      },
+      "L_le_2_24_w21": {
+        "floor_B": 1976,
+        "uniform_opt_B": 2056,
+        "gap_B": 80
+      },
+      "L_le_2_24_w16": {
+        "floor_B": 1946,
+        "uniform_opt_B": 2026,
+        "gap_B": 80
+      }
+    },
+    "intrinsic_17_pow8_T86": {
+      "unrestricted_M_log2": 111.080155,
+      "pruning_A86_upper_log2": 106.847281,
+      "unavoidable_partition_loss_bits": 4.232874
+    },
+    "residual_5_uniform_2_24_checks": [
+      {
+        "t": 6,
+        "K": 19,
+        "cap_T": 98,
+        "exact_log2_AT": 106.00949,
+        "required": 109,
+        "excluded": true
+      },
+      {
+        "t": 6,
+        "K": 20,
+        "cap_T": 98,
+        "exact_log2_AT": 107.43071,
+        "required": 109,
+        "excluded": true
+      },
+      {
+        "t": 6,
+        "K": 21,
+        "cap_T": 98,
+        "exact_log2_AT": 108.515971,
+        "required": 109,
+        "excluded": true
+      },
+      {
+        "t": 7,
+        "K": 18,
+        "cap_T": 94,
+        "exact_log2_AT": 106.786649,
+        "required": 110,
+        "excluded": true
+      },
+      {
+        "t": 7,
+        "K": 19,
+        "cap_T": 94,
+        "exact_log2_AT": 107.775116,
+        "required": 110,
+        "excluded": true
+      }
+    ]
+  }
+}

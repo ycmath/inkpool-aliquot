@@ -1,0 +1,618 @@
+{
+  "suite": "InkPool / Aliquot Phase 2 Breakthroughs Python Reference Benchmarks",
+  "design_properties": {
+    "cyclic_or_cyclotomic_rings": 0,
+    "algebraic_trapdoors": 0,
+    "rejection_sampling_aborts": 0,
+    "colloid_v2_rom_required": false
+  },
+  "environment": {
+    "python_version": "3.14.0",
+    "numpy_version": "2.4.1",
+    "platform": "win32",
+    "total_suite_wall_seconds": 536.046
+  },
+  "erasure_error_reed_solomon_verification": {
+    "RS[68,32]_s0_t18": "50/50",
+    "RS[68,32]_s10_t13": "50/50",
+    "RS[68,32]_s24_t6": "50/50",
+    "RS[68,32]_s36_t0": "50/50",
+    "RS[74,32]_s0_t21": "50/50"
+  },
+  "python_rust_parity_vectors": {
+    "Aliquot-v2-Expander-Toy": {
+      "pk_hash": "01b8e0238273dd51b98a96a0aee3ed84",
+      "ct_hash": "0e20c078737f7cb7031b1626f527513b",
+      "ss_hex": "47e61d2267ab455a22b5e854ad100c351eaa3a9ddbf4d77e89e49c93ed3203b0"
+    },
+    "Aliquot-v2-Expander-Med": {
+      "pk_hash": "a79d1eafb5641c0faa59d18257761313",
+      "ct_hash": "1806cffc8181e9233dda6e8854fe2f8a",
+      "ss_hex": "186a70496ebdf2abcc4158825fc956832cc8f4776587dce5f6905178b6f338b2"
+    },
+    "Aliquot-LWR-Toy": {
+      "pk_hash": "9dd1e1b06f467f5c051c10a2e086cf3a",
+      "ct_hash": "1bd7ec63682d116317ce1fec7ba268e5",
+      "ss_hex": "ae3fff3517d996115b0be50e3d83808f34c7932b40b6c6f11d8a612e7cc38fd3"
+    },
+    "Aliquot-v2-Dual-KEM-Toy": {
+      "pk_hash": "dbfebf4f87133331f50eb27ffc7b0d64",
+      "ct_hash": "6fcb8f530c841d40a4b280d18175f46f",
+      "ss_hex": "53859e356762eb2db4ce2056e727680c44188a8f6941baac12e2448997835326"
+    },
+    "InkPool-Hypercube-Sign-Toy": {
+      "pk_hash": "d7809bfb348fe9a420c713c06a3497e1",
+      "sig_hash": "e1f310123b7727c7e8cbd18e5d0f2ff2",
+      "sig_len": "2544"
+    },
+    "InkPool-Hypercube-Sign-128": {
+      "pk_hash": "405d92c173527337f72f71a8c4ac7e59",
+      "sig_hash": "153dc8052058e866cf65596191a94287",
+      "sig_len": "4941"
+    },
+    "Colloid-v2-PRF-Mod232-Toy": {
+      "out_x55_hash": "e2a040b6a070bc12a9dee17c84f201e1",
+      "out_zero_hash": "6733aa6c04cc39df4360acd35b2c5a52"
+    },
+    "Colloid-v2-PRF-Mod232-128": {
+      "out_x55_hash": "ae20b6aaef8022aed9474fae427cd7a9",
+      "out_zero_hash": "f44be54feb8742120c6c0f4c076e4967"
+    },
+    "Colloid-v2-PRF-Mod235-128": {
+      "out_x55_hash": "cb5740d171fd1fce72387f48f59ad14f",
+      "out_zero_hash": "48a34fb6dbe99c64dc91e3468b1eb06e"
+    }
+  },
+  "track_a_aliquot_v2_kem": {
+    "Aliquot-v2-Expander-Toy": {
+      "parameter_set": "Aliquot-v2-Expander-Toy",
+      "correctness_trials": "30/30",
+      "empirical_dfr": 0.0,
+      "cca2_tamper_checks": {
+        "bitflip_rejected": "15/15",
+        "wrong_sk_rejected": "15/15"
+      },
+      "sizes_bytes": {
+        "public_key_bytes": 8224,
+        "secret_key_bytes": 8320,
+        "ciphertext_bytes": 9216,
+        "shared_secret_bytes": 32
+      },
+      "latency_ms": {
+        "iterations": 30,
+        "keygen": {
+          "mean_ms": 31.1295,
+          "median_ms": 34.0507,
+          "p95_ms": 59.8457,
+          "stdev_ms": 20.6555
+        },
+        "encaps": {
+          "mean_ms": 24.2846,
+          "median_ms": 17.3797,
+          "p95_ms": 52.9232,
+          "stdev_ms": 17.4282
+        },
+        "decaps": {
+          "mean_ms": 24.8586,
+          "median_ms": 18.989,
+          "p95_ms": 57.9447,
+          "stdev_ms": 16.7445
+        },
+        "total_roundtrip_mean_ms": 80.2727
+      },
+      "expander_properties": {
+        "d1": 25,
+        "d2": 25,
+        "tau_conf": 44,
+        "rs_code": "RS[64,32]",
+        "streamed_xof_mb": 0.0732
+      }
+    },
+    "Aliquot-v2-Expander-Med": {
+      "parameter_set": "Aliquot-v2-Expander-Med",
+      "correctness_trials": "25/25",
+      "empirical_dfr": 0.0,
+      "cca2_tamper_checks": {
+        "bitflip_rejected": "15/15",
+        "wrong_sk_rejected": "15/15"
+      },
+      "sizes_bytes": {
+        "public_key_bytes": 32800,
+        "secret_key_bytes": 32896,
+        "ciphertext_bytes": 33792,
+        "shared_secret_bytes": 32
+      },
+      "latency_ms": {
+        "iterations": 25,
+        "keygen": {
+          "mean_ms": 107.3807,
+          "median_ms": 108.1454,
+          "p95_ms": 151.7871,
+          "stdev_ms": 33.1744
+        },
+        "encaps": {
+          "mean_ms": 101.1496,
+          "median_ms": 105.6002,
+          "p95_ms": 130.915,
+          "stdev_ms": 31.0687
+        },
+        "decaps": {
+          "mean_ms": 124.5095,
+          "median_ms": 118.6658,
+          "p95_ms": 165.0311,
+          "stdev_ms": 32.532
+        },
+        "total_roundtrip_mean_ms": 333.0397
+      },
+      "expander_properties": {
+        "d1": 45,
+        "d2": 45,
+        "tau_conf": 44,
+        "rs_code": "RS[64,32]",
+        "streamed_xof_mb": 0.5273
+      }
+    },
+    "Aliquot-v2-Expander-128": {
+      "parameter_set": "Aliquot-v2-Expander-128",
+      "correctness_trials": "3/3",
+      "empirical_dfr": 0.0,
+      "cca2_tamper_checks": {
+        "bitflip_rejected": "2/2",
+        "wrong_sk_rejected": "2/2"
+      },
+      "sizes_bytes": {
+        "public_key_bytes": 524320,
+        "secret_key_bytes": 524416,
+        "ciphertext_bytes": 558144,
+        "shared_secret_bytes": 32
+      },
+      "latency_ms": {
+        "iterations": 3,
+        "keygen": {
+          "mean_ms": 5814.0853,
+          "median_ms": 5930.6785,
+          "p95_ms": 5930.6785,
+          "stdev_ms": 275.8778
+        },
+        "encaps": {
+          "mean_ms": 5831.3428,
+          "median_ms": 5868.1292,
+          "p95_ms": 5868.1292,
+          "stdev_ms": 411.3507
+        },
+        "decaps": {
+          "mean_ms": 6261.7903,
+          "median_ms": 6350.862,
+          "p95_ms": 6350.862,
+          "stdev_ms": 244.0466
+        },
+        "total_roundtrip_mean_ms": 17907.2185
+      },
+      "expander_properties": {
+        "d1": 165,
+        "d2": 165,
+        "tau_conf": 44,
+        "rs_code": "RS[68,32]",
+        "streamed_xof_mb": 30.9375
+      }
+    },
+    "Aliquot-v2-Expander-128-RS74": {
+      "parameter_set": "Aliquot-v2-Expander-128-RS74",
+      "correctness_trials": "3/3",
+      "empirical_dfr": 0.0,
+      "cca2_tamper_checks": {
+        "bitflip_rejected": "2/2",
+        "wrong_sk_rejected": "2/2"
+      },
+      "sizes_bytes": {
+        "public_key_bytes": 524320,
+        "secret_key_bytes": 524416,
+        "ciphertext_bytes": 607392,
+        "shared_secret_bytes": 32
+      },
+      "latency_ms": {
+        "iterations": 3,
+        "keygen": {
+          "mean_ms": 5650.9485,
+          "median_ms": 5365.5267,
+          "p95_ms": 5365.5267,
+          "stdev_ms": 766.6759
+        },
+        "encaps": {
+          "mean_ms": 5244.4531,
+          "median_ms": 5216.2559,
+          "p95_ms": 5216.2559,
+          "stdev_ms": 335.0222
+        },
+        "decaps": {
+          "mean_ms": 5634.7776,
+          "median_ms": 5089.6848,
+          "p95_ms": 5089.6848,
+          "stdev_ms": 1332.2375
+        },
+        "total_roundtrip_mean_ms": 16530.1792
+      },
+      "expander_properties": {
+        "d1": 161,
+        "d2": 161,
+        "tau_conf": 0,
+        "rs_code": "RS[74,32]",
+        "streamed_xof_mb": 30.1875
+      }
+    },
+    "Aliquot-LWR-128": {
+      "parameter_set": "Aliquot-LWR-128",
+      "correctness_trials": "20/20",
+      "empirical_dfr": 0.0,
+      "cca2_tamper_checks": {
+        "bitflip_rejected": "10/10",
+        "wrong_sk_rejected": "10/10"
+      },
+      "sizes_bytes": {
+        "public_key_bytes": 17952,
+        "secret_key_bytes": 18048,
+        "ciphertext_bytes": 18080,
+        "shared_secret_bytes": 32
+      },
+      "latency_ms": {
+        "iterations": 20,
+        "keygen": {
+          "mean_ms": 105.744,
+          "median_ms": 106.0373,
+          "p95_ms": 214.9481,
+          "stdev_ms": 78.305
+        },
+        "encaps": {
+          "mean_ms": 223.3684,
+          "median_ms": 167.28,
+          "p95_ms": 527.3324,
+          "stdev_ms": 161.9031
+        },
+        "decaps": {
+          "mean_ms": 248.2328,
+          "median_ms": 154.2148,
+          "p95_ms": 661.6735,
+          "stdev_ms": 221.22
+        },
+        "total_roundtrip_mean_ms": 577.3452
+      }
+    },
+    "Aliquot-v2-Dual-KEM-Med": {
+      "parameter_set": "Aliquot-v2-Dual-KEM-Med",
+      "correctness_trials": "20/20",
+      "empirical_dfr": 0.0,
+      "cca2_tamper_checks": {
+        "bitflip_rejected": "10/10",
+        "wrong_sk_rejected": "10/10",
+        "cross_leg_splice_rejected": "10/10"
+      },
+      "sizes_bytes": {
+        "public_key_bytes": 39744,
+        "secret_key_bytes": 39872,
+        "ciphertext_bytes": 40832,
+        "shared_secret_bytes": 32
+      },
+      "latency_ms": {
+        "iterations": 20,
+        "keygen": {
+          "mean_ms": 180.1739,
+          "median_ms": 174.0493,
+          "p95_ms": 243.7591,
+          "stdev_ms": 37.1816
+        },
+        "encaps": {
+          "mean_ms": 178.5066,
+          "median_ms": 169.7473,
+          "p95_ms": 261.6304,
+          "stdev_ms": 48.7496
+        },
+        "decaps": {
+          "mean_ms": 187.5553,
+          "median_ms": 178.4624,
+          "p95_ms": 260.3143,
+          "stdev_ms": 50.2259
+        },
+        "total_roundtrip_mean_ms": 546.2358
+      }
+    },
+    "Aliquot-v2-Dual-KEM-128": {
+      "parameter_set": "Aliquot-v2-Dual-KEM-128",
+      "correctness_trials": "3/3",
+      "empirical_dfr": 0.0,
+      "cca2_tamper_checks": {
+        "bitflip_rejected": "2/2",
+        "wrong_sk_rejected": "2/2",
+        "cross_leg_splice_rejected": "2/2"
+      },
+      "sizes_bytes": {
+        "public_key_bytes": 542272,
+        "secret_key_bytes": 542400,
+        "ciphertext_bytes": 576224,
+        "shared_secret_bytes": 32
+      },
+      "latency_ms": {
+        "iterations": 3,
+        "keygen": {
+          "mean_ms": 6970.8079,
+          "median_ms": 7085.6469,
+          "p95_ms": 7085.6469,
+          "stdev_ms": 394.2764
+        },
+        "encaps": {
+          "mean_ms": 6951.1248,
+          "median_ms": 6931.3715,
+          "p95_ms": 6931.3715,
+          "stdev_ms": 309.3115
+        },
+        "decaps": {
+          "mean_ms": 7263.0992,
+          "median_ms": 7384.1262,
+          "p95_ms": 7384.1262,
+          "stdev_ms": 667.8553
+        },
+        "total_roundtrip_mean_ms": 21185.0319
+      }
+    }
+  },
+  "track_b_inkpool_hypercube_sign": {
+    "InkPool-Hypercube-Sign-Toy": {
+      "parameter_set": "InkPool-Hypercube-Sign-Toy",
+      "protocol": "All-in-One VOLEitH over F_{2^8}[Y]/(Y^17+Y+0x02) + 1-Hot Regular Binary Syndrome",
+      "parameters": {
+        "n": 256,
+        "m": 128,
+        "w": 32,
+        "B": 8,
+        "tau": 17,
+        "depth": 4,
+        "N_vats": 16,
+        "compress_right_parity": true
+      },
+      "correctness_trials": "30/30",
+      "deterministic_hedged_verified": true,
+      "rejection_aborts": 0,
+      "forgery_rejections": {
+        "message_tampering": "15/15",
+        "signature_bitflip": "15/15",
+        "wrong_public_key": "15/15",
+        "truncation": "15/15"
+      },
+      "sizes_bytes": {
+        "public_key_bytes": 48,
+        "secret_key_bytes": 176,
+        "signature_bytes": 2544,
+        "signature_mean_bytes": 2544.0,
+        "signature_min_bytes": 2544,
+        "signature_max_bytes": 2544,
+        "constant_signature_length": true
+      },
+      "latency_ms": {
+        "iterations": 30,
+        "keygen": {
+          "mean_ms": 0.4618,
+          "median_ms": 0.1571,
+          "p95_ms": 0.972,
+          "stdev_ms": 0.4887
+        },
+        "sign": {
+          "mean_ms": 29.4258,
+          "median_ms": 25.1144,
+          "p95_ms": 58.3018,
+          "stdev_ms": 21.7965
+        },
+        "verify": {
+          "mean_ms": 27.6601,
+          "median_ms": 12.4477,
+          "p95_ms": 62.9899,
+          "stdev_ms": 24.5412
+        }
+      }
+    },
+    "InkPool-Hypercube-Sign-128": {
+      "parameter_set": "InkPool-Hypercube-Sign-128",
+      "protocol": "All-in-One VOLEitH over F_{2^8}[Y]/(Y^17+Y+0x02) + 1-Hot Regular Binary Syndrome",
+      "parameters": {
+        "n": 1664,
+        "m": 832,
+        "w": 208,
+        "B": 8,
+        "tau": 17,
+        "depth": 8,
+        "N_vats": 256,
+        "compress_right_parity": true
+      },
+      "correctness_trials": "25/25",
+      "deterministic_hedged_verified": true,
+      "rejection_aborts": 0,
+      "forgery_rejections": {
+        "message_tampering": "15/15",
+        "signature_bitflip": "15/15",
+        "wrong_public_key": "15/15",
+        "truncation": "15/15"
+      },
+      "sizes_bytes": {
+        "public_key_bytes": 136,
+        "secret_key_bytes": 264,
+        "signature_bytes": 4941,
+        "signature_mean_bytes": 4941.0,
+        "signature_min_bytes": 4941,
+        "signature_max_bytes": 4941,
+        "constant_signature_length": true
+      },
+      "latency_ms": {
+        "iterations": 25,
+        "keygen": {
+          "mean_ms": 11.8251,
+          "median_ms": 4.9009,
+          "p95_ms": 30.0768,
+          "stdev_ms": 10.8838
+        },
+        "sign": {
+          "mean_ms": 303.7957,
+          "median_ms": 298.5973,
+          "p95_ms": 415.9956,
+          "stdev_ms": 61.9608
+        },
+        "verify": {
+          "mean_ms": 302.1248,
+          "median_ms": 289.6922,
+          "p95_ms": 382.159,
+          "stdev_ms": 108.4388
+        }
+      }
+    },
+    "InkPool-Hypercube-Sign-128-N1536": {
+      "parameter_set": "InkPool-Hypercube-Sign-128-N1536",
+      "protocol": "All-in-One VOLEitH over F_{2^8}[Y]/(Y^17+Y+0x02) + 1-Hot Regular Binary Syndrome",
+      "parameters": {
+        "n": 1536,
+        "m": 768,
+        "w": 192,
+        "B": 8,
+        "tau": 17,
+        "depth": 8,
+        "N_vats": 256,
+        "compress_right_parity": false
+      },
+      "correctness_trials": "10/10",
+      "deterministic_hedged_verified": true,
+      "rejection_aborts": 0,
+      "forgery_rejections": {
+        "message_tampering": "5/5",
+        "signature_bitflip": "5/5",
+        "wrong_public_key": "5/5",
+        "truncation": "5/5"
+      },
+      "sizes_bytes": {
+        "public_key_bytes": 128,
+        "secret_key_bytes": 256,
+        "signature_bytes": 5026,
+        "signature_mean_bytes": 5026.0,
+        "signature_min_bytes": 5026,
+        "signature_max_bytes": 5026,
+        "constant_signature_length": true
+      },
+      "latency_ms": {
+        "iterations": 10,
+        "keygen": {
+          "mean_ms": 8.8147,
+          "median_ms": 3.982,
+          "p95_ms": 21.0675,
+          "stdev_ms": 8.689
+        },
+        "sign": {
+          "mean_ms": 239.4861,
+          "median_ms": 247.6552,
+          "p95_ms": 263.7879,
+          "stdev_ms": 34.7169
+        },
+        "verify": {
+          "mean_ms": 224.498,
+          "median_ms": 222.4184,
+          "p95_ms": 290.7124,
+          "stdev_ms": 53.7013
+        }
+      }
+    }
+  },
+  "track_c_colloid_v2_prf": {
+    "Colloid-v2-PRF-Mod232-Toy": {
+      "model": "Standard Model (0 ROM pre-hash!)",
+      "parameters": {
+        "n": 64,
+        "m1": 128,
+        "m2": 192,
+        "r_out": 64,
+        "out_mod": 2,
+        "w3": 97
+      },
+      "zero_input_nonzero_verified": true,
+      "empirical_symbol_frequencies": [
+        0.50891,
+        0.49109
+      ],
+      "expected_uniform_freq": 0.5,
+      "eval_latency_ms": {
+        "mean_ms": 0.4643,
+        "median_ms": 0.3733,
+        "p95_ms": 1.2857,
+        "stdev_ms": 0.545
+      }
+    },
+    "Colloid-v2-PRF-Mod232-128": {
+      "model": "Standard Model (0 ROM pre-hash!)",
+      "parameters": {
+        "n": 256,
+        "m1": 384,
+        "m2": 384,
+        "r_out": 256,
+        "out_mod": 2,
+        "w3": 163
+      },
+      "zero_input_nonzero_verified": true,
+      "empirical_symbol_frequencies": [
+        0.49831,
+        0.50169
+      ],
+      "expected_uniform_freq": 0.5,
+      "eval_latency_ms": {
+        "mean_ms": 1.1348,
+        "median_ms": 0.4102,
+        "p95_ms": 4.6421,
+        "stdev_ms": 1.4798
+      }
+    },
+    "Colloid-v2-PRF-Mod235-Toy": {
+      "model": "Standard Model (0 ROM pre-hash!)",
+      "parameters": {
+        "n": 64,
+        "m1": 128,
+        "m2": 192,
+        "r_out": 32,
+        "out_mod": 5,
+        "w3": 192
+      },
+      "zero_input_nonzero_verified": true,
+      "empirical_symbol_frequencies": [
+        0.19828,
+        0.20266,
+        0.19906,
+        0.20141,
+        0.19859
+      ],
+      "expected_uniform_freq": 0.2,
+      "eval_latency_ms": {
+        "mean_ms": 0.1765,
+        "median_ms": 0.0856,
+        "p95_ms": 0.5909,
+        "stdev_ms": 0.3372
+      }
+    },
+    "Colloid-v2-PRF-Mod235-128": {
+      "model": "Standard Model (0 ROM pre-hash!)",
+      "parameters": {
+        "n": 256,
+        "m1": 384,
+        "m2": 256,
+        "r_out": 112,
+        "out_mod": 5,
+        "w3": 256
+      },
+      "zero_input_nonzero_verified": true,
+      "empirical_symbol_frequencies": [
+        0.20185,
+        0.20164,
+        0.19652,
+        0.20042,
+        0.19958
+      ],
+      "expected_uniform_freq": 0.2,
+      "eval_latency_ms": {
+        "mean_ms": 0.7581,
+        "median_ms": 0.3226,
+        "p95_ms": 2.1351,
+        "stdev_ms": 0.8765
+      }
+    }
+  }
+}

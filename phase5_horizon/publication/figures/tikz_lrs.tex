@@ -1,0 +1,70 @@
+% Relation proved by the tensor linkable ring signature.
+\begin{tikzpicture}[
+    font=\small,
+    >={Stealth[length=2.0mm,width=1.5mm]},
+    wit/.style={draw=figorange, fill=tintorange, line width=0.6pt, rounded corners=1.5pt, inner sep=3.5pt, align=center},
+    pub/.style={draw=figblue, fill=tintblue, line width=0.6pt, rounded corners=1.5pt, inner sep=3.5pt, align=center},
+    fun/.style={draw=ink, fill=white, line width=0.6pt, rounded corners=1.5pt, inner sep=3.5pt, minimum height=6.5mm, minimum width=9mm, align=center},
+    con/.style={draw=ink, fill=tintgray, line width=0.9pt, inner sep=3pt, align=center},
+    op/.style={circle, draw=ink, fill=white, line width=0.6pt, inner sep=0pt, minimum size=5.4mm},
+    flow/.style={->, draw=inksoft, line width=0.6pt},
+    lab/.style={font=\footnotesize, text=inksoft, inner sep=1.5pt},
+  ]
+  % ---------------------------------------------------------------- selectors (witness)
+  \node[wit, minimum width=34mm, minimum height=19mm] (sel) at (1.75,3.75) {};
+  \foreach \d/\yy/\hot in {0/4.35/2, 1/3.95/5, 2/3.55/0, 3/3.15/6} {
+    \node[font=\footnotesize, anchor=east] at (0.78,\yy) {$e^{(\d)}$};
+    \foreach \c in {0,...,7} {
+      \ifnum\c=\hot
+        \fill[figorange] (0.86+\c*0.235,\yy-0.10) rectangle ++(0.20,0.20);
+      \else
+        \draw[figorange, line width=0.35pt, fill=white] (0.86+\c*0.235,\yy-0.10) rectangle ++(0.20,0.20);
+      \fi
+    }
+    \node[font=\scriptsize, text=inksoft, anchor=west] at (2.74,\yy) {$\cdots$};
+  }
+  \node[lab, anchor=north] at (1.75,2.72) {four one-hot selectors in $\F_2^{32}$};
+
+  % ---------------------------------------------------------------- tensor contraction
+  \node[op] (ten) at (4.75,3.75) {$\otimes$};
+  \node[fun] (contract) at (7.35,3.75) {contract};
+  \node[pub, anchor=west] (ring) at (5.75,5.20) {ring $P=(\pk_0,\dots,\pk_{R-1})$, padded to $32^4$ slots};
+  \node[con] (guard) at (4.75,5.20) {$i<R$};
+  \node[lab, anchor=south west] at ([yshift=0.6mm]ring.north west) {code-enforced admission: active keys distinct and nonzero};
+  \draw[flow] (sel.east) -- (ten.west);
+  \draw[flow] (ten.east) -- node[lab, above] {degree 4} (contract.west);
+  \draw[flow] (contract.north |- ring.south) -- (contract.north);
+  \draw[flow, dashed] (ten.north) -- (guard.south);
+
+  % ---------------------------------------------------------------- key relation
+  \node[wit] (s) at (1.75,1.05) {secret key $s\in\F_2^{264}$};
+  \node[fun] (F) at (4.75,1.95) {$F$};
+  \node[fun] (G) at (4.75,0.15) {$G$};
+  \node[con, circle, inner sep=1.5pt, minimum size=6.4mm] (eq) at (10.55,2.85) {$=$};
+  \draw[flow] (s.east) -- ++(0.50,0) |- (F.west);
+  \draw[flow] (s.east) -- ++(0.50,0) |- (G.west);
+  \draw[flow] (contract.east) -| node[lab, pos=0.25, above] {selected key $\pk_i$} (eq.north);
+  \draw[flow] (F.east) -| node[lab, pos=0.25, above] {$F(s)\in\F_2^{424}$} (eq.south);
+
+  % ---------------------------------------------------------------- tag
+  \node[fun] (pi) at (7.75,0.15) {$\pi_{t}$\; (3 rounds, 6 S-boxes)};
+  \node[op] (xor) at (10.55,0.15) {$\oplus$};
+  \node[pub] (tag) at (12.45,0.15) {tag $I$};
+  \node[pub] (scope) at (7.75,1.12) {scope};
+  \draw[flow] (G.east) -- node[lab, above, pos=0.72] {$k$} (pi.west);
+  \draw[flow] (pi.east) -- (xor.west);
+  \draw[flow] (xor.east) -- (tag.west);
+  \draw[flow] (scope.south) -- node[lab, right] {$t$} (pi.north);
+  \draw[flow] (5.62,0.15) |- (10.55,-0.62) -- (xor.south);
+  \fill[inksoft] (5.62,0.15) circle (1.1pt);
+
+  % ---------------------------------------------------------------- legend
+  \begin{scope}[yshift=-1.45cm, font=\footnotesize]
+    \node[wit, minimum width=4mm, minimum height=3mm, inner sep=0pt] at (2.6,0) {};
+    \node[anchor=west] at (2.9,0) {witness};
+    \node[pub, minimum width=4mm, minimum height=3mm, inner sep=0pt] at (5.3,0) {};
+    \node[anchor=west] at (5.6,0) {public input};
+    \node[con, minimum width=4mm, minimum height=3mm, inner sep=0pt] at (8.6,0) {};
+    \node[anchor=west] at (8.9,0) {enforced constraint};
+  \end{scope}
+\end{tikzpicture}

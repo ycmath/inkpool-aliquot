@@ -1,0 +1,107 @@
+% ============================================================================
+\section{Streaming Execution, Witness Cryptanalysis, and Evaluation}
+\label{sec:eval}
+% ============================================================================
+
+Moving from theoretical bounds to compact deployment uncovers two engineering constraints. Analytical heap allocations for trees with $L=\nv{v7.6x21.leaves}{12{,}582{,}912}$ leaves reach $\nv{v7.6x21.unstr.s}{828.0}$~MiB of RAM, and naive quantum Grover counts miss circuit-depth penalties on $\F_4$-MinRank witnesses. This section resolves both via $O(\tau\log L)$ chunked streaming with AVX2-autovectorized Safe-Rust hashing and finite-parameter quantum cryptanalysis.
+
+% ----------------------------------------------------------------------------
+\subsection{Sub-$200$~KiB streaming GGM expansion, exact re-expansion, and Phase~8 acceleration}
+\label{sec:streaming}
+
+Analytical unstreamed buffers allocate $32L$ bytes of node seeds, $32L$ bytes of leaf commitments and $5L$ bytes of index maps ($69L$ bytes during signing and $56L$ during verification, estimated at $\nv{v7.6x21.unstr.s}{828.0}$~MiB and $\nv{v7.6x21.unstr.v}{672.0}$~MiB for \sch{v7-MQ2-6x21}). Yet the entire signer execution uses commitments in strict left-to-right order when absorbing \texttt{H\_Com}, requiring individual leaf commitments only at the final $\tau\le 7$ punctured indices once grinding ends.
+
+In our \texttt{\#![forbid(unsafe\_code)]} Rust implementation, we eliminate index arrays by closed-form modular arithmetic for \code{pos_to_rep} and \code{pos_to_vat}, and partition the complete heap into top-down blocks of at most $256$ leaves (height-$8$ subtrees, $\le 8$~KiB scratch plus $\le 8$~KiB commitment buffer streamed directly into SHAKE256). Once grinding selects the $\tau$ punctures, a minimal cover of size $C$ yields a punctured path tree of exactly $C+\tau-1$ internal nodes (precisely $\nv{v7.reexpand.calls}{103}$ internal GGM expansions on \sch{v7-7x19} at $C=97$ and $\nv{v8.reexpand.6x21}{104}$ on \sch{v7-6x21} at $C=99$, fewer than naive $\tau K$ estimates). During verification, the streaming engine expands solely the $L-\tau$ unpunctured leaves directly from the revealed cover seeds, enforcing puncture uniqueness and bounds (\code{validate_punctures_unique_and_bounds}) while zeroing punctured scratch slots before invoking chunk callbacks (\code{btree_ggm.rs}).
+
+Three algorithmic improvements in Phase~8 yield order-of-magnitude latency reductions while preserving pure \texttt{\#![forbid(unsafe\_code)]} Safe Rust and byte-identical outputs. First, \code{Lane4([u64; 4])} data-parallel state layouts autovectorize \textsf{Keccak-f}[$\nv{p8.keccak.w}{1600}$]$\times 4$ to AVX2, delivering a $\nv{p8.k4x.spd}{2.62}\times$ permutation speedup ($\nv{p8.k4x.ns}{454.8}$ vs.\ $\nv{p8.k1x.ns}{1{,}191.12}$~ns), compiling to $\nv{p8.asm.ymm}{1{,}316}$ \texttt{ymm} references, $152$ \texttt{vpxor}, zero \texttt{rorx}, and zero \texttt{div}/\texttt{idiv} instructions in release assembly, and speeding \code{ShortPrefix4x} \texttt{H\_BTree} by $\nv{p8.btree.spd}{3.31}\times$ ($\nv{p8.btree.4x}{380.14}$ vs.\ $\nv{p8.btree.1x}{1{,}258.86}$~ns) and \texttt{H\_Leaf} by $\nv{p8.leaf.spd}{1.93}\times$ ($\nv{p8.leaf.4x}{549.24}$ vs.\ $\nv{p8.leaf.1x}{1{,}059.08}$~ns). Second, an $O(\tau\log\tau)$ LCP cover counter evaluates $\cov(S)=\sum_{i=1}^{\tau} d_i - \sum_{i=2}^{\tau} \ell_i - 2(\tau-1)$ with branchless $\tau\le 8$ sorting networks, accelerating cover grinding by $\nv{p8.lcp.t6}{232.6}\times$ at $(6,21)$ ($\nv{p8.lcp.t6.ns}{18.51}$ vs.\ $\nv{p8.heap.t6.ns}{4{,}305.51}$~ns) and $\nv{p8.lcp.t98}{348.27}\times$ at $\tau=98,L=2^{20}$ ($\nv{p8.lcp.t98.ns}{200.78}$ vs.\ $\nv{p8.heap.t98.ns}{69{,}925.39}$~ns), validated against $\nv{p8.lcp.ragged}{1{,}400}$+ ragged and $256$ production differential checks. Third, a carry-stack binary aggregator (\code{CarryBinAgg}) folds leaf shares in $2(N-1)$ vector XORs, running $\nv{p8.carry.spd}{4.4}\times$ faster than direct iterative passes ($\nv{p8.carry.ms}{4.907}$ vs.\ $\nv{p8.xor.ms}{21.601}$~ms on $\nv{p8.carry.leaves}{393{,}216}$ leaves).
+
+For single-salt searches with expected cost $W\in[\nv{v7.7x19.wm}{25.04},\,\nv{v7.7x18.wm}{30.97}]$ million, a $32$-bit search counter hits $2^{32}$ exhaustion with probability $e^{-2^{32}/W}$ between $2^{-\nv{v7.salt.min}{200.0}}$ (\sch{v7-7x18}) and $2^{-\nv{v7.salt.max}{247.4}}$ (\sch{v7-7x19}). Re-seeding \code{salt16} deterministically via a domain-separated counter fallback if \code{nonce.checked_add(4)} saturates removes panic aborts at $0$-byte wire cost.
+
+% ----------------------------------------------------------------------------
+\subsection{Classical sensitivity and \textsf{MAXDEPTH} witness audit}
+\label{sec:witness-audit}
+
+For $\F_2$-MQ ($n=168$), baseline estimates~\cite{BCC+10,JV17,Din21a,Din21b} using a $48n$ polynomial prefactor give $\nv{mq2.exp}{0.6943}\,n+\log_2(48n)=\nv{mq2.expterm}{116.64}+\nv{mq2.polyterm}{12.98}=\nv{mq2.classical}{129.62}$ bits. Removing that prefactor~\cite{Din21b} spans $\nv{mq2.d1}{116.64}$ bits (constant $1$), $\nv{mq2.dn}{124.03}$ bits ($n$), $\nv{mq2.d16n}{128.03}$ bits ($16n$) and $\nv{mq2.d48n2}{137.01}$ bits ($48n^2$), while memory-excluding Crossbred~\cite{JV17} ($D=4,d=3,k=81$) attains $\nv{mq2.crossbred}{128.00}$ bits.
+
+On the quantum side, bare Grover iteration counts ($2^{84}$ for $\F_2$-MQ, $2^{104}$ for $\F_{16}$-MQ, $2^{66}$ for $25\times 25$ $\F_4$-MinRank) ignore algebraic guessing inside Grover and circuit parallelization overheads under NIST depth bounds $\mathsf{MAXDEPTH}\in\set{2^{40},2^{64},2^{96}}$~\cite{NISTCall16,JNRV20}. \Cref{tab:witness-q} and \cref{fig:streaming-rss}b evaluate reversible gate complexity against the AES-128 Category~1 full $G$-cost oracle benchmark of~\cite[Table~13(a)]{JNRV20} ($\nv{aes.jnrv.c96}{1.34}\cdot 2^{83}$, $\nv{aes.jnrv.c40}{1.07}\cdot 2^{93}$, and $\nv{aes.jnrv.c40}{1.07}\cdot 2^{117}$ gates at $\mathsf{MAXDEPTH}=2^{96},2^{64},2^{40}$), pairing~\cite[Theorem~7]{FHK+17} ($\omega=\nv{lit.cw23715}{2.3715}$) for MQ against hybrid kernel+Support-Minors~\cite{BBB+20,BBC+20} Grover for $\F_4$-MinRank.
+
+\begin{table}[!tbp]
+\centering\scriptsize
+\caption{Independent classical and depth-limited quantum gate exponents ($\log_2\text{gates}$) for witness relations against the AES-128 Category~1 benchmark~\cite{JNRV20}. Quantum MQ costs use Faug\`ere et al.~\cite{FHK+17} at $\omega=\nv{lit.cw23715}{2.3715}$.}
+\label{tab:witness-q}
+\setlength{\tabcolsep}{1.7pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Problem instance & Classical best & Unbounded Q & $\mathsf{MAXDEPTH} 2^{96}$ & $\mathsf{MAXDEPTH} 2^{64}$ & $\mathsf{MAXDEPTH} 2^{40}$ \\
+\midrule
+AES-128 Cat-1 ref.\               & 128.00 & 83.42 & 83.42 & 93.10  & 117.10 \\
+$\F_2$-MQ ($168\times 168$)       & 128.00 & 90.64 & 90.64 & 110.34 & 134.34 \\
+$\F_{16}$-MQ ($52\times 52$)      & 134.27 & 95.97 & 95.97 & 100.83 & 124.83 \\
+$\F_4$-MinRank ($25\times 25, r=3$) & 133.22 & 76.88 & 76.88 & 80.68 & 104.68 \\
+\sch{MR4-v7} ($28\times 28, r=3$)   & 151.22 & 85.88 & 85.88 & 98.68 & 122.68 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:witness-q} reveals a critical gap: under $\mathsf{MAXDEPTH}=2^{40}$ and $2^{64}$, $25\times 25$ $\F_4$-MinRank drops $\nv{wit.mr25.gap}{12.42}$ bits below the AES-128 benchmark ($\nv{wit.mr25.40}{104.68}$ vs.\ $\nv{wit.aes.40}{117.10}$, $\nv{wit.mr25.64}{80.68}$ vs.\ $\nv{wit.aes.64}{93.10}$, and $\nv{wit.mr25.gap96}{6.54}$ bits at $2^{96}$ against $\nv{wit.aes.96}{83.42}$), whereas $\F_2$-MQ and $\F_{16}$-MQ exceed AES-128 across every finite depth limit ($\F_2$-MQ drops to $\nv{wit.f2.unb}{90.64}$ bits only in the unbounded $\omega=\nv{lit.cw23715}{2.3715}$ model under its $\nv{lit.fhk.ssr}{0.17}$-strong semi-regular assumption~\cite{FHK+17}). Upgrading MinRank to $28\times 28$ (\sch{MR4-v7-Cat1-Turbo}) lifts classical Strassen cost to $\nv{wit.mr27.c}{151.22}$ bits and restores positive quantum margins ($\nv{wit.mr27.96}{85.88}$, $\nv{wit.mr27.64}{98.68}$, $\nv{wit.mr27.40}{122.68}$ bits) across all $\mathsf{MAXDEPTH}$ regimes.
+
+% ----------------------------------------------------------------------------
+\subsection{Experimental Safe-Rust evaluation}
+\label{sec:eval-rust}
+
+All benchmarks run single-threaded in release builds (\code{opt-level = 3}, \code{target-cpu = native}, \code{rustc}~\code{1.87.0}) on an Intel Core Ultra~7~155H CPU with $\nv{p7.ram}{31.53}$~GiB of RAM under Windows~11, without external dependencies or \texttt{unsafe} code. External peak working-set deltas are sampled via Windows \code{K32GetProcessMemoryInfo} on isolated child processes relative to three-run no-op medians. Bit-exact SHA-256 parity holds across all $5/5$ streaming signatures between Phase~7 scalar execution and Phase~8 AVX2-autovectorized streaming, while \sch{MR4-v7} ($10/10$ correctness, $20/20$ tamper) and \sch{v8-MQ2-192var} ($\nv{v8.192var.sig}{2{,}106}$-B roundtrip and tamper rejection) pass live tests. Constant-time dudect screening~\cite{RBV17} over $\nv{ct.p7.per}{5{,}000}$ timed executions ($\nv{ct.p7.pairs}{2{,}500}$ pairs) stays below $\lvert t\rvert\le \nv{ct.mr4v7.max}{1.43}<\nv{ct.thr}{4.5}$ on \sch{MR4-v7}, reaches $\lvert t\rvert=\nv{p8.dd.192}{0.2255}<\nv{ct.thr}{4.5}$ on \sch{v8-MQ2-192var}, and remains below $\max\lvert t\rvert=\nv{p8.dd.max}{0.8492}<\nv{ct.thr}{4.5}$ across all Phase~8 hardened targets.
+
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=\textwidth]{fig_sig_pareto}
+\caption{Signature size versus mean Safe-Rust signing time across Phase~8 streaming $\F_2$-MQ profiles, unmerged and hardened merged prototypes, hardened \sch{MR4-v7}, and standardized references, compared against the machine-checked floors of \cref{sec:floor,sec:dp-lean}.}
+\label{fig:sig-pareto}
+\end{figure}
+
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=\textwidth]{fig_streaming_rss}
+\caption{\textbf{(a)} Measured Phase~8 OS working-set RSS deltas for streaming signing ($\nv{p8.rss.min}{136}$--$\nv{p8.rss.max}{192}$~KiB, all under $200$~KiB) versus prior unstreamed $69L$ signer allocations (up to $\nv{v7.6x21.unstr.s}{828.0}$~MiB, log scale). \textbf{(b)} Total reversible quantum gate cost across NIST $\mathsf{MAXDEPTH}$ limits against AES-128.}
+\label{fig:streaming-rss}
+\end{figure}
+
+\begin{table}[!tbp]
+\centering\scriptsize
+\caption{Phase~8 Safe-Rust benchmarks for streaming $\F_2$-MQ profiles ($53$~B PK, $56$~B PK for \sch{v8-MQ2-192var}, OS peak RSS deltas over no-op baseline vs.\ prior unstreamed MiB), fast merged/unmerged baselines, \sch{MR4-v7-Cat1} ($72$~B PK), and standardized references.}
+\label{tab:sig-v7-eval}
+\setlength{\tabcolsep}{1.6pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Profile & $\tau\times K$ & $\Topen$ & $\wgrind$ & Sig.\ (B) & Sign / Ver (s) & RSS S/V (KiB) & Unstr.\ (MiB) \\
+\midrule
+\sch{v7-MQ2-7x18}        & $7\times 18$  & 98  & 9  & 2{,}110 & 3.45 / 0.69   & 148 / 140 & 120.8 / 98.0  \\
+\sch{v7-MQ2-7x19}        & $7\times 19$  & 97  & 2  & 2{,}094 & 5.42 / 1.36   & 152 / 144 & 241.5 / 196.0 \\
+\sch{v7-MQ2-6x20}        & $6\times 20$  & 101 & 14 & 2{,}088 & 10.88 / 2.35  & 136 / 144 & 414.0 / 336.0 \\
+\sch{v7-MQ2-6x21}        & $6\times 21$  & 99  & 8  & 2{,}056 & 13.11 / 6.96  & 144 / 152 & 828.0 / 672.0 \\
+\sch{v7-Merged67-6x19}   & $6\times 19$  & 96  & 15 & 2{,}116 & 6.30 / 1.02   & 192 / 168 & 207.0 / 168.0 \\
+\sch{v8-MQ2-7x19-T98}    & $7\times 19$  & 98  & 2  & 2{,}110 & 11.02 / 1.43  & 176 / 164 & 241.5 / 196.0 \\
+\sch{v8-MQ2-6x21-T101}   & $6\times 21$  & 101 & 8  & 2{,}088 & 7.60 / 5.12   & 164 / 168 & 828.0 / 672.0 \\
+\sch{v8-MQ2-192var}      & $6\times 21$  & 101 & 8  & 2{,}106 & 9.20 / 4.43   & 176 / 172 & ---           \\
+\sch{MR4-v7-Cat1-Turbo}  & $12\times 10$ & 104 & 9  & 3{,}000 & 0.025 / 0.036 & ---       & ---           \\
+\sch{MQ2-Turbo}          & $12\times 10$ & 104 & 9  & 2{,}772 & 0.024 / 0.025 & ---       & ---           \\
+\sch{MQ16-Turbo}         & $12\times 10$ & 104 & 9  & 2{,}832 & 0.017 / 0.017 & ---       & ---           \\
+\sch{TCitH-Turbo}        & $12\times 11$ & 115 & 8  & 2{,}792 & 0.031 / 0.034 & ---       & ---           \\
+\sch{FloorBreaker}       & $6\times 19$  & 103 & 20 & 2{,}120 & 9.230 / 4.111 & ---       & ---           \\
+\midrule
+ML-DSA-44~\cite{FIPS204} & ---           & --- & --- & 2{,}420 & ---           & ---       & ---           \\
+SLH-DSA-128s~\cite{FIPS205}& ---         & --- & --- & 7{,}856 & ---           & ---       & ---           \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:sig-v7-eval} and \cref{fig:sig-pareto,fig:streaming-rss} demonstrate three practical regimes. Fast variants achieve sub-$65$~ms signing in \sch{MQ16-Turbo} ($\nv{mq16.sig}{2{,}832}$~B), \sch{MQ2-Turbo} ($\nv{mq2.sig}{2{,}772}$~B) and \sch{MR4-v7-Cat1} ($\nv{mr4v7.sig}{3{,}000}$~B, measured unstreamed). Phase~8 streaming cuts total sign-plus-verify time across the five Phase~7 streaming profiles by $\nv{p8.spd.tot.min}{8.34}\times$ to $\nv{p8.spd.tot.max}{17.69}\times$ ($\nv{p8.spd.tot.7x18}{11.71}\times$ on \sch{7x18}, $\nv{p8.spd.tot.7x19}{17.69}\times$ on \sch{7x19} with $\nv{p8.spd.sign.7x19}{19.03}\times$ signing and $\nv{p8.spd.sign.7x18}{11.43}\times$ on \sch{7x18}, $\nv{p8.spd.tot.6x20}{8.34}\times$ on \sch{6x20}, $\nv{p8.spd.tot.6x21}{8.97}\times$ on \sch{6x21}, and $\nv{p8.spd.tot.m67}{10.46}\times$ on \sch{Merged67}), bringing balanced \sch{v7-MQ2-7x18} down to $\nv{p8.7x18.ver.s}{0.69}$~s verification ($\nv{v7.7x18.sig}{2{,}110}$~B) and \sch{v7-MQ2-7x19} to $\nv{p8.7x19.sign.s}{5.42}$~s / $\nv{p8.7x19.ver.s}{1.36}$~s ($\nv{v7.7x19.sig}{2{,}094}$~B). Phase~8 \sch{v8-MQ2-6x21-T101} trades $32$~B to cut grinding effort to $\nv{p8.6x21t101.wm}{8.28}$~M trials ($\nv{p8.6x21t101.sign.s}{7.60}$~s / $\nv{p8.6x21t101.ver.s}{5.12}$~s at $\nv{v8.6x21t101.sig}{2{,}088}$~B), and \sch{v8-MQ2-192var} widens the $\F_2$-MQ instance to $192$ variables at $\nv{v8.192var.sig}{2{,}106}$~B within a $\nv{p8.rss.max}{192}$~KiB maximum process working-set delta ($\nv{p8.rss.min}{136}$--$\nv{p8.rss.max}{192}$~KiB across all eight streaming profiles). Two problems remain open.
+
+\begin{openproblem}[Non-uniform and arbitrary-layout optimality]
+\label{op:nonunif-floor}
+Since Lean~4 uniform optimality now reaches $L\le 2^{24}$ (\code{UniformGridOptL24}) and random subtree pruning bounds arbitrary partitions universally (\cref{thm:pruning-floor}), close the remaining mixed-depth kernel certificates ($K_0\ge\dots\ge K_{\tau-1}$) and characterize exact cap-dependent balanced-partition optima on large trees beyond the $16$-leaf Pareto frontier.
+\end{openproblem}
+
+\begin{openproblem}[Tight QROM soundness and full-parameter verification]
+\label{op:qrom-ct}
+Tighten the QROM multi-stage Fiat--Shamir reduction to $2^{128}$ query resistance with $256$-bit leaf seeds, and complement dudect screening on streaming signers with formal binary constant-time verification.
+\end{openproblem}

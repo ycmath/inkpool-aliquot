@@ -1,0 +1,59 @@
+cff-version: 1.2.0
+message: "If you use this software, formal proofs, or preprints in your research, please cite it using the metadata below."
+title: "InkPool/Aliquot: Ring-Free Post-Quantum Cryptography without Trapdoors or Aborts"
+authors:
+  - family-names: "Yang"
+    given-names: "Won Chul"
+    affiliation: "Independent Researcher"
+    email: "wcy0969@gmail.com"
+    orcid: "https://orcid.org/0009-0004-6447-2688"
+repository-code: "https://github.com/ycmath/inkpool-aliquot"
+url: "https://github.com/ycmath/inkpool-aliquot"
+license: MIT
+version: "8.0.0"
+date-released: "2026-12-14"
+abstract: >-
+  A ring-free, trapdoor-free, abort-free post-quantum cryptography research suite
+  spanning Phases 1–8 (zero polynomial quotient rings, zero secret trapdoors, zero
+  secret-dependent signing restarts). Establishes universal capped complete-binary
+  seed-tree signature size floors (1,948 B at L <= 2^20 and 1,881 B at L <= 2^30 for
+  witnesses >= 16 B), arbitrary-partition pruning floors (RandomSubtreePruning: 2,062 B
+  for w >= 21 B and 2,027 B for w >= 16 B at L <= 2^20; 1,976 B and 1,946 B at
+  L <= 2^24; 80 B gap below uniform grids), and Lean 4 global uniform grid optimality
+  at L <= 2^20 (2,142 / 2,107 B) and L <= 2^24 (UniformGridOptL24: 2,056 / 2,026 B at
+  6x21), accelerated 8.34x–17.69x in Safe Rust (11.43x–19.03x sign) via autovectorized
+  AVX2 Keccak-f[1600]x4, O(t log t) LCP cover, and carry aggregation under < 200 KiB
+  OS RSS (136–192 KiB) alongside three Phase 8 streaming profiles (7x19-T98 2,110 B,
+  6x21-T101 2,088 B, 192var 2,106 B), punctured scratch zeroing, explicit (q_H, q_S)
+  classical ROM EUF-CMA + SUF-CMA + witness-free HVZK bounds, and a 28x28 F4-MinRank
+  signature (MR4-v7-Cat1-Turbo, 72 B PK, 3,000 B Sig) exceeding AES-128 full G-cost
+  across Cat-1 MAXDEPTH. Proves factor-1 coupled ROM and Restricted-6-RO
+  independent-key IND-CCA (eps_ct = 0, +0 B wire, +0.81% decaps via full-CT
+  H_rej(z,h,c) in Aliquot-v8-Dual) plus Two-Sided QROM and Deterministic Single-Leg
+  Embedding bounds for deterministic DFR=0 Dual KEMs using Rank-v7-Bal-Lane4 (32,470 B,
+  GrassmannU2LU1 joint TVD < 2^-150.892, Bardet+22 Prop 7 + F2 MaxMinors 136.57 b), and
+  documents an exploratory Category-1 Aliquot-v8-Dual-Sub30KB prototype (28,365 /
+  27,805 B) alongside its Q128 D <= 34 barrier and [H|xi H] Prop 7 / MaxMinors
+  estimates (149.44 C / 106.64 Q). Delivers a 3,890 B constant-size (R <= 2^20) LRS
+  with tightened 2 q_U anonymity and q_S-AS-KOW non-frameability proofs, Commit-First
+  ZeroGrind-CF-128 audit closures (pre-extraction 8,192 B / Boolean checks, 256-bit sid,
+  h_trans, ~2^-127 active Beaver opening hybrid), ZeroGrind-CF-H1 (4,790 B, 389,734
+  triples, 9.68 GB offline, 16.07 MB online / 721 rounds), and Rank-837 tensor COT
+  compression reducing CF-128 offline transfer to 18.17 GB and composed CF-H1 +
+  Rank-837 to 0.911 GB (211x drop), a 92,318 / 92,326 B #![no_std] signed KEM exchange,
+  255,000 Dudect timing measurements (max |t| = 0.8492 < 4.5 in Phase 8), and a
+  37,248-line Mathlib-free Lean 4.36.0 suite (40 modules, 9,051,459 LF bytes, 2,137
+  theorems, 160 audited declarations = 158 theorems + 2 field-instance constructions,
+  0 sorry/custom axiom/native_decide).
+keywords:
+  - post-quantum cryptography
+  - ring-free cryptography
+  - VOLE-in-the-Head
+  - TCitH
+  - learning with rounding
+  - rank-metric cryptography
+  - Gabidulin codes
+  - linkable ring signatures
+  - blind signatures
+  - constant-time Rust
+  - Lean 4 formal verification

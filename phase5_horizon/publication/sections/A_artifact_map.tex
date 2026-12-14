@@ -1,0 +1,138 @@
+% ============================================================================
+\section{Artefact Map}
+\label{app:artifacts}
+% ============================================================================
+
+This appendix relates the names used in the paper to the identifiers of the artefact~\cite{InkPoolRepo}, gives the review record, and lists the checks that reproduce the reported numbers and the locations of the sources. Paths are relative to the root of the source repository.
+
+\subsection{Scheme and result identifiers}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Names in this paper and identifiers in the artefact.}
+\label{tab:names}
+\begin{tabular}{@{}L{48mm}L{90mm}@{}}
+\toprule
+In this paper & Identifier \\
+\midrule
+\sch{FloorBreaker}, \sch{TCitH-Compact}, \sch{TCitH-Turbo} & \code{InkPool-v5-MQ2-FloorBreaker-128}, \code{-TCitH-Compact-128}, \code{-TCitH-Turbo-128} \\
+\sch{MQ2-Turbo}, \sch{MQ16-Turbo}, \sch{MR4-Turbo} & \code{InkPool-v5-MQ2-Turbo-128}, \code{-MQ16-Turbo-128}, \code{-MR4-Turbo-128} \\
+\sch{v7-MQ2-}$\ast$, \sch{v8-MQ2-}$\ast$ & \code{InkPool-v7-MQ2-*} (\code{7x18}, \code{7x19}, \code{6x20}, \code{6x21}, \code{Merged67}), \code{InkPool-v8-MQ2-*} (\code{7x19-T98}, \code{6x21-T101}, \code{192var}) \\
+\sch{MR4-v7-Cat1-Turbo} & \code{InkPool-v7-MR4-Cat1-Turbo} ($28\times 28$, $r=3$, $k=159$) \\
+\sch{LWR-v5-Bal}, \sch{-Mid}, \sch{-LowPK}, \sch{LWR-v6-}$\ast$ & \code{Aliquot-LWR-v5-Bal-128}, \code{-Mid-128}, \code{-LowPK-128}, \code{Aliquot-LWR-v6-Cat1-}$\ast$ \\
+\sch{Rank-v7-Bal-Lane4}, legacy \sch{Rank-}$\ast$ & \code{Aliquot-Rank-v7-Bal-Lane4}, \code{Aliquot-Rank-v5-{Bal,CompactPK,StdE2}-128} \\
+\sch{v8-Dual}, \sch{v7-Dual-}$\ast$, \sch{v8-Dual-Sub30KB} & \code{AliquotV8Dual-Rej|} (\code{decaps_v8_ct}), \code{Aliquot-v7-Dual-*-Hardened}, \code{Aliquot-v8-Dual-Sub30KB} (expl.) \\
+\sch{LRS-Tensor} (compact, fast) & \code{InkPool-LRS-Tensor-128}, \code{InkPool-LRS-Tensor-128f} \\
+Blind \sch{ZeroGrind-CF-128}, \sch{-H1}, \sch{-H2} & \code{InkPool-Blind-2PC-ZeroGrind-CF-128}, \code{-CF-H1}, \code{Rank-837} tensor COTs \\
+\sch{Sign-RT}, Phase-5.1 blind signature & \code{InkPool-v5-MQ2-RainTree}, \code{InkPool-Blind-Sign-128} \\
+\sch{Colloid-VRF-v2}, retired VRF & \code{COLLOID_VRF_128_V2}, \code{COLLOID_VRF_128} \\
+Handshake crate & \code{aliquot_noise_xx_rs} \\
+\midrule
+\Cref{thm:floor}, \cref{thm:sig-euf}, \cref{prop:contig} & Theorem P5-5A.1, OP3 ROM bounds, Track 7D layout theorem \\
+\Cref{thm:lwr-correct}, \cref{prop:rank-correct}, \cref{thm:dual-cca} & Theorem P5-5B parts 1--2, factor-$1$ ROM and restricted-six-RO Dual-KEM IND-CCA \\
+\Cref{lem:nyberg}, \cref{lem:frob}, \cref{thm:lrs-sec}, \cref{thm:zgcf-omuf} & Lemma P5C-3, Lemma P6-H3.1-B, $2q_U$/$q_S$-AS-KOW SLRS theorems, Track 7A/OP1 Commit-First OMUF \\
+Lean \code{UniformGridOptL20/L24}, Pruning, Grassmann, Bridge-4 & \code{UniformGridOptL20.lean}, \code{UniformGridOptL24.lean}, \code{RandomSubtreePruning.lean}, \code{GrassmannU2LU1.lean}, \code{Bridge4PackedRefinement.lean} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\subsection{Review record}
+\label{app:review}
+
+\Cref{tab:review-findings} lists the findings from Phases~5.1, 6.1, 7 and~8 that changed a construction or bound in this paper, and \cref{tab:review-counts} summarizes the $\nv{rev.total}{122}$ Phases~1 to~6 review-ledger entries preceding the $\nv{p7.kg.total}{11}$ Phase~7 cryptanalytic kill-gates and Phase~8 audit closures.
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{Findings from Phases~5.1, 6.1, 7 and~8 that changed a construction, bound or status claim in this paper.}
+\label{tab:review-findings}
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}L{24mm}L{61mm}L{51mm}@{}}
+\toprule
+Component & Finding & Resolution \\
+\midrule
+Merged engine & 128-bit consistency check loses to multi-witness collision at $2^{\nv{p4.merged.cost}{124.45}}$ & 144-bit check and $\F_{2^{136}}$ (\cref{thm:sig-euf}), \code{Merged67} ($c=67$), verified \code{0x11b} \\
+Signatures, floor & Unstreamed trees use $69L$ RAM; \code{u32} wraps; equal-quarters top split exceeds exponent; unzeroed punctured scratch & $<200$ KiB chunked traversal, salt retry, AVX2/LCP $\nv{p8.tot.min}{8.34}\times$--$\nv{p8.tot.max}{17.69}\times$ speedups, dyadic $(0,10,110,111)$, scratch zeroing, \code{RandomSubtreePruning} ($\nv{arb.gap}{80}$-B gap) \\
+MinRank witness & Secret pivot branching, weak-key rate below $2^{-\nv{mr4.weak}{45.6}}$, and $25\times 25$ \textsf{MAXDEPTH} shortfall ($\nv{wit.mr25.gap}{12.42}$ b) & Enforced full rank, branch-free rank, \sch{MR4-v7} ($28\times 28$, \cref{sec:sig-witness}) \\
+LWR leg & $\ell_1$ weight $550$ overflows ($\nv{lwr.err550}{16{,}423}>\nv{lwr.thr}{16{,}384}$); $56$-bit sort key $2^{-\nv{lwr.tie3}{37.236}}$ ties & Weight $548$ ($H=549$ witness, \cref{thm:lwr-correct}), optional $192$-bit sort ($2^{-\nv{lwr192.tie}{173.236}}$) \\
+Rank leg & Row-combination RSL, \sch{Rank-Bal} field/weak-CT break ($\nv{rk.bal.wkfield}{117.85}$ b), $s=3$ kernel projection & Total sampler (\code{GrassmannU2LU1} $<2^{-\nv{u2lu1.joint}{150.892}}$), \sch{Rank-v7-Bal-Lane4}, Prop.~7~\cite{BBB+22} + MaxMinors \\
+Dual KEMs & $\Hash_{\mathsf{rej}}(z,\Hash_{\mathsf{ct}}(c))$ collision term $\varepsilon_{\mathrm{ct}}$, QROM/XOF spreadness caveat & \sch{Aliquot-v8-Dual} $\Hash_{\mathsf{rej}}(z,h,c)$ ($\varepsilon_{\mathrm{ct}}=0$, $+\nv{v8.rej.pct}{0.81}\%$), factor-$1$/6-RO proof; exploratory \sch{Sub30KB} ($\nv{sub30.912.sum}{27{,}805}$ B) \\
+Linking tag, VRF & Square output matrix singular in $\nv{vrf.singular.scopes}{226}$ of $\nv{vrf.scopes}{315}$ scopes & Retired square VRF (\cref{sec:vrf}), Rain-based tag \\
+Ring signature & Odd selectors, zero key in $\pk=F(0)$, quadratic $\binom{q_U}{2}$ loss and unparametrized KOW & Pairwise products, $\mathsf{Admit}$ ($\pk_i\neq 0$), $2q_U$ anonymity and $q_S$-AS-KOW (\cref{thm:lrs-sec}) \\
+Blind issuance & Public $X\rho$ leak, \code{Unlock2} abort, pre-extraction sizing/atomicity, $\approx 2^{-127}$ Beaver residual, $192$ GB prep & \sch{ZeroGrind-CF-128} closures ($\nv{p8.inu.bytes}{8{,}192}$-B check, $256$-b \code{sid}, $h_{\mathrm{trans}}$), \sch{CF-H1}+\sch{Rank-837} (\sch{H2}) $\nv{h2.comp.gb}{0.911}$ GB ($\nv{h2.comp.drop}{211}\times$) \\
+Handshake, Lean & Missing peer callback, Bridge-4 gap and $<255$ slice boundary & Authorization callback, $\nv{lean.files}{40}$ files / $\nv{lean.audited}{160}$ audited (\code{UniformGridOptL24}, \code{lane4_keepMask_guard_255_sound}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Entries of the Phases~1 to~6 review ledger by phase (followed by $\nv{p7.kg.total}{11}$ Phase~7 Track~7E cryptanalytic kill-gates).}
+\label{tab:review-counts}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Phase & Entries & Eliminated or repaired & Deferred & Surviving \\
+\midrule
+1          & 23  & 15 & 0 & 8  \\
+2          & 22  & 17 & 0 & 5  \\
+3          & 17  & 11 & 0 & 6  \\
+4          & 17  & 12 & 0 & 5  \\
+5 and 5.1  & 30  & 18 & 0 & 12 \\
+6 and 6.1  & 13  & 6  & 1 & 6  \\
+\midrule
+Total      & 122 & 79 & 1 & 42 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\subsection{Reproduction and sources}
+\label{app:repro}
+
+Run the ledger, proof, implementation and publication checks below relative to the repository root. Phase~8 extends Phases~1 to~7 with the $\nv{lean.files}{40}$-module Lean build (\code{leanprover/lean4:v4.36.0}, $\nv{lean.audited}{160}$ audited declarations), AVX2/LCP streaming Rust acceleration, full-CT Dual-KEM decapsulation and 192-bit LWR sorting checks, \sch{ZeroGrind-CF-H1}+\sch{Rank-837}, exploratory sub-$30$\,kB KEM evaluation, and deterministic Phase~8 master ledger regeneration across all eight phases. \Cref{tab:repro,tab:sources} list the checks and source paths.
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{Reproduction checks. Every command exits with non-zero status on failure.}
+\label{tab:repro}
+\begin{tabular}{@{}L{71mm}L{15mm}L{50mm}@{}}
+\toprule
+Command & Directory & Result verified \\
+\midrule
+\code{python -B phase8_breakthrough/build_phase8_matrix.py --verify-only} & root & Phase~8 master ledger matches all Phase~8 and Phase~7 ledgers (analogous scripts check Phases~1--7) \\
+\code{python -B phase6_frontier/h4_4_lean4/verify_lean4_suite.py --verify-only} & root & 40-module Lean build, hashes and 160-declaration axiom audit \\
+\code{python -B phase8_breakthrough/track_sig_streaming/run_p8_bench.py} & root & $\nv{p8.tot.min}{8.34}\times$--$\nv{p8.tot.max}{17.69}\times$ speedups, $5/5$ parity, $<200$ KiB RSS, P8 profiles, dudect and 0 \code{div/idiv} ASM \\
+\code{python -B phase8_breakthrough/track_sig_theory/verify_sig_p8_theory.py} & root & dyadic split, $16$-leaf Pareto, \code{0x11b} irreducibility, pruning floors, $5$ L24 DP checks \\
+\code{python -B phase8_breakthrough/track_op1_h1_h2/run_op1_tests.py} & root & \sch{ZeroGrind-CF-128} audit regressions, live \sch{CF-H1} and \sch{Rank-837} (\sch{H2}) $211\times$ compression \\
+\code{python -B phase8_breakthrough/track_kem_sub30kb/sub30kb_dual_kem_proto.py} & root & exploratory sub-$30$\,kB dual KEM, $D\le 34$ barrier, Prop.~7 and MaxMinors cryptanalysis \\
+\code{python -B phase7_breakthrough/track_7e_cryptanalysis/independent_estimators.py} & root & Track~7E + Phase~8 LWR $H=549$, Prop.~7~\cite{BBB+22}, MaxMinors, and $\mathrm{GL}_8(\F_2)$ Mixed-RSL \\
+\code{python -B phase7_breakthrough/track_op3_op7_proofs/check_concrete_bounds.py} & root & Grassmann TVD, $2q_U$ / $(q_H,q_S,q_U)$ SLRS bounds, and $m_{\pk}=520$ QROM trade-offs \\
+\code{cargo test --release} & each crate & unit tests and cross-language vector parity of Rust crates \\
+\code{python -B phase5_horizon/publication/figures/make_figures.py --verify-only} & root & figure data digests match ledgers and 6/6 figure swap self-tests pass \\
+\code{python -B phase5_horizon/publication/verify_paper_numbers.py} & root & Tier~1--4 number binding, unified sequences and mutation rejections \\
+\code{python -B phase5_horizon/publication/build_paper.py --lang en} & root & compiles and verifies deterministic English monograph PDF \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Location of sources and result ledgers.}
+\label{tab:sources}
+\begin{tabular}{@{}L{36mm}L{102mm}@{}}
+\toprule
+Component & Location \\
+\midrule
+Signatures & \code{phase5_horizon/analysis/axis5a_sig_design.py}, \code{.../inkpool_v5_rs/src/axis5a_sign.rs}, \code{btree_ggm.rs}, \code{phase8_breakthrough/track_sig_streaming/}, \code{track_sig_theory/} \\
+LWR and rank legs, dual KEM & \code{phase5_horizon/analysis/axis5b_kem_design.py}, \code{.../inkpool_v5_rs/src/aliquot_}$\ast$\code{.rs}, \code{phase8_breakthrough/track_kem_sub30kb/} \\
+Ring signature, VRF & \code{phase5_horizon/analysis/axis5c_privacy_design.py}, \code{phase6_frontier/h3_4_lrs_tensor/}, \code{phase3_paradigm/prototype/} \\
+Blind issuance & \code{phase6_frontier/h3_1_blind_2pc/blind_2pc_cf_proto.py}, \code{phase7_breakthrough/track_7a_blind_omuf/}, \code{phase8_breakthrough/track_op1_h1_h2/} \\
+Handshake crate & \code{phase6_frontier/h4_4_noise_xx_rs/} \\
+Lean development & \code{phase6_frontier/h4_4_lean4/InkPoolProofs/} \\
+Cryptanalysis and proofs & \code{phase7_breakthrough/track_7e_cryptanalysis/}, \code{phase7_breakthrough/track_op3_op7_proofs/} \\
+Master ledgers & \code{results/phase5_comparison_matrix.json}, \code{results/phase6_frontier_matrix.json}, \code{results/phase7_breakthrough_matrix.json}, \code{results/phase8_breakthrough_matrix.json} \\
+Benchmarks and audits & \code{results/phase7_breakthrough_benchmarks.json}, \code{results/phase7_h3_1_blind_cf_ledger.json}, \code{results/phase6_h4_4_lean4_verification.json} \\
+Publications and figures & \code{phase5_horizon/publication/}, \code{phase7_breakthrough/publication_sig_floor/} \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,295 @@
+{
+  "scheme": "Orthos-KEM",
+  "architecture": "Dual-Hardness Non-Commutative Dihedral Module-LWR (D-MLWR) + Quasi-Cyclic Binary Syndrome Decoding (QC-BSD) with Split-PRF SHAKE256 FO-CCA2 Transform",
+  "environment": {
+    "python_version": "3.14.0",
+    "numpy_version": "2.4.1",
+    "platform": "win32"
+  },
+  "verification": {
+    "cyclotomic_irreducibility": {
+      "Orthos-ZeroDFR": {
+        "r": 4157,
+        "is_prime": true,
+        "r_minus_1_prime_factors": [
+          2,
+          1039
+        ],
+        "ord_r_of_2": 4156,
+        "cyclotomic_irreducible_over_F2": true
+      },
+      "Orthos-128": {
+        "r": 16421,
+        "is_prime": true,
+        "r_minus_1_prime_factors": [
+          2,
+          5,
+          821
+        ],
+        "ord_r_of_2": 16420,
+        "cyclotomic_irreducible_over_F2": true
+      },
+      "Orthos-Compact": {
+        "r": 8219,
+        "is_prime": true,
+        "r_minus_1_prime_factors": [
+          2,
+          7,
+          587
+        ],
+        "ord_r_of_2": 8218,
+        "cyclotomic_irreducible_over_F2": true
+      }
+    },
+    "dihedral_algebra": {
+      "canonical_non_commutative_verified": true,
+      "random_non_commutative_rate": "50/50",
+      "ring_associativity_trials": 50,
+      "bimodule_associativity_trials": 25
+    },
+    "error_and_dfr_bounds": {
+      "Orthos-ZeroDFR": {
+        "leg1_dmlwr": {
+          "lwr_discrepancy_max": 108.0,
+          "v_compression_max": 16.0,
+          "worst_case_coord_error": 124.0,
+          "decoding_threshold": 128.0,
+          "zero_dfr_guaranteed": true
+        },
+        "leg2_qcbsd": {
+          "worst_case_error_weight": 31,
+          "block_bits": 128,
+          "block_error_capacity": 31,
+          "dfr_upper_bound": 0.0,
+          "log2_dfr_upper_bound": null,
+          "zero_dfr_guaranteed": true,
+          "log2_dfr_exact": "-infinity (deterministic zero failure)"
+        }
+      },
+      "Orthos-128": {
+        "leg1_dmlwr": {
+          "lwr_discrepancy_max": 116.0,
+          "v_compression_max": 8.0,
+          "worst_case_coord_error": 124.0,
+          "decoding_threshold": 128.0,
+          "zero_dfr_guaranteed": true
+        },
+        "leg2_qcbsd": {
+          "worst_case_error_weight": 1081,
+          "block_bits": 512,
+          "block_error_capacity": 127,
+          "dfr_upper_bound": 4.392140285312855e-40,
+          "log2_dfr_upper_bound": -130.7421996606202,
+          "zero_dfr_guaranteed": false
+        }
+      },
+      "Orthos-Compact": {
+        "leg1_dmlwr": {
+          "lwr_discrepancy_max": 116.0,
+          "v_compression_max": 8.0,
+          "worst_case_coord_error": 124.0,
+          "decoding_threshold": 128.0,
+          "zero_dfr_guaranteed": true
+        },
+        "leg2_qcbsd": {
+          "worst_case_error_weight": 465,
+          "block_bits": 256,
+          "block_error_capacity": 63,
+          "dfr_upper_bound": 8.001654298034249e-24,
+          "log2_dfr_upper_bound": -76.7259759771917,
+          "zero_dfr_guaranteed": false
+        }
+      }
+    },
+    "kem_correctness_and_cca2": {
+      "Orthos-ZeroDFR": {
+        "randomized_trials": 100,
+        "exact_matches": 100,
+        "pass_rate_percent": 100.0,
+        "cca2_ct1_bitflip_rejected": "20/20",
+        "cca2_ct2_bitflip_rejected": "20/20",
+        "cca2_cross_leg_splice_rejected": "20/20",
+        "cca2_wrong_sk_rejected": "20/20"
+      },
+      "Orthos-128": {
+        "randomized_trials": 100,
+        "exact_matches": 100,
+        "pass_rate_percent": 100.0,
+        "cca2_ct1_bitflip_rejected": "20/20",
+        "cca2_ct2_bitflip_rejected": "20/20",
+        "cca2_cross_leg_splice_rejected": "20/20",
+        "cca2_wrong_sk_rejected": "20/20"
+      },
+      "Orthos-Compact": {
+        "randomized_trials": 100,
+        "exact_matches": 100,
+        "pass_rate_percent": 100.0,
+        "cca2_ct1_bitflip_rejected": "20/20",
+        "cca2_ct2_bitflip_rejected": "20/20",
+        "cca2_cross_leg_splice_rejected": "20/20",
+        "cca2_wrong_sk_rejected": "20/20"
+      }
+    }
+  },
+  "benchmarks": {
+    "Orthos-ZeroDFR": {
+      "parameter_set": "Orthos-ZeroDFR",
+      "parameters": {
+        "n": 256,
+        "k": 2,
+        "q": 4096,
+        "p": 512,
+        "p_v": 16,
+        "t": 2,
+        "h_s": 108,
+        "h_r": 108,
+        "r": 4157,
+        "ord_r_2": 4156,
+        "rm_multiplicity": 1,
+        "w": 4,
+        "w_r": 3,
+        "w_e": 7
+      },
+      "sizes_bytes": {
+        "public_key_bytes": 1736,
+        "secret_key_bytes": 1864,
+        "ciphertext_bytes": 2440,
+        "shared_secret_bytes": 32,
+        "breakdown": {
+          "leg1_pk_bytes": 1184,
+          "leg2_pk_bytes": 552,
+          "leg1_ct_bytes": 1408,
+          "leg2_ct_bytes": 1032
+        }
+      },
+      "latency_ms": {
+        "iterations": 100,
+        "keygen": {
+          "mean_ms": 3.9947,
+          "median_ms": 1.5515,
+          "p95_ms": 11.6763,
+          "stdev_ms": 4.3558
+        },
+        "encaps": {
+          "mean_ms": 6.8579,
+          "median_ms": 2.7999,
+          "p95_ms": 18.2394,
+          "stdev_ms": 6.9051
+        },
+        "decaps": {
+          "mean_ms": 10.5279,
+          "median_ms": 4.3055,
+          "p95_ms": 30.3556,
+          "stdev_ms": 9.8965
+        },
+        "total_roundtrip_mean_ms": 21.3804
+      }
+    },
+    "Orthos-128": {
+      "parameter_set": "Orthos-128",
+      "parameters": {
+        "n": 256,
+        "k": 2,
+        "q": 4096,
+        "p": 512,
+        "p_v": 32,
+        "t": 2,
+        "h_s": 116,
+        "h_r": 116,
+        "r": 16421,
+        "ord_r_2": 16420,
+        "rm_multiplicity": 4,
+        "w": 23,
+        "w_r": 23,
+        "w_e": 23
+      },
+      "sizes_bytes": {
+        "public_key_bytes": 3269,
+        "secret_key_bytes": 3397,
+        "ciphertext_bytes": 5573,
+        "shared_secret_bytes": 32,
+        "breakdown": {
+          "leg1_pk_bytes": 1184,
+          "leg2_pk_bytes": 2085,
+          "leg1_ct_bytes": 1472,
+          "leg2_ct_bytes": 4101
+        }
+      },
+      "latency_ms": {
+        "iterations": 100,
+        "keygen": {
+          "mean_ms": 4.9486,
+          "median_ms": 1.843,
+          "p95_ms": 14.5718,
+          "stdev_ms": 5.4935
+        },
+        "encaps": {
+          "mean_ms": 10.503,
+          "median_ms": 4.567,
+          "p95_ms": 28.233,
+          "stdev_ms": 9.7829
+        },
+        "decaps": {
+          "mean_ms": 13.893,
+          "median_ms": 6.5252,
+          "p95_ms": 41.4028,
+          "stdev_ms": 13.3975
+        },
+        "total_roundtrip_mean_ms": 29.3445
+      }
+    },
+    "Orthos-Compact": {
+      "parameter_set": "Orthos-Compact",
+      "parameters": {
+        "n": 256,
+        "k": 2,
+        "q": 4096,
+        "p": 512,
+        "p_v": 32,
+        "t": 2,
+        "h_s": 116,
+        "h_r": 116,
+        "r": 8219,
+        "ord_r_2": 8218,
+        "rm_multiplicity": 2,
+        "w": 15,
+        "w_r": 15,
+        "w_e": 15
+      },
+      "sizes_bytes": {
+        "public_key_bytes": 2244,
+        "secret_key_bytes": 2372,
+        "ciphertext_bytes": 3524,
+        "shared_secret_bytes": 32,
+        "breakdown": {
+          "leg1_pk_bytes": 1184,
+          "leg2_pk_bytes": 1060,
+          "leg1_ct_bytes": 1472,
+          "leg2_ct_bytes": 2052
+        }
+      },
+      "latency_ms": {
+        "iterations": 100,
+        "keygen": {
+          "mean_ms": 4.9069,
+          "median_ms": 1.9095,
+          "p95_ms": 12.9368,
+          "stdev_ms": 4.916
+        },
+        "encaps": {
+          "mean_ms": 8.8126,
+          "median_ms": 4.403,
+          "p95_ms": 25.3224,
+          "stdev_ms": 8.2146
+        },
+        "decaps": {
+          "mean_ms": 13.9724,
+          "median_ms": 6.9772,
+          "p95_ms": 36.5966,
+          "stdev_ms": 13.2669
+        },
+        "total_roundtrip_mean_ms": 27.692
+      }
+    }
+  }
+}

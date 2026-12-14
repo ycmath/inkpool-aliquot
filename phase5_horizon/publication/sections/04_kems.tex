@@ -1,0 +1,313 @@
+% ============================================================================
+\section{Exact-Zero-Failure Ring-Free KEMs}
+\label{sec:kem}
+% ============================================================================
+
+Leg~1 and Leg~2 are public-key encryption schemes whose decryption returns the encrypted message for every key pair and every choice of encryption randomness. Leg~1 is built from unstructured learning with rounding and Leg~2 from unstructured rank-metric codes. One Fujisaki--Okamoto transform over their product gives a KEM in which every accepted ciphertext determines its pair of leg messages (\cref{lem:dual-valid}), whose classical random-oracle and restricted-six-RO IND-CCA security from either leg alone are proved in \cref{thm:dual-cca} (with zero ciphertext-simulation error under full-ciphertext rejection), and whose exploratory Category-1 sub-$30$\,kB prototype is analyzed in \cref{sec:kem-sub30}.
+
+% ----------------------------------------------------------------------------
+\subsection{Leg 1: midpoint-lifted learning with rounding}
+\label{sec:kem-lwr}
+
+\begin{figure}[!tbp]
+\centering
+\small
+\begin{pchstack}[center,boxed,space=1.2em]
+\begin{pcvstack}[space=0.6em]
+\procedure{$\KeyGen()$}{
+ \rho \sample \bit^{256} \\
+ A \gets \XOF(\rho) \in \Z_q^{n\times n} \\
+ S \sample \calS_h^{\,\bar n_A} \quad \text{// columns of $S\in\Z^{n\times\bar n_A}$} \\
+ B \gets \floor{(AS \bmod q)/s} \in \Z_p^{n\times \bar n_A} \\
+ \pcreturn \pk=(\rho,B),\ \sk=S
+}
+\procedure{$\Dec(\sk,(U,V))$}{
+ T \gets 2s\,US + (s-1)J\,S \bmod 2q \\
+ D \gets 2S_V\,V + (S_V-1)J - 2T \bmod 4q \\
+ \pcreturn \Floor{\bigl((D + \tfrac{2q}{2^{\ell_m}}J) \bmod 4q\bigr)\big/\tfrac{4q}{2^{\ell_m}}}
+}
+\end{pcvstack}
+\procedure{$\Enc(\pk, M,\, R)$}{
+ \text{// $R\in\Z^{\bar n_B\times n}$ with rows in $\calS_h$} \\
+ A \gets \XOF(\rho) \\
+ U \gets \floor{(RA \bmod q)/s} \in \Z_p^{\bar n_B\times n} \\
+ W \gets 2s\,RB + (s-1)\,RJ \bmod 2q \\
+ Y \gets W + \tfrac{2q}{2^{\ell_m}}\,M \bmod 2q \\
+ V \gets \floor{Y/S_V} \in \Z_{p_v}^{\bar n_B\times \bar n_A} \\
+ \pcreturn (U,V)
+}
+\end{pchstack}
+\caption{The LWR public-key encryption scheme of Leg~1. Rounding is by flooring. The terms $(s-1)J$ and $(S_V-1)J$ re-centre every floored value at the midpoint of its rounding interval, which is integral after doubling the modulus, to $2q$ for $U$ and $B$ and to $4q$ for $V$.}
+\label{fig:lwr-pke}
+\end{figure}
+
+\paragraph{Parameters}
+Let $q=2^{\ell_q}$, $p=2^{\ell_p}$ and $p_v=2^{\ell_v}$ with $\ell_v<\ell_p<\ell_q$, and write $s=q/p$ and $S_V=2q/p_v$. A plaintext is a matrix $M\in\Z_{2^{\ell_m}}^{\bar n_B\times\bar n_A}$ of $\ell_m$-bit symbols. Secrets are drawn from a fixed-histogram set. For $h=(h_1,h_2,h_3)$ let $\calS_h\subset\set{-3,\dots,3}^n$ be the set of vectors with exactly $h_j$ entries of absolute value $j$ for $j\in\set{1,2,3}$, so that every element has $\ell_1$-norm $H=h_1+2h_2+3h_3$. The public matrix $A\in\Z_q^{n\times n}$ is expanded row by row from a 256-bit seed with SHAKE256. Because $q$ is a power of two the expansion needs no rejection, and $A$ is uniform in the random-oracle model. All divisions by powers of two below are exact integer floors, and $J$ denotes an all-ones matrix of the appropriate shape.
+
+The scheme is shown in \cref{fig:lwr-pke}. It follows the Frodo template~\cite{BCD+16} with deterministic rounding~\cite{BPR12} in place of sampled errors. Floored quantities are lifted to twice their interval midpoints before they are combined. A floor $\floor{x/s}$ leaves an error in $\set{0,\dots,s-1}$, of magnitude up to $s-1$. After the lift the doubled error is an odd integer of magnitude at most $s-1$. Centering halves the maximum rounding error in the original units. The resulting bound fits the decision interval at the parameters of \cref{tab:lwr-profiles}.
+
+\begin{theorem}[Exact correctness of Leg~1]
+\label{thm:lwr-correct}
+Let $H_S,H_R\ge 0$ and suppose
+\begin{equation}
+\label{eq:lwr-budget}
+ 2(s-1)(H_R+H_S) + S_V - 1 \;<\; \frac{2q}{2^{\ell_m}}.
+\end{equation}
+Then for every $A\in\Z_q^{n\times n}$, every $S\in\Z^{n\times\bar n_A}$ whose columns have $\ell_1$-norm at most $H_S$, every $R\in\Z^{\bar n_B\times n}$ whose rows have $\ell_1$-norm at most $H_R$, and every $M\in\Z_{2^{\ell_m}}^{\bar n_B\times\bar n_A}$, the algorithms of \cref{fig:lwr-pke} satisfy $\Dec(S,\Enc((\rho,B),M,R))=M$.
+\end{theorem}
+
+\begin{proof}
+Let $r_B=(AS\bmod q)-sB\in\set{0,\dots,s-1}^{n\times\bar n_A}$ and $e_B=(s-1)J-2r_B$. The entries of $e_B$ are odd integers of absolute value at most $s-1$, and $2sB+(s-1)J=2(AS\bmod q)+e_B\equiv 2AS+e_B \pmod{2q}$. In the same way $2sU+(s-1)J\equiv 2RA+e_U\pmod{2q}$ with $\norm{e_U}_\infty\le s-1$. Multiplying the first congruence on the left by the integer matrix $R$ and the second on the right by $S$ gives
+\[
+ W\equiv 2RAS+Re_B, \qquad T\equiv 2RAS+e_US \pmod{2q}.
+\]
+Let $r_V=Y-S_VV\in\set{0,\dots,S_V-1}^{\bar n_B\times\bar n_A}$ and $e_V=(S_V-1)J-2r_V$, so that $2S_VV+(S_V-1)J=2Y+e_V\equiv 2W+\tfrac{4q}{2^{\ell_m}}M+e_V\pmod{4q}$ with $\norm{e_V}_\infty\le S_V-1$. Associativity of the matrix product cancels the term $4RAS$, and
+\[
+ D\;\equiv\;\frac{4q}{2^{\ell_m}}\,M+\Delta \pmod{4q},\qquad \Delta \;=\; 2Re_B-2e_US+e_V .
+\]
+By H\"older's inequality $\lvert (Re_B)_{ij}\rvert\le H_R(s-1)$ and $\lvert (e_US)_{ij}\rvert\le (s-1)H_S$, hence $\norm{\Delta}_\infty\le 2(s-1)(H_R+H_S)+S_V-1<2q/2^{\ell_m}$ by~\eqref{eq:lwr-budget}. Each entry of $D+\tfrac{2q}{2^{\ell_m}}J$ is therefore congruent modulo $4q$ to an integer in the half-open interval $[\tfrac{4q}{2^{\ell_m}}M_{ij},\,\tfrac{4q}{2^{\ell_m}}(M_{ij}+1))$, which lies in $[0,4q)$, and the final floor returns $M_{ij}$.
+\end{proof}
+
+The statement quantifies over all matrices $A$ and over all secrets within the $\ell_1$ budget. It is therefore independent of the seed expansion and of the sampler. The decryption failure probability is zero, which removes the correctness term from Fujisaki--Okamoto bounds~\cite{HHK17} and excludes decryption-failure attacks~\cite{DGJ+19,GJS16}.
+
+\paragraph{Instantiation}
+All profiles use $n=944$, $q=2^{17}$, $p=2^{14}$ (so $s=8$), $p_v=2^{8}$ (so $S_V=\nv{lwr.sv}{1{,}024}$), $\ell_m=4$ and $h=(299,87,25)$, hence $H_S=H_R=H=548$. The left-hand side of~\eqref{eq:lwr-budget} is $2\cdot 7\cdot\nv{lwr.2h}{1{,}096}+\nv{lwr.svm1}{1{,}023}=\nv{lwr.err}{16{,}367}$ and the right-hand side is $\nv{lwr.thr}{16{,}384}$. The weight $H=549$ gives $\nv{lwr.err549}{16{,}395}$, so $548$ is the largest admissible $\ell_1$ weight for these moduli; a constructive sharpness witness at $H=549$ directly evaluates to $W_{2q}=\nv{lwr.h549.w}{4{,}101}$ and $D_{4q}=\nv{lwr.h549.d}{16{,}385}$, decoding zero to symbol~$1$ and proving norm-only sharpness. In a negative control with $H=550$, where the left-hand side is $\nv{lwr.err550}{16{,}423}$, decryption fails on all $32$ tested extremal patterns. \Cref{tab:lwr-profiles} lists the shapes. A public key is $32+\ceil{14\,n\bar n_A/8}$ bytes and a ciphertext is $\ceil{14\,n\bar n_B/8}+\bar n_A\bar n_B$ bytes.
+
+\begin{table}[!tbp]
+\centering\small
+\caption{Shapes of the Leg-1 LWR scheme ($n=944$, $q=2^{17}$, $p=2^{14}$, $p_v=2^8$, $\ell_m=4$, $H=548$). A shape has $4\bar n_A\bar n_B$ symbol bits. The payload is the number of plaintext bits it transports. The $(6,11)$ shape has $264$ symbol bits including $8$ padding bits, and the $(6,6)$ shape has $144$ symbol bits including four zero symbols that decapsulation checks.}
+\label{tab:lwr-profiles}
+\begin{tabular}{@{}llccrrr@{}}
+\toprule
+Leg & Used in dual profile & $(\bar n_A,\bar n_B)$ & Payload & PK (B) & CT (B) & Sum (B) \\
+\midrule
+\sch{LWR-v5-Bal}   & \sch{v5-Dual-Balanced}, \sch{v7-Q128}   & $(8,8)$  & 256 & 13{,}248 & 13{,}280 & 26{,}528 \\
+\sch{LWR-v5-Mid}   & none (standalone)           & $(6,11)$ & 256 & 9{,}944  & 18{,}238 & 28{,}182 \\
+\sch{LWR-v5-LowPK} & \sch{v5-Dual}, other three  & $(4,16)$ & 256 & 6{,}640  & 26{,}496 & 33{,}136 \\
+\sch{LWR-v6-LowPK} & \sch{v6/v7-Dual-Cat1-LowPK} & $(4,8)$  & 128 & 6{,}640  & 13{,}248 & 19{,}888 \\
+\sch{LWR-v6-Bal}   & \sch{v6/v7-Dual-Cat1-Bal.}  & $(6,6)$  & 128 & 9{,}944  & 9{,}948  & 19{,}892 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Sampling}
+A vector of $\calS_h$ is produced by attaching independent signs to the fixed template $(1^{h_1},2^{h_2},3^{h_3},0^{n-h_1-h_2-h_3})$ and permuting it with a data-oblivious sorting network keyed by 56-bit pseudorandom keys, with ties broken by value. If the $944$ keys are independent and uniform, two of them coincide with probability at most $\binom{944}{2}2^{-56}<2^{-\nv{lwr.tie}{37.23}}$. To widen tie-free sampling headroom beyond $2^{-128}$, Phase~8 adds an optional $192$-bit sort-key mode (\code{sample_fixed_histogram_l1_shell_ct_192bit}) reducing tie probability to $2^{-\nv{lwr192.tie}{173.236}}$ at $\nv{lwr192.pct}{207.01}\%$ sorting-time cost ($\nv{lwr192.before}{48.45}\to\nv{lwr192.after}{148.75}$~$\mu$s). The output distribution stays within the corresponding tie distance of uniform on $\calS_h$, and \Cref{thm:lwr-correct} holds for every element of $\calS_h$.
+
+\paragraph{Security estimates and multi-column refinement}
+The scheme assumes the decisional LWR problem for unstructured $A$ with secrets from $\calS_h$. \Cref{tab:lwr-security} reports both our initial core-SVP baseline~\cite{ADPS16,APS15,MATZOV22} and an independent Phase-7 re-evaluation modeling exact fixed-histogram cardinality ($\log_2\lvert\calS_h\rvert=\nv{lwr.sh.bits}{1{,}763.47}$ bits versus i.i.d.\ coordinate entropy $\nv{lwr.iid.bits}{1{,}776.70}$ bits, an exact histogram gap of $\nv{lwr.sh.gap}{13.23}$ bits), discrete uniform rounding noise ($\sigma_e=\nv{lwr.sigma.e}{2.2913}$ versus continuous $\nv{lwr.sigma.cont}{2.3094}$, both giving Primal uSVP blocksize $\beta=570$), and the 1-of-$\bar n_A$ multi-column target factor ($\log_2 8=3$ bits for $\bar n_A=8$ columns sharing $A$). Under Albrecht dual-hybrid attacks ($k_g=76, \beta=516$ classically), the single-column classical cost is $\nv{lwr7e.dh.c}{150.67}$ bits ($\nv{lwr7e.dh.gate}{156.12}$ bits in MATZOV gate units) and $\nv{lwr7e.1of8.c}{147.67}$ bits for 1-of-$8$ target security. In quantum models, Plain Dual holds at $\nv{lwr7e.pd.q}{139.39}$ bits ($\nv{lwr7e.1of8.qnoq}{136.39}$ bits for 1-of-$8$ without QRAM), QRAM-free dual hybrid stands at $\nv{lwr7e.dh.qnoq}{144.16}$ bits, and even QAE-accelerated dual hybrid reaches $\nv{lwr7e.dh.qqram}{133.56}$ bits ($\nv{lwr7e.1of8.qqram}{130.56}$ bits 1-of-$8$, shifting slightly upward to $\nv{lwr7e.dh.qtab}{134.62}$ / $\nv{lwr7e.1of8.qtab}{131.62}$ bits when full sieve-table generation is charged). The Arora--Ge linearization~\cite{AG11} requires about $2^{\nv{lwr.ag}{63.82}}$ samples against fewer than $2n$ available per column.
+
+\begin{table}[!tbp]
+\centering\footnotesize
+\caption{Core-SVP and dual-hybrid security estimates for Leg-1 LWR (exponent of the cost in bits, $\beta$ is the BKZ block size). Classical sieving uses $2^{\nv{lwr.sieve.c}{0.292}\beta}$ and quantum sieving uses $2^{\nv{lwr.sieve.q}{0.265}\beta}$ or $2^{\nv{lwr.sieve.q2}{0.257}\beta}$. ``1-of-8'' subtracts $\log_2 8=3$ bits for $\bar n_A=8$ columns.}
+\label{tab:lwr-security}
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Attack model & Classical & Quantum & 1-of-8 Q \\
+\midrule
+Primal uSVP ($\beta=570$)                   & 166.44 & 151.05 & 148.05 \\
+Plain dual                                  & 165.63 & 139.39 & 136.39 \\
+Albrecht dual hybrid (QRAM-free)            & 150.67 & 144.16 & 141.16 \\
+Albrecht dual hybrid (QAE-QRAM)             & 150.67 & 133.56 & 130.56 \\
+Hybrid primal (guess + Babai nearest plane) & 186.71 & 167.27 ($0.265\beta$) / 163.61 ($0.257\beta$) & 164.27 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ----------------------------------------------------------------------------
+\subsection{Leg 2: unstructured rank-metric encryption}
+\label{sec:kem-rank}
+
+\paragraph{Rank metric and Gabidulin codes}
+Let $\F=\F_{2^m}$. The \emph{support} of $x\in\F^N$ is the $\F_2$-subspace of $\F$ spanned by its coordinates, and its \emph{rank weight} $\rk(x)$ is the dimension of the support. For $\F_2$-linearly independent $g_1,\dots,g_N\in\F$ and $K\le N\le m$, the Gabidulin code~\cite{Gab85} is
+$\Gab_g[N,K]=\set{(f(g_1),\dots,f(g_N)) : f(x)=\sum_{i<K}f_ix^{2^i},\ f_i\in\F}$.
+It has minimum rank distance $N-K+1$, so every error of rank weight at most $t=\floor{(N-K)/2}$ is uniquely decodable. Interpolation-based decoders in the style of Loidreau~\cite{Loi06} and K\"otter and Kschischang~\cite{KK08} achieve this radius deterministically. We use $g_i=X^{i-1}$ for the residue class $X$ of the indeterminate, and $K=2$.
+
+\paragraph{Construction}
+Let $n,k,L_A,L_B$ be dimensions with $N=L_AL_B$, and let $d_A,d_B,d_2$ be subspace dimensions. $\KeyGen$ expands $A\in\F^{k\times n}$ from a seed, samples a $d_A$-dimensional $\F_2$-subspace $F_A\subset\F$, draws $X\in F_A^{\,n\times L_A}$ and $E_A\in F_A^{\,k\times L_A}$ with uniform coordinates over a basis of $F_A$, and outputs $\pk=(\rho,\,B=AX+E_A)$ and $\sk=X$. $\Enc(\pk,\mu,\theta)$ samples subspaces $F_B$ and $F_2$ of dimensions $d_B$ and $d_2$, draws $R\in F_B^{\,L_B\times k}$, $E_1\in F_B^{\,L_B\times n}$ and $E_2\in F_2^{\,L_B\times L_A}$, and returns
+\[
+ U=RA+E_1\in\F^{L_B\times n},\qquad V=RB+E_2+\mathrm{mat}(\Gab_g(\mu))\in\F^{L_B\times L_A},
+\]
+where $\mathrm{mat}$ arranges a codeword of length $N$ as an $L_B\times L_A$ matrix. $\Dec(\sk,(U,V))$ decodes $V-UX$. A public key occupies $32+\ceil{kL_Am/8}$ bytes and a ciphertext $\ceil{L_Bnm/8}+\ceil{Nm/8}$ bytes. Because the Gabidulin code is public and unmasked, Overbeck-style structural attacks~\cite{Ove08} have no trapdoor to recover. Unstructured rank-metric KEMs with multi-syndrome or RQC-style decoding~\cite{AAD+22,BBBG22,RQCSpec} give smaller keys ($\nv{lit.lrpcms.sum}{7{,}205}$ bytes with failure probability $2^{-\nv{lit.lrpcms.dfr}{126}}$ for LRPC-MS-128~\cite[Table~1 of the full version]{AAD+22}), whereas Leg~2 enforces exact zero failure.
+
+\begin{proposition}[Exact correctness of Leg~2]
+\label{prop:rank-correct}
+If $d_Ad_B+d_2\le\floor{(N-K)/2}$, then $\Dec(\sk,\Enc(\pk,\mu,\theta))=\mu$ for every key pair, every choice of subspaces and every choice of coins.
+\end{proposition}
+
+\begin{proof}
+In characteristic two, $V-UX=\mathrm{mat}(\Gab_g(\mu))+RE_A+E_1X+E_2$. Every entry of $RE_A$ and of $E_1X$ is a sum of products $ab$ with $a\in F_A$ and $b\in F_B$. It therefore lies in the product space $F_AF_B=\mathrm{span}_{\F_2}\set{ab}$, whose dimension is at most $d_Ad_B$, as in the decoding of LRPC codes~\cite{AGH+19}. Every entry of $E_2$ lies in $F_2$. All $N$ coordinates of the error lie in $F_AF_B+F_2$, of dimension at most $d_Ad_B+d_2$, so the error has rank weight at most $t$ and is uniquely decoded.
+\end{proof}
+
+\begin{table}[!tbp]
+\centering\small
+\caption{Parameter sets of the Leg-2 rank-metric scheme ($K=2$, $N=L_AL_B$, $t=\floor{(N-K)/2}$). ``Err.'' bounds the decryption error rank. A dash for $d_2$ denotes $F_2=F_B$. Columns C and Q report minimum bit-operation Wiedemann Support-Minors exponents from the project estimators, with Phase-7 ciphertext bottlenecks noted in the text.}
+\label{tab:rank-profiles}
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lcccccrrrr@{}}
+\toprule
+Profile & $m$ & $(n,k)$ & $(d_A,d_B,d_2)$ & $(L_A,L_B)$ & $t$/Err. & PK (B) & CT (B) & C & Q \\
+\midrule
+\sch{Rank-Bal} (superseded) & 151 & $(43,44)$ & $(8,8,10)$        & $(10,15)$ & 74/74 & 8{,}337 & 15{,}007 & 152.48 & 128.71 \\
+\sch{Rank-v7-Bal-Lane4}     & 173 & $(44,51)$ & $(9,8,11)$        & $(8,21)$  & 83/83 & 8{,}855 & 23{,}615 & 164.83 & 141.77 \\
+\sch{Rank-CompactPK}        & 173 & $(35,40)$ & $(9,8,11)$        & $(7,24)$  & 83/83 & 6{,}087 & 21{,}798 & 165.14 & 133.39 \\
+\sch{Rank-StdE2}            & 173 & $(38,45)$ & $(9,8,\text{--})$ & $(7,24)$  & 83/80 & 6{,}844 & 23{,}355 & 149.51 & 130.04 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Subspace sampling, Lean~4 TVD bounds, and algebraic hardness}
+A $d$-dimensional subspace is represented by the top $d$ rows of a product $U_2LU_1$ of three seed-derived unit-triangular bit matrices, which is total and branch-free with $\rk=d$ everywhere. We write $\calD_d$ for its output distribution. In Lean~4 module \code{GrassmannU2LU1} (\cref{sec:lean}), we formally prove unconditional full rank and derive the analytic total-variation upper bound $\Delta(\calD_d,U_d)\le 1-\prod_{i=0}^{d-1}(1-2^{i-(m-d)})\le (2^d-1)/2^{m-d}<2^{2d-m}$, together with the exact first-coordinate bias $\Pr[e_0\in F]=(2^d-1)/2^m+2^{d-2m}>(2^d-1)/(2^m-1)$ and exhaustive $m=4,d=2$ rational verification ($\Delta=61/\nv{u2lu1.m4den}{2{,}240}\le 5/8$). Across the production $m=173$ subspaces of \sch{Rank-v7-Bal-Lane4}, Lean~4 certifies exact four-decimal bounds $<2^{-\nv{u2lu1.d9}{155.0028}}$ ($d=9$), $<2^{-\nv{u2lu1.d8}{157.0056}}$ ($d=8$), and $<2^{-\nv{u2lu1.d11}{151.0007}}$ ($d=11$), giving joint union distance at most $\nv{u2lu1.num}{17{,}653}/2^{165}<2^{-\nv{u2lu1.joint}{150.892}}$. Across $\nv{rk.u2lu1.med}{20{,}000}$ empirical samples at $m\in\set{16,19,23,31}$, pivot frequencies, minimum weights and full product-space ranks ($500/500$ full $\dim(F_AF_B)=d^2$ at $m=31$) also match the uniform Grassmannian distribution. The public key $(A,AX+E_A)$ follows decisional RSL~\cite{GHPT17}, and for profiles with independent $F_2$ the ciphertext relies on mixed-support RSL.
+
+\begin{assumption}[Mixed-support RSL]
+\label{ass:mixed-rsl}
+For uniform $G_1\in\F^{k\times n}$ and $G_2\in\F^{k\times L_A}$, independent subspaces $F_B\gets\mathcal{D}_{d_B}$ and $F_2\gets\mathcal{D}_{d_2}$, and uniform $R\in F_B^{L_B\times k}$, $E_1\in F_B^{L_B\times n}$, $E_2\in F_2^{L_B\times L_A}$, the distribution of $(G_1,G_2,\,RG_1+E_1,\,RG_2+E_2)$ is computationally indistinguishable from uniform.
+\end{assumption}
+
+For a nonzero $w\in\F_2^{L_B}$, linear combinations $w(U\mid V)$ have error $wE_2$ vanishing on $s_2$ selected columns in expected multiplicity $\mu(s_2)=(2^{L_B}-1)\binom{L_A}{s_2}2^{-s_2d_2}$ ($\nv{rk.mu2.bal}{1.41}$ and $\nv{rk.mu2.cpk}{84}$ for two columns on \sch{Rank-Bal} and \sch{Rank-CompactPK}, and $2^{-\nv{rk.mu3.bal}{8.09}}$ and $2^{-\nv{rk.mu3.cpk}{3.87}}$ for three). On a fixed pair of columns, vanishing maps $\F_2^{\nv{rk.cpk.lb}{24}}\to\F_2^{\nv{rk.cpk.out2}{22}}$ on \sch{Rank-CompactPK} (guaranteeing a $2^{\nv{rk.cpk.kdim}{2}}-1$ kernel) versus $\F_2^{\nv{rk.bal.lb}{15}}\to\F_2^{\nv{rk.bal.out2}{20}}$ on \sch{Rank-Bal}. Even on \sch{Rank-v7-Bal-Lane4} ($L_A=8, L_B=21, d_2=11$), an exact $\mathrm{GL}_8(\F_2)$ Mixed-RSL $s=3$ kernel analysis finds $\bigl[\begin{smallmatrix}8\\3\end{smallmatrix}\bigr]_2=\nv{p8.qbin83}{97{,}155}$ triples, expected vanishing pairs $\nv{p8.rsl.pairs}{23.7195}$, expected weight-$\le 5$ nonzero rows $\nv{p8.rsl.nz}{23.3860}$, and Paley--Zygmund lower bound $\nv{p8.rsl.pz}{95.9}\%$ ($\nv{p8.rsl.pzexact}{0.9589932}$) that a random ciphertext admits an $s=3$ kernel projection. Because $L_B=21<33$, isolating $3$-column zero projections still requires guessing bits and yields ciphertext hardness $\nv{rkv7.wkct}{147.44}$ bits ($\nv{rkv7.tadv}{153.63}$ bits $\text{Time}/\text{Adv}$), though deterministic elimination of $s\ge 3$ projections later motivates \cref{sec:kem-sub30}. A Bardet--Briaud solver~\cite{BB21} recovered $F_B$ in $\nv{rk.toy.hits}{5}$ of $\nv{rk.toy.trials}{5}$ trials on a toy instance ($m=16, n=4, k=5, d_B=d_2=2, L_A=2, L_B=4$), whereas production lengths force bit guessing alongside algebraic solving.
+
+\paragraph{Cryptanalytic sensitivity, syzygy corrections, and replacement of \sch{Rank-Bal}}
+Combining MaxMinors and Support-Minors~\cite{BBB+20,BBC+20,BB21} with Strassen ($\omega\in\set{\nv{lit.w20}{2.0},\,\nv{lit.cw23715}{2.3715},\,\nv{lit.w2807}{2.807}}$), block Wiedemann and field-operation versus bit-operation cost metrics exposes fragility in \sch{Rank-Bal} ($m=151, t=74$, replacing earlier $\nv{rk.old.min}{122.42}$--$\nv{rk.old.max}{127.20}$-bit sets). Its nominal $\nv{rk.bal.margin}{0.71}$-bit margin over $128$ bits ($\nv{rk.bal.q}{128.71}$ bits under \code{Q_WiedFull_bit}, with weak-column scores $\nv{rk.ze2.bal.s2.q}{131.43}$ and $\nv{rk.ze2.bal.s3.q}{129.14}$) breaks below $128$ bits under field-operation Support-Minors ($\nv{rk.bal.field}{121.47}$ on keys and $\nv{rk.bal.wkfield}{117.85}$ on $s_2=3$ weak ciphertexts), under dense $\omega=\nv{lit.cw23715}{2.3715}$ ($\nv{rk.bal.w237}{127.30}$ and $\nv{rk.bal.wkw237}{124.14}$), and on single $s_2=3$ weak ciphertexts without advantage amortization ($\nv{rk.bal.wkbit}{125.09}$ quantum, $\nv{rk.bal.wkc}{145.19}$ classical). Similarly, \sch{Rank-CompactPK} and \sch{Rank-StdE2} clear $128$ bits in bit-operation Wiedemann ($\nv{rk.cpk.bit7e}{133.39}$ and $\nv{rk.std.bit7e}{130.04}$ bits) yet drop to $\nv{rk.cpk.field}{125.96}$ and $\nv{rk.std.field}{122.60}$ bits in pure field operations.
+
+We therefore supersede \sch{Rank-Bal} with \sch{Rank-v7-Bal-Lane4} ($m=173, n=44, k=51, d=(9,8,11), L=(8,21), N=168, t=83$, $\nv{rkv7.pk}{8{,}855}$-byte PK, $\nv{rkv7.ct}{23{,}615}$-byte CT, $\nv{rkv7.sum}{32{,}470}$ bytes total). Its radius $t=83$ satisfies $2K+3t=253<255$ inside the existing 256-slot constant-time SIMD decoder (\cref{sec:lean}) with exact \code{DFR = 0}. On the minimal $(173,95,44,9)$ Alice public-key instance it achieves $\nv{rkv7.c}{164.83}$ bits classical, $\nv{rkv7.qbit}{141.77}$ bits \code{Q_WiedFull_bit}, $\nv{rkv7.qdense}{141.66}$ bits \code{Q_Dense_w2.3715_bit} and $\nv{rkv7.qfield}{134.34}$ bits \code{Q_WiedFull_field}. In Phase~8, incorporating the Bardet--Briaud--Bros--Gaborit--Tillich Proposition~7 syzygy correction~\cite[Proposition~7]{BBB+22} shows that Support-Minors configurations $(a=8,b=1)$ (ratio $\nv{p8.p7.r81}{0.7448}<1$) and $(a=3,b=5)$ (ratio $\nv{p8.p7.r35}{0.6951}<1$) are not linearizable despite positive earlier heuristics~\cite{BBC+20}, while exact rectangular binary $\F_2$ MaxMinors at $a=10$ (without spurious $\log_2 m$ overhead) gives $\nv{p8.mm.c237}{181.57}$ classical and $\nv{p8.mm.q237}{136.57}$ quantum bits at $\omega=\nv{lit.cw23715}{2.3715}$ ($\nv{p8.mm.c20}{167.24}$ C and $\nv{p8.mm.q20}{122.24}$ Q at idealized $\omega=\nv{lit.w20}{2.0}$). Single-key, single-challenge ($Q=1$) rare sampler degeneracies ($1\in F_A,F_B,F_2$ or $\rk_{\F_2}(E_2)<d_2$) have union bound $p_A+Q(p_B+p_{F_2}+p_{\mathrm{rank}})$ below $2^{-\nv{rk.samp.bal}{139.19}}$ (\sch{Rank-Bal}), below $2^{-\nv{rk.samp.cpk}{156.94}}$ (\sch{Rank-CompactPK}), below $2^{-\nv{rk.samp.std}{159.87}}$ (\sch{Rank-StdE2}) and below $2^{-\nv{rkv7.samp}{156.94}}$ (\sch{Rank-v7-Bal-Lane4}), retaining symbolic factor $Q$ for multi-challenge settings.
+
+% ----------------------------------------------------------------------------
+\subsection{The dual KEM and proof of single-leg IND-CCA security}
+\label{sec:kem-dual}
+
+\paragraph{Construction and full-ciphertext rejection (\sch{Aliquot-v8-Dual})}
+Let $(\KeyGen_i,\Enc_i,\Dec_i)$ for $i\in\set{1,2}$ be Legs~1 and~2 with plaintexts of $\ell$ bits ($\ell=256$ in Q128 profiles, $\ell=128$ in Category-1 profiles). The dual KEM applies one Fujisaki--Okamoto transform~\cite{FO99,HHK17} to the product scheme encrypting $(m_1,m_2)$ as $(\Enc_1(m_1,\theta_1),\Enc_2(m_2,\theta_2))$. Writing $h=\Hash_{\mathsf{pk}}(\pk_1\|\pk_2)$ and $(\theta_1,\theta_2)=\Hash_{\mathsf{coins}}(h,m_1,m_2)$, define $\mathsf{ReEnc}(m_1,m_2)=\bigl(\Enc_1(\pk_1,m_1,\theta_1),\Enc_2(\pk_2,m_2,\theta_2)\bigr)$ and
+\begin{align*}
+ \Encaps(\pk)\colon\quad & \eta\sample\bit^{256},\qquad m\gets\Hash_{\mathsf{M}}(\eta),\qquad (m_1,m_2)\gets\Hash_{\mathsf{split}}(h,m),\\
+ & c\gets\mathsf{ReEnc}(m_1,m_2),\qquad K\gets\Hash_{\mathsf{ss}}\bigl(h,m_1,m_2,\Hash_{\mathsf{ct}}(c)\bigr).\\[3pt]
+ \Decaps(\sk,c)\colon\quad & m_i'\gets\Dec_i(\sk_i,c_i),\qquad \mathsf{ok}\gets\bigl[(m_1',m_2')\in\calP\ \land\ \mathsf{ReEnc}(m_1',m_2')=c\bigr],\\
+ & K'\gets\Hash_{\mathsf{ss}}\bigl(h,m_1',m_2',\Hash_{\mathsf{ct}}(c)\bigr)\ \ \text{if $\mathsf{ok}$,}\qquad K'\gets\Hash_{\mathsf{rej}}\bigl(z,h,c\bigr)\ \ \text{otherwise,}
+\end{align*}
+for a 256-bit rejection seed $z$ stored in $\sk$. Phase~8 upgrades the implicit rejection input from $\Hash_{\mathsf{rej}}(z,\Hash_{\mathsf{ct}}(c))$ (\sch{v5/v6/v7-Dual}) to full-ciphertext domain separation $\Hash_{\mathsf{rej}}(z,h,c)$ (\sch{Aliquot-v8-Dual}, tag \code{AliquotV8Dual-Rej|}). This eliminates multi-collision ciphertext simulation error ($\varepsilon_{\mathrm{ct}}=0$ identically in both ROM and QROM) at zero public-key, ciphertext, shared-secret or secret-key byte overhead and $\nv{v8.rej.pct}{0.81}\%$ decapsulation cost ($\nv{v8.rej.before}{8{,}057.23}\to\nv{v8.rej.after}{8{,}122.76}$~$\mu$s on \sch{v7/v8-Dual-Q128-Bal}). Constant-time comparison verifies exact ciphertext length and zero padding bits. For Q128 ($\ell=256$), every 512-bit string is canonical ($\lvert\calP\rvert=2^{512}$). For Category~1 ($\ell=128$), SHAKE tags bind an ASCII suite identifier, Leg~1 appends four zero nibbles when $\bar n_A=\bar n_B=6$, Leg~2 encodes $m_2\|0^{128}$ inside $\Gab[N,2]$, and $\calP$ requires these padding positions to be zero ($\lvert\calP\rvert=2^{256}$). \Cref{tab:dual-profiles} lists the hardened Phase~7/8 dual profiles using \sch{Rank-v7-Bal-Lane4} and the earlier baselines from Phases~5.1 and~6.1, while \cref{sec:kem-sub30} documents an exploratory Category-1 sub-$30$\,kB prototype.
+
+\begin{table}[!tbp]
+\centering\footnotesize
+\caption{Hardened Phase~7/8 Dual-KEM profiles (\sch{v8-Dual} keeps identical sizes with $\Hash_{\mathsf{rej}}(z,h,c)$) and baselines from Phases~5.1 and~6.1. All shared secrets are $32$ bytes, and secret keys are $128$ bytes longer than public keys. Targets are defined in \cref{sec:targets}.}
+\label{tab:dual-profiles}
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}lllrrrl@{}}
+\toprule
+Profile & Leg 1 & Leg 2 & PK (B) & CT (B) & Sum (B) & Target \\
+\midrule
+\sch{v7-Dual-Q128-Bal-Hard.}   & \sch{LWR-v5-Bal}   & \sch{Rank-v7-Bal-Lane4} & 22{,}103 & 36{,}895 & 58{,}998 & Q128 \\
+\sch{v7-Dual-Cat1-LowPK-Hard.} & \sch{LWR-v6-LowPK} & \sch{Rank-v7-Bal-Lane4} & 15{,}495 & 36{,}863 & 52{,}358 & Cat-1 \\
+\sch{v7-Dual-Cat1-Bal-Hard.}   & \sch{LWR-v6-Bal}   & \sch{Rank-v7-Bal-Lane4} & 18{,}799 & 33{,}563 & 52{,}362 & Cat-1 \\
+\midrule
+\sch{v5-Dual-CompactPK}        & \sch{LWR-v5-LowPK} & \sch{Rank-CompactPK}    & 12{,}727 & 48{,}294 & 61{,}021 & Q128 (P5) \\
+\sch{v5-Dual-StdE2}            & \sch{LWR-v5-LowPK} & \sch{Rank-StdE2}        & 13{,}484 & 49{,}851 & 63{,}335 & Q128 (P5) \\
+\sch{v5-Dual-LowPK}            & \sch{LWR-v5-LowPK} & \sch{Rank-Bal}          & 14{,}977 & 41{,}503 & 56{,}480 & Q128 (P5) \\
+\sch{v5-Dual-Balanced}         & \sch{LWR-v5-Bal}   & \sch{Rank-Bal}          & 21{,}585 & 28{,}287 & 49{,}872 & Q128 (P5) \\
+\sch{v6-Dual-Cat1-LowPK}       & \sch{LWR-v6-LowPK} & \sch{Rank-Bal}          & 14{,}977 & 28{,}255 & 43{,}232 & Cat-1 (P6) \\
+\sch{v6-Dual-Cat1-Balanced}    & \sch{LWR-v6-Bal}   & \sch{Rank-Bal}          & 18{,}281 & 24{,}955 & 43{,}236 & Cat-1 (P6) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Correctness, validity, and spreadness}
+By \cref{thm:lwr-correct,prop:rank-correct}, $\Decaps(\sk,c)=K$ for every output $(c,K)$ of $\Encaps$.
+
+\begin{lemma}[Validity predicate of decapsulation]
+\label{lem:dual-valid}
+Fix a key pair, and let $\mathcal{P}$ be the set of canonical pairs. The map $\mathsf{ReEnc}$ is injective on $\mathcal{P}$: ciphertext encodings reject non-zero spare bits via constant-time \code{ReEnc} byte equality, and Category-1 checks reject non-zero upper plaintext bytes (\code{mu32_hat[16..32]} and LWR padding nibbles in \code{aliquot_dual_v6.rs}) while covering all $302$ or $346$ decoded code bits because $d_{\min}\in\set{149,167}>2t\in\set{148,166}$. A ciphertext $c$ of the correct length takes the first branch of $\Decaps$ if and only if $c=\mathsf{ReEnc}(m_1,m_2)$ for some $(m_1,m_2)\in\mathcal{P}$, and this pair is uniquely $\bigl(\Dec_1(\sk_1,c_1),\Dec_2(\sk_2,c_2)\bigr)$.
+\end{lemma}
+
+\begin{lemma}[Concrete $\gamma$-spreadness of Leg~1 and Leg~2]
+\label{lem:spread}
+With fresh-coin expansion modeled as a random oracle (\code{XOF}) queried at most $q_{\XOF}$ times by the adversary (and contrasting raw-coin distributions versus fixed deterministic expanders):
+\begin{enumerate}[label=(\roman*)]
+\item Outside an event of probability below $2^{-\nv{lwr.ainj}{8{,}746.0}}$ over $A\sample\Z_q^{n\times n}$, the map $R\mapsto\floor{(RA\bmod q)/s}$ is injective on $\calS_h^{\bar n_B}$. By a tie-aware duplicate-key sum, each raw-coin row retains min-entropy $411$ bits within $10^{-9}$ per row despite $p_{\mathrm{tie}}<2^{-\nv{lwr.tie}{37.23}}$, so for every $(\pk_1,m_1,c_1)$ the fresh-XOF preimage probability obeys $\Pr_{\theta_1\sample\bit^{256}}[\Enc_1(\pk_1,m_1,\theta_1)=c_1]\le q_{\XOF}2^{-256}+2^{-411\bar n_B+10^{-9}}$ (whereas under a fixed deterministic expander any reachable ciphertext has probability at least $2^{-256}$).
+\item Unconditionally on every key pair and every subspace output of $U_2LU_1$ (including rare-event subspaces), raw-coin error entropy equals $\gamma_2=d_BL_Bn+d_{2,\mathrm{eff}}L_BL_A$, giving fresh-XOF preimage bound $\Pr_{\theta_2\sample\bit^{256}}[\Enc_2(\pk_2,\mu,\theta_2)=c_2]\le q_{\XOF}2^{-256}+2^{-\gamma_2}$, where $\gamma_2$ equals $\nv{rk.gamma2.bal}{6{,}660}$ (\sch{Rank-Bal}), $\nv{rk.gamma2.cpk}{8{,}568}$ (\sch{Rank-CompactPK}), $\nv{rk.gamma2.std}{8{,}640}$ (\sch{Rank-StdE2}) and $\nv{rk.gamma2.v7}{9{,}240}$ bits (\sch{Rank-v7-Bal-Lane4}).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (i), revealing all $944$ sort keys first fixes every unique-key slot independently of the $411$ sign bits and limits tied non-zero slots to at most $2D$, summing over $D$ duplicate draws to preserve $411$ min-entropy bits unconditionally within $10^{-9}$. Distinct $r_1,r_2\in\calS_h$ have difference $d=r_1-r_2\in\set{-6,\dots,6}^n\setminus\set{0}$ with some coordinate $d_{k^\ast}\neq 0$ and $\gcd(\lvert d_{k^\ast}\rvert,2^{17})\in\set{1,2,4}$. Collision of $\floor{(r_1\cdot a\bmod q)/8}$ and $\floor{(r_2\cdot a\bmod q)/8}$ forces $(d\cdot a)\bmod q$ into $15$ consecutive residues mod $q$, covering at most $16/q=2^{-13}$ probability per column across all $\gcd$ values. Across $944$ columns and at most $\binom{\lvert\calS_h\rvert}{2}<2^{\nv{lwr.pairs.log2}{3{,}526}}$ pairs, a union bound leaves probability below $2^{\nv{lwr.pairs.log2}{3{,}526}-\nv{lwr.colbits}{12{,}272}}=2^{-\nv{lwr.ainj.round}{8{,}746}}$ of non-injectivity; conditioned on injectivity, $q_{\XOF}$ XOF queries plus raw-coin injectivity yield the stated bound. For (ii), $(E_1,E_2)$ is uniquely determined by $(U_0-RA_2,\,V_0-RB_2-\mathrm{mat}(\Gab_g(\mu)))$ conditioned on $(F_B,F_2,R)$, spanning $\gamma_2$ uniform error bits over $F_B$ and $F_2$.
+\end{proof}
+
+\paragraph{Factor-$1$ coupled ROM security, restricted-six-RO theorem, and QROM scope}
+\Cref{thm:dual-cca} resolves single-leg IND-CCA security both via coupled game execution (placing Leg-2 rare-event distance $\delta$ strictly outside query multiplier $L=q_{\mathsf{coins}}+q_{\mathsf{ss}}$) and under independent keys with full-ciphertext rejection in the restricted six-oracle model removing all XOF spreadness hypotheses~\cite{GHP18,BBF+19}.
+
+\begin{theorem}[Single-leg IND-CCA security in classical ROM and restricted six-RO]
+\label{thm:dual-cca}
+Let $L:=q_{\mathsf{coins}}+q_{\mathsf{ss}}$, $t_j:=q_{\XOF,j}+q_{\mathsf{coins}}+1$, and write $q_{\mathsf{Seed}},q_{\mathsf{KG}},q_{\mathsf{M}},q_{\mathsf{split}},q_{\mathsf{rej}},q_D$ for the respective oracle and decapsulation query counts.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Coupled factor-$1$ ROM proof:} Modelling $\Hash_{\mathsf{KG}},\Hash_{\mathsf{M}},\Hash_{\mathsf{split}},\Hash_{\mathsf{coins}},\Hash_{\mathsf{ss}},\Hash_{\mathsf{ct}},\Hash_{\mathsf{rej}}$ and the internal $\XOF$ calls of both legs as independent random oracles, for each $i\in\set{1,2}$ there exists an OW-CPA adversary $\calB_i$ running in time $t_\calA+(q_{\mathsf{coins}}+1)t_{\mathsf{ReEnc}}$ (dropping $\Dec_{3-i}$) with
+\[
+ \begin{aligned}
+  \mathrm{Adv}^{\mathrm{ind\text{-}cca}}(\calA)
+  \;\le\;& L\,\mathrm{Adv}^{\mathrm{ow\text{-}cpa}}_i(\calB_i)
+  +\frac{q_{\mathsf{Seed}}+q_{\mathsf{KG}}+q_{\mathsf{M}}+q_{\mathsf{split}}}{2^{256}}\\
+  &+q_D\!\left(\frac{t_1}{2^{256}}+2^{-\gamma_1^{\mathrm{raw}}}\right)\!\left(\frac{t_2}{2^{256}}+2^{-\gamma_2^{\mathrm{raw}}}\right)
+  +2^{-\nv{lwr.ainj.round}{8{,}746}},
+ \end{aligned}
+\]
+where $\gamma_1^{\mathrm{raw}}\in[\nv{lwr.graw.min}{10{,}580.8},\,\nv{lwr.graw.max}{28{,}215.5}]$ and $\gamma_2^{\mathrm{raw}}\ge\nv{rk.gamma2.bal}{6{,}660}$ ($\nv{rk.gamma2.v7}{9{,}240}$ for \sch{Rank-v7-Bal-Lane4}). Conditioning the Leg-2 key and challenge before candidate extraction avoids multiplying $\delta=p_A+p_B+p_{F_2}+p_{\mathrm{rank}}$ by $L$, yielding $\Pr[\mathsf{BAD}_{\mathrm{query}}]\le L\,\mathrm{Adv}^{\mathrm{cond\text{-}rsl}}(\calB_2')+\delta$, with $\delta<2^{-\nv{rk.samp.bal}{139.19}}$ for \sch{Rank-Bal} and $\delta<2^{-\nv{rkv7.samp}{156.94}}$ for \sch{Rank-v7-Bal-Lane4} at $Q=1, L=2^{64}$.
+\item \emph{Restricted-six-RO independent-key theorem (\sch{Aliquot-v8-Dual}):} Suppose Leg~1, Leg~2, and rejection keys are sampled independently ($160$ bytes of local randomness) and leg XOF expanders are arbitrary deterministic functions. Modelling solely $(\Hash_{\mathsf{M}},\allowbreak\Hash_{\mathsf{split}},\allowbreak\Hash_{\mathsf{coins}},\allowbreak\Hash_{\mathsf{ss}},\allowbreak\Hash_{\mathsf{ct}},\allowbreak\Hash_{\mathsf{rej}})$ as independent random oracles with \sch{v8} full-ciphertext rejection $\Hash_{\mathsf{rej}}(z,h,c)$ gives exact simulation error $\varepsilon_{\mathrm{ct}}=0$ and
+\[
+ \mathrm{Adv}^{\mathrm{cca}}_{\mathrm{ROM}}(\calA)
+ \;\le\; L\,\mathrm{Adv}^{\mathrm{ow\text{-}cpa}}_i(\calB_i)
+ +\frac{q_{\mathsf{M}}+q_{\mathsf{split}}+q_{\mathsf{rej}}}{2^{256}}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof (outline)]
+For (i), we couple real challenge branches $\calA_0,\calA_1$ to a common reference game $\mathsf{Ref}$ leaving $(h,m^\ast)$, $\theta_j^\ast$, and $K^\ast$ decoupled and indexing valid re-encryptions via $\mathsf{CTMap}[c]$ in lockstep across all six query orderings among $(\Hash_{\mathsf{coins}},\Hash_{\mathsf{ss}},\Decaps)$. Outside $\mathsf{BAD}_{\mathsf{KG}}\cup\mathsf{BAD}_{\mathsf{pre}}\cup\mathsf{BAD}_{\mathrm{unq}}\cup\mathsf{BAD}_{A_1}$, $\calA_0$ and $\calA_1$ stay identical until $\mathsf{BAD}_{\mathrm{query}}$, where running $\calB_i(\pk_i,c_i^\ast)$ on $\mathsf{Ref}$ extracts $m_i^\ast$ with exact factor $1$ per matching query; because $\calA$'s $\mathsf{Ref}$ view before candidate extraction depends solely on $(\pk_2,c_2^\ast)$, the $\calD_d\to U_d$ rare-event shift $\delta$ enters once outside $L$. For (ii), lazily programming an independent function $F\colon\calC\to\bit^{256}$ on $\widehat{\Hash}_{\mathsf{ss}}(h,x,t)=F(\mathsf{ReEnc}(x))$ and $\Hash_{\mathsf{rej}}(z,h,c)=F(c)$ maps valid and invalid ciphertexts onto disjoint inputs of $F$ by \cref{lem:dual-valid}, removing all XOF spreadness hypotheses and unqueried-validity error ($\varepsilon_{\mathrm{ct}}=0$; unchanged \sch{v5/v6/v7} adds $\binom{q_{\mathsf{ct}}+q_D+1}{2}/2^{256}$).
+\end{proof}
+
+\paragraph{Quantum random-oracle scope, single-leg embedding, and entropy boundaries}
+In the QROM~\cite{AHU19,Zha12,Zha15,SXY18,JZC+18}, two-sided expansion of the $2Q_h$ oracle steps around $\mathsf{Ref}$ bounds hidden-address distinguishability by $\varepsilon_{\mathrm{hidden}}\le\min\set{1,\,8Q_h^2\cdot 2^{-256}}$ ($=2^{-125}$ at $Q_h=2^{64}$), while graph-programmed $\widehat{\Hash}_{\mathsf{ss}}/F(c)$ simulation gives $\varepsilon_{\mathrm{ct}}=0$ under \sch{v8} $\Hash_{\mathsf{rej}}(z,h,c)$ (versus $\min\set{1,\,54(T+2)^3/2^{256}}$ on \sch{v5/v6/v7} at $T=q_{\mathsf{ct}}+q_D+1$). Under OW-CPA alone in the shared-XOF QROM, normalizing~\cite[Theorem~3]{AHU19} across both branches and pairing with two-sided expansion removes the square root when $\omega_i\ll L^{-2}$:
+\[
+ \mathrm{Adv}^{\mathrm{cca}}_{\mathrm{QROM}}(\calA)
+ \;\le\; \min\bigl\{1,\;4L\sqrt{\omega_i(t')},\;8L^2\omega_i(t')\bigr\}
+ +\varepsilon_{\mathrm{hidden}}+\varepsilon_{\mathrm{ct}}.
+\]
+To interface cleanly with stronger single-leg notions without modifying joint $\Hash_{\mathsf{coins}}$, a \emph{Deterministic Single-Leg Embedding Lemma} samples $(\pk_{3-i},\sk_{3-i})$ and companion $v^\ast\sample\mathcal{M}_{3-i}$ and coherently programs $\Hash_{\mathsf{coins}}(h,u,v^\ast)=(J_i(u),\theta_{3-i}^\ast)$ when $T_i^{J_i}(u)=c_i^\ast$ (using an independent random function otherwise); by $\mathsf{DFR}=0$, this matches joint $\Hash_{\mathsf{coins}}$ exactly, yielding $2\,\mathrm{Adv}^{\mathrm{DS}}_i(\calB)+\varepsilon_{\mathrm{disj}}+\varepsilon_{\mathrm{hidden}}+\varepsilon_{\mathrm{ct}}$ under disjoint simulatability~\cite{BHH+19} and opening a conditional T-OW-CPA avenue~\cite{GYY26} (\cref{op:proofs}). Finally, the surviving-leg message-entropy boundary remains explicit: under complete compromise of $m_{3-i}^\ast$, Grover search over $[\mathsf{ReEnc}(u,m_{3-i}^\ast)=c^\ast]$ finds $u^\ast$ in $2^{64}$ predicate evaluations for Category~1 ($\ell=128$) and $2^{128}$ evaluations for Q128 ($\ell=256$).
+
+\paragraph{Plaintext-search cost and position relative to single-assumption designs}
+With one leg broken, recovering the other leg's plaintext by generic quantum search requires $2^{128}$ iterations for Q128 profiles ($256$-bit $\ell$) and $2^{64}$ iterations for Category-1 profiles ($128$-bit $\ell$). FrodoKEM-640 uses $\nv{frodo.sum}{19{,}336}$ bytes with DFR $2^{-\nv{lit.frodo.dfr}{138.7}}$~\cite[Tables~2 and~5]{FrodoSpec}, whereas \sch{LWR-v6-Bal} uses $\nv{lwr6.bal.sum}{19{,}892}$ bytes ($\nv{lwr6.bal.over}{2.9}\%$ overhead, zero DFR). Hardened Category-1 \sch{v7/v8-Dual-Cat1-LowPK} ($\nv{v7.dcat1.low.sum}{52{,}358}$ B) uses $\nv{v7.frodo.ratio}{2.71}$ times FrodoKEM-640 and $\nv{v7.mlkem.ratio}{23.04}$ times ML-KEM-768 ($\nv{ratio.frodo.min}{2.24}$ and $\nv{ratio.mlkem.min}{19.03}$ for baseline \sch{v6-Dual-Cat1-LowPK} at $\nv{d6.low.sum}{43{,}232}$ B, up to $\nv{ratio.frodo.max}{3.28}$ and $\nv{ratio.mlkem.max}{27.88}$ for \sch{v5-Dual-StdE2} at $\nv{d5.std.sum}{63{,}335}$ B).
+
+% ----------------------------------------------------------------------------
+\subsection{Exploratory sub-30~kB Category-1 prototype and Q128 rank barrier}
+\label{sec:kem-sub30}
+
+To explore how close deterministic ring-free dual KEMs can get to $30$\,kB wire footprints (\cref{op:kem}), \sch{Aliquot-v8-Dual-Sub30KB} investigates an unhardened \emph{exploratory Category-1 prototype} pairing $35$-ary midpoint LWR with a binary Gabidulin MRD-$E_2$ subcode and \sch{v8} $\Hash_{\mathsf{rej}}(z,h,c)$.
+
+\paragraph{Construction ($\nv{sub30.944.sum}{28{,}365}$ / $\nv{sub30.912.sum}{27{,}805}$ B)}
+For Leg~1, reducing the modulus to $q=2^{15}, p=2^{14}, p_v=2^9$ and encoding $128$-bit plaintexts in $25$ radix-$35$ digits ($\bar n_A=\bar n_B=5$, fixed-histogram $h=(178,73,36)$, $H=432$) satisfies worst-case $4q$-scaled rounding error $\nv{sub30.err}{1{,}857}<\nv{sub30.thr}{1{,}872.46}=2q/35$, verified across all $\nv{sub30.cases}{129{,}885}$ disturbance combinations ($\mathsf{DFR}=0$). Using $n=944$ gives $\nv{sub30.lwr944.pk}{8{,}292}$-B PK, $\nv{sub30.lwr944.ct}{8{,}289}$-B CT ($\nv{sub30.lwr944.sum}{16{,}581}$ B; Primal uSVP $\beta=559$, $\nv{sub30.lwr944.c}{163.23}$ C / $\nv{sub30.lwr944.q}{148.14}$ Q), while $n=912$ gives $\nv{sub30.lwr912.pk}{8{,}012}$-B PK, $\nv{sub30.lwr912.ct}{8{,}009}$-B CT ($\nv{sub30.lwr912.sum}{16{,}021}$ B; $\beta=536$, $\nv{sub30.lwr912.c}{156.51}$ C / $\nv{sub30.lwr912.q}{142.04}$ Q).
+
+For Leg~2, \sch{Rank-v8-MRD2} sets $m=113, n=32, k=34, (L_A,L_B)=(8,14), N=112, t=55$ ($\nv{sub30.rk.pk}{3{,}874}$-B PK, $\nv{sub30.rk.ct}{7{,}910}$-B CT, $\nv{sub30.rk.sum}{11{,}784}$ B), replacing independent random subspaces by two experimental mechanisms: (1) \emph{paired scalar supports} of dimension $d_A=d_B=8$ guaranteeing $\dim(F_AF_B)\le 3(d_A/2)(d_B/2)=48$, and (2) a $14$-dimensional $[7,2]$ binary Gabidulin MRD-$E_2$ subcode ($d_2=7$) randomized by independent $M_L\in\mathrm{GL}_7(\F_2)$ and $M_R\in\mathrm{GL}_8(\F_2)$, whose $\nv{sub30.nz}{16{,}383}$ nonzero codewords exhaustively decompose into $\nv{sub30.rk6}{8{,}001}$ matrices of rank~$6$ and $\nv{sub30.rk7}{8{,}382}$ of rank~$7$. Because $48+7=55=t$ and $\dim\ker(C_w)\le 2$ deterministically, $\mathsf{DFR}=0$ holds while eliminating all $s\ge 3$ Mixed-RSL zero-column kernel projections that affected unmasked $E_2$ in \cref{sec:kem-rank}. Combined with $35$-ary LWR, total dual bandwidth equals $\nv{sub30.944.sum}{28{,}365}$ B (\sch{LWR-944}: PK $\nv{sub30.944.pk}{12{,}166}$, CT $\nv{sub30.944.ct}{16{,}199}$) and $\nv{sub30.912.sum}{27{,}805}$ B (\sch{LWR-912}: PK $\nv{sub30.912.pk}{11{,}886}$, CT $\nv{sub30.912.ct}{15{,}919}$), with fresh-coin $E_1$ spreadness exceeding $\nv{sub30.e1}{3{,}584}$ bits.
+
+\paragraph{Structural floors and explicit $[H\mid\xi H]$ cryptanalysis}
+Alongside the prototype, two structural lower bounds explain the remaining gap to conservative Q128 parameters:
+\begin{enumerate}[label=(\roman*)]
+\item \emph{AM--GM floor for \sch{Rank-v7}:} Holding the field and error parameters $(m=173, n=44, k=51, D=83, K=2, N\ge 168)$ fixed, balancing $(L_A,L_B)$ lowers the $8\times 21$ wire size of \sch{Rank-v7-Bal-Lane4} ($\nv{rkv7.sum}{32{,}470}$ B) to a minimal AM--GM shape floor of $\nv{v7.amgm}{30{,}221}$ B at $(L_A,L_B)=(12,14)$ (saving $\nv{v7.amgm.sav}{2{,}249}$ B, still $\nv{v7.amgm.dual}{50{,}109}$ B with \sch{LWR-v6-LowPK}).
+\item \emph{Conditional Q128 rank barrier ($D\le\nv{sub30.maxd}{34}$):} Even assuming a $50$-symbol radix-$35$ \sch{LWR-912} leg ($\nv{sub30.sym50}{24{,}029}$ B), remaining under $\nv{sub30.cap}{30{,}000}$ B allows at most $\nv{sub30.rem}{5{,}970}$ B for Leg~2, whereas any Gabidulin rank wire supporting error rank $D\ge 35$ requires at least $\nv{sub30.d35}{6{,}073}$ B (attained at $N=74, m=74, L_A=7, L_B=11$), forcing any sub-$30$\,kB dual KEM with $50$-symbol \sch{LWR-912} onto $D\le\nv{sub30.maxd}{34}$.
+\end{enumerate}
+\Cref{tab:sub30kb-crypt} explicitly reports our independent algebraic cryptanalysis of the exploratory $[7,2]$ MRD-$E_2$ rank leg using both~\cite{BBC+20} heuristics and Bardet+22 Proposition~7 syzygy-corrected~\cite{BBB+22} plus rectangular binary $\F_2$ MaxMinors estimators. On the direct $(113,66,32,8)$ instance, Proposition~7 and MaxMinors give $\nv{sub30.dir.c}{146.30}$ C / $\nv{sub30.dir.q}{110.30}$ Q bits ($\omega=\nv{lit.cw23715}{2.3715}$). On the expanded paired-scalar decoding system $[H\mid\xi H]$ of parameters $(113,132,98,4)$, the same Prop.~7 and MaxMinors evaluation scores $\nv{sub30.hxi.c}{149.44}$ classical bits and $\nv{sub30.hxi.q}{106.64}$ quantum bits at $\omega=\nv{lit.cw23715}{2.3715}$ ($\nv{sub30.hxi.c20}{134.02}$ C / $\nv{sub30.hxi.q20}{96.84}$ Q at $\omega=\nv{lit.w20}{2.0}$). These bounds clear Category-1 classical ($\ge 128$) and surpass AES-128 unbounded and depth-limited quantum gate benchmarks, yet fall short of a literal $2^{128}$ quantum field-operation count ($\nv{sub30.hxi.q}{106.64}<128$). Moreover, \sch{Aliquot-v8-Dual-Sub30KB} introduces two unestablished algebraic assumptions---paired scalar support hardness and indistinguishability of randomized MRD-$E_2$ bases under $M_LG_iM_R$---and therefore stays an exploratory research prototype pending independent cryptanalysis (\cref{op:kem}).
+
+\begin{table}[!tbp]
+\centering\footnotesize
+\caption{Independent algebraic cryptanalysis ($\log_2$ ops) of the exploratory \sch{Rank-v8-MRD2} ($m=113, N=112$) leg under \cite{BBC+20} dense estimates and Proposition~7~\cite{BBB+22} / rectangular $\F_2$ MaxMinors.}
+\label{tab:sub30kb-crypt}
+\setlength{\tabcolsep}{3.1pt}
+\begin{tabular}{@{}lcrrrr@{}}
+\toprule
+Model / Instance & $(m,n',k',r)$ & BBC+20 ($\omega=2.3715$) & Prop7/MM ($\omega=2.3715$) & Prop7/MM ($\omega=2.0$) \\
+\midrule
+Direct rank-$8$ & $(113,66,32,8)$   & 149.12 C / 116.10 Q & 146.30 C / 110.30 Q & 134.84 C / 98.84 Q \\
+Expanded $[H\mid\xi H]$ & $(113,132,98,4)$ & 127.19 C / 110.62 Q & 149.44 C / 106.64 Q & 134.02 C / 96.84 Q \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ----------------------------------------------------------------------------
+\subsection{A deferred optimization: key-certified lattice shaping}
+\label{sec:kem-h21}
+
+The proof of \cref{thm:lwr-correct} bounds each symbol in $\ell_\infty$. Decoding $8$-symbol blocks with $E_8$ needs a key-specific worst-case certificate showing $\kappa<\kappa^\star=1/2$. On $20$ keys of \sch{LWR-v5-Bal} ($64$ alternating maximization restarts) and an independent 5-key check ($128$ restarts), the spectral upper median ($\nv{h21.spec.med}{0.62456}$, independent $\nv{h21.ind.spec}{0.62561}$, minimum $\nv{h21.spec.min}{0.61358}$) and heuristic lower median ($\nv{h21.heur.med}{0.49596}$, max $\nv{h21.heur.max}{0.50984}$, independent $\nv{h21.ind.med}{0.49628}$) yield $\nv{h21.gain}{0.0}$ certified bits per coordinate under spectral certification. SDP relaxations and 16/24-dimensional shaping remain deferred (\cref{op:kem}).

@@ -1,0 +1,71 @@
+% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+% ============================================================================
+
+\subsection{Problem statement}
+
+The lattice-based standards ML-KEM and ML-DSA~\cite{FIPS203,FIPS204} work over module lattices on the ring \mbox{$\Z_q[x]/(x^{256}+1)$}. ML-DSA signs by rejection sampling~\cite{Lyu09}, and ML-KEM decrypts incorrectly with a small nonzero probability. None of these features is a known weakness of the standards. Each has mattered elsewhere. Ideal lattices admit algorithms that have no counterpart for general lattices~\cite{CDW17,PHS19}. Decryption failures have been turned into key-recovery attacks on other schemes~\cite{GJS16,DGJ+19}. Data-dependent restarts complicate constant-time and distributed implementations.
+
+Conservative alternatives exist one primitive at a time. FrodoKEM~\cite{BCD+16,FrodoSpec} uses unstructured lattices, SLH-DSA~\cite{FIPS205} uses hash functions only, and signatures from MPC-in-the-head and VOLE-in-the-head proofs~\cite{IKOS07,KKW18,BBD+23,FR23} need neither a trapdoor nor a secret-dependent restart. This work asks what a complete suite costs when these constraints are imposed on encryption, signatures and privacy-preserving protocols at once, and which of its properties can be proved, machine-checked or measured.
+
+InkPool/Aliquot is a research suite built under five design invariants (\cref{sec:invariants}). Hard instances have no polynomial quotient-ring structure (I1). No scheme has a secret trapdoor (I2). Signing, encapsulation and issuance never restart on a secret-dependent condition (I3). Decryption is correct with probability one (I4). The reference implementations are dependency-free safe Rust with machine-checked algebraic cores (I5). This monograph consolidates the constructions, cryptanalysis, security proofs and machine-checked refinements across Phases~1 to~8 and supersedes earlier phase reports.
+
+\begin{figure}[!tbp]
+\centering
+\input{figures/tikz_overview}
+\caption{Components of the suite. The top row shows the primitives with the hardness families they assume and, in blue, the property of each that is machine-checked in Lean. The middle row shows the compositions and the bottom row the sources of evidence. The verifiable random function of \cref{sec:vrf} is omitted.}
+\label{fig:overview}
+\end{figure}
+
+\subsection{Contributions}
+
+\paragraph{Signature floors, pruning bounds, streaming speedups, and ROM proofs (\cref{sec:sig})}
+Recent VOLE-in-the-head signatures commit to all repetitions with one GGM tree, cap the size of the opening, and search for a Fiat--Shamir challenge that meets the cap~\cite[Section~3.1 of the full version]{BBM+24}. We prove a universal lower bound for this design with 16-byte seeds, 32-byte commitments, a two-stage soundness-accounting rule and an expected search of at most $2^{25}$ hash evaluations. Signatures require at least $\nv{fl.20.16.u}{1{,}948}$ bytes for trees of up to $2^{20}$ leaves and at least $\nv{fl.30.16.u}{1{,}881}$ bytes for up to $2^{30}$ leaves when the witness has at least $16$ bytes (\cref{thm:floor}). A random-subtree pruning theorem certified in Lean~4 lifts the arbitrary-partition floor to $\nv{arb.20.21}{2{,}062}$ bytes for $L\le 2^{20}$ ($\nv{arb.20.16}{2{,}027}$ bytes for $w\ge 16$, halving the gap to uniform $\nv{opt.min20}{2{,}142}$ bytes to $\nv{arb.gap}{80}$ bytes) and $\nv{arb.24.21}{1{,}976}$ bytes for $L\le 2^{24}$ ($\nv{arb.24.16}{1{,}946}$ bytes for $w\ge 16$). Further Lean~4 reflection theorems verify exact uniform optimality at $\nv{opt.min20}{2{,}142}$ bytes ($L\le 2^{20}$) and $\nv{opt.min24}{2{,}056}$ bytes ($L\le 2^{24}$, witness $(6,21,99)$, $\nv{dp.u16.24}{2{,}026}$ bytes for $w\ge 16$). Evaluating $\nv{dp.total}{1{,}193}$ exact integer schedules reaches $\nv{v7.7x19.sig}{2{,}094}$ bytes at $L\le 2^{22}$ and $\nv{v7.6x21.sig}{2{,}056}$ bytes at $L\le 2^{24}$, while auto-vectorized safe Rust \code{Keccak-f[1600]x4}, $O(t\log t)$ cover selection, and carry aggregation accelerate the five chunked streaming profiles by $\nv{p8.tot.min}{8.34}\times$ to $\nv{p8.tot.max}{17.69}\times$ ($\nv{p8.sign.7x18}{11.43}\times$ to $\nv{p8.sign.7x19}{19.03}\times$ on the $7$-repetition profiles, bringing \code{6x21} from $\nv{v7.6x21.sign}{123.66}$~s to $\nv{p8.6x21.sign.s}{13.11}$~s) under $200$ KiB OS working-set growth, alongside three Phase~8 streaming profiles including a $192$-variable instance ($\nv{p8.192.sig}{2{,}106}$ B). We prove a closed-form generating function $G_{\mathrm{contig}}(z)=2^{\tau K}z^{\tau K}$ for contiguous blocks, prove query-dependent classical ROM unforgeability, and enlarge the MinRank profile to $\nv{mr4v7.sig}{3{,}000}$ bytes to exceed AES-128 Category~1 gate cost across NIST depth limits.
+
+\paragraph{Deterministic encryption, full-CT rejection, and exploratory sub-30\,kB KEMs (\cref{sec:kem})}
+Leg~1 is a learning-with-rounding encryption scheme recovering every message within the $\ell_1$ budget with sharp margin $\nv{lwr.margin}{17}$ out of $\nv{lwr.thr}{16{,}384}$ (\cref{thm:lwr-correct}, corroborated by a constructive failure witness at $H=549$) and supporting an optional $192$-bit sort-key mode ($p_{\mathrm{tie}}=2^{-\nv{lwr192.tie}{173.236}}$). Leg~2 over unstructured rank-metric codes with a public Gabidulin decoder has the same zero-failure property (\cref{prop:rank-correct}), backed by \sch{Rank-v7-Bal-Lane4} ($\nv{rkv7.sum}{32{,}470}$ bytes) and machine-checked $U_2LU_1$ Grassmannian proximity ($<2^{-\nv{u2lu1.joint}{150.892}}$) plus updated syzygy-corrected~\cite{BBB+22} and binary MaxMinors checks. Hardened dual KEMs span $\nv{v7.dcat1.low.sum}{52{,}358}$ to $\nv{v7.dq128.bal.sum}{58{,}998}$ bytes; upgrading rejection to full-ciphertext hashing $\Hash_{\mathsf{rej}}(z,h,c)$ (\sch{Aliquot-v8-Dual}) adds zero wire bytes and $\nv{v8.rej.pct}{0.81}\%$ decapsulation cost while setting $\varepsilon_{\mathrm{ct}}=0$ identically in ROM and QROM. \Cref{thm:dual-cca} strengthens classical ROM IND-CCA security to exact factor-$1$ coupling (removing the query multiplier on rare Leg-2 subspace events) and a restricted-six-RO theorem requiring zero XOF spreadness hypotheses under independent keys, while refining two-sided QROM bounds, a Deterministic Single-Leg Embedding Lemma, and the surviving-leg message-entropy boundary. An exploratory Category-1 prototype (\sch{Aliquot-v8-Dual-Sub30KB}) pairs $35$-ary midpoint LWR with a $[7,2]$ MRD-$E_2$ Gabidulin subcode at $\nv{sub30.944.sum}{28{,}365}$ and $\nv{sub30.912.sum}{27{,}805}$ bytes alongside a proven $D\le\nv{sub30.maxd}{34}$ conditional Q128 rank barrier and explicit $[H\mid\xi H]$ algebraic estimates ($\nv{sub30.hxi.c}{149.44}$ classical, $\nv{sub30.hxi.q}{106.64}$ quantum bits at $\omega=\nv{lit.cw23715}{2.3715}$).
+
+\paragraph{Privacy primitives, protocol reduction, and Rank-837 tensor compression (\cref{sec:privacy})}
+A linkable ring signature contracts a four-dimensional tensor against a $128$-bit one-hot selector, keeping signatures at $\nv{lrs.sig}{3{,}890}$ bytes for $2\le R\le 2^{20}$ with zero-key exclusion, tightened $2q_U$ adaptive anonymity via a random-tag hybrid, explicit $q_S$-adaptive-scope key-one-wayness ($q_S$-AS-KOW) non-frameability, concrete $(q_H,q_S,q_U)$ bounds, and a $65$-byte ($m_{\pk}=520$) QROM option. For blind issuance, audited \sch{ZeroGrind-CF-128} resolves pre-extraction validation, pre-yield tape atomicity, $256$-bit session and $(h_{\mathrm{trans}},\pk_S)$ channel binding, and the active Beaver-opening $\approx 2^{-127}$ hybrid residual. Combining a single-heap protocol variant (\sch{ZeroGrind-CF-H1}: $\nv{h1.sig}{4{,}790}$ B, $\nv{h1.triples}{389{,}734}$ triples, $\nv{h1.online.mb}{16.07}$ MB over $\nv{h1.rounds}{721}$ rounds, $\nv{h1.offline.gb}{9.68}$ GB) with an exhaustively verified Karatsuba Rank-$\nv{h2.rank}{837}$ bilinear tensor OT construction (\sch{ZeroGrind-CF-H2}) lowers standalone preprocessing from $\nv{prep.zg.ferret}{192.01}$ GB to $\nv{h2.stand.gb}{18.17}$ GB ($\nv{h2.stand.drop}{10.57}\times$) and composed \sch{H1}+\sch{H2} preprocessing to $\nv{h2.comp.gb}{0.911}$ GB, a $\nv{h2.comp.drop}{211}\times$ reduction.
+
+\paragraph{Integration and formalization (\cref{sec:transport-lean})}
+A dependency-free \nostd{} Rust crate composes the dual KEM and a signature into a $\nv{hs.low.total}{92{,}318}$-byte three-flight handshake ($\nv{v7.dcat1.low.sum}{52{,}358}$-byte hardened KEM option preserves the identical state machine, and \sch{v8-Dual} adds zero wire bytes). The Mathlib-free Lean~4 development expands to $\nv{lean.files}{40}$ modules and $\nv{lean.lines}{37{,}248}$ lines auditing $\nv{lean.audited}{160}$ declarations ($\nv{lean.thm}{158}$ theorems and two field instances, zero \texttt{sorry}, zero custom axioms, zero \texttt{native\_decide}). It covers universal floors up to $L\le 2^{30}$, uniform grid optimality up to $L\le 2^{24}$, random-subtree arbitrary-partition floors, $U_2LU_1$ Grassmannian proximity, \sch{Rank-v7-Bal-Lane4} zero-failure capacity, the $<255$ slot guard, and full algorithmic refinement from the packed four-word bit-sliced decoder state machine to the field-valued Gabidulin decoder.
+
+\paragraph{Revisions of earlier results (\cref{sec:sig-engines,sec:kem,sec:privacy,sec:vrf})}
+Six revisions govern the current suite: wider $144$-bit signature consistency checks, the \sch{Rain256DM} linking tag retiring square VRFs, deferred lattice shaping, Commit-First replacement of legacy \sch{ZeroGrind-128} whose black-box simulation failed, enlargement of \sch{Rank-Bal} to \sch{Rank-v7-Bal-Lane4}, and enlargement of MinRank from $25\times 25$ to $28\times 28$.
+
+\Cref{tab:glance} summarizes the current profiles and the status of each security argument.
+
+\begin{table}[!tbp]
+\centering\small
+\caption{Primary current profiles. Sizes are in bytes. Times are means of the constant-time Rust reference, except for blind issuance, which is a Python prototype. Status marks denote \stlean{} correctness or optimality machine-checked in Lean~4, \stproved{} proved in the stated classical ROM or hybrid model, \stheur{} algebraic or empirical estimation, and \stopen{} open in an essential part.}
+\label{tab:glance}
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}L{27mm}L{34mm}L{31mm}L{30mm}c@{}}
+\toprule
+Component & Profile & Size & Time & Status \\
+\midrule
+Signature, fast      & \sch{MQ2-Turbo}              & PK 53, sig.\ 2{,}772                 & sign 23.80 ms                & \stproved \\
+Signature, streaming & \sch{v7-MQ2-6x21}            & PK 53, sig.\ 2{,}056                 & sign 13.11 s ($<200$ KiB)    & \stproved, \stlean \\
+Signature, $192$-var & \sch{v8-MQ2-192var}          & PK 56, sig.\ 2{,}106                 & sign 9.20 s ($<200$ KiB)     & \stproved, \stlean \\
+Signature, MinRank   & \sch{MR4-v7-Cat1}            & PK 72, sig.\ 3{,}000                 & sign 24.93 ms                & \stproved \\
+KEM, Cat-1 hardened  & \sch{v8-Dual-Cat1-LowPK}     & PK 15{,}495, CT 36{,}863             & decaps 46.34 ms ($+0.81\%$)  & \stlean, \stproved \\
+KEM, Q128 hardened   & \sch{v8-Dual-Q128-Bal}       & PK 22{,}103, CT 36{,}895             & decaps 52.64 ms ($+0.81\%$)  & \stlean, \stproved \\
+KEM, sub-30\,kB expl.& \sch{v8-Dual-Sub30KB-912}    & PK 11{,}886, CT 15{,}919             & Python prototype             & \stheur, \stopen \\
+Ring signature       & \sch{LRS-Tensor}             & PK 53, sig.\ 3{,}890 ($R\le 2^{20}$) & sign 1.24 s at $R=2^{20}$    & \stproved, \stheur \\
+Blind issuance       & \sch{ZeroGrind-CF-H1}+\sch{H2} & sig.\ 4{,}790, 16.07 MB            & 721 rds, 0.911 GB offline    & \stproved, \stopen \\
+VRF                  & \sch{Colloid-VRF-v2}         & PK 292, proof 19{,}969               & not measured                 & \stheur \\
+Handshake            & with \sch{v6-LowPK} KEM      & 92{,}318 on the wire                 & 95.72 ms CPU                 & \stheur \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Scope}
+\label{sec:scope}
+
+Correctness, the universal and random-subtree signature floors, uniform grid optimality up to $L\le 2^{24}$, $U_2LU_1$ subspace uniformity bounds, and the packed Gabidulin decoder algorithm refinement are machine-checked. Classical ROM reductions cover signatures, dual KEMs (with factor-$1$ coupling and the restricted-six-RO independent-key bound), the ring signature ($2q_U$ anonymity and $q_S$-AS-KOW non-frameability) and $\FPrep$-hybrid blind issuance under explicitly recorded hypotheses. Quantum tightness, live networked distributed $\FPrep$ execution, Q128 rank-metric hardness under sub-$30$\,kB budgets, source-level Rust semantics and binary constant-time proofs remain open (\cref{sec:open}).
+
+\subsection{Organization}
+
+\Cref{sec:prelim} fixes notation, invariants and Fiat--Shamir accounting. \Cref{sec:sig,sec:kem,sec:privacy} present signatures, KEMs and privacy primitives. \Cref{sec:transport-lean} covers the handshake and Lean~4 formalization. \Cref{sec:eval} reports benchmarks, external memory measurements, timing screening and the review record. \Cref{sec:open} updates open problems and conclusions. \Cref{app:artifacts} maps identifiers and reproduction commands.

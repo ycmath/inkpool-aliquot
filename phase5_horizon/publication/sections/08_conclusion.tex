@@ -1,0 +1,55 @@
+% ============================================================================
+\section{Open Problems and Conclusion}
+\label{sec:open}
+% ============================================================================
+
+The open problems are ordered by how much remaining work would change a claim in this paper.
+
+\begin{openproblem}[Realizing distributed preprocessing and two-phase blind issuance]
+\label{op:omuf}
+Concurrent one-more unforgeability (\cref{thm:zgcf-omuf}) and malicious abort-inclusive blindness (\cref{thm:zgcf-blind}) are now proved and audited for \sch{ZeroGrind-CF-128}, while \sch{ZeroGrind-CF-H1} plus \sch{Rank-837} (\sch{H2}) cut conservative Ferret+MASCOT preprocessing $211\times$ down to $\nv{h2.comp.gb}{0.911}$ GB (\cref{tab:prep-costs}). Implementing and benchmarking the live networked distributed offline execution across two machines remains open, as does removing the grinding-iteration side channel of the experimental two-phase profiles (\sch{Turbo} and \sch{OnlineOpt}).
+\end{openproblem}
+
+\begin{openproblem}[Mechanized Rust lowering for the bit-sliced decoder]
+\label{op:bridge4}
+Lean~4 now verifies both the algorithmic Bridge-4 packed-loop refinement (\code{packedDecode_eq_klTruncDecode}) and the sharp $<255$ slot guard (\code{lane4_keepMask_guard_255_sound}) from 4-word \code{Lane4}/\code{BitSliceVec} operations to the field-valued Gabidulin decoder (\cref{sec:lean}). The remaining formal-verification gap is mechanizing Rust MIR/LLVM compilation semantics~\cite{HP22,ZBPB17,EPG+19} to prove that the Rust source of \code{gabidulin_bitsliced_ct.rs} (and auto-vectorized \code{Keccak-f[1600]x4}) refines that Lean machine model without manual transcription assumptions.
+\end{openproblem}
+
+\begin{openproblem}[Quantum random-oracle tightness and full QROM \sch{LRS-Tensor}]
+\label{op:proofs}
+With factor-$1$ ROM and restricted-six-RO IND-CCA theorems (\cref{thm:dual-cca}), full-ciphertext rejection ($\varepsilon_{\mathrm{ct}}=0$ under \sch{Aliquot-v8-Dual}), the Deterministic Single-Leg Embedding Lemma, tightened $2q_U$ anonymity, $q_S$-AS-KOW non-frameability, and concrete $(q_H,q_S,q_U)$ tables now in place, remaining proof tasks are: instantiating single-leg \sch{DS-CPA} or verifying strict-time \sch{T-OW-CPA}~\cite{GYY26} bounds to remove the remaining QROM loss under OW-CPA alone, proving full QROM security for \sch{LRS-Tensor}, and widening $256$-bit hashes where literal $2^{128}$ quantum query bounds are targeted.
+\end{openproblem}
+
+\begin{openproblem}[Residual cryptanalysis and exploratory assumptions]
+\label{op:crypt}
+Under our independent Track~7E and Phase~8 syzygy-corrected~\cite{BBB+22} evaluations, \sch{LWR-v5} holds, \sch{Rank-v7-Bal-Lane4} replaces \sch{Rank-Bal}, \sch{MR4-v7-Cat1-Turbo} ($28\times 28$) replaces $25\times 25$ MinRank, and multi-scope \sch{Rain256DM} and \sch{RainJive} survive algebraic and rebound checks. What remains is bumping secondary profiles \sch{Rank-CompactPK} ($\nv{rk.cpk.field}{125.96}$ b field) and \sch{Rank-StdE2} ($\nv{rk.std.field}{122.60}$ b field) onto $512$-slot \code{Lane8} decoders if kept as primary targets, assessing whether $\F_2$-MQ should adopt the $192$-variable \sch{v8-MQ2-192var} variant against unbounded-depth $\omega=\nv{lit.cw23715}{2.3715}$~\cite{FHK+17} beyond NIST $\mathsf{MAXDEPTH}$ benchmarks, and obtaining independent third-party human cryptanalysis of \cref{ass:mixed-rsl,ass:rain-tag,ass:rain-sign} as well as the paired-scalar and hidden MRD-$E_2$ hypotheses of \cref{sec:kem-sub30}.
+\end{openproblem}
+
+\begin{openproblem}[Arbitrary-topology signature optimality below the $80$-byte gap]
+\label{op:floor}
+Uniform interleaved optimality is now certified in Lean~4 up to $L\le 2^{24}$ ($\nv{opt.min24}{2{,}056}$ B, \code{UniformGridOptL24}), \code{RandomSubtreePruning} cuts the arbitrary-partition floor gap from $\nv{opt.gap20}{154}$ to $\nv{arb.gap}{80}$ bytes ($\nv{arb.20.21}{2{,}062}$ B at $L\le 2^{20}$, $\nv{arb.24.21}{1{,}976}$ B at $L\le 2^{24}$), and streaming latency drops $\nv{p8.tot.min}{8.34}\times$--$\nv{p8.tot.max}{17.69}\times$ to $\nv{p8.7x18.sign.s}{3.45}$--$\nv{p8.6x21.sign.s}{13.11}$~s. Closing the remaining $\nv{arb.gap}{80}$-byte gap for arbitrary balanced partitions up to $L\le 2^{24}$ with machine-checkable certificates remains open.
+\end{openproblem}
+
+\begin{openproblem}[Smaller ring-free hedged KEMs under the $D\le 34$ Q128 barrier]
+\label{op:kem}
+Hardened dual KEMs require $\nv{v7.dcat1.low.sum}{52{,}358}$ to $\nv{v7.dq128.bal.sum}{58{,}998}$ bytes (\sch{v8-Dual} keeps identical size), and the exploratory Category-1 \sch{Aliquot-v8-Dual-Sub30KB} prototype reaches $\nv{sub30.944.sum}{28{,}365}$ / $\nv{sub30.912.sum}{27{,}805}$ bytes while scoring $\nv{sub30.hxi.c}{149.44}$ classical and $\nv{sub30.hxi.q}{106.64}$ quantum bits under $[H\mid\xi H]$ Prop.~7~\cite{BBB+22}/MaxMinors ($\omega=\nv{lit.cw23715}{2.3715}$) alongside a proven $D\le\nv{sub30.maxd}{34}$ conditional Q128 rank barrier (\cref{sec:kem-sub30}). Designing a sub-$30$\,kB deterministic ring-free dual KEM achieving literal $2^{128}$ quantum field-operation rank hardness without new structural assumptions remains open.
+\end{openproblem}
+
+\begin{openproblem}[Post-quantum collision headroom for the ring signature]
+\label{op:lrs}
+Formal SLRS definitions, tightened $2q_U$ anonymity and $q_S$-AS-KOW proofs (\cref{thm:lrs-sec}), code-enforced zero-key rejection, concrete $(q_H,q_S,q_U)$ tables and $\mathsf{MAXDEPTH}$ evaluations ($2^{\nv{lrs.coll.64}{135.12}}$--$2^{\nv{lrs.coll.40}{159.12}}$ gates) are complete. Targeting literal $2^{128}$ raw quantum query-count collision security on $F$ requires choosing the $m_{\pk}=520$ option ($65$-byte PK, $+0$ signature bytes, $2^{\nv{lrs.m520.iter}{128.15}}$ Grover iterations).
+\end{openproblem}
+
+\begin{openproblem}[Binary-level constant-time assurance and zeroization]
+\label{op:ct}
+Phases~7 and~8 add \code{D4} host/compiler provenance, expand dudect screening to $\nv{ct.grand8}{255{,}000}$ timed executions ($\max\lvert t\rvert=\nv{ct.p8.max}{0.8492}<\nv{ct.thr}{4.5}$ across Phase~8 targets), and verify zero \code{div}/\code{idiv} instructions across $\nv{ct.asm}{119{,}655}$ \nostd{} lines and Phase~8 AVX2 binary paths. Replacing statistical screening by binary-level formal verification~\cite{ABB+16}, covering full signing loops and handshake AEAD, and systematically zeroizing all ephemeral buffers remain open.
+\end{openproblem}
+
+\subsection*{Conclusion}
+
+The formal suite verifies the universal signature floor up to $L\le 2^{30}$, uniform DP optimality up to $L\le 2^{24}$ ($\nv{opt.min24}{2{,}056}$ B), random-subtree arbitrary-partition floors cutting the uniform gap to $\nv{arb.gap}{80}$ bytes, $U_2LU_1$ Grassmannian proximity ($<2^{-\nv{u2lu1.joint}{150.892}}$), deterministic LWR and Gabidulin decoding, and end-to-end algorithmic Bridge-4 refinement with the $<255$ guard across $\nv{lean.files}{40}$ Lean modules ($\nv{lean.audited}{160}$ audited declarations). Built on those foundations are constant-time signatures spanning $\nv{v7.6x21.sig}{2{,}056}$ to $\nv{v7.m67.sig}{2{,}116}$ bytes accelerated $\nv{p8.tot.min}{8.34}\times$--$\nv{p8.tot.max}{17.69}\times$ under $200$ KiB OS working-set growth (plus $\nv{p8.192.sig}{2{,}106}$-B \sch{192var} and $\nv{mr4v7.sig}{3{,}000}$-B \sch{MR4-v7}) with classical ROM SUF-CMA bounds, zero-failure dual KEMs of $\nv{v7.dcat1.low.sum}{52{,}358}$--$\nv{v7.dq128.bal.sum}{58{,}998}$ bytes with full-ciphertext rejection ($\varepsilon_{\mathrm{ct}}=0$), restricted-six-RO IND-CCA bounds, and an exploratory Category-1 sub-$30$\,kB prototype ($\nv{sub30.944.sum}{28{,}365}$ / $\nv{sub30.912.sum}{27{,}805}$ B), a $\nv{lrs.sig}{3{,}890}$-byte linkable ring signature with $2q_U$ anonymity and $q_S$-AS-KOW non-frameability, and audited Commit-First blind issuance compressed $211\times$ down to $\nv{h2.comp.gb}{0.911}$ GB offline preprocessing. Significant size and latency overheads remain relative to lattice schemes, marking the measured cost of enforcing zero rings, zero trapdoors and zero secret-dependent restarts.
+
+\subsection*{Statement on tools and review}
+\label{sec:tools}
+
+The author used large language models for implementation, proof engineering, review, and editing. The adversarial review rounds of \cref{sec:eval-review} were conducted with large language models as referees, and several findings of \cref{tab:review-findings} originate from them. The constructions have received no independent human cryptographic review. The author takes responsibility for the manuscript.

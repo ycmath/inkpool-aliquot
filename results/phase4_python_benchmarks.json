@@ -1,0 +1,779 @@
+{
+  "schema_version": "4.0.0",
+  "suite": "InkPool / Aliquot Phase 4 Python Reference & Parity Vectors",
+  "total_wall_seconds": 243.59,
+  "parity_vectors_count": 15,
+  "leap1a_aliquot_rank_kem_fast": {
+    "Aliquot-Rank-KEM-Toy": {
+      "correctness_trials": "10/10",
+      "cca2_tamper_rejections": "15/15",
+      "dfr_exact": 0.0,
+      "phase3_backward_bit_exact_parity": true,
+      "sizes_bytes": {
+        "public_key_bytes": 304,
+        "secret_key_bytes": 400,
+        "ciphertext_bytes": 396,
+        "shared_secret_bytes": 32,
+        "pk_plus_ct_bytes": 700
+      },
+      "python_latency_us": {
+        "keygen": {
+          "mean_us": 822.98,
+          "median_us": 766.55,
+          "p95_us": 1018.5,
+          "stdev_us": 129.68
+        },
+        "encaps": {
+          "mean_us": 1723.65,
+          "median_us": 1655.1,
+          "p95_us": 2137.2,
+          "stdev_us": 173.17
+        },
+        "decaps": {
+          "mean_us": 6995.9,
+          "median_us": 6964.7,
+          "p95_us": 7400.9,
+          "stdev_us": 255.69
+        }
+      }
+    },
+    "Aliquot-Rank-KEM-Med": {
+      "correctness_trials": "6/6",
+      "cca2_tamper_rejections": "12/12",
+      "dfr_exact": 0.0,
+      "phase3_backward_bit_exact_parity": true,
+      "sizes_bytes": {
+        "public_key_bytes": 1990,
+        "secret_key_bytes": 2086,
+        "ciphertext_bytes": 2492,
+        "shared_secret_bytes": 32,
+        "pk_plus_ct_bytes": 4482
+      },
+      "python_latency_us": {
+        "keygen": {
+          "mean_us": 9006.2,
+          "median_us": 9002.65,
+          "p95_us": 9594.7,
+          "stdev_us": 405.93
+        },
+        "encaps": {
+          "mean_us": 13002.8,
+          "median_us": 12745.85,
+          "p95_us": 14326.6,
+          "stdev_us": 903.92
+        },
+        "decaps": {
+          "mean_us": 79896.1,
+          "median_us": 79785.65,
+          "p95_us": 81178.6,
+          "stdev_us": 1071.11
+        }
+      }
+    },
+    "Aliquot-Rank-KEM-128": {
+      "correctness_trials": "3/3",
+      "cca2_tamper_rejections": "10/10",
+      "dfr_exact": 0.0,
+      "phase3_backward_bit_exact_parity": true,
+      "sizes_bytes": {
+        "public_key_bytes": 12964,
+        "secret_key_bytes": 13060,
+        "ciphertext_bytes": 16025,
+        "shared_secret_bytes": 32,
+        "pk_plus_ct_bytes": 28989
+      },
+      "python_latency_us": {
+        "keygen": {
+          "mean_us": 89907.93,
+          "median_us": 89624.1,
+          "p95_us": 91556.4,
+          "stdev_us": 1526.47
+        },
+        "encaps": {
+          "mean_us": 126897.0,
+          "median_us": 128683.1,
+          "p95_us": 129006.2,
+          "stdev_us": 3377.29
+        },
+        "decaps": {
+          "mean_us": 930993.17,
+          "median_us": 932215.4,
+          "p95_us": 946177.6,
+          "stdev_us": 15830.98
+        }
+      }
+    },
+    "Aliquot-Rank-KEM-128-m191": {
+      "correctness_trials": "3/3",
+      "cca2_tamper_rejections": "10/10",
+      "dfr_exact": 0.0,
+      "phase3_backward_bit_exact_parity": true,
+      "sizes_bytes": {
+        "public_key_bytes": 14310,
+        "secret_key_bytes": 14406,
+        "ciphertext_bytes": 17716,
+        "shared_secret_bytes": 32,
+        "pk_plus_ct_bytes": 32026
+      },
+      "python_latency_us": {
+        "keygen": {
+          "mean_us": 136512.5,
+          "median_us": 140696.9,
+          "p95_us": 144989.4,
+          "stdev_us": 11173.08
+        },
+        "encaps": {
+          "mean_us": 183044.0,
+          "median_us": 186703.9,
+          "p95_us": 197719.3,
+          "stdev_us": 16806.83
+        },
+        "decaps": {
+          "mean_us": 1559808.77,
+          "median_us": 1536578.2,
+          "p95_us": 1624650.6,
+          "stdev_us": 56901.76
+        }
+      }
+    }
+  },
+  "leap1b_aliquot_dual_zerodfr_kem": {
+    "Aliquot-v4-Dual-ZeroDFR-KEM-Toy": {
+      "correctness_trials": "10/10",
+      "cca2_tamper_rejections": "16/16",
+      "dfr_exact_both_legs": 0.0,
+      "sizes_bytes": {
+        "public_key_bytes": 2640,
+        "secret_key_bytes": 2768,
+        "ciphertext_bytes": 2828,
+        "shared_secret_bytes": 32,
+        "pk_plus_ct_bytes": 5468,
+        "leg_lwr_pk_bytes": 2336,
+        "leg_lwr_ct_bytes": 2432,
+        "leg_rank_pk_bytes": 304,
+        "leg_rank_ct_bytes": 396
+      },
+      "python_latency_us": {
+        "keygen": {
+          "mean_us": 1528.75,
+          "median_us": 1456.15,
+          "p95_us": 2207.9,
+          "stdev_us": 245.31
+        },
+        "encaps": {
+          "mean_us": 2684.78,
+          "median_us": 2565.6,
+          "p95_us": 3296.6,
+          "stdev_us": 340.82
+        },
+        "decaps": {
+          "mean_us": 8987.8,
+          "median_us": 8881.25,
+          "p95_us": 10022.7,
+          "stdev_us": 474.07
+        }
+      }
+    },
+    "Aliquot-v4-Dual-ZeroDFR-KEM-Med": {
+      "correctness_trials": "5/5",
+      "cca2_tamper_rejections": "12/12",
+      "dfr_exact_both_legs": 0.0,
+      "sizes_bytes": {
+        "public_key_bytes": 8934,
+        "secret_key_bytes": 9062,
+        "ciphertext_bytes": 9532,
+        "shared_secret_bytes": 32,
+        "pk_plus_ct_bytes": 18466,
+        "leg_lwr_pk_bytes": 6944,
+        "leg_lwr_ct_bytes": 7040,
+        "leg_rank_pk_bytes": 1990,
+        "leg_rank_ct_bytes": 2492
+      },
+      "python_latency_us": {
+        "keygen": {
+          "mean_us": 13289.94,
+          "median_us": 13127.5,
+          "p95_us": 13930.1,
+          "stdev_us": 417.46
+        },
+        "encaps": {
+          "mean_us": 17454.58,
+          "median_us": 16900.5,
+          "p95_us": 19059.2,
+          "stdev_us": 985.21
+        },
+        "decaps": {
+          "mean_us": 89039.24,
+          "median_us": 88985.4,
+          "p95_us": 90547.9,
+          "stdev_us": 1377.6
+        }
+      }
+    },
+    "Aliquot-v4-Dual-ZeroDFR-KEM-128": {
+      "correctness_trials": "3/3",
+      "cca2_tamper_rejections": "10/10",
+      "dfr_exact_both_legs": 0.0,
+      "sizes_bytes": {
+        "public_key_bytes": 30916,
+        "secret_key_bytes": 31044,
+        "ciphertext_bytes": 34105,
+        "shared_secret_bytes": 32,
+        "pk_plus_ct_bytes": 65021,
+        "leg_lwr_pk_bytes": 17952,
+        "leg_lwr_ct_bytes": 18080,
+        "leg_rank_pk_bytes": 12964,
+        "leg_rank_ct_bytes": 16025
+      },
+      "python_latency_us": {
+        "keygen": {
+          "mean_us": 115412.67,
+          "median_us": 110939.4,
+          "p95_us": 127927.1,
+          "stdev_us": 10983.66
+        },
+        "encaps": {
+          "mean_us": 154968.1,
+          "median_us": 151773.7,
+          "p95_us": 168375.6,
+          "stdev_us": 12129.98
+        },
+        "decaps": {
+          "mean_us": 958996.77,
+          "median_us": 969117.5,
+          "p95_us": 998448.5,
+          "stdev_us": 45366.83
+        }
+      }
+    },
+    "Aliquot-v4-Dual-ZeroDFR-KEM-128-m191": {
+      "correctness_trials": "2/2",
+      "cca2_tamper_rejections": "10/10",
+      "dfr_exact_both_legs": 0.0,
+      "sizes_bytes": {
+        "public_key_bytes": 32262,
+        "secret_key_bytes": 32390,
+        "ciphertext_bytes": 35796,
+        "shared_secret_bytes": 32,
+        "pk_plus_ct_bytes": 68058,
+        "leg_lwr_pk_bytes": 17952,
+        "leg_lwr_ct_bytes": 18080,
+        "leg_rank_pk_bytes": 14310,
+        "leg_rank_ct_bytes": 17716
+      },
+      "python_latency_us": {
+        "keygen": {
+          "mean_us": 142714.8,
+          "median_us": 142714.8,
+          "p95_us": 148212.8,
+          "stdev_us": 7775.35
+        },
+        "encaps": {
+          "mean_us": 179211.75,
+          "median_us": 179211.75,
+          "p95_us": 184159.9,
+          "stdev_us": 6997.74
+        },
+        "decaps": {
+          "mean_us": 1388920.75,
+          "median_us": 1388920.75,
+          "p95_us": 1434961.4,
+          "stdev_us": 65111.31
+        }
+      }
+    }
+  },
+  "leap2_inkpool_v4_sign": {
+    "InkPool-v4-MQ2-VOLE-Sign-Toy": {
+      "mode": "f2_mq",
+      "correctness_trials": "10/10",
+      "forgery_tamper_rejections": "16/16",
+      "rejection_aborts": 0,
+      "sizes_bytes": {
+        "public_key_bytes": 37,
+        "secret_key_bytes": 133,
+        "signature_bytes": 866,
+        "pk_plus_sig_bytes": 903,
+        "witness_bits": 40,
+        "witness_bytes": 5,
+        "tau": 6,
+        "k_depths": [
+          5,
+          5,
+          5,
+          5,
+          4,
+          4
+        ],
+        "b_chal_bits": 28,
+        "w_grind": 3,
+        "t_open": 25,
+        "btree_leaves": 160
+      },
+      "python_latency_us": {
+        "keygen": {
+          "mean_us": 247.87,
+          "median_us": 239.6,
+          "p95_us": 355.7,
+          "stdev_us": 58.4
+        },
+        "sign": {
+          "mean_us": 10617.57,
+          "median_us": 10382.7,
+          "p95_us": 11805.7,
+          "stdev_us": 641.9
+        },
+        "verify": {
+          "mean_us": 10072.43,
+          "median_us": 10060.75,
+          "p95_us": 10876.7,
+          "stdev_us": 351.57
+        }
+      }
+    },
+    "InkPool-v4-MQ16-VOLE-Sign-Toy": {
+      "mode": "f16_mq",
+      "correctness_trials": "10/10",
+      "forgery_tamper_rejections": "16/16",
+      "rejection_aborts": 0,
+      "sizes_bytes": {
+        "public_key_bytes": 38,
+        "secret_key_bytes": 134,
+        "signature_bytes": 872,
+        "pk_plus_sig_bytes": 910,
+        "witness_bits": 48,
+        "witness_bytes": 6,
+        "tau": 6,
+        "k_depths": [
+          5,
+          5,
+          5,
+          5,
+          4,
+          4
+        ],
+        "b_chal_bits": 28,
+        "w_grind": 3,
+        "t_open": 25,
+        "btree_leaves": 160
+      },
+      "python_latency_us": {
+        "keygen": {
+          "mean_us": 248.77,
+          "median_us": 234.3,
+          "p95_us": 418.1,
+          "stdev_us": 66.91
+        },
+        "sign": {
+          "mean_us": 7691.16,
+          "median_us": 7636.5,
+          "p95_us": 8599.2,
+          "stdev_us": 520.27
+        },
+        "verify": {
+          "mean_us": 7156.88,
+          "median_us": 7124.85,
+          "p95_us": 8168.2,
+          "stdev_us": 535.88
+        }
+      }
+    },
+    "InkPool-v4-MR4-VOLE-Sign-Toy": {
+      "mode": "f4_minrank",
+      "correctness_trials": "10/10",
+      "forgery_tamper_rejections": "16/16",
+      "rejection_aborts": 0,
+      "sizes_bytes": {
+        "public_key_bytes": 41,
+        "secret_key_bytes": 137,
+        "signature_bytes": 890,
+        "pk_plus_sig_bytes": 931,
+        "witness_bits": 72,
+        "witness_bytes": 9,
+        "tau": 6,
+        "k_depths": [
+          5,
+          5,
+          5,
+          5,
+          4,
+          4
+        ],
+        "b_chal_bits": 28,
+        "w_grind": 3,
+        "t_open": 25,
+        "btree_leaves": 160
+      },
+      "python_latency_us": {
+        "keygen": {
+          "mean_us": 686.21,
+          "median_us": 629.2,
+          "p95_us": 1094.9,
+          "stdev_us": 164.6
+        },
+        "sign": {
+          "mean_us": 9998.76,
+          "median_us": 10075.75,
+          "p95_us": 10699.5,
+          "stdev_us": 504.23
+        },
+        "verify": {
+          "mean_us": 9255.1,
+          "median_us": 9401.5,
+          "p95_us": 9825.6,
+          "stdev_us": 500.65
+        }
+      }
+    },
+    "InkPool-v4-MQ2-VOLE-Sign-128": {
+      "mode": "f2_mq",
+      "correctness_trials": "2/2",
+      "forgery_tamper_rejections": "10/10",
+      "rejection_aborts": 0,
+      "sizes_bytes": {
+        "public_key_bytes": 53,
+        "secret_key_bytes": 149,
+        "signature_bytes": 2364,
+        "pk_plus_sig_bytes": 2417,
+        "witness_bits": 168,
+        "witness_bytes": 21,
+        "tau": 8,
+        "k_depths": [
+          15,
+          15,
+          15,
+          15,
+          14,
+          14,
+          14,
+          14
+        ],
+        "b_chal_bits": 116,
+        "w_grind": 13,
+        "t_open": 102,
+        "btree_leaves": 196608
+      },
+      "python_latency_us": {
+        "keygen": {
+          "mean_us": 7195.45,
+          "median_us": 7195.45,
+          "p95_us": 7953.4,
+          "stdev_us": 1071.9
+        },
+        "sign": {
+          "mean_us": 3290229.2,
+          "median_us": 3290229.2,
+          "p95_us": 3429105.4,
+          "stdev_us": 196400.61
+        },
+        "verify": {
+          "mean_us": 2972974.05,
+          "median_us": 2972974.05,
+          "p95_us": 3158999.8,
+          "stdev_us": 263080.14
+        }
+      }
+    },
+    "InkPool-v4-MQ16-VOLE-Sign-128": {
+      "mode": "f16_mq",
+      "correctness_trials": "2/2",
+      "forgery_tamper_rejections": "10/10",
+      "rejection_aborts": 0,
+      "sizes_bytes": {
+        "public_key_bytes": 58,
+        "secret_key_bytes": 154,
+        "signature_bytes": 2404,
+        "pk_plus_sig_bytes": 2462,
+        "witness_bits": 208,
+        "witness_bytes": 26,
+        "tau": 8,
+        "k_depths": [
+          15,
+          15,
+          15,
+          15,
+          14,
+          14,
+          14,
+          14
+        ],
+        "b_chal_bits": 116,
+        "w_grind": 13,
+        "t_open": 102,
+        "btree_leaves": 196608
+      },
+      "python_latency_us": {
+        "keygen": {
+          "mean_us": 9582.65,
+          "median_us": 9582.65,
+          "p95_us": 9642.0,
+          "stdev_us": 83.93
+        },
+        "sign": {
+          "mean_us": 2528425.05,
+          "median_us": 2528425.05,
+          "p95_us": 2565723.4,
+          "stdev_us": 52747.83
+        },
+        "verify": {
+          "mean_us": 2426359.35,
+          "median_us": 2426359.35,
+          "p95_us": 2571789.1,
+          "stdev_us": 205668.72
+        }
+      }
+    },
+    "InkPool-v4-MR4-VOLE-Sign-128": {
+      "mode": "f4_minrank",
+      "correctness_trials": "2/2",
+      "forgery_tamper_rejections": "10/10",
+      "rejection_aborts": 0,
+      "sizes_bytes": {
+        "public_key_bytes": 68,
+        "secret_key_bytes": 164,
+        "signature_bytes": 2484,
+        "pk_plus_sig_bytes": 2552,
+        "witness_bits": 282,
+        "witness_bytes": 36,
+        "tau": 8,
+        "k_depths": [
+          15,
+          15,
+          15,
+          15,
+          14,
+          14,
+          14,
+          14
+        ],
+        "b_chal_bits": 116,
+        "w_grind": 13,
+        "t_open": 102,
+        "btree_leaves": 196608
+      },
+      "python_latency_us": {
+        "keygen": {
+          "mean_us": 12659.9,
+          "median_us": 12659.9,
+          "p95_us": 13304.1,
+          "stdev_us": 911.04
+        },
+        "sign": {
+          "mean_us": 2482998.55,
+          "median_us": 2482998.55,
+          "p95_us": 2961192.8,
+          "stdev_us": 676268.79
+        },
+        "verify": {
+          "mean_us": 1938421.85,
+          "median_us": 1938421.85,
+          "p95_us": 1975027.1,
+          "stdev_us": 51767.64
+        }
+      }
+    },
+    "InkPool-v4-MQ2-VOLE-Sign-128xs": {
+      "mode": "f2_mq",
+      "correctness_trials": "1/1",
+      "forgery_tamper_rejections": "8/8",
+      "rejection_aborts": 0,
+      "sizes_bytes": {
+        "public_key_bytes": 53,
+        "secret_key_bytes": 149,
+        "signature_bytes": 2300,
+        "pk_plus_sig_bytes": 2353,
+        "witness_bits": 168,
+        "witness_bytes": 21,
+        "tau": 8,
+        "k_depths": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "b_chal_bits": 112,
+        "w_grind": 17,
+        "t_open": 98,
+        "btree_leaves": 131072
+      },
+      "python_latency_us": {
+        "keygen": {
+          "mean_us": 6272.9,
+          "median_us": 6272.9,
+          "p95_us": 6272.9,
+          "stdev_us": 0.0
+        },
+        "sign": {
+          "mean_us": 6267027.5,
+          "median_us": 6267027.5,
+          "p95_us": 6267027.5,
+          "stdev_us": 0.0
+        },
+        "verify": {
+          "mean_us": 1570412.3,
+          "median_us": 1570412.3,
+          "p95_us": 1570412.3,
+          "stdev_us": 0.0
+        }
+      }
+    }
+  },
+  "python_rust_parity_vectors": {
+    "rank_kem": {
+      "Aliquot-Rank-KEM-Toy": {
+        "kg_seed_ascii": "P3-PARITY-KG|Aliquot-Rank-KEM-Toy",
+        "enc_seed_ascii": "P3-PARITY-ENC|Aliquot-Rank-KEM-Toy",
+        "pk_shake256_32": "39b4791056e76af13e55818c26ca9758354ef9403fbb3657f5f65255b64b23be",
+        "sk_shake256_32": "12e59a4d82ce6a21d691d3bb34b700c2c75bbba3ba0f26b3dc2d39e2c668f813",
+        "ct_shake256_32": "337d813769ef9f9e0474d87403d86bb0a928c9a3caf7e042d989357182ec18c0",
+        "ss_hex": "7fdc7b6dacb8660a1e66e9eaca364b7ba6920447476c84fe6f5aad4db552cdb0",
+        "rej_ss_flip0_hex": "918613b560d9a16b908199bb5fa8dedfd541dbd9754d312597a393e9697b5274"
+      },
+      "Aliquot-Rank-KEM-Med": {
+        "kg_seed_ascii": "P3-PARITY-KG|Aliquot-Rank-KEM-Med",
+        "enc_seed_ascii": "P3-PARITY-ENC|Aliquot-Rank-KEM-Med",
+        "pk_shake256_32": "f08296a543c02cd7f2b85729bac145a8553c419a0a6f8d7f17904a122b61b973",
+        "sk_shake256_32": "ec50a98b12947e9d449f0d11cb525627b6573750c120ad1bc285e2f8b7ddea06",
+        "ct_shake256_32": "f98372d24e1f402293177981fe67ec1f4f084db47177e895e598b95d78323e3b",
+        "ss_hex": "1e44425e9914e5d715bb3b082943c2f1791f3a7dfbf758af8242e55e21da9997",
+        "rej_ss_flip0_hex": "26dfed04aef48c539da7d21b621bbf4eb5094f0335f145f7e82cdb99b831ebfc"
+      },
+      "Aliquot-Rank-KEM-128": {
+        "kg_seed_ascii": "P3-PARITY-KG|Aliquot-Rank-KEM-128",
+        "enc_seed_ascii": "P3-PARITY-ENC|Aliquot-Rank-KEM-128",
+        "pk_shake256_32": "824620abb295884cea3fc94f8c42e6ca61427780f775802672d15f0f944c7963",
+        "sk_shake256_32": "fb0f4a1ed8e0fa041fd1cfed4282def7596b63f735064334d8d98b4e607932b8",
+        "ct_shake256_32": "64ae8f39877b20a37e965aa6a0fa4a285bf25e6fb1965b9d70dbef33a8e4cc09",
+        "ss_hex": "510805c76f4eb62aaa1109363fe4a235d46af9100d88988dbb5e68f06a7f6510",
+        "rej_ss_flip0_hex": "939c1cb0539d7b3d47bbbf4927f22316361599e823b4e47bd73b435452e256e7"
+      },
+      "Aliquot-Rank-KEM-128-m191": {
+        "kg_seed_ascii": "P3-PARITY-KG|Aliquot-Rank-KEM-128-m191",
+        "enc_seed_ascii": "P3-PARITY-ENC|Aliquot-Rank-KEM-128-m191",
+        "pk_shake256_32": "34b08b262f406f92c9deb8e6e937483f9d861ec904830d95282228a9e95cf82c",
+        "sk_shake256_32": "8ab78746456e41d22ce5526de497664cbdbfc4d88464179b46765e02f4ef8683",
+        "ct_shake256_32": "01c06403f4ea7802ecb0523117b4e88dc00494c0fbb9977833f79cc471bf4cd4",
+        "ss_hex": "94cbc4af292ae239dfa51a07fda30fedb3588827b9057a5770718e49bbba8c52",
+        "rej_ss_flip0_hex": "a71d78ddc73a6d6feadf8aaadf83e6a465d327116d065d3091f80214af069d72"
+      }
+    },
+    "dual_kem": {
+      "Aliquot-v4-Dual-ZeroDFR-KEM-Toy": {
+        "kg_seed_ascii": "p4-parity-dual-kg-Aliquot-v4-Dual-ZeroDFR-KEM-Toy",
+        "enc_seed_ascii": "p4-parity-dual-enc-Aliquot-v4-Dual-ZeroDFR-KEM-Toy",
+        "pk_shake256_32": "850f6f16369a77a55a0d7b38b5e61239fbadf1a89fb55ff89669364bf4bc832c",
+        "sk_shake256_32": "75d397f6af89fbe4b16ae1a050d327fc7bf9ee584623abf1f7ea5603beebd01c",
+        "ct_shake256_32": "7ed406ed9f178b4b4389757a7b56c2c1fe821794b99ab52bccfd85a225daa97c",
+        "ss_hex": "8a701a0048d15e448fc63fb192758403fea04582a79b769d1d8ef693b75078d9",
+        "rej_ss_lwr_flip0_hex": "9c54f44fc41489141200cf68fbe9c517508ee0f8a61e6adb25b2d2c94a6880fc",
+        "rej_ss_rank_flip_last_hex": "7e8244b63f038910e6e1f4eef153accb26694c865b88619684040125530f6933"
+      },
+      "Aliquot-v4-Dual-ZeroDFR-KEM-Med": {
+        "kg_seed_ascii": "p4-parity-dual-kg-Aliquot-v4-Dual-ZeroDFR-KEM-Med",
+        "enc_seed_ascii": "p4-parity-dual-enc-Aliquot-v4-Dual-ZeroDFR-KEM-Med",
+        "pk_shake256_32": "cf93d72f824ca920062f443ec8973bfb71f1f347d0aa229b74d8f58a4f422655",
+        "sk_shake256_32": "59e2e058d36766c0c3dd9858697cde1241c835601f9a17c81b6a45b03605a0c1",
+        "ct_shake256_32": "013b34ebc63e49d3d7ac8a623568744952b3c707464af89aa22f573f79e30aef",
+        "ss_hex": "a9400a77fd1170941ce19de356d7a6ae5f1df94ab3c4578d1e68356e59bc5c91",
+        "rej_ss_lwr_flip0_hex": "073600d6741b32ad5be69050e743bb8b983689bdbffd8eca2f6b671cd1aa8e6f",
+        "rej_ss_rank_flip_last_hex": "384c5c804576fbbd69dbd6f14c5de9fabff5e2cf6ce00f73888ac7194f745435"
+      },
+      "Aliquot-v4-Dual-ZeroDFR-KEM-128": {
+        "kg_seed_ascii": "p4-parity-dual-kg-Aliquot-v4-Dual-ZeroDFR-KEM-128",
+        "enc_seed_ascii": "p4-parity-dual-enc-Aliquot-v4-Dual-ZeroDFR-KEM-128",
+        "pk_shake256_32": "d4df6f539d98264c6662143e4dbc1825ab9e66fbba923f1153a5af8bf7c81674",
+        "sk_shake256_32": "4654b3880930879609fe886ff794a7d4cd1132fe39c77ede96d7139e7b37e46c",
+        "ct_shake256_32": "3e43a475b2fb57bee0e7dae8c5bdab2468e22a4b4c67fb17aae268d4d407f15e",
+        "ss_hex": "e1744bf6f87b5b4b7630eef7f48e5563e9502bdb95dbf95e30c426d7348dcd82",
+        "rej_ss_lwr_flip0_hex": "3ffd57b76b62f9dfb0120da1573442c4e6f07c78c17c67c264e16ba23d5788b5",
+        "rej_ss_rank_flip_last_hex": "da32803468b2d1e04a04fa3888d009a342cf24b7903c587bb3f38cf48b1a8441"
+      },
+      "Aliquot-v4-Dual-ZeroDFR-KEM-128-m191": {
+        "kg_seed_ascii": "p4-parity-dual-kg-Aliquot-v4-Dual-ZeroDFR-KEM-128-m191",
+        "enc_seed_ascii": "p4-parity-dual-enc-Aliquot-v4-Dual-ZeroDFR-KEM-128-m191",
+        "pk_shake256_32": "94d27bfd3e43d40cbacfd26c4c2ad3175874041b12131beacbe145505b2549ef",
+        "sk_shake256_32": "e2b3ca81b0674852f7d5608db28d67cbf06925556e7131eaa515336daad9247f",
+        "ct_shake256_32": "3b9884b8f77e79d75768bbcf326b50c3b336de8ec9165c6d6d31535e5b3d910a",
+        "ss_hex": "f18bcdc4bb324878ae000669a20611e5abae63f3d8aee13cc1bce7d43dc40e67",
+        "rej_ss_lwr_flip0_hex": "32c3c61f57de16b034dd8043ebc1cb8478f1897f04b268ba0e6dfea7c06b85c4",
+        "rej_ss_rank_flip_last_hex": "7d07deb96161d23819790358270033a8d0e436566e5dfd9e504d401aa25c1574"
+      }
+    },
+    "sign": {
+      "InkPool-v4-MQ2-VOLE-Sign-Toy": {
+        "kg_seed_ascii": "p4-parity-sign-kg-InkPool-v4-MQ2-VOLE-Sign-Toy",
+        "opt_seed_ascii": "p4-parity-sign-op-InkPool-v4-MQ2-VOLE-Sign-Toy",
+        "message_ascii": "InkPool-Phase4-Parity|InkPool-v4-MQ2-VOLE-Sign-Toy",
+        "pk_hex": "fb23ff4ff9cd4600918273eeaa526711d148495b72debc288a29d0add940473a9ee89e5e5d",
+        "sk_shake256_32": "e318ea594b90e39e07f065ebcea8abb9fd5d15dccac3070713cb3eed281bd7d9",
+        "sig_shake256_32": "7a7647259d2c02573a2fb6f09051b50ac7294bd4c0c585a3ebcaff9cdf5ff861",
+        "sig_head64_hex": "d872961368f2f826c9ccb971872bdfa01000000052f36f4556db87a51db0b2b90e9888be8e817d5d2ea98f8f813cb64285f0ba0362f4d490d292890d989b9b52",
+        "nonce_u32": 16
+      },
+      "InkPool-v4-MQ16-VOLE-Sign-Toy": {
+        "kg_seed_ascii": "p4-parity-sign-kg-InkPool-v4-MQ16-VOLE-Sign-Toy",
+        "opt_seed_ascii": "p4-parity-sign-op-InkPool-v4-MQ16-VOLE-Sign-Toy",
+        "message_ascii": "InkPool-Phase4-Parity|InkPool-v4-MQ16-VOLE-Sign-Toy",
+        "pk_hex": "58c048726f739054adc6041a0b300b79ee7033daf9045ba8f73cce77b51967ee92116f6cad8d",
+        "sk_shake256_32": "ae36c8e5b712f70125d66ec32fd4780df97884907b5a97d9644d54d27e3c3104",
+        "sig_shake256_32": "3f5b19c8945f7fc6cd777df5687b07ff48ad180dc13dbebd6c2aaa1cbcd85163",
+        "sig_head64_hex": "70e5699ce5371530572e7e5424b6a6f104000000c906a1914027915fbed75416ea556bd18a7517953e32481d1b297749742c3abc09bdfac481e492e0efb3c956",
+        "nonce_u32": 4
+      },
+      "InkPool-v4-MR4-VOLE-Sign-Toy": {
+        "kg_seed_ascii": "p4-parity-sign-kg-InkPool-v4-MR4-VOLE-Sign-Toy",
+        "opt_seed_ascii": "p4-parity-sign-op-InkPool-v4-MR4-VOLE-Sign-Toy",
+        "message_ascii": "InkPool-Phase4-Parity|InkPool-v4-MR4-VOLE-Sign-Toy",
+        "pk_hex": "11c4e3a20eb8e23b32c3546bff7880d9540f6659822feba120aeef9a54f656b4f05976705156c8f72b",
+        "sk_shake256_32": "8d71b9351c526a562ca5dd4f45814f01b516cabf54934a11b93c6ce6e44bd188",
+        "sig_shake256_32": "858b2d326f4397f6ad1571097a6ca227c2d8791fb05f08a7a23afab1aaacc175",
+        "sig_head64_hex": "b789e58d4b1c09575996f423886aac7e1300000071233fa30d335a8fdd505bce72919b97c235becfb570b5cf91b648e7602dda5f4b543afde60c7bae136678c4",
+        "nonce_u32": 19
+      },
+      "InkPool-v4-MQ2-VOLE-Sign-128": {
+        "kg_seed_ascii": "p4-parity-sign-kg-InkPool-v4-MQ2-VOLE-Sign-128",
+        "opt_seed_ascii": "p4-parity-sign-op-InkPool-v4-MQ2-VOLE-Sign-128",
+        "message_ascii": "InkPool-Phase4-Parity|InkPool-v4-MQ2-VOLE-Sign-128",
+        "pk_hex": "896df6c6bec494783408b1296c2d2606e9e714dd7fae7145f8e4c90bbb63d0d6198f20a1b9807cedcf3b1ef24f7086da477d16423c",
+        "sk_shake256_32": "2d64425736ca422f4f9d99b9976f1e532e3a88836f6673cbdf58b467be8ca467",
+        "sig_shake256_32": "be8dd77d9f8a0f3b7dcb7d4da92b3935e0b4a9526ad3ffbf4f5b68cb43845a4f",
+        "sig_head64_hex": "51981df227a945605185f8e1350074288c9401003717553e0addebcd173cd1aa842b8db38777a9f03edfa133063025bcaa88a75997f714ce2b32055b3613165f",
+        "nonce_u32": 103564
+      },
+      "InkPool-v4-MQ16-VOLE-Sign-128": {
+        "kg_seed_ascii": "p4-parity-sign-kg-InkPool-v4-MQ16-VOLE-Sign-128",
+        "opt_seed_ascii": "p4-parity-sign-op-InkPool-v4-MQ16-VOLE-Sign-128",
+        "message_ascii": "InkPool-Phase4-Parity|InkPool-v4-MQ16-VOLE-Sign-128",
+        "pk_hex": "a30efdaf01ae466bd67893c446f0cc74acf27e105bced0f590f0bd20166ab94950796bbc4b30b48e0e1a577c988b6753a1ec7608bf69cb396867",
+        "sk_shake256_32": "d87fd06ad511da5c8c2988811ec3b6126bd71a61e9c7ecbcc950013077fbde99",
+        "sig_shake256_32": "e444bd9d3ff897ffc593c3ae0ccf2d5672c595fe6d7cb0916c51f160b1ecbcef",
+        "sig_head64_hex": "f903660414d327f76a4e5e8f512f8290d68b0000184a7c5555ca3189afa54b49da894bf5e80e4ae1fa8c55e4eaff72a8ef653ee25f6c86e8c6fc652ea97945b7",
+        "nonce_u32": 35798
+      },
+      "InkPool-v4-MR4-VOLE-Sign-128": {
+        "kg_seed_ascii": "p4-parity-sign-kg-InkPool-v4-MR4-VOLE-Sign-128",
+        "opt_seed_ascii": "p4-parity-sign-op-InkPool-v4-MR4-VOLE-Sign-128",
+        "message_ascii": "InkPool-Phase4-Parity|InkPool-v4-MR4-VOLE-Sign-128",
+        "pk_hex": "216d89980a757186fc7b359f146e7fec1f9297b0aaf6c9c7c28777fb7c46109f673c5bea91d12e35d86a59d6fa9d9375a3513e5893210fd8dc24994b35d239de9b086200",
+        "sk_shake256_32": "0b5a64a90066c03922ea2503a589f3d90f965048cc38b6313b0fcbfcea743f87",
+        "sig_shake256_32": "853c089e785eecc0a391c9cbb37d03a3bd383e2762884154f699d76eb78394e4",
+        "sig_head64_hex": "e7b45180afcab94b7a12b8912381dda15fe205008a7f7cfd22507f430247b01c6fae322a1f0de510a4e12c1b429815c9b8efdc41226fdd0d306522dcbc7780e2",
+        "nonce_u32": 385631
+      },
+      "InkPool-v4-MQ2-VOLE-Sign-128xs": {
+        "kg_seed_ascii": "p4-parity-sign-kg-InkPool-v4-MQ2-VOLE-Sign-128xs",
+        "opt_seed_ascii": "p4-parity-sign-op-InkPool-v4-MQ2-VOLE-Sign-128xs",
+        "message_ascii": "InkPool-Phase4-Parity|InkPool-v4-MQ2-VOLE-Sign-128xs",
+        "pk_hex": "bd4f182d7dd5f252a76bfa7d7434d106d2afbf484d6c6925a2038dc036062b582bb237a1db1a720f63cf22f0b8a21e38682f4154ed",
+        "sk_shake256_32": "1a4bbc99497803b09de93b4b28f4b11316a42f76341e05c78eea9b8723b73990",
+        "sig_shake256_32": "b632b4f22f0be089360a38fcc2882316c4dafea2b47d74977051e2d99e659a66",
+        "sig_head64_hex": "7644ab600be7cc562cc4a31403f9a2a95bc644006bf9e5c3751132cafa23c31649bffd37559f8d157df2499b792cdd1ebd0c9d40d58baf889bf67cbf37aaba73",
+        "nonce_u32": 4507227
+      }
+    }
+  }
+}

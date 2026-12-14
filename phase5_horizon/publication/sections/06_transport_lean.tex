@@ -1,0 +1,111 @@
+% ============================================================================
+\section{Transport Integration and Machine-Checked Cores}
+\label{sec:transport-lean}
+% ============================================================================
+
+A three-flight handshake combines the dual KEM and a signature (\cref{sec:handshake}), and a Lean~4 development machine-checks the universal size floor up to $L\le 2^{30}$, uniform grid optimality up to $L\le 2^{24}$, random-subtree arbitrary-partition floors, $U_2LU_1$ subspace uniformity bounds, both decryption-correctness arguments, algorithmic bit-sliced Gabidulin decoder refinement with its $<255$ slot guard, and the constraint algebra of the privacy primitives (\cref{sec:lean}).
+
+% ----------------------------------------------------------------------------
+\subsection{A three-flight handshake in \texorpdfstring{\texttt{\#![no\_std]}}{no\_std} Rust}
+\label{sec:handshake}
+
+\paragraph{Shape of the protocol}
+The crate \code{aliquot_noise_xx_rs} follows the message flow of the Noise XX pattern~\cite{Noise18}, in which both parties transmit their long-term identities encrypted under keys derived earlier in the handshake. Noise is defined over Diffie--Hellman, and a KEM offers no analogue of a static--ephemeral exchange with both keys already known to both sides. The tokens are replaced as follows (\cref{fig:handshake}). The initiator sends an ephemeral KEM public key. The responder encapsulates to it and, under the resulting key, sends its static identity, a signature over the transcript hash, and a payload. The identity consists of a signature public key and a static KEM public key. The initiator encapsulates to the responder's static KEM key and, under the key derived from both shared secrets, sends its own signature public key, a signature over the transcript, and a payload. The initiator alone has an ephemeral key, authentication is by signatures, and one KEM leg is static.
+
+The result is a signed key exchange in the SIGMA tradition~\cite{Kra03} with one ephemeral and one static KEM leg in the manner of KEM-based handshakes~\cite{SSW20,ADH+22}. It is a protocol distinct from Noise XX and from Post Quantum Noise, and the prefix \texttt{Noise\_XX} in the crate's protocol-name strings describes the message flow.
+
+\begin{figure}[!tbp]
+\centering
+\input{figures/tikz_handshake}
+\caption{The three-flight handshake. $\mathsf{ct}_{\mathsf{ee}}$ is an encapsulation to the initiator's ephemeral key, and $\mathsf{ct}_{\mathsf{es}}$ an encapsulation to the responder's static KEM key. Braces denote authenticated encryption under the current handshake key with the transcript hash as associated data. Flights~2 and~3 each contain three encrypted records, for the static keys, the signature and the payload, and every record ends in a 32-byte tag. $\sigma_R$ and $\sigma_I$ are \sch{MQ2-Turbo} signatures over the transcript hash. Byte counts are for empty payloads with the \sch{LowPK} and \sch{Balanced} KEM profiles. The lower part shows the initiator's state machine, in which the split interface omits the authorization step and leaves it to the caller.}
+\label{fig:handshake}
+\end{figure}
+
+\paragraph{Symmetric layer}
+All symmetric operations are SHAKE256 with distinct ASCII labels. For every transmitted field $x$ the transcript hash is replaced by $h\gets\mathrm{SHAKE256}(\mathsf{label}\,\|\,h\,\|\,\mathrm{len}(x)\,\|\,x)$. A chaining key is updated with each KEM shared secret and yields the current encryption key, and the final transport keys are derived from the chaining key and $h$. Authenticated encryption is encrypt-then-MAC~\cite{BN00} with a SHAKE256 keystream and a 32-byte SHAKE256 tag over the nonce, the associated data and the ciphertext, compared in constant time before decryption. Nonces are 64-bit counters. Exhaustion is an error, and an explicit rekey operation is provided. These constructions are specific to this crate, and no security bound is stated for them.
+
+\paragraph{Wire format}
+\Cref{tab:handshake-wire} gives the sizes with empty payloads for the Phase~6.1 \nostd{} profiles (the Phase~7/8 hardened \sch{v7/v8-Dual-Cat1} profiles raise each KEM public key and ciphertext by $\nv{hs.v7.delta}{9{,}126}$ bytes combined while keeping the identical three-flight state machine and adding zero wire overhead for \sch{v8} full-ciphertext rejection). Of the $\nv{hs.low.total}{92{,}318}$ bytes of the \sch{LowPK} handshake, $\nv{hs.low.kem}{86{,}464}$ are KEM public keys and ciphertexts (two of each), $\nv{hs.sig}{5{,}650}$ are two signature public keys and two signatures, and $\nv{hs.overhead}{204}$ are six authentication tags and three length fields. The static-KEM leg, a public key in the second flight and a ciphertext in the third, accounts for $\nv{d6.low.sum}{43{,}232}$ bytes.
+
+\begin{table}[!tbp]
+\centering\small
+\caption{Handshake wire sizes in bytes for empty payloads, and mean CPU time in milliseconds over $10$ runs. The CPU time is the sum of the four in-process segments, without a network.}
+\label{tab:handshake-wire}
+\setlength{\tabcolsep}{4.6pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+ & \multicolumn{4}{c}{Wire bytes} & \multicolumn{3}{c}{CPU time (ms)} \\
+\cmidrule(lr){2-5}\cmidrule(l){6-8}
+KEM profile & Flight 1 & Flight 2 & Flight 3 & Total & Init. & Resp. & Total \\
+\midrule
+\sch{v6-Dual-Cat1-LowPK}    & 14{,}981 & 46{,}157 & 31{,}180 & 92{,}318 & 51.19 & 44.53 & 95.72 \\
+\sch{v6-Dual-Cat1-Balanced} & 18{,}285 & 46{,}161 & 27{,}880 & 92{,}326 & 61.49 & 58.80 & 120.29 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{State machine and peer authorization}
+Each role is a small state machine. A call in the wrong state returns an error before any state is touched. A parsing, decryption, signature or authorization failure moves the machine irreversibly to a failed state and wipes the chaining key, the transcript hash, the current key and the ephemeral secret on a best-effort basis. The responder's identity is encrypted under a key that depends on the unauthenticated ephemeral exchange alone, so an active initiator always learns it, as in XX. The initiator's identity is sent in the third flight, and its protection against an active attacker depends on \emph{when} the initiator decides to trust the responder. The crate therefore offers a combined operation that verifies the second flight, invokes a caller-supplied authorization callback on the responder's static keys, and only then produces the third flight. A split interface without the callback leaves the decision to the caller. Symmetrically, the responder can pass a callback that vets the initiator's key before the third-flight payload is decrypted.
+
+\paragraph{Security scope}
+The crate has no dependencies, forbids \texttt{unsafe}, and contains no random number generator. All randomness is passed in by the caller as seeds, and freshness, including resistance to replay of a recorded first flight, is the caller's responsibility. The crate has been built and tested on a hosted target and needs a heap for its 15 to 46~kB messages. Mutual authentication, resistance to key-compromise impersonation and identity protection are the intended properties, by analogy with signed KEM exchanges. A security proof and a symbolic or computational model of the handshake are future work. The test suite checks agreement of the transcript hash and transport keys, and rejection of eleven tampering scenarios per profile: a rogue responder key, replay, reflection, and single-bit flips at fixed positions of each flight and of transport messages. The crate is an integration artefact that measures the cost of the suite in a handshake.
+
+% ----------------------------------------------------------------------------
+\subsection{Machine-checked algebraic cores}
+\label{sec:lean}
+
+\paragraph{Setup}
+The development \code{InkPoolProofs} is written in Lean~4~\cite{Lean4} (version~4.36.0) without Mathlib or any other package. It defines the field axioms, $\F_2$-linear algebra, polynomial arithmetic over $\F_2$, quotient fields, linearized polynomials, Grassmannian matrices and packed 4-word bit-plane arithmetic from first principles. It comprises $\nv{lean.files}{40}$ source files and $\nv{lean.lines}{37{,}248}$ lines ($\nv{lean.bytes}{9{,}051{,}459}$ bytes), containing $\nv{lean.theorems}{2{,}137}$ top-level \code{theorem} declarations. An audit of the build confirms that the comment-stripped sources contain zero \texttt{sorry}, \texttt{admit}, user-declared axiom, \texttt{native\_decide}, \texttt{unsafe}, \texttt{extern} or \texttt{implemented\_by}, and prints the axioms used by each of $\nv{lean.audited}{160}$ designated results ($\nv{lean.core}{76}$ core and $\nv{lean.bridge}{84}$ bridge declarations). Of these, $\nv{lean.zeroax}{13}$ use zero axioms and $\nv{lean.stdax}{147}$ use only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The $\nv{lean.audited}{160}$ designated names are $\nv{lean.thm}{158}$ theorems and two field-instance constructions (\code{instIsCharTwoFieldBool} and \code{instIsCharTwoFieldGF2Mod}). A cached rebuild recheck takes $\nv{lean.cached}{0.293}$~s and the $\nv{lean.audited}{160}$-declaration axiom audit takes $\nv{lean.printax}{1.146}$~s.
+
+\begin{figure}[!tbp]
+\centering
+\input{figures/tikz_lean}
+\caption{Assurance structure. Each row pairs a machine-checked model (left) with the code it describes (middle). Dashed links are correspondences established by inspection or cross-language test vectors. Phase~7/8 closes the algorithmic Bridge-4 packed-loop refinement (\texttt{Lane4}/\texttt{BitSliceVec} to \texttt{klTruncDecode}) and the $<255$ slot guard inside Lean, leaving compiler lowering (Rust MIR/LLVM) and constant-time execution in the external trusted base. Security arguments (right) are outside the formal development.}
+\label{fig:lean}
+\end{figure}
+
+\paragraph{Verified statements}
+\Cref{tab:lean} lists the principal results across six verified areas.
+
+\emph{The universal floor, uniform grid optimality up to $L\le 2^{24}$, and random subtree pruning.} \Cref{thm:floor} is proved in full for $L\le 2^{30}$ by kernel reflection over Boolean-certified envelope tables. In addition, \code{UniformGridOptL20} certifies the exact uniform interleaved minimum up to $L\le 2^{20}$ ($\nv{opt.min20}{2{,}142}$ B at $w\ge 21$ and $\nv{opt.min20.w16}{2{,}107}$ B at $w\ge 16$, witness $(7,17,100)$), \code{UniformGridOptL24} extends uniform optimality certification up to $L\le 2^{24}$ ($\nv{opt.min24}{2{,}056}$ B at $w\ge 21$ and $\nv{dp.u16.24}{2{,}026}$ B at $w\ge 16$, witness $(6,21,99)$, $\nv{v7.6x21.leaves}{12{,}582{,}912}$ leaves), and \code{RandomSubtreePruning} certifies the arbitrary-partition floors ($\nv{arb.20.21}{2{,}062}$ / $\nv{arb.20.16}{2{,}027}$ B at $L\le 2^{20}$ and $\nv{arb.24.21}{1{,}976}$ / $\nv{arb.24.16}{1{,}946}$ B at $L\le 2^{24}$, halving the uniform gap to $\nv{arb.gap}{80}$ B) together with the strict $17^8$ coloring loss ($>\nv{arb.loss.4}{4.2328}$ bits).
+
+\emph{Exact correctness of the LWR scheme.} \Cref{thm:lwr-correct} is proved over integer matrices and restated over wrapping 32-bit machine integers, proving no overflow (largest partial sum $\nv{lean.maxsum}{71{,}826{,}908}<2^{31}$) and exact equality with the integer model.
+
+\emph{Subspace uniformity for $U_2LU_1$.} Module \code{GrassmannU2LU1} proves unconditional full rank $d$, derives the analytic total-variation distance $\Delta(\calD_d,U_d)<2^{2d-m}$, checks $m=4,d=2$ exhaustively ($\Delta=61/\nv{u2lu1.m4den}{2{,}240}$), and certifies the $m=173$ four-decimal bounds $<2^{-\nv{u2lu1.d9}{155.0028}}$, $<2^{-\nv{u2lu1.d8}{157.0056}}$, and $<2^{-\nv{u2lu1.d11}{151.0007}}$ (joint $<2^{-\nv{u2lu1.joint}{150.892}}$).
+
+\emph{Gabidulin codes, \sch{Rank-v7-Bal-Lane4} capacity, and Bridge-4 closure with $<255$ guard.} The development proves the MRD distance $>N-K$ over arbitrary characteristic-two fields, key-equation correctness up to $\floor{(N-K)/2}$, Rabin irreducibility~\cite{Rab80} for $\F_{2^{151}}$ and $\F_{2^{173}}$, concrete $[150,2]$ and $[168,2]$ instantiations, and the \sch{Rank-v7-Bal-Lane4} capacity invariant $2K+3t=253<255$ at $t=83$ with zero failure (\code{aliquot_rank_v7_bal_lane4_verified}). Closing the algorithmic Bridge-4 packed refinement gap, the bridge modules (\code{Bridge4PackedLayer4A}, \code{Bridge4PackedLayer4B} and \code{Bridge4PackedRefinement}) formalize the \code{Lane4}, \code{BitSliceVec} and \code{GfWords} 4-word bit-plane machine model (\code{bsXor}, \code{bsMaskSelect}, \code{bsSelectVec}, \code{bsShl2}, \code{bsMulMod}, \code{bsSq}, \code{bsSq151Fast}, \code{gfWordsCtNz}, \code{gfWordsCtSelect}), prove packed loop invariants for the $V,N,u$ vectors, Frobenius normalization and Ore $q$-division, certify the sharp $2K+3t<255$ capacity boundary via \code{lane4_keepMask_boundary_255_sharp} and \code{lane4_keepMask_guard_255_sound} (matching Rust slice bounds), and derive end-to-end refinement \code{packedDecode_eq_klTruncDecode} and concrete zero-DFR recovery (\code{packedDecode173_rank_v7_bal_lane4_zero_dfr}) over $\F_{2^{151}}$, $\F_{2^{173}}$, $\F_{2^{31}}$ and $\F_{2^5}$.
+
+\emph{Constraint algebra for the privacy primitives.} \Cref{lem:nyberg} and \cref{prop:lrs-selector} are proved over arbitrary characteristic-two fields together with a pairwise-product necessity counterexample and a degree-four masking bijection.
+
+\begin{table}[!tbp]
+\centering\small
+\caption{Principal machine-checked results. Each statement concerns a mathematical or bit-plane machine model written in Lean.}
+\label{tab:lean}
+\setlength{\tabcolsep}{4.3pt}
+\begin{tabular}{@{}L{31mm}L{64mm}L{42mm}@{}}
+\toprule
+Result in this paper & Lean theorem(s) & Model \\
+\midrule
+\Cref{thm:floor} (size floor) & \code{theorem_p5_5a1_universal_floor_L20}, \code{..._L30}, \code{treeDP_eq_steinerSubsetCount} & complete heap, two cost functions \\
+Uniform $L\le 2^{24}$ opt. & \code{uniform_grid_opt_L20_w21}, \code{uniform_grid_opt_L24_w21}, \code{..._L24_w16} & uniform $(K,\tau)$ interleaved grids \\
+Arb.\ pruning \& coloring & \code{arbitrary_partition_floor_L20_w21}, \code{..._L24_w21}, \code{unavoidable_coloring_loss_17_8} & arbitrary binary tree partitions \\
+$U_2LU_1$ subspace TVD & \code{grassmann_u2lu1_analytic_tv_bound}, \code{grassmann_m173_joint_union_bound} & $\mathrm{Gr}(d,m)$ and $m=173$ bounds \\
+\Cref{thm:lwr-correct} (LWR) & \code{aliquot_lwr_end_to_end_exact_dfr_zero}, \code{..._rust_i32_u32_refines_zero_dfr} & integer matrices, 32-bit arithmetic \\
+\Cref{prop:rank-correct}, \sch{Rank-v7} & \code{aliquot_rank_v7_bal_lane4_verified}, \code{gabidulinCode_isMRDCode}, \code{gf2_173_gabidulin_168_2_concrete_mrd_bridge} & $\F_2$-spans, $[150,2]$ and $[168,2]$ Gabidulin codes ($t\le 83$) \\
+Bridge-4 packed loop & \code{packedDecode_eq_klTruncDecode}, \code{lane4_keepMask_guard_255_sound}, \code{packedDecode173_rank_v7_bal_lane4_zero_dfr} & 4-word bit-plane \code{Lane4} loops ($<255$ guard) \\
+Field construction & \code{rabin_prime_deg_irreducible}, \code{polyF151_irreducible}, \code{polyF173_irreducible} & $\F_2[X]$ and its quotients \\
+\Cref{lem:nyberg}, \cref{prop:lrs-selector} & \code{nyberg_sbox_unique_witness_char2}, \code{h34_nonfull_ring_tensor_end_to_end_soundness} & characteristic-two constraints and 6-mask bijection \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Trusted components}
+\Cref{fig:lean} and the items below delineate what remains outside the Lean proofs.
+\begin{enumerate}
+\item \emph{Compiler lowering and manual transcription.} The Lean models of LWR arithmetic, \code{Lane4}/\code{BitSliceVec} packed decoding, range guards and masking formulas are written manually in Lean without automated extraction from Rust. While the algorithmic packed-loop refinement into \code{klTruncDecode} and its $<255$ guard are proved inside Lean, mechanized Rust MIR/LLVM compilation lowering \code{gabidulin_bitsliced_ct.rs} into the \code{Lane4} model remains outside the formal proof (\cref{op:bridge4}), with $\nv{xl.p7total}{96}$ cross-language test vectors providing empirical parity.
+\item \emph{Probability and cryptography.} The formal suite contains no probability theory or random-oracle reductions. Those arguments stay in prose proofs (\cref{thm:sig-euf,thm:dual-cca,thm:lrs-sec,thm:zgcf-omuf,thm:zgcf-blind}).
+\item \emph{Constant-time execution and hardware.} Memory safety, hardware timing barriers (\code{core::hint::black_box}), secret zeroization and compiler-emitted machine code lie outside Lean (\cref{op:ct}).
+\item \emph{The proof checker.} All $\nv{lean.audited}{160}$ certificates rely on the standard Lean~4 kernel (version~4.36.0) without re-checking in an independent verifier.
+\end{enumerate}
+
+The checked margins remain $\nv{lwr.margin}{17}$ out of $\nv{lwr.thr}{16{,}384}$ for LWR and zero surplus slots ($t=83$ of $\floor{(168-2)/2}=83$, $2K+3t=253<255$) for \sch{Rank-v7-Bal-Lane4}.

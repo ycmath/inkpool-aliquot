@@ -1,0 +1,329 @@
+{
+  "schema_version": "6.0.0",
+  "suite": "InkPool / Aliquot Phase 6.1 \u2014 H2.4 Aliquot-v6-Dual-Cat1 & H4.4 #![no_std] Post-Oracle Noise_XX",
+  "hard_gates": {
+    "forbid_unsafe_code": true,
+    "no_std_lib_with_alloc": true,
+    "external_crates_count": 0,
+    "algorithmic_design_scope": "unstructured Matrix-LWR (Z_q) + Rank-Metric Gabidulin (GF(2^m)); zero cyclotomic/structured ideal lattices, zero trapdoors, zero rejection-sampling aborts; honest-input DFR=0 (audited separately in Lean 4 and Phase 5/6 theory)",
+    "peer_auth_before_flight3_enforced": true,
+    "peer_auth_api_scope": "enforced_in_callback_api_read_message_2_authorize_and_write_message_3; caller_enforced_in_split_read_message_2_write_message_3; responder_read_message_3_is_open_peer",
+    "failure_tombstoning_enforced": true,
+    "failure_tombstoning_scope": "in_flight_parse_auth_errors_tombstone_to_Failed; out_of_order_calls_return_InvalidState_before_state_mutation",
+    "rank_sampler_mode": "total_panic_free_u2lu1_bad_event_2^-139.195",
+    "rank_sampler_guards": [
+      "total_panic_free_u2lu1",
+      "diagnostic_subspace_contains_one",
+      "diagnostic_bin_planes_full_rank"
+    ],
+    "asm_scan_scope": "h4_4_noise_xx_rs #![no_std] library TU only (target/release/deps/aliquot_noise_xx_rs-*.s); std benchmark harness binary TU excluded from crate div/idiv count",
+    "asm_emit_command": "cargo rustc --release --lib -- --emit=asm -C llvm-args=-x86-asm-syntax=intel",
+    "asm_scan_performed": true,
+    "lib_asm_files_scanned_count": 1,
+    "lib_asm_file_name": "aliquot_noise_xx_rs-d5628558c8437146.s",
+    "lib_asm_line_count": 101361,
+    "lib_asm_digest_shake256_32": "082cac7c83c7e35b26413f6143915c456c4e9a7f95209c9b9ac3be789c13ed58",
+    "bench_harness_bin_div_idiv_count": 12,
+    "release_asm_crate_div_idiv_count": 0
+  },
+  "core_microbenchmarks": {
+    "keccak_f1600_4lanes_avx2_ns": 1640.62,
+    "gf2_151_inv_ct_us": 2.68,
+    "gabidulin_bitsliced_m151_n150_t74_decode_ct_ms": 3.207
+  },
+  "parity_verification": {
+    "cross_language_vector_checks": 4,
+    "cross_language_vector_checks_passed": 4,
+    "cross_language_vector_breakdown": "3 Aliquot-v6-Dual-Cat1 KEM vectors + 1 Post-5.1 InkPool-v5-MQ2-Turbo-128 vector",
+    "rust_handshake_integration_tests": 3,
+    "rust_handshake_integration_tests_passed": 3,
+    "rust_handshake_integration_scope": "Same-implementation Rust Initiator<->Responder Noise_XX round-trip + tamper/peer-auth rejection across Toy/LowPK/Balanced (NOT cross-language parity)",
+    "total_checks": 7,
+    "total_checks_passed": 7,
+    "dual_cat1_vectors_passed": 3,
+    "dual_cat1_vectors_total": 3,
+    "dual_cat1_profiles": [
+      "Aliquot-v6-Dual-Cat1-Toy",
+      "Aliquot-v6-Dual-Cat1-LowPK",
+      "Aliquot-v6-Dual-Cat1-Balanced"
+    ],
+    "suite_id_isolation_verified": true,
+    "mq2_turbo_128_post51_2772b_bit_exact": true,
+    "mq2_turbo_128_sig_shake256_32": "a699f2b6899707611e317e77b26843c3de6e9be297b7299cf1ad705896530b5b",
+    "mq2_phase5_parity_json_2772b_crosschecked": true,
+    "noise_xx_profiles_verified": 3,
+    "all_parity_passed": true
+  },
+  "kem_benchmarks": {
+    "Aliquot-v6-Dual-Cat1-LowPK": {
+      "pk_bytes": 14977,
+      "sk_bytes": 15105,
+      "ct_bytes": 28255,
+      "pk_plus_ct_bytes": 43232,
+      "keygen": {
+        "mean_ms": 5.092,
+        "median_ms": 4.876,
+        "p95_ms": 7.234,
+        "stdev_ms": 1.205
+      },
+      "encaps": {
+        "mean_ms": 5.162,
+        "median_ms": 4.934,
+        "p95_ms": 8.209,
+        "stdev_ms": 1.438
+      },
+      "decaps_ct": {
+        "mean_ms": 8.437,
+        "median_ms": 8.499,
+        "p95_ms": 11.439,
+        "stdev_ms": 1.783
+      },
+      "decaps_under_7ms_target": false
+    },
+    "Aliquot-v6-Dual-Cat1-Balanced": {
+      "pk_bytes": 18281,
+      "sk_bytes": 18409,
+      "ct_bytes": 24955,
+      "pk_plus_ct_bytes": 43236,
+      "keygen": {
+        "mean_ms": 5.875,
+        "median_ms": 5.487,
+        "p95_ms": 9.104,
+        "stdev_ms": 1.717
+      },
+      "encaps": {
+        "mean_ms": 5.926,
+        "median_ms": 5.306,
+        "p95_ms": 9.222,
+        "stdev_ms": 2.023
+      },
+      "decaps_ct": {
+        "mean_ms": 9.924,
+        "median_ms": 9.209,
+        "p95_ms": 17.709,
+        "stdev_ms": 3.351
+      },
+      "decaps_under_7ms_target": false
+    }
+  },
+  "signature_benchmarks": {
+    "InkPool-v5-MQ2-Turbo-128": {
+      "pk_bytes": 53,
+      "sk_bytes": 149,
+      "sig_bytes": 2772,
+      "h_chk_bits": 144,
+      "quicksilver_field": "GF(2^136)",
+      "keygen": {
+        "mean_ms": 1.293,
+        "median_ms": 1.422,
+        "p95_ms": 1.962,
+        "stdev_ms": 0.373
+      },
+      "sign": {
+        "mean_ms": 16.505,
+        "median_ms": 15.901,
+        "p95_ms": 25.104,
+        "stdev_ms": 3.736
+      },
+      "verify": {
+        "mean_ms": 14.009,
+        "median_ms": 13.468,
+        "p95_ms": 22.676,
+        "stdev_ms": 2.855
+      }
+    }
+  },
+  "noise_xx_handshakes": {
+    "LowPK": {
+      "protocol_name": "Noise_XX_AliquotV6DualCat1LowPK+InkPoolV5MQ2Turbo128_SHAKE256AEAD",
+      "pattern": "Noise_XX (3 flights: -> e, <- e ee s es, -> s se)",
+      "wire_bytes_empty_payload": {
+        "flight1_e_bytes": 14981,
+        "flight2_e_ee_s_es_bytes": 46157,
+        "flight3_s_se_bytes": 31180,
+        "total_handshake_bytes": 92318,
+        "kem_wire_bytes": 86464,
+        "sig_wire_bytes": 5650,
+        "aead_tags_and_framing_bytes": 204
+      },
+      "latency": {
+        "flight1_initiator": {
+          "mean_ms": 5.793,
+          "median_ms": 4.778,
+          "p95_ms": 10.335,
+          "stdev_ms": 2.211
+        },
+        "flight2_responder": {
+          "mean_ms": 21.248,
+          "median_ms": 20.611,
+          "p95_ms": 28.879,
+          "stdev_ms": 4.314
+        },
+        "flight3_initiator": {
+          "mean_ms": 45.394,
+          "median_ms": 46.239,
+          "p95_ms": 51.306,
+          "stdev_ms": 4.552
+        },
+        "flight3_responder": {
+          "mean_ms": 23.284,
+          "median_ms": 23.545,
+          "p95_ms": 31.732,
+          "stdev_ms": 4.402
+        },
+        "initiator_total_cpu": {
+          "mean_ms": 51.187,
+          "median_ms": 51.407,
+          "p95_ms": 59.93,
+          "stdev_ms": 5.657
+        },
+        "responder_total_cpu": {
+          "mean_ms": 44.532,
+          "median_ms": 42.452,
+          "p95_ms": 55.233,
+          "stdev_ms": 7.098
+        },
+        "end_to_end_cpu": {
+          "mean_ms": 95.72,
+          "median_ms": 99.233,
+          "p95_ms": 106.453,
+          "stdev_ms": 10.513
+        }
+      },
+      "transcript_hash_agreement": true,
+      "mutual_static_identity_agreement": true,
+      "bidirectional_transport_verified": true,
+      "active_mitm_and_tamper_tests": "11/11"
+    },
+    "Balanced": {
+      "protocol_name": "Noise_XX_AliquotV6DualCat1Balanced+InkPoolV5MQ2Turbo128_SHAKE256AEAD",
+      "pattern": "Noise_XX (3 flights: -> e, <- e ee s es, -> s se)",
+      "wire_bytes_empty_payload": {
+        "flight1_e_bytes": 18285,
+        "flight2_e_ee_s_es_bytes": 46161,
+        "flight3_s_se_bytes": 27880,
+        "total_handshake_bytes": 92326,
+        "kem_wire_bytes": 86472,
+        "sig_wire_bytes": 5650,
+        "aead_tags_and_framing_bytes": 204
+      },
+      "latency": {
+        "flight1_initiator": {
+          "mean_ms": 7.014,
+          "median_ms": 5.974,
+          "p95_ms": 11.414,
+          "stdev_ms": 2.614
+        },
+        "flight2_responder": {
+          "mean_ms": 25.889,
+          "median_ms": 24.86,
+          "p95_ms": 46.671,
+          "stdev_ms": 11.055
+        },
+        "flight3_initiator": {
+          "mean_ms": 54.476,
+          "median_ms": 48.399,
+          "p95_ms": 89.469,
+          "stdev_ms": 21.486
+        },
+        "flight3_responder": {
+          "mean_ms": 32.907,
+          "median_ms": 27.289,
+          "p95_ms": 57.954,
+          "stdev_ms": 13.982
+        },
+        "initiator_total_cpu": {
+          "mean_ms": 61.49,
+          "median_ms": 55.996,
+          "p95_ms": 99.209,
+          "stdev_ms": 22.065
+        },
+        "responder_total_cpu": {
+          "mean_ms": 58.797,
+          "median_ms": 58.21,
+          "p95_ms": 96.371,
+          "stdev_ms": 20.051
+        },
+        "end_to_end_cpu": {
+          "mean_ms": 120.287,
+          "median_ms": 111.385,
+          "p95_ms": 195.58,
+          "stdev_ms": 40.208
+        }
+      },
+      "transcript_hash_agreement": true,
+      "mutual_static_identity_agreement": true,
+      "bidirectional_transport_verified": true,
+      "active_mitm_and_tamper_tests": "11/11"
+    }
+  },
+  "transport_aead_throughput": {
+    "cipher": "SHAKE256-Encrypt-then-MAC-256bTag",
+    "tag_bytes": 32,
+    "msg_4096B": {
+      "msg_bytes": 4096,
+      "seal_us": 41.87,
+      "open_us": 26.36,
+      "seal_mib_per_sec": 93.29,
+      "open_mib_per_sec": 148.21
+    },
+    "msg_16384B": {
+      "msg_bytes": 16384,
+      "seal_us": 127.9,
+      "open_us": 187.67,
+      "seal_mib_per_sec": 122.17,
+      "open_mib_per_sec": 83.26
+    }
+  },
+  "dudect_constant_time_audit": {
+    "total_paired_measurements": 10000,
+    "total_two_class_pairs": 5000,
+    "measurement_accounting_note": "10,000 timed executions arranged as 5,000 two-class pairs (2,500 pairs = 5,000 executions per Cat-1 profile)",
+    "threshold_abs_t": 4.5,
+    "max_observed_abs_t": 0.2966,
+    "all_passed": true,
+    "targets": [
+      {
+        "label": "Aliquot-v6-Dual-Cat1-LowPK::decaps_ct (valid vs tampered LWR/Rank CT)",
+        "total_measurements": 5000,
+        "paired_trials": 2500,
+        "class0_mean_ns": 10775280.88,
+        "class1_mean_ns": 10733512.49,
+        "welch_t_cropped": 0.2342,
+        "welch_abs_t": 0.2342,
+        "welch_t_raw": 1.0165,
+        "passed_threshold_4_5": true
+      },
+      {
+        "label": "Aliquot-v6-Dual-Cat1-Balanced::decaps_ct (valid vs tampered LWR/Rank CT)",
+        "total_measurements": 5000,
+        "paired_trials": 2500,
+        "class0_mean_ns": 12901818.74,
+        "class1_mean_ns": 12970625.76,
+        "welch_t_cropped": -0.2966,
+        "welch_abs_t": 0.2966,
+        "welch_t_raw": 0.3919,
+        "passed_threshold_4_5": true
+      }
+    ]
+  },
+  "total_wall_seconds": 133.8,
+  "platform_metadata": {
+    "schema": "D4-platform-metadata-v1",
+    "collected_utc": "2026-12-10T02:17:10Z",
+    "os_platform": "Windows-11-10.0.26300-SP0",
+    "os_system": "Windows",
+    "os_release": "11",
+    "machine_arch": "AMD64",
+    "cpu_model": "Intel(R) Core(TM) Ultra 7 155H",
+    "logical_cores": 22,
+    "total_physical_ram_bytes": 33851396096,
+    "total_physical_ram_gib": 31.53,
+    "rustc_version": "rustc 1.87.0 (17067e9ac 2025-05-09)",
+    "cargo_version": "cargo 1.87.0 (99624be96 2025-05-06)",
+    "rust_profile": "release (opt-level=3)",
+    "rustflags_env": "",
+    "python_version": "3.14.0",
+    "python_implementation": "CPython"
+  }
+}

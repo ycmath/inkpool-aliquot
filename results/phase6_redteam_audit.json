@@ -1,0 +1,338 @@
+{
+  "schema_version": "6.1.0",
+  "suite": "InkPool / Aliquot Phase 6 Frontier Adversarial Red-Team Audit (H3.4, H2.4/H2.1, H3.1)",
+  "module_6a_h34_lrs_tensor": {
+    "wall_ms": 76429.38,
+    "live_zd_p5c_lrs_a3_singular": {
+      "zero_day_id": "ZD-P5C-LRS-A3-SINGULAR",
+      "legacy_scopes_queried": 315,
+      "legacy_singular_scopes": 226,
+      "legacy_singular_fraction": 0.7175,
+      "exact_256bit_k_recovered": true,
+      "mod232_pr_zero_exact": "683/1024",
+      "mod232_walsh_bias_exact": "171/512",
+      "retired_square_colloid_vrf_128_blocked": true,
+      "colloid_vrf_128_v2_production_constructor_fullrank": "16/16",
+      "colloid_rect_256x1024_fullrank": "16/16",
+      "colloid_rect_uniform_hamming_vol_log2": -367.2714,
+      "colloid_rect_gv_dmin_81_indep_heuristic_bits": -128.154,
+      "colloid_rect_gv_dmin_81_bias_bits": -128.15,
+      "colloid_rect_overlapping_input_independence_caveat": "1024 Mod232 units share overlapping 10-subsets of 256-bit u_1 and fixed-weight-513 rows differ from i.i.d. uniform; Rain256DM is recommended for production PRF/VRF deployments.",
+      "rain256_dm_even_mansour_broken": true,
+      "wall_ms": 15840.38
+    },
+    "immutable_precomputed_ring_tensor_verified": true,
+    "exhaustive_lexicographic_bound_checks": "4096/4096",
+    "envoy_char2_orthogonality_and_oob": {
+      "unpatched_weight3_forgery_passes_qs": true,
+      "patched_orthogonality_rejections": "64/64",
+      "patched_oob_zero_slot_rejections": "64/64",
+      "live_128b_r33_oob_s0_rejected": true
+    },
+    "rain256_dm_and_nyberg_x0": {
+      "multi_scope_even_mansour_broken": "3/3",
+      "deg4qs_nyberg_x0_checks": {
+        "Honest_X0": true,
+        "Cheat_z0_to_0": false,
+        "Cheat_y0_to_1": false
+      }
+    },
+    "hvzk_and_deanonymization": {
+      "unmasked_b3_deanonymization_hits": "16/16",
+      "masked_3vole_deanonymization_hits": "0/16",
+      "e_wire_welch_t": -0.6324,
+      "e_wire_welch_p": 0.5271,
+      "a3_mask_welch_t": -2.203,
+      "a3_mask_welch_p": 0.0276,
+      "a3_bit_mean": 0.504,
+      "tag_to_pk_pearson_r": 0.0404,
+      "tag_to_pk_pearson_p": 0.7468
+    },
+    "full_span_128b_wire_tamper_rejections": "22/22",
+    "wire_and_soundness": {
+      "pk_bytes": 53,
+      "tag_bytes": 32,
+      "sig_bytes_compact_constant_to_2pow20": 3890,
+      "sig_bytes_fast_tau11": 5162,
+      "merkle_baseline_R1M_bytes": 48756,
+      "merkle_baseline_R1M_extrapolated": true,
+      "compression_vs_merkle_R1M_x": 12.53,
+      "h_chk_bits": 256,
+      "quicksilver_batching_algebra": "GF(2^128) x GF(2^128) (two independently weighted GF(2^128) lanes; product algebra with zero divisors)",
+      "quicksilver_batching_lanes": 2,
+      "quicksilver_batching_bits": 256,
+      "stage1_union_bits": 251.1926,
+      "h_chk_stage1_bits": 251.61,
+      "deg4_stage2_rom_bits": 128.0
+    },
+    "verdict": "SURVIVED_PHASE61_H34_GF128X2_CONSTANT_SIZE_ZERO_LATTICE_LRS"
+  },
+  "module_6b_h24_dual_cat1_and_h21": {
+    "wall_ms": 20811.59,
+    "rank_sampler_f2_gauss_fuzz_errors_out_of_2000": 0,
+    "suite_id_seed_isolation_verified": true,
+    "lwr_v6_dfr_boundary": {
+      "Hardened_L1_548": {
+        "err_4q": 16367,
+        "threshold_4q": 16384,
+        "corner_fails_out_of_32": 0
+      },
+      "TRAP_OverBudget_L1_550": {
+        "err_4q": 16423,
+        "threshold_4q": 16384,
+        "corner_fails_out_of_32": 32
+      }
+    },
+    "live_lll_bkz20_positive_controls": {
+      "Scaled_LWRv6_n14_q8192_s8": {
+        "lll_recovery": "3/3",
+        "bkz20_recovery": "3/3"
+      },
+      "Scaled_LWRv6_n20_q8192_s8": {
+        "lll_recovery": "3/3",
+        "bkz20_recovery": "3/3"
+      }
+    },
+    "h24_dual_cat1_profiles": {
+      "Aliquot-v6-Dual-Cat1-LowPK": {
+        "pk_bytes": 14977,
+        "ct_bytes": 28255,
+        "pk_plus_ct_bytes": 43232,
+        "delta_vs_p5_balanced_pct": -13.31,
+        "delta_vs_p4_dual_pct": -33.51,
+        "bitsliced_roundtrip_pass": true,
+        "attack_a_upper128b_rank_injection_rejected": true,
+        "attack_b_lwr_6x6_vtail_injection_rejected": null,
+        "attack_c_rank_spare_bit_rejections": "2/2",
+        "verdict": "SURVIVED_PHASE6_H24_CAT1_ZERO_DFR_CCA2"
+      },
+      "Aliquot-v6-Dual-Cat1-Balanced": {
+        "pk_bytes": 18281,
+        "ct_bytes": 24955,
+        "pk_plus_ct_bytes": 43236,
+        "delta_vs_p5_balanced_pct": -13.31,
+        "delta_vs_p4_dual_pct": -33.5,
+        "bitsliced_roundtrip_pass": true,
+        "attack_a_upper128b_rank_injection_rejected": true,
+        "attack_b_lwr_6x6_vtail_injection_rejected": true,
+        "attack_c_rank_spare_bit_rejections": "2/2",
+        "verdict": "SURVIVED_PHASE6_H24_CAT1_ZERO_DFR_CCA2"
+      }
+    },
+    "security_model_boundary_audit": {
+      "aliquot_v6_dual_cat1_regime": "NIST-Cat-1 (128b per-leg FO preimage ~2^64 Grover calls of SHAKE256 + full PKE re-enc; 256b combined)",
+      "aliquot_v5_dual_balanced_regime": "Literal-Q128 (256b per-leg FO preimage -> 2^128 Grover even after 1 oracle break; 49,872 B)",
+      "qrom_ind_cca2_combiner_status": "Conditional (exact DFR=0 eliminates delta=0; concrete QROM split-PRF bound pending)"
+    },
+    "h21_kappa_probe_audit": {
+      "e8_exact_threshold_kappa_star": 0.5,
+      "independent_5key_128restart_kappa_S_lo_median": 0.49628,
+      "independent_5key_128restart_kappa_S_lo_range": [
+        0.49003,
+        0.50087
+      ],
+      "independent_spectral_upper_bound_median": 0.62561,
+      "theorist_20key_kappa_B_feasible_lo_median": 0.3778,
+      "theorist_20key_kappa_S_feasible_lo_median": 0.49596,
+      "theorist_20key_kappa_S_svd_upper_bound_median": 0.62456,
+      "formal_shor_sdp_solved": false,
+      "certified_bits_per_coord_gain": 0.0,
+      "verdict": "DEFERRED_0_0_BITS_PER_COORD_CERTIFIED_UNDER_HEURISTIC_PROBE"
+    }
+  },
+  "module_6c_h31_blind_2pc": {
+    "wall_ms": 414417.54,
+    "caught_and_patched_phase6_findings": {
+      "ZD-P6-H31-OFFLINE-MULTIWIT-KZ20": {
+        "pre_patch_turbo_offline_bits": 124.45,
+        "pre_patch_onlineopt_offline_bits": 124.17,
+        "patched_stage1_union_bits_turbo_zerogrind": 137.96,
+        "patched_stage1_union_bits_onlineopt": 137.09,
+        "patched_toy_multiwit_rejections": "90/90",
+        "verdict": "CLOSED_144B_HCHK_GF256_STAGE1_GE_137B"
+      },
+      "CT-P6-H31-NONCE-TIMING": {
+        "independent_16trial_check": {
+          "InkPool-Blind-2PC-Turbo-128": {
+            "trials": 16,
+            "pearson_r_nonce_vs_grind_iters": -0.53147,
+            "normalized_nonce_u32_mean": 0.4842,
+            "pre_patch_sequential_r": 1.0
+          },
+          "InkPool-Blind-2PC-OnlineOpt-128": {
+            "trials": 16,
+            "pearson_r_nonce_vs_grind_iters": 0.01001,
+            "normalized_nonce_u32_mean": 0.5319,
+            "pre_patch_sequential_r": 1.0
+          }
+        },
+        "verdict": "CLOSED_RANDOMIZED_AFFINE_NONCE_BIJECTION"
+      },
+      "ARCH-P6-H31-ONLINE-DEALER": {
+        "preprocessing_model": "ideal_F_Prep_hybrid_preallocated_single_use_tapes",
+        "single_session_unbiased_mac_key": true,
+        "runner_holds_dealer_ref": false,
+        "single_use_tape_reuse_blocked": true,
+        "production_api_returns_only_sig_and_channel": true,
+        "pre_agreed_pk_s_mismatch_aborted": true,
+        "online_dealer_calls": 0,
+        "dealer_public_offline_api": [
+          "beaver_batch",
+          "frob_inv_chain_batch",
+          "input_masks_for_party",
+          "linear_op_batch",
+          "provision_custom_tapes",
+          "provision_session_tapes",
+          "unpack_bits_batch"
+        ],
+        "verdict": "CLOSED_PREALLOCATED_SINGLE_USE_F_PREP_TAPES"
+      }
+    },
+    "rain128_3round_multitweak_even_mansour_broken": true,
+    "symmetric_malicious_user_forged_opening_caught": true,
+    "nyberg_zero_and_branchless_suite": {
+      "mechanism": "10_step_Itoh_Tsujii_Frobenius_Beaver_chain_plus_fused_Frob1",
+      "public_W_Xrho_openings": 0,
+      "public_zero_status_bits_leaked": 0,
+      "host_zero_indicator_branches": 0,
+      "mixed_zero_and_nonzero_lanes": 64,
+      "exact_zero_lanes_verified": 4,
+      "lemma_p5c3_identities_verified": true,
+      "all_zero_256_otp_chi2_df255": 221.69,
+      "all_nonzero_256_otp_chi2_df255": 223.38,
+      "zero_otp_artifacts_on_all_zero_input": 0,
+      "corrupted_frob_triple_caught": true,
+      "dfr_aborts_on_honest_zero": 0
+    },
+    "malicious_spdz_tamper_catch_rate": "19/19 (100.0%)",
+    "blindness_indistinguishability": {
+      "profile_tested": "InkPool-Blind-2PC-ZeroGrind-Toy",
+      "paired_blind_sessions": 12,
+      "public_W_Xrho_openings": 0,
+      "opened_nyberg_otp_bytes_tested": 23040,
+      "opened_nyberg_otp_chi2_df255": 301.82,
+      "opened_nyberg_otp_bit_mean": 0.49829,
+      "signer_rx_chi2_df255": 223.19,
+      "signer_rx_bit_mean": 0.49948,
+      "max_abs_view_to_sig_corr": 0.0196,
+      "max_abs_view_to_msg_corr": 0.08469,
+      "greedy_corr_distinguisher_win_rate": 0.4167,
+      "scope_note": "Empirical sanity check complementing formal Theorem P6-H3.1-1 (0-bit OTP TVD in F_Prep-hybrid)",
+      "blindness_verdict": "PASS_ZERO_LEAK_OTP_AND_RX_UNIFORM"
+    },
+    "concurrent_omuf_and_ros": {
+      "profile_tested": "InkPool-Blind-2PC-ZeroGrind-Toy",
+      "harness_role": "ZeroGrind-Toy single-process interleaving and output-consistency harness (NOT a black-box concurrent OMUF reduction or loss_factor=1 proof)",
+      "omuf_proof_status": "OPEN_RESEARCH_OBLIGATION_TOY_HARNESS_ONLY",
+      "black_box_concurrent_omuf_proven": false,
+      "loss_factor_1_proven": false,
+      "interleaved_concurrent_honest_sessions": 8,
+      "interleaved_malicious_aborted_zero_oracle_queries": 2,
+      "pre_unlock_fault_note": "Counts the 2 pre-unlock SimPhase2 fault test cases only; oracle call at step_2 precedes abort-capable post-unlock SimUnlock2 check, so universal 0-query abort bound is unproved",
+      "custom_arbitrary_mac_forgery_aborted_zero_queries": true,
+      "asymmetric_wire_view_divergence_caught": true,
+      "prehash_oracle_queries_consumed": 8,
+      "simulator_sk_access": false,
+      "harness_reads_in_process_user_state": true,
+      "harness_omits_pre_unlock_circuit_gate_transcript": true,
+      "harness_uses_per_session_lock_dict": true,
+      "harness_calls_oracle_before_post_unlock_mac_check": true,
+      "stateless_signer_key_reused": true,
+      "distinct_joint_salts": 8,
+      "ros_and_splice_forgeries_rejected": "27/27",
+      "zerogrind_prehash_omuf_scope": "CONJECTURED_TARGET_OPEN_RESEARCH_OBLIGATION_TOY_HARNESS_ONLY",
+      "two_phase_modes_omuf_scope": "EXPERIMENTAL_OPEN_RESEARCH_OBLIGATION_PENDING_2PHASE_C2_SIMULATOR",
+      "disclosed_simulator_limitations": [
+        "reads_in_process_user_fields_salt_u_seed_u_mu_and_fault_mode",
+        "omits_real_pre_unlock_spdz_circuit_gate_messages",
+        "uses_deterministic_com_lock_and_per_session_rom_lock_table_instead_of_shared_rom_with_q_h_bound",
+        "calls_prehash_sign_oracle_before_abort_capable_post_unlock_simunlock2_mac_check"
+      ]
+    },
+    "live_2pc_parity_verified": {
+      "InkPool-Blind-2PC-Toy": {
+        "pk_bytes": 37,
+        "sig_bytes": 926,
+        "compression_vs_p5_166364B": 179.66,
+        "production_api_verified": true,
+        "bit_exact_single_party_parity": true,
+        "upper_16b_hchk_and_upper_128b_a1_tamper_rejected": true,
+        "online_bidir_wire_bytes": 1736688,
+        "nyberg_inversions": 3756,
+        "nyberg_sbox_rounds": 600,
+        "public_zero_status_bits_leaked": 0
+      },
+      "InkPool-Blind-2PC-OnlineOpt-128": {
+        "pk_bytes": 53,
+        "sig_bytes": 3684,
+        "compression_vs_p5_166364B": 45.16,
+        "production_api_verified": true,
+        "bit_exact_single_party_parity": true,
+        "upper_16b_hchk_and_upper_128b_a1_tamper_rejected": true,
+        "online_bidir_wire_bytes": 58253712,
+        "nyberg_inversions": 145866,
+        "nyberg_sbox_rounds": 870,
+        "public_zero_status_bits_leaked": 0
+      }
+    },
+    "locked_128b_profiles_summary": {
+      "InkPool-Blind-2PC-Turbo-128": {
+        "pk_bytes": 53,
+        "sig_bytes": 2952,
+        "compression_vs_p5_x": 56.36,
+        "stage1_union_bits": 137.96,
+        "kz20_rom_bits": 128.0,
+        "online_bidir_bytes": 163309664,
+        "verdict": "SURVIVED_PHASE6_H31_BLIND_2PC"
+      },
+      "InkPool-Blind-2PC-ZeroGrind-128": {
+        "pk_bytes": 53,
+        "sig_bytes": 3348,
+        "compression_vs_p5_x": 49.69,
+        "w_grind": 0,
+        "p_open_exact": 1.0,
+        "stage1_union_bits": 137.96,
+        "kz20_rom_bits": 128.0,
+        "online_bidir_bytes": 278160912,
+        "omuf_proof_status": "OPEN_RESEARCH_OBLIGATION_TOY_HARNESS_ONLY",
+        "verdict": "SURVIVED_PHASE6_H31_BLIND_2PC_SINGLE_PASS_OMUF_OPEN"
+      },
+      "InkPool-Blind-2PC-OnlineOpt-128": {
+        "pk_bytes": 53,
+        "sig_bytes": 3684,
+        "compression_vs_p5_x": 45.16,
+        "total_leaves": 4096,
+        "leaf_reduction_vs_zerogrind_x": 5.25,
+        "stage1_union_bits": 137.09,
+        "kz20_rom_bits": 128.0,
+        "online_bidir_bytes": 58253712,
+        "verdict": "SURVIVED_PHASE6_H31_BLIND_2PC"
+      }
+    },
+    "verdict": "SURVIVED_PHASE6_H31_STATELESS_ABORT_FREE_BLIND_2PC"
+  },
+  "total_wall_seconds": 511.69,
+  "summary_counts": {
+    "phase6_rows_audited": 13,
+    "phase6_traps_and_zero_days_eliminated_or_patched": 6,
+    "phase6_hypotheses_deferred_or_falsified": 1,
+    "phase6_surviving_128b_frontier_profiles": 6
+  },
+  "eliminated_patched_or_falsified_list": [
+    "ZD-P5C-LRS-A3-SINGULAR, APP-P3-COLLOID-PROD-UNPATCHED & CT-P5C-LRS-SIGNER-IDX-LOAD (live ~315-scope exact 256b k recovery; retired COLLOID_VRF_128 replaced by rectangular 256x1024 COLLOID_VRF_128_V2; cured via Rain256DM + H3.4 Tensor LRS)",
+    "TRAP-P6-H34-CHAR2-WEIGHT3-AND-OOB & APP-P6-H34-STAGE1-CHI128 (char-2 weight-3 & OOB cured + lifted Deg4QS to two independently weighted GF(2^128) lanes [GF(2^128) x GF(2^128)] Stage-1 251.19b + immutable PrecomputedRingTensor)",
+    "TRAP-P6-H34-DEG4-B3-DEANON (unmasked Degree-4 B_3 16/16 deanonymization; cured via 6-VOLE-mask GF(2^128) x GF(2^128) upper-triangular bijection 0/16 leaks)",
+    "HYP-P6-H2.1-VORONOI-E8-KAPPA (DEFERRED: 0.0 bits/coord certified under heuristic alternating-maximization probe & SVD bound > 0.62; formal Shor-SDP unsolved)",
+    "ZD-P6-H31-OFFLINE-MULTIWIT-KZ20 & APP-P6-H31-NYBERG-ZERO-LEAK (144b H_chk + GF(2^256) Stage-1 >= 137.09b; private 10-step Frobenius-Beaver Nyberg chain with 0 public W=X*rho openings & 0 zero-status bits leaked)",
+    "CT-P6-H31-NONCE-TIMING & APP-P6-H31-AFFINE-NONCE-DENSITY (ZeroGrind-128 elevated as primary single-pass fixed-iter-1 nonce profile with prehash oracle + pre-agreed pk_s binding + ZeroGrind-Toy interleaving harness; black-box concurrent OMUF open research obligation [APP-P6-H31-OMUF-SIMULATOR-GAP])",
+    "ARCH-P6-H31-ONLINE-DEALER & APP-P6-H31-HARNESS-IDEAL-PREP (strict preallocated single-use per-party offline tapes in ideal F_Prep-hybrid; 0 online dealer calls; 19/19 active tamper catch)"
+  ],
+  "surviving_phase6_128b_frontier_profiles": [
+    "InkPool-LRS-Tensor-128 (H3.4: 53B PK, 32B Tag, 3,890B constant R=2..2^20 [12.53x vs extrapolated 48,756B Merkle, 7.24x at R=1024], GF(2^128) x GF(2^128) Stage-1 251.19b, 0 lattices, 0 aborts)",
+    "Aliquot-v6-Dual-Cat1-LowPK (H2.4: 14,977B PK, 28,255B CT, Sum 43,232B [-13.31% vs P5, -33.51% vs P4], DFR=0, NIST Cat-1)",
+    "Aliquot-v6-Dual-Cat1-Balanced (H2.4: 18,281B PK, 24,955B CT, Sum 43,236B [-13.31% vs P5, -33.50% vs P4], DFR=0, NIST Cat-1)",
+    "InkPool-Blind-2PC-ZeroGrind-128 (H3.1 PRIMARY Single-Pass: 53B PK, 3,348B Sig [49.69x], w_grind=0, p_open=1.0, disjoint L=21,504, fixed-iter-1 nonce, 278.16MB BiDir / 1,029 rnds ideal F_Prep; concurrent OMUF open research obligation)",
+    "InkPool-Blind-2PC-Turbo-128 (H3.1 2-Phase Experimental: 53B PK, 2,952B Sig [56.36x vs P5 166,364B], exact p_open=0.104753, 144b H_chk/GF256, 0 aborts)",
+    "InkPool-Blind-2PC-OnlineOpt-128 (H3.1 2-Phase Experimental: 53B PK, 3,684B Sig [45.16x], exact p_open=0.996001, tau=16 K=8 L=4,096 [5.25x fewer leaves], 0 aborts)"
+  ]
+}

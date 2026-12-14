@@ -1,0 +1,72 @@
+% ============================================================================
+\section{Preliminaries and Security Models}
+\label{sec:prelim}
+% ============================================================================
+
+\subsection{Notation and conventions}
+\label{sec:notation}
+
+The security parameter is $\lambda=128$. Logarithms are to base two. Sizes are in bytes (B), with $1\ \mathrm{kB}=10^3$ bytes and $1\ \mathrm{MB}=10^6$ bytes, whereas process memory uses binary KiB ($2^{10}$ bytes) and MiB ($2^{20}$ bytes). For a positive integer $q$, $\Z_q$ is the ring of integers modulo $q$ with representatives in $\set{0,\dots,q-1}$, and $\F_{p^k}$ is the field with $p^k$ elements. The $\ell_1$ and $\ell_\infty$ norms of an integer vector $v$ are $\norm{v}_1$ and $\norm{v}_\infty$. We write $x\sample X$ for uniform sampling from a finite set and $x\gets\mathsf{A}(\cdot)$ for assignment. $\XOF$ denotes SHAKE256~\cite{FIPS202} used as an extendable-output function under a fixed domain-separation label. Distinct labels are used for distinct purposes and are omitted from the notation. An attack that costs $x$ bits needs about $2^x$ elementary operations in the cost model named with the estimate.
+
+Each statement has one of five statuses. It is \emph{proved} in the text, \emph{machine-checked} in Lean~4 (\cref{sec:lean}), \emph{sketched} when its argument is outlined without a complete proof, \emph{estimated} when a number is the output of a cost estimator, or \emph{open}.
+
+\subsection{Design invariants}
+\label{sec:invariants}
+
+The suite is defined by five design rules. Each removes a specific attack surface. The security of each construction is a separate question, treated in \cref{sec:sig,sec:kem,sec:privacy,sec:transport-lean}.
+
+\begin{description}[leftmargin=1.7em,itemsep=3pt]
+\item[I1. No quotient-ring structure in hard instances.] Every public matrix is uniformly random over $\Z_q$, $\F_2$, $\F_4$, $\F_{16}$ or $\F_{2^m}$ and is expanded from a seed by an extendable-output function. No instance is defined over a polynomial quotient ring such as $\Z_q[x]/(x^n+1)$ or $\F_2[x]/(x^r-1)$, and no key or ciphertext is a module element over such a ring. The suite therefore contains no ideal or module lattices and no cyclic or quasi-cyclic codes. Extension fields $\F_{2^m}$ occur as alphabets of rank-metric codes and as proof-system fields. The $\F_{2^m}$-linearity of rank-metric codes remains, and the algebraic attacks of \cref{sec:kem-rank} exploit it.
+\item[I2. No secret trapdoor.] Secret keys are short or low-rank solutions of public unstructured systems. No scheme hides a structured code or a lattice trapdoor, and decryption uses a decoder for a public code.
+\item[I3. No secret-dependent restarts.] Signing, encapsulation and issuance never restart or abort on a predicate of secret data, in contrast to Fiat--Shamir with aborts~\cite{Lyu09}. Signing searches a public counter until a hash of public transcript data meets a public condition, and the length of this search is a function of the signature. Key generation for the MinRank relation re-samples on rank deficiency occurring with probability below $2^{-\nv{mr4.weak}{45.6}}$ ($25\times 25$) and below $2^{-\nv{mr4v7.weak}{51.6}}$ ($28\times 28$).
+\item[I4. Exact correctness.] Decryption returns the encrypted message for every key pair output by key generation and every choice of encryption randomness.
+\item[I5. Implementation discipline.] The reference implementations of the signatures, the KEMs, the ring signature and the handshake are written in Rust without \texttt{unsafe} and without external dependencies, in a constant-time style on secret-dependent paths. The primitives are cross-checked against independent Python implementations across $\nv{xl.total}{84}$ vectors from Phases~1 to~6.1, $\nv{hs.itests}{3}$ Rust handshake integration tests and $\nv{xl.p7}{12}$ Phase~7 parity suites ($\nv{xl.p7grand}{99}$ checks in total), and Phase~8 verifies bit-exact SHA-256 signature parity across all $\nv{p8.parity}{5}$ accelerated streaming profiles alongside live two-party blind-issuance parity. The algebraic cores are machine-checked. Blind issuance exists as a Python prototype.
+\end{description}
+
+\subsection{Hardness assumptions and oracle worlds}
+\label{sec:oracle-worlds}
+
+The schemes use five families of problems. Family~(a) is learning with rounding over unstructured matrices~\cite{BPR12}, attacked by lattice reduction. Family~(b) is rank-metric decoding and rank support learning~\cite{GHPT17}. Family~(c) is the solution of random multivariate quadratic systems over $\F_2$ and $\F_{16}$. Family~(d) is MinRank over $\F_4$~\cite{KS99,Cou01}. Family~(e) consists of the symmetric primitives, namely SHAKE128, SHAKE256 and the Rain-style permutations of \cref{sec:rain}. \Cref{tab:assumptions} records which component assumes which family.
+
+\begin{table}[!tbp]
+\centering\small
+\caption{Hardness families assumed by each component. A bullet marks a required family. A circle marks two families of which one suffices under \cref{thm:dual-cca}. The word ``new'' marks an assumption introduced in this work.}
+\label{tab:assumptions}
+\setlength{\tabcolsep}{4.6pt}
+\begin{tabular}{@{}lccccL{54.5mm}@{}}
+\toprule
+Component & LWR & Rank & MQ & MinRank & Symmetric primitives and model \\
+\midrule
+Signatures over MQ           & & & $\bullet$ & & SHAKE128 and SHAKE256 as random oracles \\
+\sch{MR4-Turbo} / \sch{MR4-v7} & & & & $\bullet$ & SHAKE128 and SHAKE256 as random oracles \\
+Leg 1 (LWR encryption)       & $\bullet$ & & & & SHAKE256 as XOF \\
+Leg 2 (rank encryption)      & & $\bullet$ & & & SHAKE256 as XOF, new RSL variant for mixed support (\cref{ass:mixed-rsl}) \\
+Dual KEM (hardened)          & $\circ$ & $\circ$ & & & SHAKE256 as random oracle (\cref{thm:dual-cca}, $\varepsilon_{\mathrm{ct}}=0$ under \sch{v8}) \\
+Sub-30\,kB KEM (expl.)       & $\circ$ & $\circ$ & & & $35$-ary LWR, $[7,2]$ MRD-$E_2$, paired-scalar and hidden-MRD hypotheses (\cref{sec:kem-sub30}) \\
+\sch{LRS-Tensor}             & & & $\bullet$ & & random oracle, Rain tag PRF (new, \cref{ass:rain-tag}) and $q_S$-AS-KOW \\
+Blind issuance (\sch{CF-128/H1}) & & & $\bullet$ & & Rain-style functions as random oracles (new, \cref{ass:rain-sign}), ideal $\FPrep$ \\
+\sch{Colloid-VRF-v2}         & & & & & random oracle, heuristic bias bound \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Earlier reports of this project label such dependencies by \emph{oracle worlds}. For a problem family $X$, the world $\calW_X$ is the hypothesis that $X$ admits an efficient algorithm, and a scheme \emph{survives} $\calW_X$ if its security argument does not use $X$. The worlds considered are $\calW_{\mathsf{Abelian}}$ (factoring and discrete logarithms), $\calW_{\mathsf{SVP}}$ (lattice problems), $\calW_{\mathsf{Code}}$ (Hamming-metric decoding), $\calW_{\mathsf{Rank}}$ (rank-metric decoding and MinRank) and $\calW_{\mathsf{MQ}}$. No component assumes the hardness of abelian hidden-subgroup problems or of Hamming-metric decoding. Under \cref{thm:dual-cca} in the classical SHAKE256 random-oracle model, the dual KEM survives either $\calW_{\mathsf{SVP}}$ or $\calW_{\mathsf{Rank}}$ separately. Because algebraic attacks on rank-metric problems reduce to multivariate system solving, advances in one family can transfer to another.
+
+\subsection{Security targets}
+\label{sec:targets}
+
+We distinguish the profiles by the plaintext-search cost that remains when one KEM leg is disclosed.
+
+\begin{definition}[Targets]
+\label{def:targets}
+A scheme \emph{targets Category~1} if every secret that an attack may enumerate has at least $128$ bits, so that generic quantum search needs on the order of $2^{64}$ iterations, and if the best classical attacks considered against its algebraic problems cost at least $2^{128}$ operations under the estimators of \cref{sec:sig,sec:kem,sec:privacy}. A scheme \emph{targets Q128} if every such secret has at least $256$ bits and the quantum estimates for its algebraic problems are at least $2^{128}$ operations.
+\end{definition}
+
+The first target is modelled on Category~1 of the NIST evaluation criteria~\cite[Section~4.A.5]{NISTCall16}, which asks that every attack require resources comparable to key search on AES-128. The quantum gate-cost and depth-limited ($\mathsf{MAXDEPTH}$) benchmark of that key search is analysed in~\cite{JNRV20}. \Cref{def:targets} omits circuit-depth costs, which \cref{sec:sig-witness,sec:kem-rank} now evaluate explicitly alongside the estimator metrics. The signatures (with MinRank enlarged to \sch{MR4-v7-Cat1-Turbo} and including the $192$-variable \sch{v8-MQ2-192var} variant), the Category-1 dual KEMs and blind issuance target Category~1. The hardened \sch{v7/v8-Dual-Q128} profile and earlier \sch{v5-Dual} baselines target Q128 under the estimates of \cref{sec:kem-rank}, whereas the exploratory sub-$30$\,kB prototype targets Category~1 classically and gate-cost metrics while leaving literal $2^{128}$ field-operation quantum rank bounds open (\cref{sec:kem-sub30}). The ring signature has different levels across key inversion and collision metrics (\cref{sec:lrs}).
+
+\subsection{Fiat--Shamir with two challenges and grinding}
+\label{sec:fs}
+
+All proofs in the suite are made non-interactive by the Fiat--Shamir transform~\cite{FS86} in the random-oracle model~\cite{BR93} and have two challenges. The first fixes the randomness of a consistency and constraint check. The second selects the leaves to be hidden. An adversary can attack the two challenges separately~\cite{KZ20}. It first searches for a first challenge under which a false statement survives the check for unusually many second challenges, and then searches for one of those second challenges.
+
+We account for this attack by two quantities. The \emph{first-stage} bound is the probability, over the first challenge, that a cheating prover's commitment becomes answerable for more than a designated number $r_{\mathsf{bad}}$ of second challenges. The \emph{second-stage} bound is the success probability of each subsequent hash query. The admission rule of the suite requires both bounds to be at most $2^{-128}$. Where the signer grinds $\wgrind$ bits of the second-challenge hash~\cite{BBM+24}, the second-stage probability is multiplied by $2^{-\wgrind}$. \Cref{sec:sig-engines} elevates this accounting to explicit query-dependent classical ROM unforgeability and zero-knowledge theorems (\cref{thm:sig-euf}). Because the signatures use 128-bit leaf seeds and 128-bit second-stage bounds, quantum random-oracle~\cite{DFMS19,LZ19} soundness falls in the Category~1 $2^{64}$-query regime, and pushing raw quantum query bounds beyond Category~1 remains open (\cref{op:proofs}).

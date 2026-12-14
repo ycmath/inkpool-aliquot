@@ -1,0 +1,656 @@
+{
+  "schema_version": "1.1.1",
+  "revision_note": "Final Red-Team Sealed Edition (#10): Synchronized with redteam/redteam_verdict.md & results/redteam_elimination.json (23 audited: 15 ELIMINATED, 8 SURVIVED). Added exact Q-BJMM bounds (86.2b Bin-128, 80.4b Bin-128-L1, 90.2b Sign-128, 98.6b Sign-128-Conservative), RAM BJMM figures, empirical BKZ-20 modulus phase-transition (q=2: 0% vs q=4: 75% vs q>=8: 100%), and live ROM-hardened Colloid-PRF-Mod23 & distinct-pair P5 clearance.",
+  "paradigm": "Black Ink Pool & Diluted Aliquot (Zero-Extraction Source-Reservoir Resynthesis)",
+  "design_mandate": {
+    "cyclic_or_cyclotomic_rings": "NONE (0 rings: x^n+1 and x^r-1 completely eliminated; all public matrices expanded unstructured from 32-byte seed via SHAKE256)",
+    "algebraic_trapdoors": "NONE (lossy random dilution + zero-extraction reservoir resynthesis)",
+    "oracle_worlds": [
+      "O_Abelian (finite abelian HSP / period finding / torsion gluing)",
+      "O_SVP (classical poly-time Euclidean SVP / uSVP / BDD)",
+      "O_MQ (general F_2 multivariate quadratic solving <=> P=NP)"
+    ],
+    "theorem_5_7_barrier": "For binary F_2 syndrome lattices Lambda_2(H) >= 2*Z^n, lambda_1..lambda_n <= 2 < sqrt(w) for all w >= 5, rendering homogeneous O_SVP and LLL/BKZ completely blind (0% recovery)."
+  },
+  "exact_constants": {
+    "lagarias_odlyzko_1985_density_threshold": 0.646311,
+    "cjloss_1992_density_threshold": 0.940840,
+    "cjloss_theta3_t_star": 1.8130,
+    "cjloss_log2_c": 1.062880,
+    "mod23_single_trit_max_linear_bias_base": 0.8660254037844386,
+    "mod23_log2_bias_per_nonzero_weight": -0.20751874963942196,
+    "mod23_log2_samples_per_nonzero_weight": 0.4150374992788439
+  },
+  "track_a_aliquot_kem": {
+    "summary": "Structure-free, trapdoor-less diluted key agreement using SHAKE256-expanded unstructured random matrices and Split-PRF cross-bound FO-CCA2 resynthesis.",
+    "baselines_expected_eliminated": [
+      {
+        "id": "A0_naive_linear_aliquot",
+        "name": "Naive Scalar / Linear-Concentration Dilution (No Modular Colloidal Masking)",
+        "expected_status": "ELIMINATION_TARGET",
+        "equations": {
+          "mixing": "z = A * x + y over R or Z (or biased F_2 without uniform solvent), where E[x_i] = mu_ink > 0 and y ~ N(0, sigma_y^2 I)",
+          "attack": "1st-order linear functional / empirical mean distinguisher: Z = sqrt(m) * (mean(z) - mean(pure_water)) / std_water"
+        },
+        "parameters": {
+          "m": 512,
+          "n": 512,
+          "mu_ink": 0.25,
+          "sigma_y": 1.0
+        },
+        "theoretical_vulnerability": "Violates Linear Concentration Collapse Theorem (Theorem 1.1): 1st-order Walsh/Fourier functional distinguishes in O(m) time with Z-score = O(sqrt(m * n) * mu_ink / sigma_y) >> 10."
+      },
+      {
+        "id": "A1_naive_subsqrt_weak_isd",
+        "name": "Naive Under-Weighted Binary Alekhnovich Aliquot (Insufficient Weight for 128-bit ISD)",
+        "expected_status": "ELIMINATION_TARGET",
+        "equations": {
+          "pk": "B = A * X mod 2, A in F_2^{m x n}",
+          "ct": "U = R * A + E mod 2, V = R * B + Enc(mu) mod 2",
+          "dec": "D = V + U * X = Enc(mu) + E * X mod 2"
+        },
+        "parameters": {
+          "n": 8192,
+          "m": 4096,
+          "w_A": 48,
+          "w_B": 48,
+          "L_A": 128,
+          "L_B": 64
+        },
+        "metrics": {
+          "p_err_exact": 0.2143,
+          "alice_prange_bits": 48.2,
+          "alice_bjmm_doom_bits": 44.6,
+          "bob_bjmm_doom_bits": 45.1
+        },
+        "theoretical_vulnerability": "Falls far below 128-bit security under BJMM-ISD due to Alekhnovich quadratic scaling law n = Omega(lambda^2)."
+      }
+    ],
+    "subtrack_a1_aliquot_bin_kem": {
+      "architecture": "Pure Unstructured F_2 Primal-Dual Matrix-LPN Aliquot-KEM (Zero Rings, Zero Trapdoors, O_Abelian + O_SVP Immune)",
+      "equations": {
+        "matrix_expansion": "A = SHAKE256('Aliquot-Bin-A|' || seed_A) in F_2^{m x n}, m = n/2",
+        "keygen": "X in F_2^{n x L_A} (each column independent exact Hamming weight w_A); B = A * X mod 2 in F_2^{m x L_A}; pk = (seed_A, B), sk = (pk, X, z_rej)",
+        "code_layer": "Outer Reed-Solomon RS[N_rs, K_rs] over F_256 (t_rs = (N_rs - K_rs)/2 byte errors) concatenated with Inner 1st-order Reed-Muller RM(1,7) [128, 8, 64]_2 decoded via constant-time FWHT ML decoder; each of the L_B = N_rs RS codeword bytes occupies one row of length L_A = 128.",
+        "encaps_pke": "R in F_2^{L_B x m} uniform dense solvent; E in F_2^{L_B x n} (each row independent exact Hamming weight w_B); U = R * A xor E in F_2^{L_B x n}; V = R * B xor Encode(mu) in F_2^{L_B x L_A}; ct = (U, V)",
+        "decaps_zero_extraction": "D = V xor U * X = Encode(mu) xor (E * X) mod 2; FWHT ML decode each row -> RS decode -> mu_hat (zero extraction of R or E!)",
+        "fo_cca2_resynthesis": "pk_hash = SHAKE256('Aliquot-PK|'||pk, 32); theta = SHAKE256('Aliquot-FO|'||pk_hash||mu, 32); ct = Enc(pk, mu; theta); K = SHAKE256('Aliquot-K|'||pk_hash||mu||ct, 32) if re-enc matches ct else SHAKE256('Aliquot-Rej|'||z_rej||ct, 32)",
+        "exact_bit_error_formula": "p_exact = (1/2) * (1 - K_{w_B}(w_A; n) / binom(n, w_B)) = sum_{k odd} binom(w_A, k)*binom(n-w_A, w_B-k) / binom(n, w_B)",
+        "exact_dfr_bound": "p_byte <= 254 * Pr[Bin(64, p_exact) >= 32] + Pr[Bin(128, p_exact) >= 64]; DFR <= sum_{e=t_rs+1}^{N_rs} binom(N_rs, e) * p_byte^e * (1-p_byte)^{N_rs-e}"
+      },
+      "oracle_survival": {
+        "O_Abelian": "SURVIVES",
+        "O_SVP": "SURVIVES (Theorem 5.7: lambda_1(Lambda_2) <= 2 < sqrt(w_A), sqrt(w_B))",
+        "O_CodeAlg": "BROKEN (sole hardness axis if used standalone; mitigated in Aliquot-Dual-KEM)",
+        "O_MQ": "BROKEN (P=NP)"
+      },
+      "parameter_sets": [
+        {
+          "id": "Aliquot-Bin-Toy",
+          "tier": "Toy (Empirical ISD Red-Team & Fast Unit Test)",
+          "expected_status": "TOY_BENCHMARK",
+          "n": 1024,
+          "m": 512,
+          "w_A": 14,
+          "w_B": 14,
+          "L_A": 128,
+          "L_B": 64,
+          "rs_N": 64,
+          "rs_K": 32,
+          "rs_t": 16,
+          "rm_mu": 1,
+          "msg_bytes": 32,
+          "p_err_exact": 0.16259,
+          "log2_p_byte": -23.10,
+          "log2_dfr": -342.42,
+          "alice_prange_bits": 14.1,
+          "alice_bjmm_doom_bits": 10.6,
+          "bob_bjmm_doom_bits": 11.1,
+          "sqrt_w_vs_2": 3.74,
+          "pk_bytes": 8224,
+          "ct_bytes": 9216,
+          "matrix_A_mb": 0.0625
+        },
+        {
+          "id": "Aliquot-Bin-Med",
+          "tier": "Medium (Fast Prototype & 5000-Trial Rust Dudect Target)",
+          "expected_status": "PROTOTYPE_BENCHMARK",
+          "n": 4096,
+          "m": 2048,
+          "w_A": 34,
+          "w_B": 34,
+          "L_A": 128,
+          "L_B": 64,
+          "rs_N": 64,
+          "rs_K": 32,
+          "rs_t": 16,
+          "rm_mu": 1,
+          "msg_bytes": 32,
+          "p_err_exact": 0.21834,
+          "log2_p_byte": -12.52,
+          "log2_dfr": -162.59,
+          "alice_prange_bits": 34.2,
+          "alice_bjmm_doom_bits": 30.7,
+          "bob_bjmm_doom_bits": 31.2,
+          "sqrt_w_vs_2": 5.83,
+          "pk_bytes": 32800,
+          "ct_bytes": 33792,
+          "matrix_A_mb": 1.0
+        },
+        {
+          "id": "Aliquot-Bin-128-L1",
+          "tier": "128-bit NIST Level 1 (128-bit Plaintext, Compact Sub-1MB)",
+          "expected_status": "SURVIVAL_CANDIDATE",
+          "n": 57344,
+          "m": 28672,
+          "w_A": 138,
+          "w_B": 138,
+          "L_A": 128,
+          "L_B": 56,
+          "rs_N": 56,
+          "rs_K": 16,
+          "rs_t": 20,
+          "rm_mu": 1,
+          "msg_bytes": 16,
+          "p_err_exact": 0.24348,
+          "log2_p_byte": -8.92,
+          "log2_dfr": -137.17,
+          "alice_prange_bits": 138.2,
+          "alice_bjmm_doom_bits": 134.6,
+          "alice_bjmm_ram_bits": 136.2,
+          "bob_bjmm_doom_bits": 135.2,
+          "quantum_bjmm_bits": 80.4,
+          "bkw_bits_lower_bound": 1796.0,
+          "redteam_verdict": "SURVIVED (NIST L1 classical; 16B plaintext has 64b Grover — use Aliquot-Bin-128 as primary)",
+          "sqrt_w_vs_2": 11.75,
+          "pk_bytes": 458784,
+          "ct_bytes": 402304,
+          "matrix_A_mb": 196.0
+        },
+        {
+          "id": "Aliquot-Bin-128",
+          "tier": "128-bit Full 256-bit Plaintext (Primary Pure F_2 Target)",
+          "expected_status": "SURVIVAL_CANDIDATE",
+          "n": 65536,
+          "m": 32768,
+          "w_A": 148,
+          "w_B": 148,
+          "L_A": 128,
+          "L_B": 80,
+          "rs_N": 80,
+          "rs_K": 32,
+          "rs_t": 24,
+          "rm_mu": 1,
+          "msg_bytes": 32,
+          "p_err_exact": 0.24453,
+          "log2_p_byte": -8.78,
+          "log2_dfr": -151.45,
+          "alice_prange_bits": 148.2,
+          "alice_bjmm_doom_bits": 144.2,
+          "alice_bjmm_ram_bits": 146.2,
+          "bob_bjmm_doom_bits": 144.6,
+          "quantum_bjmm_bits": 86.2,
+          "bkw_bits_lower_bound": 1931.6,
+          "redteam_verdict": "SURVIVED (Thm 5.7 BKZ-20 = 0.0% across 20/20 trials; live Walsh p=0.295)",
+          "sqrt_w_vs_2": 12.17,
+          "pk_bytes": 524320,
+          "ct_bytes": 656640,
+          "matrix_A_mb": 256.0
+        }
+      ]
+    },
+    "subtrack_a2_aliquot_lwr_kem": {
+      "architecture": "Unstructured Matrix-LWR Aliquot-KEM (Frodo-Style Zero-Ring Deterministic Rounding, Zero-DFR)",
+      "equations": {
+        "matrix_expansion": "A = SHAKE256('Aliquot-LWR-A|' || seed_A) in Z_q^{n x n}",
+        "keygen": "S in {-1, 0, 1}^{n x nbar} (each column exact L1 weight h_s); B = Round_{q->p}(A * S) in Z_p^{n x nbar}",
+        "encaps_pke": "R in {-1, 0, 1}^{nbar x n} (each row exact L1 weight h_r); U = Round_{q->p}(R * A) in Z_p^{nbar x n}; V = Round_{p->p_v}((R * B + (p/2)*M) mod p) in Z_{p_v}^{nbar x nbar}",
+        "decaps_zero_extraction": "D = ((p/p_v)*V - U * S) mod p; M_hat[i,j] = 1 iff |cent_p(D[i,j])| >= p/4",
+        "worst_case_error_bound": "||delta_tot||_inf <= (h_s + h_r)/2 + p/(2*p_v) < p/4 => EXACT DFR = 0"
+      },
+      "oracle_survival": {
+        "O_Abelian": "SURVIVES",
+        "O_SVP": "VULNERABLE (q >> ||e||_2 allows Kannan uSVP key recovery; confirmed empirically by redteam)",
+        "O_CodeAlg": "SURVIVES",
+        "O_MQ": "BROKEN (P=NP)"
+      },
+      "parameter_sets": [
+        {
+          "id": "Aliquot-LWR-Toy",
+          "tier": "Toy (Empirical Kannan uSVP BKZ-20 Break Target)",
+          "expected_status": "TOY_SVP_TEST",
+          "n": 128,
+          "q": 4096,
+          "p": 512,
+          "p_v": 16,
+          "h_s": 32,
+          "h_r": 32,
+          "nbar": 16,
+          "worst_case_err": 48.0,
+          "err_threshold": 128.0,
+          "dfr_exact": 0.0,
+          "primal_bkz_beta": 40,
+          "classical_core_svp_bits": 11.7,
+          "quantum_core_svp_bits": 10.6,
+          "hybrid_mitm_lb_bits": 11.7,
+          "pk_bytes": 2336,
+          "ct_bytes": 2432,
+          "matrix_A_mb": 0.031
+        },
+        {
+          "id": "Aliquot-LWR-Med",
+          "tier": "Medium",
+          "expected_status": "PROTOTYPE_BENCHMARK",
+          "n": 384,
+          "q": 4096,
+          "p": 512,
+          "p_v": 16,
+          "h_s": 96,
+          "h_r": 96,
+          "nbar": 16,
+          "worst_case_err": 112.0,
+          "err_threshold": 128.0,
+          "dfr_exact": 0.0,
+          "primal_bkz_beta": 260,
+          "classical_core_svp_bits": 75.9,
+          "quantum_core_svp_bits": 68.9,
+          "hybrid_mitm_lb_bits": 53.0,
+          "pk_bytes": 6944,
+          "ct_bytes": 7040,
+          "matrix_A_mb": 0.281
+        },
+        {
+          "id": "Aliquot-LWR-128",
+          "tier": "128-bit Structure-Free Deterministic Zero-DFR (Leg 1 of Aliquot-Dual-KEM)",
+          "expected_status": "SURVIVAL_CANDIDATE_NON_SVP_ORACLE",
+          "n": 896,
+          "q": 16384,
+          "p": 1024,
+          "p_v": 32,
+          "h_s": 224,
+          "h_r": 224,
+          "nbar": 16,
+          "worst_case_err": 240.0,
+          "err_threshold": 256.0,
+          "dfr_exact": 0.0,
+          "primal_bkz_beta": 669,
+          "classical_core_svp_bits": 195.1,
+          "quantum_core_svp_bits": 177.0,
+          "hybrid_mitm_lb_bits": 132.0,
+          "hybrid_mitm_params": "k_guess=250, beta=452 (tightened by @redteam #7)",
+          "pk_bytes": 17952,
+          "ct_bytes": 18080,
+          "matrix_A_mb": 1.531
+        }
+      ]
+    },
+    "subtrack_a3_aliquot_dual_kem": {
+      "id": "Aliquot-Dual-KEM-128",
+      "name": "Recommended Surviving Structure-Free Dual-Hardness KEM (Leg 1: Aliquot-LWR-128 + Leg 2: Aliquot-Bin-128)",
+      "expected_status": "PRIMARY_SURVIVING_ARCHITECTURE",
+      "combiner": "Split-PRF Cross-Bound Fujisaki-Okamoto (SHAKE256): (m1, m2) = SHAKE256('Aliquot-Split|'||pk_hash||m, 64); (theta1, theta2) = SHAKE256('Aliquot-Coins|'||pk_hash||m1||m2, 64); K = SHAKE256('Aliquot-K|'||pk_hash||m1||m2||ct1||ct2, 32) with constant-time implicit rejection.",
+      "leg1": "Aliquot-LWR-128 (DFR_1 = 0, Core-SVP 195.1b C / 177.0b Q, Hybrid-LB 132.0b)",
+      "leg2": "Aliquot-Bin-128 (DFR_2 = 2^-151.45, BJMM 144.2b gate-free / 146.2b RAM, Q-BJMM ~85b, Theorem 5.7 O_SVP immune)",
+      "combined_metrics": {
+        "pk_bytes": 542272,
+        "ct_bytes": 674720,
+        "shared_key_bytes": 32,
+        "log2_dfr_total": -151.45,
+        "cyclic_rings_used": 0,
+        "trapdoors_used": 0
+      },
+      "oracle_survival": {
+        "O_Abelian": "SURVIVES (both legs)",
+        "O_Abelian + O_SVP": "SURVIVES (via Leg 2 Aliquot-Bin-128 + Split-PRF CCA2 reduction)",
+        "O_Abelian + O_CodeAlg": "SURVIVES (via Leg 1 Aliquot-LWR-128 + Split-PRF CCA2 reduction)",
+        "O_MQ": "BROKEN (P=NP)"
+      }
+    }
+  },
+  "track_b_inkpool_sign": {
+    "summary": "Zero-Extraction Source-Reservoir Resynthesis Signatures (Lossy Unstructured Binary Syndrome ZK, 0 cyclic rings, 0 DOOM speedup, O_Abelian + O_SVP immune).",
+    "baselines_expected_eliminated": [
+      {
+        "id": "B0_naive_unmasked_binary_reservoir",
+        "name": "Naive Biased-Solvent Binary Reservoir Signature (No Full Uniform Masking)",
+        "expected_status": "ELIMINATION_TARGET",
+        "equations": {
+          "pk": "y = H * x mod 2 (wt_H(x) = w)",
+          "naive_sig": "z_q = x xor r_q where r_q ~ Bern(eta)^n with eta < 0.5 (e.g., eta = 0.35)"
+        },
+        "parameters": {
+          "n": 256,
+          "m": 128,
+          "w": 28,
+          "eta_mask": 0.35
+        },
+        "theoretical_vulnerability": "Multi-Aliquot Subspace Leakage Barrier (Theorem 3.1a): coordinate majority vote recovers 100% of x in Q >= 2*ln(2n/delta)/(1-2*eta)^2 = O(log n) (~150-250) queries."
+      },
+      {
+        "id": "B0_naive_unmasked_integer_reservoir",
+        "name": "Naive Unmasked Integer/Lattice Reservoir Signature (No Rejection Sampling)",
+        "expected_status": "ELIMINATION_TARGET",
+        "equations": {
+          "pk": "t = A * s mod q",
+          "naive_sig": "z_q = y_q + s * c_q where y_q ~ Uniform([-B, B]^n), c_q ~ Uniform({-1, 0, 1}), WITHOUT rejection sampling"
+        },
+        "parameters": {
+          "n": 64,
+          "B_mask": 32,
+          "s_bound": 2,
+          "Q_queries_recovery": 2000
+        },
+        "theoretical_vulnerability": "Multi-Aliquot Subspace Regression Barrier (Theorem 3.1b): OLS cross-correlation x_hat = (sum c_q^2)^{-1} sum c_q z_q (and blind covariance E[z_q z_q^T]) recovers 100% of secret s in Q = O(B^2 / sigma_c^2) queries."
+      },
+      {
+        "id": "B0_naive_partial_subspace_aliquot",
+        "name": "Naive Codimension-d Affine Subspace Aliquot (Partial Coordinate Masking)",
+        "expected_status": "ELIMINATION_TARGET",
+        "equations": {
+          "naive_sig": "z_q = u_q xor x where u_q in W_q (public random subspace of F_2^n of codimension d >= 1)"
+        },
+        "parameters": {
+          "n": 128,
+          "codim_d": 4
+        },
+        "theoretical_vulnerability": "Multi-Aliquot Subspace Intersection Collapse (Theorem 3.1c): Gaussian elimination on the intersection of Q = ceil(n/d) + O(1) (~36) affine hyperplanes uniquely recovers x in O(n^3) time."
+      }
+    ],
+    "surviving_unstructured_binary_zk": {
+      "architecture": "Unstructured Binary Syndrome Reservoir Resynthesis (Seed_y1-Compressed 3-Pass Stern & Paired 2-Instance Stern, Pure F_2, Zero Rings, Zero Rejection Aborts)",
+      "equations": {
+        "matrix_expansion": "H = [I_m | A] in F_2^{m x n}, A = SHAKE256('InkPool-Sign-H|' || seed_H) in F_2^{m x (n-m)}, m = n/2",
+        "keygen": "x <-$ W_{n, w} (exact Hamming weight w); y = H * x mod 2 in F_2^m; pk = (seed_H, y), sk = (pk, x)",
+        "round_commit_seed_y1_opt": "For each round j=1..tau: derive (seed_pi, seed_y1, rho0, rho1, rho2) from seed_j; pi_j = Perm(seed_pi), y_{j,1} = Expand(seed_y1), u_j = pi_j^{-1}(y_{j,1}); C_{j,0} = Com(rho0||pi_j||H*u_j), C_{j,1} = Com(rho1||y_{j,1}), C_{j,2} = Com(rho2||y_{j,1} xor pi_j(x))",
+        "fiat_shamir": "ch = ExpandChal(SHAKE256('InkPool-Sign-FS|' || tr || M || C_{1..tau, 0..2})) in {0, 1, 2}^tau",
+        "response_3pass": "ch_j=0: (seed_j, C_{j,2}) [48B]; ch_j=1: (seed_pi, rho0, rho2, v_j=u_j xor x, C_{j,1}) [80 + n/8 B]; ch_j=2: (seed_y1, rho1, rho2, x_tilde_j=pi_j(x), C_{j,0}) [80 + n/8 B]",
+        "paired_2inst_variant": "Pair 2 Stern instances (I_0, I_1) per round across tau_pair = 128 rounds; challenge (k*, b) in {0,1}x{1,2} opens 1-k* on ch=0 and k* on ch=b. Exact soundness = (1/2)^128 = 2^-128, exact 3-Special Soundness preserved.",
+        "hvzk_leakage": "Delta_SD = 0 (perfect HVZK up to 256-bit commitment hiding; 0 multi-query regression/covariance leakage across arbitrary Q signatures!)",
+        "soundness_3pass": "(2/3)^tau (tau=219 => 2^-128.11)",
+        "soundness_paired": "(1/2)^tau_pair (tau_pair=128 => 2^-128.00)"
+      },
+      "oracle_survival": {
+        "O_Abelian": "SURVIVES",
+        "O_SVP": "SURVIVES (Theorem 5.7: lambda_1(Lambda_2(H)) <= 2 < sqrt(w))",
+        "O_CodeAlg": "BROKEN if standalone; SURVIVES in InkPool-Dual-Sign-128",
+        "O_MQ": "BROKEN (P=NP)"
+      },
+      "parameter_sets": [
+        {
+          "id": "InkPool-Sign-Toy",
+          "tier": "Toy (Empirical ISD & Multi-Query Zero-Leakage Audit)",
+          "expected_status": "TOY_BENCHMARK",
+          "n": 256,
+          "m": 128,
+          "w": 28,
+          "tau_3pass": 32,
+          "tau_paired": 20,
+          "log2_expected_extra_solutions": -4.2,
+          "prange_bits": 30.4,
+          "bjmm_bits": 27.0,
+          "both_may_asymp_bits": 24.3,
+          "sqrt_w_vs_2": 5.29,
+          "pk_bytes": 48,
+          "sig_3pass_avg_bytes": 2976,
+          "sig_paired_bytes": 3264
+        },
+        {
+          "id": "InkPool-Sign-Med",
+          "tier": "Medium",
+          "expected_status": "PROTOTYPE_BENCHMARK",
+          "n": 768,
+          "m": 384,
+          "w": 80,
+          "tau_3pass": 128,
+          "tau_paired": 80,
+          "log2_expected_extra_solutions": -18.2,
+          "prange_bits": 86.6,
+          "bjmm_bits": 75.7,
+          "both_may_asymp_bits": 69.3,
+          "sqrt_w_vs_2": 8.94,
+          "pk_bytes": 80,
+          "sig_3pass_avg_bytes": 17130,
+          "sig_paired_bytes": 17984
+        },
+        {
+          "id": "InkPool-Sign-128",
+          "tier": "128-bit Primary Structure-Free Target (NIST Level 1+, 0 Rings, 0 DOOM)",
+          "expected_status": "PRIMARY_SURVIVING_ARCHITECTURE",
+          "n": 1536,
+          "m": 768,
+          "w": 158,
+          "tau_3pass": 219,
+          "tau_paired": 128,
+          "log2_expected_extra_solutions": -38.7,
+          "prange_bits": 171.0,
+          "bjmm_bits": 148.5,
+          "bjmm_ram_bits": 152.8,
+          "quantum_bjmm_bits": 90.2,
+          "both_may_asymp_bits": 136.9,
+          "doom_penalty_bits": 0.0,
+          "soundness_3pass_log2": -128.11,
+          "soundness_paired_log2": -128.00,
+          "sqrt_w_vs_2": 12.57,
+          "pk_bytes": 128,
+          "sig_3pass_avg_bytes": 43280,
+          "sig_paired_bytes": 41024
+        },
+        {
+          "id": "InkPool-Sign-128-Conservative",
+          "tier": "128-bit Ultra-Conservative Margin (>149b Asymptotic Both-May)",
+          "expected_status": "SURVIVAL_CANDIDATE",
+          "n": 1664,
+          "m": 832,
+          "w": 172,
+          "tau_3pass": 219,
+          "tau_paired": 128,
+          "log2_expected_extra_solutions": -39.0,
+          "prange_bits": 186.2,
+          "bjmm_bits": 161.6,
+          "bjmm_ram_bits": 167.1,
+          "quantum_bjmm_bits": 98.6,
+          "both_may_asymp_bits": 149.0,
+          "doom_penalty_bits": 0.0,
+          "redteam_verdict": "SURVIVED",
+          "soundness_3pass_log2": -128.11,
+          "soundness_paired_log2": -128.00,
+          "sqrt_w_vs_2": 13.11,
+          "pk_bytes": 136,
+          "sig_3pass_avg_bytes": 45616,
+          "sig_paired_bytes": 43072
+        }
+      ]
+    },
+    "optional_dual_hardness_extension": {
+      "id": "InkPool-Dual-Sign-128",
+      "name": "Atomic Cross-Bound Unstructured Matrix-SIS + Unstructured Binary Reservoir Stern (Survives Both O_SVP and O_CodeAlg)",
+      "expected_status": "SURVIVAL_CANDIDATE",
+      "leg1_unstructured_msis": {
+        "equations": "A in Z_q^{m_s x n_s}; T = A*S1 + S2 mod q (S1 in [-eta,eta]^{n_s x r_s}); w = A*y; c in {-1,0,1}^{r_s} wt kappa; z = y + S1*c; reject if ||z||_inf >= gamma1 - beta or ||LowBits(w - S2*c, 2*gamma2)||_inf >= gamma2 - beta",
+        "n_s": 1280,
+        "m_s": 1280,
+        "q": 8380417,
+        "eta": 2,
+        "r_s": 512,
+        "kappa": 44,
+        "beta_bound": 88,
+        "gamma1": 131072,
+        "gamma2": 95232,
+        "log2_challenge_space": 256.46,
+        "expected_rejection_M": 7.77,
+        "lwe_core_svp_bits": 165.3,
+        "sis_core_svp_bits": 162.1
+      },
+      "leg2_unstructured_stern": "InkPool-Sign-128 (n=1536, m=768, w=158, tau=219)",
+      "oracle_survival": {
+        "O_Abelian": "SURVIVES",
+        "O_Abelian + O_SVP": "SURVIVES (via Leg 2 InkPool-Sign-128)",
+        "O_Abelian + O_CodeAlg": "SURVIVES (via Leg 1 Unstructured Matrix-SIS)"
+      }
+    }
+  },
+  "track_c_colloid_prf": {
+    "summary": "Truncated Subset-Sum, Cross-Modulus Z_2/Z_3 ('Dark Matter'), and Goldreich Local Predicate P_5 Dilution. Strictly classified as symmetric PRF/OWF primitives (NOT PKE/KEM).",
+    "baselines_expected_eliminated": [
+      {
+        "id": "C0_low_density_subsum_d067",
+        "name": "Low-Density Modular Subset-Sum Aliquot (d = 0.667 < 0.9408)",
+        "expected_status": "ELIMINATION_TARGET",
+        "parameters": {
+          "n": 32,
+          "log2_M": 48,
+          "density_d": 0.6667
+        },
+        "theoretical_vulnerability": "Theorem 4.1 (CJLOSS 1992): d < 0.940840 => unique short {-1/2, +1/2}^n lattice vector recovered in poly-time by LLL / BKZ-20."
+      },
+      {
+        "id": "C0_low_density_subsum_d080",
+        "name": "Borderline Low-Density Subset-Sum Aliquot (d = 0.80 < 0.9408)",
+        "expected_status": "ELIMINATION_TARGET",
+        "parameters": {
+          "n": 40,
+          "log2_M": 50,
+          "density_d": 0.8000
+        },
+        "theoretical_vulnerability": "Theorem 4.1 (CJLOSS 1992): d = 0.80 < 0.940840 => broken by CJLOSS BKZ-20."
+      },
+      {
+        "id": "C0_naive_mod23_sparse_biased",
+        "name": "Naive Sparse Cross-Modulus Z_2/Z_3 with Naive mod-2 Output Truncation",
+        "expected_status": "ELIMINATION_TARGET",
+        "parameters": {
+          "n": 64,
+          "m": 64,
+          "w_B": 16,
+          "output_map": "v mod 2 (unbalanced: Pr[0]=2/3, Pr[1]=1/3)"
+        },
+        "metrics": {
+          "first_order_bias": 0.16667,
+          "mod2_fourier_bias": 0.10011,
+          "samples_to_distinguish": 100
+        },
+        "theoretical_vulnerability": "Double violation of Theorem 1.1: (1) naive v mod 2 leaks 1/6 bias instantly; (2) sparse row weight w_B=16 leaks (sqrt(3)/2)^16 = 0.1001 mod-2 linear correlation."
+      },
+      {
+        "id": "C0_chosen_input_mod23_cube_broken",
+        "name": "Raw Chosen-Input Cross-Modulus Z_2/Z_3 PRF (B*(K*x mod 2) mod 3 under Chosen Queries)",
+        "expected_status": "ELIMINATED_AS_STANDARD_PRF",
+        "parameters": {
+          "n": 384,
+          "m": 512,
+          "w_B": 512,
+          "r_trits": 162,
+          "toy_broken": "n=64, m=128, r=32: 64/64 secret bits recovered in 1.19s at cube order t=8"
+        },
+        "metrics": {
+          "zero_input_distinguisher_queries": 1,
+          "cube_key_recovery_queries_128": "2^27.6 (t=10)",
+          "secret_B_affine_zero_cube_prob_t11": 0.7788
+        },
+        "theoretical_vulnerability": "Theorem 4.2b (Post-Mortem from @redteam #7): Because -2 = +1 (mod 3), the t-th order alternating Boolean cube sum satisfies Delta_S F_K = B * (AND_{i in S} k_i) (mod 3). At t ~ log2(m), a single row j* of K is isolated w.p. ~e^-1, yielding full poly-time key recovery in O(n*m) chosen queries; even with secret B and affine offset c, Delta_S = 0 (mod 3) w.p. (1 - 2^-t)^m (77.9% at m=512, t=11). Strictly eliminated as a standard chosen-input PRF; survives ONLY as a Weak-PRF (wPRF) on uniform non-chosen inputs or under ROM domain randomization."
+      },
+      {
+        "id": "C0_goldreich_p5_overstretched",
+        "name": "Over-Stretched Goldreich P_5 PRG (m = n^1.6 > n^1.5)",
+        "expected_status": "ELIMINATION_TARGET",
+        "parameters": {
+          "n": 64,
+          "m": 776,
+          "stretch_exponent": 1.6
+        },
+        "theoretical_vulnerability": "Exceeds quadratic-resilience stretch bound m = O(n^{1.5}) for 2-resilient P_5 (Applebaum-Lovett 2016 / Bogdanov-Qiao birthday collision distinguisher)."
+      }
+    ],
+    "surviving_prf_owf_candidates": [
+      {
+        "id": "Colloid-SubSum-128",
+        "name": "High-Density Truncated Modular Subset-Sum OWF/PRG (Impagliazzo-Naor Regime, d = 1.50 > 0.9408)",
+        "expected_status": "SURVIVES_AS_OWF_PRG_ONLY",
+        "pke_kem_viable": false,
+        "equations": {
+          "function": "S = sum_{i=1}^n a_i * x_i mod M, a_i <-$ Z_M, x in {0,1}^n; aliquot truncation y = floor(S / 2^{log2(M) - out_bits})",
+          "lhl_distance": "Delta_SD <= 2^{-(n - log2(M))/2}"
+        },
+        "parameters": {
+          "n": 768,
+          "log2_M": 512,
+          "out_bits": 256,
+          "density_d": 1.5000
+        },
+        "metrics": {
+          "lhl_statistical_distance_log2": -128.0,
+          "bcj_combinatorial_bits": 149.0,
+          "wagner_4list_bits": 170.7,
+          "cjloss_lll_bkz_inversion": "IMMUNE (d=1.50 > 0.9408; non-binary short vectors drown binary preimage)"
+        },
+        "oracle_survival": {
+          "O_Abelian": "SURVIVES",
+          "O_SVP": "COLLISION_BROKEN (short {-1,0,1}^n kernel vectors exist; binary preimage OWF still non-trivial under exact SVP)",
+          "O_MQ": "BROKEN (P=NP)"
+        }
+      },
+      {
+        "id": "Colloid-wPRF-Mod23-128",
+        "name": "Hardened Cross-Modulus Z_2/Z_3 Dark-Matter Weak-PRF (wPRF ONLY on Uniform Non-Chosen Inputs; or ROM Domain-Randomized PRF)",
+        "expected_status": "SURVIVES_AS_WEAK_PRF_ONLY",
+        "standard_chosen_input_prf_viable": false,
+        "pke_kem_viable": false,
+        "equations": {
+          "weak_prf_mode": "For strictly uniform non-chosen x <-$ F_2^n: u = (K * x) mod 2 in {0,1}^m; F_K(x) = (B * u) mod 3 in F_3^r, where K in F_2^{m x n} secret key, B in {1, 2}^{r x m} dense public matrix (every row weight w_B = m)",
+          "rom_standard_prf_wrapper": "If exposed to chosen inputs x, MUST pre-hash x' = SHAKE256('Colloid-Dom|' || x, n/8) in F_2^n before computing B*(K*x' mod 2) mod 3 (destroying adversary-controlled Boolean cubes in ROM).",
+          "exact_mod2_fourier_bias": "max_{alpha in F_2^m} |E[omega_3^{<b, u>} (-1)^{<alpha, u>}]| = (sqrt(3)/2)^{w_B}",
+          "algebraic_degree_over_F3": "wt_H(k_i) ~ n/2 (via XOR = 2*(1 - prod(1 + a_j)) mod 3)",
+          "algebraic_degree_over_F2": ">= m - 1 (mod-3 carry nonlinearity)"
+        },
+        "parameters": {
+          "n": 384,
+          "m": 512,
+          "w_B": 512,
+          "r_trits": 162,
+          "out_entropy_bits": 256.8
+        },
+        "toy_parameters": {
+          "n": 64,
+          "m": 128,
+          "w_B": 128,
+          "r_trits": 32
+        },
+        "metrics": {
+          "log2_max_mod2_linear_bias": -106.25,
+          "log2_distinguishing_samples": 212.50,
+          "algebraic_degree_F3_avg": 192,
+          "algebraic_degree_F2_lb": 511,
+          "dinur_et_al_weak_prf_key_recovery_bits": 192.0
+        },
+        "oracle_survival": {
+          "O_Abelian": "SURVIVES (wPRF / ROM-PRF)",
+          "O_SVP": "SURVIVES (cross-modulus Z_2/Z_3 has no Euclidean lattice structure; mod-2/mod-3 wrap-around norms 2 and 3 << sqrt(m))",
+          "O_MQ": "BROKEN (P=NP)"
+        }
+      },
+      {
+        "id": "Colloid-PRG-P5-128",
+        "name": "Goldreich Local Predicate P_5 Linear-Stretch Colloid-PRG / OWF (Distinct Quadratic Pairs)",
+        "expected_status": "SURVIVES_AS_OWF_PRG_ONLY",
+        "pke_kem_viable": false,
+        "equations": {
+          "predicate": "P_5(z1, z2, z3, z4, z5) = z1 xor z2 xor z3 xor (z4 * z5) mod 2",
+          "walsh_spectrum": "P_5_hat(alpha) = 0 for all wt_H(alpha) <= 2 (2-resilient); |P_5_hat(alpha)| = 1/2 on 4 weight >= 3 vectors",
+          "hypergraph": "Unstructured SHAKE256-expanded random 5-uniform hypergraph with m = 2*n edges, hardened by enforcing pairwise-distinct unordered quadratic pairs {i_4, i_5} across all m edges (eliminating birthday quadratic-pair collisions)."
+        },
+        "parameters": {
+          "n": 512,
+          "m": 1024,
+          "stretch_ratio": 2.0,
+          "resilience_order": 2,
+          "algebraic_degree": 2
+        },
+        "oracle_survival": {
+          "O_Abelian": "SURVIVES",
+          "O_SVP": "SURVIVES (pure F_2 nonlinear local predicate; Theorem 5.7)",
+          "O_MQ": "BROKEN (P=NP)"
+        }
+      }
+    ]
+  }
+}

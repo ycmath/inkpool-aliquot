@@ -1,0 +1,224 @@
+{
+  "schema_version": "phase7-h3.1-cf-v1.0",
+  "hypothesis_id": "H3.1-CF",
+  "primitive_name": "InkPool-Blind-2PC-ZeroGrind-CF-128",
+  "protocol_architecture": "CommitFirst_InputU_SidPkBound_SinglePass_DV_sVOLE_Lock_256b",
+  "omuf_proof_status": "PROVED_BLACK_BOX_SINGLE_ROM_IN_F_PREP_HYBRID",
+  "blindness_proof_status": "PROVED_MALICIOUS_ABORT_INCLUSIVE_IN_F_PREP_HYBRID",
+  "proof_reference": "phase7_breakthrough/track_7a_blind_omuf/commit_first_design.md",
+  "charter_compliance": {
+    "cyclotomic_rings": 0,
+    "euclidean_lattices": 0,
+    "secret_trapdoors": 0,
+    "rejection_sampling_aborts": 0,
+    "w_grind": 0,
+    "p_open_exact": 1.0,
+    "dfr": 0,
+    "stateless_signer": true,
+    "online_dealer_calls": 0,
+    "public_W_Xrho_openings": 0,
+    "public_zero_status_bits_leaked": 0,
+    "post_release_rounds": 0,
+    "post_release_signer_aborts_possible": 0
+  },
+  "offline_prep_manifests": {
+    "ZeroGrind-CF-128": {
+      "profile": "InkPool-Blind-2PC-ZeroGrind-128",
+      "frob_tuples": 7550760,
+      "standard_beaver_triples": 181770,
+      "total_gf128_mul_triples": 7732530,
+      "sbox_stats": {
+        "pre_mu_sboxes": 752652,
+        "ch1_sboxes": 264,
+        "ch1xof_sboxes": 1032,
+        "hv_sboxes": 1104,
+        "ch2_sboxes": 24,
+        "grind_sboxes": 0,
+        "post_mu_sboxes_exact": 2424,
+        "total_sboxes_exact": 755076
+      },
+      "input_s_lanes": 635,
+      "input_u_lanes": 723,
+      "linear_in_lanes": 776716,
+      "unpack_lanes": 709,
+      "out_n_lanes": 211,
+      "dv_svole_lock_keys": 2,
+      "dv_svole_lock_soundness_bits": 256
+    },
+    "ZeroGrind-CF-Toy": {
+      "profile": "InkPool-Blind-2PC-ZeroGrind-Toy",
+      "frob_tuples": 37200,
+      "standard_beaver_triples": 5793,
+      "total_gf128_mul_triples": 42993,
+      "sbox_stats": {
+        "pre_mu_sboxes": 3078,
+        "ch1_sboxes": 120,
+        "ch1xof_sboxes": 258,
+        "hv_sboxes": 240,
+        "ch2_sboxes": 24,
+        "grind_sboxes": 0,
+        "post_mu_sboxes_exact": 642,
+        "total_sboxes_exact": 3720
+      },
+      "input_s_lanes": 357,
+      "input_u_lanes": 573,
+      "linear_in_lanes": 3847,
+      "unpack_lanes": 124,
+      "out_n_lanes": 61,
+      "dv_svole_lock_keys": 2,
+      "dv_svole_lock_soundness_bits": 256
+    }
+  },
+  "protocol_deltas_vs_zerogrind_128": {
+    "baseline_profile": "InkPool-Blind-2PC-ZeroGrind-128",
+    "cf_profile": "InkPool-Blind-2PC-ZeroGrind-CF-128",
+    "baseline_rounds": 1029,
+    "cf_rounds": 1024,
+    "delta_rounds": -5,
+    "baseline_total_online_bytes": 278160912,
+    "cf_total_online_bytes": 278167344,
+    "delta_s_to_u_bytes": 6576,
+    "delta_u_to_s_bytes": -144,
+    "delta_total_online_bytes": 6432,
+    "removed_phases": [
+      "OutLockCom|P2 (-1 rd, -32 B S->U)",
+      "Unlock2 (-4 rds, -144 B/dir = -288 B)"
+    ],
+    "added_commit_first_phases": [
+      "Input|U moved to Round 0 (before Input|S at Round 1, 0 extra bytes)",
+      "WireChannel domain bound to (param_tag || sid || pk_s) (0 extra wire bytes)",
+      "OutUnlock|P2 extended with 256-bit 2-key DV-sVOLE-Lock (+6,752 B S->U, +0 rds)"
+    ]
+  },
+  "toy_verification_suites": {
+    "disclaimer": "TOY_HARNESS_CONSISTENCY_CHECK_ONLY_FORMAL_PROOFS_IN_COMMIT_FIRST_DESIGN_MD",
+    "zerogrind_cf_toy_parity_and_deltas": {
+      "profile_tested": "InkPool-Blind-2PC-ZeroGrind-Toy",
+      "cf_profile": "InkPool-Blind-2PC-ZeroGrind-CF-Toy",
+      "bit_exact_parity_with_zerogrind_toy": true,
+      "sig_bytes": 954,
+      "sig_cf_sha256": "f4da6fe52c776f9796135e40579dcd9e9c1df68a6c397250bafca537587e8058",
+      "baseline_rounds": 593,
+      "cf_rounds": 588,
+      "delta_rounds": -5,
+      "baseline_total_bytes": 1704688,
+      "cf_total_bytes": 1706320,
+      "delta_s_to_u_bytes": 1776,
+      "delta_u_to_s_bytes": -144,
+      "delta_total_bytes": 1632,
+      "mismatched_pk_s_aborted": true,
+      "sid_domain_mismatch_aborted": true,
+      "post_release_user_drop_signer_already_issued": true
+    },
+    "active_tamper_suite": {
+      "total_tamper_vectors": 7,
+      "caught_total": 7,
+      "catch_rate": "7/7 (100.0%)",
+      "post_release_signer_aborts": 0,
+      "vectors": {
+        "malicious_signer_wrong_sk": "ABORTED_PRE_UNLOCK_PHASE2 (S detected SPDZ MAC / zero-constraint violation)",
+        "malicious_user_input_non_bool": "ABORTED_PRE_UNLOCK_PHASE2 (S detected SPDZ MAC / zero-constraint violation)",
+        "tamper_private_output_S": "ABORTED_PRE_UNLOCK_PHASE2 (S detected SPDZ MAC / zero-constraint violation)",
+        "forged_precommitted_s_lock_S": "REJECTED_BY_USER_DV_SVOLE_LOCK_ZERO_SIGNER_POST_ABORTS (User detected DV-sVOLE-Lock MAC verification failure)",
+        "tamper_post_mac_unlock_S": "REJECTED_BY_USER_DV_SVOLE_LOCK_ZERO_SIGNER_POST_ABORTS (User detected DV-sVOLE-Lock MAC verification failure)",
+        "rushing_mac_bypass_attempt_U": "ABORTED_PRE_UNLOCK_PHASE2 (S detected SPDZ MAC / zero-constraint violation)",
+        "wire_flip_QS_R1_U": "ABORTED_PRE_UNLOCK_PHASE2 (S detected SPDZ MAC / zero-constraint violation)"
+      }
+    },
+    "black_box_concurrent_omuf_suite": {
+      "user_internal_state_accessed": false,
+      "full_pre_unlock_spdz_gates_executed": true,
+      "post_release_rounds": 0,
+      "honest_interleaved_valid_sigs": 4,
+      "malicious_aborted_zero_oracle_queries": 4,
+      "total_oracle_queries_consumed": 4,
+      "custom_arbitrary_mac_forgery_aborted_zero_queries": true,
+      "asymmetric_s_to_u_tamper_diverged_and_aborted_zero_queries": true,
+      "outlocked_p2_wire_flip_aborted_zero_queries": true
+    },
+    "abort_inclusive_blindness_sanity_suite": {
+      "profile_tested": "InkPool-Blind-2PC-ZeroGrind-Toy",
+      "scope_note": "Empirical OTP/RX uniformity & abort-independence sanity check complementing formal Theorem 3",
+      "paired_sessions": 8,
+      "public_W_Xrho_openings": 0,
+      "opened_nyberg_otp_bytes_tested": 442368,
+      "opened_nyberg_otp_chi2_df255": 293.58,
+      "opened_nyberg_otp_bit_mean": 0.49996,
+      "signer_rx_bytes_tested": 131072,
+      "signer_rx_chi2_df255": 263.61,
+      "signer_rx_bit_mean": 0.49982,
+      "max_abs_view_to_sig_corr": 0.0197,
+      "malicious_abort_identical_across_m0_m1": true
+    },
+    "single_instance_hvzk_and_2fork_suite": {
+      "profile_tested": "InkPool-Blind-2PC-ZeroGrind-Toy",
+      "single_instance_hvzk_rom_verify_pass": true,
+      "two_fork_witness_extraction_pass": true,
+      "extracted_witness_matches_sk_mq": true,
+      "sig_hvzk_sha256": "18f2167bca9113a52e2808fcb38a91227d8dad1d2cd584c935215ea7f3da3d0e"
+    }
+  },
+  "live_zerogrind_cf_128": {
+    "profile": "InkPool-Blind-2PC-ZeroGrind-128",
+    "cf_profile": "InkPool-Blind-2PC-ZeroGrind-CF-128",
+    "parameters": {
+      "m_dim": 168,
+      "n_dim": 168,
+      "tau": 12,
+      "k_depths": [
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        10,
+        10,
+        10
+      ],
+      "b_chal_bits": 129,
+      "total_leaves": 21504,
+      "t_open": 129,
+      "w_grind": 0,
+      "p_open_exact": 1.0
+    },
+    "sizes_bytes": {
+      "public_key_bytes": 53,
+      "secret_key_bytes": 117,
+      "signature_bytes": 3348,
+      "compression_vs_phase5_166364B": 49.69
+    },
+    "online_2pc_metrics": {
+      "nyberg_protocol": "10_step_private_Frobenius_Beaver_Itoh_Tsujii_zero_leak",
+      "signer_to_user_bytes": 139088032,
+      "user_to_signer_bytes": 139079312,
+      "mean_per_party_bytes": 139083672.0,
+      "total_bidirectional_wire_bytes": 278167344,
+      "wire_rounds": 1024,
+      "nyberg_sbox_rounds": 900,
+      "nyberg_inversions": 755076,
+      "beaver_triples": 7732530,
+      "public_W_Xrho_openings": 0,
+      "post_release_rounds": 0,
+      "post_release_aborts_possible": 0,
+      "signer_terminated_at_unlock": true
+    },
+    "security_and_parity": {
+      "bit_exact_single_party_sign_rt_parity": true,
+      "standard_verify_pass": true,
+      "tampered_sig_rejected": true,
+      "s_u_final_transcript_digests_equal": true,
+      "opened_nyberg_otp_bytes_sampled": 61440,
+      "opened_nyberg_otp_chi2_df255": 224.03,
+      "opened_nyberg_otp_bit_mean": 0.49924,
+      "pk_sha256": "84795ab3dc6dd410077e787a7b4a67f47c3225bcd9e1ffc6f284a1eeb4ecd094",
+      "msg_sha256": "3164e6d1d23b14a8b898543f0250565dd9c739419fa06553c9e12fdbac3c5bc2",
+      "sig_cf_sha256": "51192ce2f8e88715c6789cb99eaf25fecbc6f868e6b36ad54605bf6aa80b36a9",
+      "sig_single_party_sha256": "51192ce2f8e88715c6789cb99eaf25fecbc6f868e6b36ad54605bf6aa80b36a9",
+      "transcript_digest_sha256": "f60fe36f8e68c983091ed2b289b7ca65a3dd9e64410d9523a44169e560fdc40e"
+    }
+  }
+}

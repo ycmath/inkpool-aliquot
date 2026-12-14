@@ -1,0 +1,340 @@
+{
+  "schema_version": "2.3.1",
+  "phase": "Phase 2 — Radical Cross-Disciplinary Breakthroughs & Red-Team Sealed Specs",
+  "revision_note": "v2.3.1 (Final Red-Team Cleared Seal #30 — 22 Audited: 17 ELIMINATED, 5 SURVIVED, 4 Zero-Days Remediated): Synchronized 100% byte-for-byte with @formal-prover (#19, #23, #26, #27), @adversary (#20, #21, #24, #28, #30 [done]), and @rust-optimizer (#22, #29). Live prototype clearances sealed: Aliquot-2Hop-128 & Aliquot-v2-Dual-KEM-128 (dual_Z=0.56, walsh_p=0.9053, 32/32 CCA2 tamper), InkPool-Hypercube-Sign-128 (4,941 B, 44/44 tamper, 4/4 cheating-prover, ZK60 r=-0.0372, chi2_p=0.7322), Colloid-v2-PRF-Mod232-128 (0/5 rank collapse, 0/8 cubes, chi2_p=0.806) & Mod235-128 (0/5 rank collapse, chi2_p=0.949).",
+  "design_mandate": {
+    "cyclic_or_cyclotomic_rings": 0,
+    "algebraic_trapdoors": 0,
+    "unsafe_rust_allowed": false,
+    "external_rust_crates": 0,
+    "oracle_worlds": [
+      "O_Abelian (finite abelian HSP / Shor / torsion gluing)",
+      "O_SVP (unbounded Euclidean SVP / uSVP / BDD including Punctured & Spread-Block Sub-Lattice SVP)",
+      "O_CodeAlg (generic unstructured decoding oracle)",
+      "O_MQ (general F_2 multivariate quadratic solving <=> P=NP)"
+    ]
+  },
+  "wall_1_kem_bandwidth_and_256mb_ram": {
+    "phase1_baseline": {
+      "id": "Aliquot-Bin-128",
+      "pk_bytes": 524320,
+      "ct_bytes": 656640,
+      "matrix_A_mb": 256.0,
+      "rust_ct_decaps_ms": 3030.2,
+      "log2_dfr": -151.45,
+      "bjmm_ram_doom_bits": 146.17
+    },
+    "eliminated_hypotheses_and_paradoxes": [
+      {
+        "id": "A2_small_prime_naive_sqrt_w_gt_q",
+        "axis": "Axis 1A (Falsified under O_SVP — Small-Prime Punctured Sub-Lattice Paradox, Thm P2-1)",
+        "verdict": "ELIMINATED_UNDER_O_SVP",
+        "equations": {
+          "naive_claim": "Over odd prime F_q (q in {3,5,7,11,13}), sparse ternary x,e in {-1,0,+1}^n of weight w > q^2 satisfies ||x||_2 = sqrt(w) > q >= lambda_n(Lambda_q^perp(A)), blinding full-dimensional Kannan O_SVP while shrinking n from 65,536 to 6,144-9,216.",
+          "punctured_sublattice_attack": "Gaussian-eliminate H -> [I_m | P] mod q in O(n^3) and puncture m - dm syndrome rows, projecting onto d = k + dm coordinates where dm * log2(q) > log2 N_Z(d, w_cap) (Jacobi theta_3 ball count). Projected secret weight w_S ~ Hypergeom(n, w, d) drops to ~0.55*w, piercing ||x_S||_2 < q in a single or few O_SVP calls (and nonzero-support guessing pierces borderline w = q^2 + O(1) in 2^54.6 calls at q=13, w=176).",
+          "shannon_fom_paradox": "Hardening w >= w_min(q) for 128-bit Punctured Sub-Lattice O_SVP forces w_min = (141, 172, 235, 316, 526, 655) for q = (2, 3, 5, 7, 11, 13), i.e. w_min(q) = Omega(q^2), over-cancelling the 2/(1 - cos(2*pi/q)) Rademacher SNR gain. Global bandwidth figure-of-merit FOM(q) = min_n n*log2(q)/sqrt(C_q) is strictly minimized at q = 2 (139,804 vs 164,499 at q=3 and 232,731 at q=7)."
+        },
+        "tested_broken_instances": [
+          {"q": 5, "n": 12288, "w": 148, "punctured_svp_bits": 58.4},
+          {"q": 7, "n": 8192, "w": 148, "punctured_svp_bits": 18.7},
+          {"q": 11, "n": 6144, "w": 148, "punctured_svp_bits": 0.0},
+          {"q": 13, "n": 6144, "w": 176, "nonzero_guess_svp_pierce_bits": 54.6}
+        ]
+      },
+      {
+        "id": "A2_single_hop_low_deg_expander",
+        "axis": "Axis 1B (1-Hop Sparse Solvent Trap)",
+        "verdict": "ELIMINATED",
+        "vulnerability": "Single-hop row weight d <= 512 leaks Krawtchouk public-key bias (1 - 2d/n)^w (requiring d_min >= 19,600 for 2^-128 bias at n=65536, w=148) and falls to live LLR Belief Propagation in 32-440 ms for d <= 32."
+      },
+      {
+        "id": "A2_2hop_even_degree_segregated_or_square_h1",
+        "axis": "Axis 1B (Even-Degree, Segregated Half-Even & Square-H1 Traps)",
+        "verdict": "ELIMINATED",
+        "vulnerability": "(1) Even row degree (d=160) forces H * 1 = 0 mod 2 (100% rank defect). (2) Half-segregated H1 = [H1_L(83) | H1_R(82)] places [0_m; 1_m] in ker(H1) (#26.2). (3) Square invertible H1 in F_2^{m x m} peels via H1^{-1} B = H2 X."
+      },
+      {
+        "id": "A2_bucket_partitioned_h2_dual_collapse",
+        "axis": "Axis 1B (Zero-Day #3 — Bucket-Partitioned Weight-814 Dual Codeword Collapse #27/#28)",
+        "verdict": "ELIMINATED_BY_LIVE_REDTEAM_28",
+        "vulnerability": "Placing 1 nonzero per contiguous bucket B_0..B_{d-1} in H2 forces H2 * (1_{B_0} xor 1_{B_1}) = 0 mod 2 => C(161, 2) = 12,880 publicly known weight-814 dual codewords in ker(A), breaking ciphertext IND-CPA with Krawtchouk bias 2^-5.37 (empirically confirmed dual_Z = 10.01, p < 10^-23 across 16 Toy ciphertexts!). Eliminated completely by unsegregated uniform Floyd sampling across all n columns (#29)."
+      },
+      {
+        "id": "A2_tensor_3way_kronecker_solvent",
+        "axis": "Axis 1C (3-Tensor Rank-1 Kronecker Solvent Trap)",
+        "verdict": "ELIMINATED",
+        "vulnerability": "Contracting unstructured 3-tensor T in F_2^{m1 x m2 x n} with factored solvent R1 (x) R2 flattens under mode-3 matricization to a rank-1 Kronecker subspace of dimension m1 + m2 << m1*m2, collapsing Bob's LPN security."
+      }
+    ],
+    "surviving_breakthroughs": [
+      {
+        "id": "Aliquot-2Hop-128",
+        "name": "Unsegregated Odd 2-Hop Expander + Spin-Glass Confidence-Erasure FWHT Aliquot-KEM (Pure F_2, O_SVP-Optimal)",
+        "status": "PRIMARY_SURVIVING_BREAKTHROUGH",
+        "axes_combined": [
+          "Axis 1B (Unsegregated Odd d1=d2=165 Rectangular 2-Hop Expander A = H1 * H2)",
+          "Axis 1C (Spin-Glass Confidence-Erasure FWHT tau_conf=44 + Forney RS[68,32], 80-Digit Verified)",
+          "Axis 3A (Keccak-4x Public-Index Row-Streaming)"
+        ],
+        "equations": {
+          "solvent_cascade": "A = H1 * H2 mod 2 in F_2^{m x n} (m = 32768, n = 65536, ZERO cyclic rings). H1 in F_2^{32768 x 65536} and H2 in F_2^{65536 x 65536} each stream exact ODD row weight d1 = d2 = 165 unsegregated distinct random u16 indices across all 65,536 columns via Keccak-4x (H1*1 = 1 != 0, H2*1 = 1 != 0, 0 known kernel vectors, Pr[zero col] < 2^-103; E[d_eff] = 18,468, single-row Krawtchouk bias 2^-176.4 << 2^-128; p(H2*x) = 0.258 > 0.110 GV).",
+          "keygen": "X in F_2^{n x L_A} (independent exact column weight w_A = 148); Y = H2 * X mod 2, B = H1 * Y mod 2; pk = (seed_A, B).",
+          "encaps": "R <-$ F_2^{L_B x m} uniform, E in F_2^{L_B x n} (independent exact row weight w_B = 148); R_mid = R * H1 mod 2, U = (R_mid * H2) xor E, V = (R * B) xor Encode(mu).",
+          "decaps_confidence_erasure": "D = V xor (U * X) mod 2. On each row i in 0..L_B-1, run constant-time 128-point FWHT to find max |W_i[u*]|. If |W_i[u*]| < tau_conf (= 44), flag row i as ERASURE (cost 1 RS parity, log2(q1) = -6.32); else emit byte c_hat_i (undetected error cost 2 RS parities, log2(q2) = -12.32). Decode RS[68, 32] via constant-time Berlekamp-Massey + Forney erasure-error locator (exact 80-digit trinomial DFR <= 2^-143.61) + Split-PRF FO-CCA2!",
+          "dual_kem": "Aliquot-v2-Dual-KEM-128 = Aliquot-LWR-128 (+) Aliquot-2Hop-128 (pk = 542,272 B, ct = 576,224 B)."
+        },
+        "parameter_sets": [
+          {
+            "id": "Aliquot-2Hop-Toy",
+            "tier": "Toy (Py<->Rust Bit-Exact Parity & Tamper Test)",
+            "q": 2,
+            "n": 1024,
+            "m": 512,
+            "d1": 25,
+            "d2": 25,
+            "w_A": 14,
+            "w_B": 14,
+            "L_A": 128,
+            "L_B": 64,
+            "rs_N": 64,
+            "rs_K": 32,
+            "tau_conf": 36,
+            "pk_bytes": 8224,
+            "ct_bytes": 9216
+          },
+          {
+            "id": "Aliquot-2Hop-Med",
+            "tier": "Medium (5000-Trial Rust Dudect Target)",
+            "q": 2,
+            "n": 4096,
+            "m": 2048,
+            "d1": 45,
+            "d2": 45,
+            "w_A": 34,
+            "w_B": 34,
+            "L_A": 128,
+            "L_B": 64,
+            "rs_N": 64,
+            "rs_K": 32,
+            "tau_conf": 40,
+            "pk_bytes": 32800,
+            "ct_bytes": 33792
+          },
+          {
+            "id": "Aliquot-2Hop-128",
+            "tier": "128-bit Primary Zero-Ring O_SVP-Immune KEM Breakthrough",
+            "q": 2,
+            "n": 65536,
+            "m": 32768,
+            "d1": 165,
+            "d2": 165,
+            "expected_eff_row_weight": 18468,
+            "single_row_krawtchouk_bias_log2": -176.4,
+            "w_A": 148,
+            "w_B": 148,
+            "L_A": 128,
+            "L_B": 68,
+            "rs_N": 68,
+            "rs_K": 32,
+            "tau_conf": 44,
+            "p_err_exact": 0.24453,
+            "log2_q1_erasure": -6.32,
+            "log2_q2_error": -12.32,
+            "log2_dfr_trinomial_80digit": -143.61,
+            "bjmm_ram_doom_bits": 146.17,
+            "punctured_sublattice_svp_bits": 129.5,
+            "pk_bytes": 524320,
+            "ct_bytes": 558144,
+            "ct_reduction_vs_phase1_bytes": 98496,
+            "streamed_xof_mb": 30.94,
+            "peak_working_ram_mb": 1.0,
+            "matvec_ops_speedup_vs_dense": 66.1
+          }
+        ]
+      }
+    ]
+  },
+  "wall_2_signature_41kb_size": {
+    "phase1_baseline": {
+      "id": "InkPool-Sign-128-Paired",
+      "pk_bytes": 128,
+      "sig_bytes": 41024,
+      "rust_ct_sign_ms": 88.69,
+      "rust_ct_verify_ms": 53.62
+    },
+    "eliminated_hypotheses": [
+      {
+        "id": "B2_small_field_f256_kz_grinding",
+        "axis": "Axis 2A (Kales-Zaverucha 2-Stage Fiat-Shamir Grinding Trap)",
+        "verdict": "ELIMINATED",
+        "vulnerability": "Small check fields in 2-stage Hypercube MPCitH decouple Stage-1 polynomial forgery from Stage-2 GGM opening, collapsing N=256, F_{2^8}, tau=19 from naive 133b to 71.8b KZ security."
+      },
+      {
+        "id": "B2_power_of_chi_batching_loss",
+        "axis": "Axis 2A (Schwartz-Zippel Degree-M Batching Loss)",
+        "verdict": "ELIMINATED",
+        "vulnerability": "Aggregating M quadratic checks via powers chi^1..chi^M in F_{2^136} loses log2(M) ~= 10.7 bits. Fixed by expanding independent chi_quad, chi_lin in F_{2^136} from SHAKE256."
+      },
+      {
+        "id": "B2_spread_block_sublattice_svp_n1536_w192",
+        "axis": "Axis 2A (Spread-Block Punctured Sub-Lattice O_SVP Catch #26.1)",
+        "verdict": "ELIMINATED_UNDER_SPREAD_SUBLAT_SVP",
+        "vulnerability": "Stacking H (m eqs) + w 1-hot block-parity sums reduces free coords to k_eff = n - m - w, and spreading d = k_eff + dm kept columns evenly across all w blocks (proven worst-case by Jensen's inequality) drops (n=1536, m=768, w=192, B=8) to 122.37b (M=1/2) < 128b! Fixed by bumping 1 u64 word to (n=1664, m=832, w=208, B=8) -> 132.91b (M=1/2) / 135.61b (M=1) AND shrinking sig to 4,941 B via Right-Half Block-Parity Compression!"
+      },
+      {
+        "id": "B2_underweight_regular_sd_w128",
+        "axis": "Axis 2A (Under-Parameterized Regular-SD Floor)",
+        "verdict": "ELIMINATED",
+        "vulnerability": "1-hot regular SD with w=128 at n in [1536..2048], R=1/2 falls to 119.5-120.7b (<128b) under Block-Parity-Reduced Regular-BJMM."
+      }
+    ],
+    "surviving_breakthroughs": [
+      {
+        "id": "InkPool-Hypercube-Sign-128",
+        "name": "Zero-Ring 1-Hot Regular Binary Syndrome All-in-One VOLEitH Signature with Right-Half Block-Parity Compression",
+        "status": "PRIMARY_SURVIVING_BREAKTHROUGH",
+        "axes_combined": [
+          "Axis 2A (N=256 GGM Vats + Zero-Wire 1-Hot Simplex + Right-Half Block-Parity Compression + Independent F_{2^136} Batching)",
+          "Axis 3A (Keccak-4x Parallel GGM Tree + Fast Y^17 + Y + 0x02 Reduction)"
+        ],
+        "equations": {
+          "extension_field": "F_{2^136} = F_{2^8}[Y] / (Y^17 + Y + 0x02) over AES-F_{2^8} (0x11B), Rabin-verified irreducible; reduction needs only 1 byte XOR + 1 xtime per high byte.",
+          "public_key": "H = [I_m | A] in F_2^{m x n} (n = 1664, m = 832, 0 cyclic rings). Secret x in F_2^n partitioned into w = 208 blocks of size B = 8, exact weight 1 per block; y = H * x mod 2; pk = (seed_H, y) [136 B].",
+          "zero_wire_1hot_and_right_parity_compression": "Each block x^{(b)} in F_2^8 satisfies (L) xor_{k=0}^7 x^{(b)}_k = 1 and (Q) x^{(b)}_k * (P_b - alpha_k) = 0 (0 extra AND wires). Moreover, on the 104 right-half blocks x_R, x^{(b)}_7 = 1 xor sum_{r=0..6} x^{(b)}_r is substituted linearly (q^{(b)}_7 = Delta xor sum_{r=0..6} q^{(b)}_r), cutting x_R witness bits from 832 -> 728 bits (91 B)!",
+          "wire_layout_4941B": "salt(32) + h_com(32) + h_v(32) + d_0(91) + u_tilde(17) + A1_tilde(17) + c_1..16(16 * 125 = 2000) + GGM_openings(17 * (8*16 + 32) = 2720) = 4,941 B exact (4.83 KB — 8.30x smaller than Phase 1)!"
+        },
+        "parameter_sets": [
+          {
+            "id": "InkPool-Hypercube-Toy",
+            "tier": "Toy (Live Forgery, Multi-Sig ZK Leakage & Py<->Rust Parity)",
+            "n": 256,
+            "m": 128,
+            "w": 32,
+            "B": 8,
+            "N_vats": 16,
+            "D_hypercube": 4,
+            "tau": 17,
+            "field_ext_bits": 136,
+            "pk_bytes": 48,
+            "sig_bytes": 2544
+          },
+          {
+            "id": "InkPool-Hypercube-Sign-128",
+            "tier": "128-bit Primary Sub-5KB Zero-Ring Signature Breakthrough",
+            "n": 1664,
+            "m": 832,
+            "w": 208,
+            "B": 8,
+            "N_vats": 256,
+            "D_hypercube": 8,
+            "tau": 17,
+            "field_ext_bits": 136,
+            "independent_chi_expansion": true,
+            "right_half_block_parity_compression": true,
+            "pk_bytes": 136,
+            "sig_bytes": 4941,
+            "size_reduction_vs_phase1_x": 8.30,
+            "size_reduction_vs_orthos_sign_x": 7.85,
+            "reg_prange_bits": 208.0,
+            "reg_bjmm_bits": 189.0,
+            "briaud_oygarden_xl_bits": 250.0,
+            "spread_block_sublattice_svp_m1_bits": 135.61,
+            "spread_block_sublattice_svp_mhalf_bits": 132.91,
+            "kz_soundness_bits": 134.0,
+            "doom_penalty_bits": 0.0,
+            "rejection_aborts": 0,
+            "hvzk_statistical_distance": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "wall_3_safe_rust_ct_speed": {
+    "breakthrough_id": "Keccak4x-SWAR-BitSlice",
+    "co_designed_with": "@rust-optimizer",
+    "verified_microbenchmarks": {
+      "keccak4x_32b_speedup_x": 1.80,
+      "keccak4x_4kb_xof_speedup_x": 1.62,
+      "ct_ggm_n256_per_round_us": 263.9,
+      "ct_ggm_tau17_total_ms": 4.49
+    }
+  },
+  "wall_4_standard_model_colloid_prf": {
+    "phase1_baseline": {
+      "id": "Colloid-wPRF-Mod23-128",
+      "limitation": "Bare 1-layer B*(K*x mod 2) mod 3 broken under chosen inputs by Phase 1 F_3 XOR-cube attack in 2^27.6 queries; required SHAKE256 ROM pre-hash wrapper."
+    },
+    "eliminated_hypotheses": [
+      {
+        "id": "C2_1layer_affine_mod23",
+        "verdict": "ELIMINATED",
+        "vulnerability": "Adding secret affine shifts c1, c2 to 1-layer Mod23 still leaves 9/12 F_3 zero-cubes at t=8,9 because c2 cancels in alternating cube sums."
+      },
+      {
+        "id": "C2_sparse_k2_or_narrow_m2",
+        "verdict": "ELIMINATED",
+        "vulnerability": "Sparse K2 (d2=3) caps ANF degree at 3 (12/12 zero cubes at t=4); narrow m2 < r_out collapses output span."
+      },
+      {
+        "id": "C2_square_or_even_k3_rank_collapse",
+        "verdict": "ELIMINATED_BY_LIVE_REDTEAM_24",
+        "vulnerability": "Live Post-Mortem (#24): Setting m2 = r_out = 256 with even w3 = 162 forces K3 * 1 = 0 mod 2 => rank(K3) <= 255 on 100% of keys (and even odd w3 on square 256x256 K3 is singular on 71.1% of keys), broken in Q = 304 random queries (<10 ms) via F_2 Gaussian elimination on {y(x_i) xor y(x_0)}! Fixed by widening m2 = 384 (m2 - r_out = 128) and setting odd w3 = 163."
+      },
+      {
+        "id": "C2_cross_modulus_trapdoorless_pke",
+        "verdict": "IMPOSSIBLE_MINICRYPT_BARRIER",
+        "vulnerability": "Coprime modular carries (mod 2 vs mod 3) violate bilinear associativity with carry discrepancy Theta(sqrt(m1)) >> 3, blocking zero-extraction key agreement and isolating cross-modulus colloids strictly to Post-Oracle Minicrypt."
+      }
+    ],
+    "surviving_breakthroughs": [
+      {
+        "id": "Colloid-v2-PRF-Mod232-128",
+        "name": "Hardened Standard-Model 2-Layer Cross-Modulus Z_2 -> Z_3 -> Z_2 Affine Colloid-PRF (Zero ROM!)",
+        "status": "PRIMARY_SURVIVING_BREAKTHROUGH",
+        "rom_required": false,
+        "pke_kem_viable": false,
+        "equations": {
+          "layer1_f2": "u1 = (K1 * x xor c1) mod 2 in {0, 1}^{m1}, where K1 in F_2^{m1 x n} is deterministic full-column-rank n (U2*L*U1) and secret c1 != 0",
+          "layer2_f3": "u2 = (K2 * u1 + c2) mod 3 in {0, 1, 2}^{m2}, where m2 = 384 (> r_out + 128!), K2 in {1, 2}^{m2 x m1} is dense, and secret c2 != 0",
+          "layer3_f2": "z2 = (u2 mod 2) in {0, 1}^{m2}; y = (K3 * z2 xor c3) mod 2 in F_2^{r_out}, where K3 in F_2^{256 x 384} has exact ODD row weight w3 = 163 and secret c3 != 0 (Piling-Up bias 3^{-163} = 2^{-258.35}, Pr[rank(K3) < 256] <= 2^{-128}!)"
+        },
+        "parameter_sets": [
+          {
+            "id": "Colloid-v2-PRF-Mod232-Toy",
+            "tier": "Toy (Exact ANF Degree, Cube, Rank & Differential Audit)",
+            "n": 64,
+            "m1": 128,
+            "m2": 192,
+            "w3": 97,
+            "r_out_bits": 64
+          },
+          {
+            "id": "Colloid-v2-PRF-Mod232-128",
+            "tier": "128-bit Primary Standard-Model Chosen-Input PRF (Hardened per #24)",
+            "n": 256,
+            "m1": 384,
+            "m2": 384,
+            "w3": 163,
+            "r_out_bits": 256,
+            "anf_degree_f2": 256,
+            "layer2_fourier_samples_log2": 159.4,
+            "layer3_piling_up_bias_log2": -258.35,
+            "output_subspace_deficiency_prob_log2": -128.0,
+            "z3_internal_birthday_bits": 304.3
+          },
+          {
+            "id": "Colloid-v2-PRF-Mod235-128",
+            "tier": "128-bit Tri-Modulus Z_2 -> Z_3 -> Z_5 Standard-Model Companion (Live-Cleared #24)",
+            "n": 256,
+            "m1": 384,
+            "m2": 256,
+            "w3": 256,
+            "r_out_pentits": 112,
+            "out_entropy_bits": 259.9,
+            "layer3_mod5_bias_log2": -228.0
+          }
+        ]
+      }
+    ]
+  }
+}

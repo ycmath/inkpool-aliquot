@@ -1,0 +1,537 @@
+{
+  "schema_version": "8.0.0",
+  "suite": "InkPool / Aliquot Phase 8 Streaming Latency Breakthrough & Side-Channel Hardening",
+  "platform_metadata": {
+    "schema": "D4-platform-metadata-v1",
+    "collected_utc": "2026-12-13T17:01:53Z",
+    "os_platform": "Windows-11-10.0.26300-SP0",
+    "os_system": "Windows",
+    "os_release": "11",
+    "machine_arch": "AMD64",
+    "cpu_model": "Intel(R) Core(TM) Ultra 7 155H",
+    "logical_cores": 22,
+    "total_physical_ram_bytes": 33851396096,
+    "total_physical_ram_gib": 31.53,
+    "rustc_version": "rustc 1.87.0 (17067e9ac 2025-05-09)",
+    "cargo_version": "cargo 1.87.0 (99624be96 2025-05-06)",
+    "rust_profile": "release (opt-level=3, target-cpu=native)",
+    "python_version": "3.14.0",
+    "python_implementation": "CPython"
+  },
+  "microbenchmarks": {
+    "keccak_1x_x4_ns": 1191.12,
+    "keccak_4x_ns": 454.8,
+    "keccak_4x_speedup_x": 2.62,
+    "short_prefix_btree_4x1x_ns": 1258.86,
+    "short_prefix_btree_4x_ns": 380.14,
+    "short_prefix_btree_speedup_x": 3.31,
+    "short_prefix_leaf_4x1x_ns": 1059.08,
+    "short_prefix_leaf_4x_ns": 549.24,
+    "short_prefix_leaf_speedup_x": 1.93,
+    "heap_cover_tau6_L6x2p21_ns": 4305.51,
+    "lcp_cover_tau6_L6x2p21_ns": 18.51,
+    "lcp_tau6_speedup_x": 232.6,
+    "heap_cover_t98_L2p20_ns": 69925.39,
+    "lcp_cover_t98_L2p20_ns": 200.78,
+    "lcp_t98_speedup_x": 348.27,
+    "direct_xor_agg_393k_ms": 21.601,
+    "carry_agg_393k_ms": 4.907,
+    "carry_agg_speedup_x": 4.4,
+    "s1a_b1_dual_decaps_v5_us": 8057.23,
+    "s1a_b1_dual_decaps_v8_us": 8122.76,
+    "s1a_b1_overhead_pct": 0.81,
+    "s3_a6_lwr_64bit_us": 48.45,
+    "s3_a6_lwr_192bit_us": 148.75,
+    "s3_a6_overhead_pct": 207.01
+  },
+  "signature_profiles": {
+    "InkPool-v7-MQ2-7x18-2110": {
+      "name": "InkPool-v7-MQ2-7x18-2110",
+      "pk_bytes": 53,
+      "sk_bytes": 149,
+      "sig_bytes": 2110,
+      "pk_sha256": "ddf846bc71624304d787d347b48467a998e53b7c655bb3dce3843175be2d7eca",
+      "sig_sha256": "82fe532da6a0b9bdb85d9a34df01b4dbf8b29339f0b6bb31d76f56447f57df81",
+      "bit_exact_p7_parity": true,
+      "parity_single_run_ms": {
+        "sign_ms": 961.017,
+        "verify_ms": 676.203
+      },
+      "trials": 3,
+      "sign_stats_us": {
+        "name": "InkPool-v7-MQ2-7x18-2110",
+        "mode": "sign",
+        "trials": 3,
+        "mean_us": 3452496.9,
+        "median_us": 3429317.7,
+        "p95_us": 3745434.8,
+        "stdev_us": 282063.51
+      },
+      "verify_stats_us": {
+        "name": "InkPool-v7-MQ2-7x18-2110",
+        "mode": "verify",
+        "trials": 3,
+        "mean_us": 689635.5,
+        "median_us": 687986.8,
+        "p95_us": 697103.2,
+        "stdev_us": 6795.05
+      },
+      "external_peak_rss_os": {
+        "measurement_method": "Windows K32GetProcessMemoryInfo PeakWorkingSetSize & PeakPagefileUsage on isolated fresh child process",
+        "noop_baseline_median_bytes": 12476416,
+        "sign_peak_rss_bytes": 12627968,
+        "verify_peak_rss_bytes": 12619776,
+        "sign_delta_kib": 148.0,
+        "verify_delta_kib": 140.0,
+        "noop_pagefile_median_bytes": 2220032,
+        "sign_pagefile_delta_kib": 128.0,
+        "verify_pagefile_delta_kib": 60.0,
+        "under_200_kib_budget": true
+      },
+      "after_sign_ms": 3452.497,
+      "after_verify_ms": 689.635,
+      "after_total_ms": 4142.132,
+      "vs_phase7_before": {
+        "before_sign_ms": 39459.345,
+        "before_verify_ms": 9061.784,
+        "before_total_ms": 48521.129,
+        "sign_speedup_x": 11.43,
+        "verify_speedup_x": 13.14,
+        "total_speedup_x": 11.71
+      }
+    },
+    "InkPool-v7-MQ2-7x19-2094": {
+      "name": "InkPool-v7-MQ2-7x19-2094",
+      "pk_bytes": 53,
+      "sk_bytes": 149,
+      "sig_bytes": 2094,
+      "pk_sha256": "5d6c59b4db5b7c23165271fe836fac2c881e3475b393507107aa46b0fced4257",
+      "sig_sha256": "35e169c6e356ed0f3b5ee922cc38652943fb849660672214eda4ba5dc4e114a8",
+      "bit_exact_p7_parity": true,
+      "parity_single_run_ms": {
+        "sign_ms": 21325.784,
+        "verify_ms": 1351.795
+      },
+      "trials": 3,
+      "sign_stats_us": {
+        "name": "InkPool-v7-MQ2-7x19-2094",
+        "mode": "sign",
+        "trials": 3,
+        "mean_us": 5423348.47,
+        "median_us": 6486353.5,
+        "p95_us": 7322511.9,
+        "stdev_us": 2599157.89
+      },
+      "verify_stats_us": {
+        "name": "InkPool-v7-MQ2-7x19-2094",
+        "mode": "verify",
+        "trials": 3,
+        "mean_us": 1361821.07,
+        "median_us": 1200840.5,
+        "p95_us": 1727932.3,
+        "stdev_us": 317829.17
+      },
+      "external_peak_rss_os": {
+        "measurement_method": "Windows K32GetProcessMemoryInfo PeakWorkingSetSize & PeakPagefileUsage on isolated fresh child process",
+        "noop_baseline_median_bytes": 12472320,
+        "sign_peak_rss_bytes": 12627968,
+        "verify_peak_rss_bytes": 12619776,
+        "sign_delta_kib": 152.0,
+        "verify_delta_kib": 144.0,
+        "noop_pagefile_median_bytes": 2211840,
+        "sign_pagefile_delta_kib": 136.0,
+        "verify_pagefile_delta_kib": 48.0,
+        "under_200_kib_budget": true
+      },
+      "after_sign_ms": 5423.348,
+      "after_verify_ms": 1361.821,
+      "after_total_ms": 6785.169,
+      "vs_phase7_before": {
+        "before_sign_ms": 103227.247,
+        "before_verify_ms": 16810.634,
+        "before_total_ms": 120037.881,
+        "sign_speedup_x": 19.03,
+        "verify_speedup_x": 12.34,
+        "total_speedup_x": 17.69
+      }
+    },
+    "InkPool-v7-MQ2-6x20-2088": {
+      "name": "InkPool-v7-MQ2-6x20-2088",
+      "pk_bytes": 53,
+      "sk_bytes": 149,
+      "sig_bytes": 2088,
+      "pk_sha256": "c592026ceda5b9d3504969dcd1938431ef5d8b03128da749e20436bc1c26a7d1",
+      "sig_sha256": "8d87391906fad6fc2ef9e3e01af057aad098c98c5f38370e3a24e199cb6d4eea",
+      "bit_exact_p7_parity": true,
+      "parity_single_run_ms": {
+        "sign_ms": 3381.245,
+        "verify_ms": 2791.283
+      },
+      "trials": 3,
+      "sign_stats_us": {
+        "name": "InkPool-v7-MQ2-6x20-2088",
+        "mode": "sign",
+        "trials": 3,
+        "mean_us": 10878687.9,
+        "median_us": 9501132.0,
+        "p95_us": 16433860.2,
+        "stdev_us": 5010492.91
+      },
+      "verify_stats_us": {
+        "name": "InkPool-v7-MQ2-6x20-2088",
+        "mode": "verify",
+        "trials": 3,
+        "mean_us": 2351017.23,
+        "median_us": 2361663.1,
+        "p95_us": 2501949.6,
+        "stdev_us": 156527.06
+      },
+      "external_peak_rss_os": {
+        "measurement_method": "Windows K32GetProcessMemoryInfo PeakWorkingSetSize & PeakPagefileUsage on isolated fresh child process",
+        "noop_baseline_median_bytes": 12480512,
+        "sign_peak_rss_bytes": 12619776,
+        "verify_peak_rss_bytes": 12627968,
+        "sign_delta_kib": 136.0,
+        "verify_delta_kib": 144.0,
+        "noop_pagefile_median_bytes": 2211840,
+        "sign_pagefile_delta_kib": 132.0,
+        "verify_pagefile_delta_kib": 56.0,
+        "under_200_kib_budget": true
+      },
+      "after_sign_ms": 10878.688,
+      "after_verify_ms": 2351.017,
+      "after_total_ms": 13229.705,
+      "vs_phase7_before": {
+        "before_sign_ms": 85582.135,
+        "before_verify_ms": 24709.585,
+        "before_total_ms": 110291.72,
+        "sign_speedup_x": 7.87,
+        "verify_speedup_x": 10.51,
+        "total_speedup_x": 8.34
+      }
+    },
+    "InkPool-v7-MQ2-6x21-2056": {
+      "name": "InkPool-v7-MQ2-6x21-2056",
+      "pk_bytes": 53,
+      "sk_bytes": 149,
+      "sig_bytes": 2056,
+      "pk_sha256": "84e3a826ec27a36b661bbb207297f350449b98900e2678ac322c152fd3555c46",
+      "sig_sha256": "7e683bf707a256c1ccd30618582922504a15037138440b6c647ae29420c9d1bc",
+      "bit_exact_p7_parity": true,
+      "parity_single_run_ms": {
+        "sign_ms": 36085.009,
+        "verify_ms": 6315.365
+      },
+      "trials": 3,
+      "sign_stats_us": {
+        "name": "InkPool-v7-MQ2-6x21-2056",
+        "mode": "sign",
+        "trials": 3,
+        "mean_us": 13107826.3,
+        "median_us": 9537627.8,
+        "p95_us": 20345293.8,
+        "stdev_us": 6268018.63
+      },
+      "verify_stats_us": {
+        "name": "InkPool-v7-MQ2-6x21-2056",
+        "mode": "verify",
+        "trials": 3,
+        "mean_us": 6959261.03,
+        "median_us": 6533005.1,
+        "p95_us": 8794907.1,
+        "stdev_us": 1663981.84
+      },
+      "external_peak_rss_os": {
+        "measurement_method": "Windows K32GetProcessMemoryInfo PeakWorkingSetSize & PeakPagefileUsage on isolated fresh child process",
+        "noop_baseline_median_bytes": 12476416,
+        "sign_peak_rss_bytes": 12623872,
+        "verify_peak_rss_bytes": 12632064,
+        "sign_delta_kib": 144.0,
+        "verify_delta_kib": 152.0,
+        "noop_pagefile_median_bytes": 2207744,
+        "sign_pagefile_delta_kib": 124.0,
+        "verify_pagefile_delta_kib": 60.0,
+        "under_200_kib_budget": true
+      },
+      "after_sign_ms": 13107.826,
+      "after_verify_ms": 6959.261,
+      "after_total_ms": 20067.087,
+      "vs_phase7_before": {
+        "before_sign_ms": 123663.063,
+        "before_verify_ms": 56361.505,
+        "before_total_ms": 180024.568,
+        "sign_speedup_x": 9.43,
+        "verify_speedup_x": 8.1,
+        "total_speedup_x": 8.97
+      }
+    },
+    "InkPool-v7-MQ2-Merged67-6x19-2116": {
+      "name": "InkPool-v7-MQ2-Merged67-6x19-2116",
+      "pk_bytes": 53,
+      "sk_bytes": 149,
+      "sig_bytes": 2116,
+      "pk_sha256": "de97a6503d215544fb7b7d1868e5171b8eb3ed37a6b0b7e6551b677923da8b3d",
+      "sig_sha256": "173b0391e8b252ff0ede9182cf431b8e7570f10112d39745d6658433bb3d0fde",
+      "bit_exact_p7_parity": true,
+      "parity_single_run_ms": {
+        "sign_ms": 5813.013,
+        "verify_ms": 1563.853
+      },
+      "trials": 3,
+      "sign_stats_us": {
+        "name": "InkPool-v7-MQ2-Merged67-6x19-2116",
+        "mode": "sign",
+        "trials": 3,
+        "mean_us": 6300804.43,
+        "median_us": 7125765.4,
+        "p95_us": 8146736.0,
+        "stdev_us": 2368722.32
+      },
+      "verify_stats_us": {
+        "name": "InkPool-v7-MQ2-Merged67-6x19-2116",
+        "mode": "verify",
+        "trials": 3,
+        "mean_us": 1020513.83,
+        "median_us": 1014226.2,
+        "p95_us": 1085844.2,
+        "stdev_us": 62424.5
+      },
+      "external_peak_rss_os": {
+        "measurement_method": "Windows K32GetProcessMemoryInfo PeakWorkingSetSize & PeakPagefileUsage on isolated fresh child process",
+        "noop_baseline_median_bytes": 12476416,
+        "sign_peak_rss_bytes": 12673024,
+        "verify_peak_rss_bytes": 12648448,
+        "sign_delta_kib": 192.0,
+        "verify_delta_kib": 168.0,
+        "noop_pagefile_median_bytes": 2211840,
+        "sign_pagefile_delta_kib": 92.0,
+        "verify_pagefile_delta_kib": 76.0,
+        "under_200_kib_budget": true
+      },
+      "after_sign_ms": 6300.804,
+      "after_verify_ms": 1020.514,
+      "after_total_ms": 7321.318,
+      "vs_phase7_before": {
+        "before_sign_ms": 61500.67,
+        "before_verify_ms": 15071.178,
+        "before_total_ms": 76571.848,
+        "sign_speedup_x": 9.76,
+        "verify_speedup_x": 14.77,
+        "total_speedup_x": 10.46
+      }
+    },
+    "InkPool-v8-MQ2-7x19-T98": {
+      "name": "InkPool-v8-MQ2-7x19-T98",
+      "pk_bytes": 53,
+      "sk_bytes": 149,
+      "sig_bytes": 2110,
+      "pk_sha256": "4b48522d80abc205341b06d444f47b9b6a47c1219f3979abf289d58a94b5d040",
+      "sig_sha256": "6c6a11bc7e26d15747a4025732d6864c487d7caa4193e9af1bac7761786c8ec0",
+      "bit_exact_p7_parity": null,
+      "parity_single_run_ms": {
+        "sign_ms": 4700.927,
+        "verify_ms": 1677.844
+      },
+      "trials": 3,
+      "sign_stats_us": {
+        "name": "InkPool-v8-MQ2-7x19-T98",
+        "mode": "sign",
+        "trials": 3,
+        "mean_us": 11024137.53,
+        "median_us": 11091285.1,
+        "p95_us": 12833935.6,
+        "stdev_us": 1844288.85
+      },
+      "verify_stats_us": {
+        "name": "InkPool-v8-MQ2-7x19-T98",
+        "mode": "verify",
+        "trials": 3,
+        "mean_us": 1432894.13,
+        "median_us": 1289492.3,
+        "p95_us": 1736071.1,
+        "stdev_us": 262686.55
+      },
+      "external_peak_rss_os": {
+        "measurement_method": "Windows K32GetProcessMemoryInfo PeakWorkingSetSize & PeakPagefileUsage on isolated fresh child process",
+        "noop_baseline_median_bytes": 12447744,
+        "sign_peak_rss_bytes": 12627968,
+        "verify_peak_rss_bytes": 12615680,
+        "sign_delta_kib": 176.0,
+        "verify_delta_kib": 164.0,
+        "noop_pagefile_median_bytes": 2211840,
+        "sign_pagefile_delta_kib": 140.0,
+        "verify_pagefile_delta_kib": 56.0,
+        "under_200_kib_budget": true
+      },
+      "after_sign_ms": 11024.138,
+      "after_verify_ms": 1432.894,
+      "after_total_ms": 12457.032,
+      "vs_phase7_before": null
+    },
+    "InkPool-v8-MQ2-6x21-T101": {
+      "name": "InkPool-v8-MQ2-6x21-T101",
+      "pk_bytes": 53,
+      "sk_bytes": 149,
+      "sig_bytes": 2088,
+      "pk_sha256": "c0a1dc4fa6f328c89b7edba03230bc64183727e34701db4b6faa3c29a7f0732b",
+      "sig_sha256": "2832db6bb2bca168ad50095c6fe745e3aea322b752f16ade772b9e56b95b5d69",
+      "bit_exact_p7_parity": null,
+      "parity_single_run_ms": {
+        "sign_ms": 10095.969,
+        "verify_ms": 8525.163
+      },
+      "trials": 3,
+      "sign_stats_us": {
+        "name": "InkPool-v8-MQ2-6x21-T101",
+        "mode": "sign",
+        "trials": 3,
+        "mean_us": 7596118.67,
+        "median_us": 8909665.3,
+        "p95_us": 8966278.9,
+        "stdev_us": 2324330.7
+      },
+      "verify_stats_us": {
+        "name": "InkPool-v8-MQ2-6x21-T101",
+        "mode": "verify",
+        "trials": 3,
+        "mean_us": 5115892.73,
+        "median_us": 5090272.9,
+        "p95_us": 5253810.7,
+        "stdev_us": 127060.25
+      },
+      "external_peak_rss_os": {
+        "measurement_method": "Windows K32GetProcessMemoryInfo PeakWorkingSetSize & PeakPagefileUsage on isolated fresh child process",
+        "noop_baseline_median_bytes": 12447744,
+        "sign_peak_rss_bytes": 12615680,
+        "verify_peak_rss_bytes": 12619776,
+        "sign_delta_kib": 164.0,
+        "verify_delta_kib": 168.0,
+        "noop_pagefile_median_bytes": 2207744,
+        "sign_pagefile_delta_kib": 128.0,
+        "verify_pagefile_delta_kib": 56.0,
+        "under_200_kib_budget": true
+      },
+      "after_sign_ms": 7596.119,
+      "after_verify_ms": 5115.893,
+      "after_total_ms": 12712.012,
+      "vs_phase7_before": null
+    },
+    "InkPool-v8-MQ2-192var": {
+      "name": "InkPool-v8-MQ2-192var",
+      "pk_bytes": 56,
+      "sk_bytes": 152,
+      "sig_bytes": 2106,
+      "pk_sha256": "e57f1fd70a92acb891e77ab5134dd36e0bf2455ba835536ca1193ce826a20036",
+      "sig_sha256": "75c89d43af75f713600e1187a2ad406307c1c858010ee0813ec67fc97d66deca",
+      "bit_exact_p7_parity": null,
+      "parity_single_run_ms": {
+        "sign_ms": 5074.632,
+        "verify_ms": 5019.342
+      },
+      "trials": 3,
+      "sign_stats_us": {
+        "name": "InkPool-v8-MQ2-192var",
+        "mode": "sign",
+        "trials": 3,
+        "mean_us": 9200674.2,
+        "median_us": 7771431.3,
+        "p95_us": 14646507.3,
+        "stdev_us": 4890441.2
+      },
+      "verify_stats_us": {
+        "name": "InkPool-v8-MQ2-192var",
+        "mode": "verify",
+        "trials": 3,
+        "mean_us": 4430670.23,
+        "median_us": 4435980.1,
+        "p95_us": 4457835.2,
+        "stdev_us": 30172.38
+      },
+      "external_peak_rss_os": {
+        "measurement_method": "Windows K32GetProcessMemoryInfo PeakWorkingSetSize & PeakPagefileUsage on isolated fresh child process",
+        "noop_baseline_median_bytes": 12443648,
+        "sign_peak_rss_bytes": 12623872,
+        "verify_peak_rss_bytes": 12619776,
+        "sign_delta_kib": 176.0,
+        "verify_delta_kib": 172.0,
+        "noop_pagefile_median_bytes": 2211840,
+        "sign_pagefile_delta_kib": 160.0,
+        "verify_pagefile_delta_kib": 84.0,
+        "under_200_kib_budget": true
+      },
+      "after_sign_ms": 9200.674,
+      "after_verify_ms": 4430.67,
+      "after_total_ms": 13631.344,
+      "vs_phase7_before": null
+    }
+  },
+  "dudect": {
+    "threshold_abs_t": 4.5,
+    "max_observed_abs_t": 0.8492,
+    "all_passed": true,
+    "targets": [
+      {
+        "label": "Phase8 S1a-B1 Aliquot-v7-Dual-Q128-Balanced-Hardened::decaps_v8_ct (valid vs tampered CT)",
+        "total_measurements": 5000,
+        "class0_mean_ns": 14387911.76,
+        "class1_mean_ns": 14541969.24,
+        "welch_t_cropped": -0.8492,
+        "welch_abs_t": 0.8492,
+        "welch_t_raw": -0.4303,
+        "passed_threshold_4_5": true
+      },
+      {
+        "label": "Phase8 S3-A6 sample_fixed_histogram_l1_shell_ct_192bit (944-dim class A vs B)",
+        "total_measurements": 5000,
+        "class0_mean_ns": 245142.4,
+        "class1_mean_ns": 245619.59,
+        "welch_t_cropped": -0.2741,
+        "welch_abs_t": 0.2741,
+        "welch_t_raw": 0.4708,
+        "passed_threshold_4_5": true
+      },
+      {
+        "label": "Phase8 S3-A9 GabidulinBitSlicedCt<173,0x125>(N=168,t=83)::decode_ct (rank=0 vs rank=83)",
+        "total_measurements": 5000,
+        "class0_mean_ns": 5446953.04,
+        "class1_mean_ns": 5420325.02,
+        "welch_t_cropped": 0.3271,
+        "welch_abs_t": 0.3271,
+        "welch_t_raw": 0.0817,
+        "passed_threshold_4_5": true
+      },
+      {
+        "label": "Phase8 InkPool-v8-MQ2-192var::quicksilver_tcith_core_ct (sk_A vs sk_B)",
+        "total_measurements": 5000,
+        "class0_mean_ns": 16743439.94,
+        "class1_mean_ns": 16706201.22,
+        "welch_t_cropped": 0.2255,
+        "welch_abs_t": 0.2255,
+        "welch_t_raw": 0.1511,
+        "passed_threshold_4_5": true
+      }
+    ]
+  },
+  "release_asm_audit": {
+    "h4_4_noise_xx_rs_lib_asm": "aliquot_noise_xx_rs-d5628558c8437146.s",
+    "h4_4_noise_xx_rs_div_idiv_count": 0,
+    "inkpool_v5_rs_bin_keccak_f1600_x4_avx2": {
+      "asm_file": "inkpool_v5_rs.inkpool_v5_rs-cf1ef7ee02ab59ce.inkpool_v5_rs.28495c9cccc5fd8c-cgu.0.rcgu.o.rcgu.s",
+      "ymm_refs": 1316,
+      "vpxor": 152,
+      "vpandn": 50,
+      "vpsllq": 42,
+      "vpsrlq": 54,
+      "rorx": 0,
+      "div_idiv": 0
+    },
+    "inkpool_v5_rs_ct_div_idiv_counts": {
+      "keccak_f1600_x4": 0,
+      "gabidulin_decode_ct": 0,
+      "aliquot_dual_v5_decaps": 0,
+      "aliquot_lwr_192bit": 0,
+      "quicksilver_tcith_core_ct": 0
+    },
+    "all_zero_div_idiv": true
+  }
+}

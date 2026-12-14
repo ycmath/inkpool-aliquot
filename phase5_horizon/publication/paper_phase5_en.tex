@@ -1,0 +1,245 @@
+% InkPool/Aliquot: Ring-Free Post-Quantum Cryptography without Trapdoors or Secret-Dependent Signing Restarts
+% Root file.  Build: python build_paper.py   (compiles in a temporary directory, validates, then publishes the PDF)
+\documentclass[11pt,a4paper]{article}
+
+% ---------------------------------------------------------------- encoding, mathematics, fonts
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+% ToUnicode maps for all fonts, so that text and formulas can be copied and searched.
+% The default table lacks the sized delimiters and large operators of the extension font.
+\input{glyphtounicode}
+\pdfgentounicode=1
+\makeatletter
+\@for\@tempa:=big,Big,bigg,Bigg\do{%
+  \pdfglyphtounicode{parenleft\@tempa}{0028}\pdfglyphtounicode{parenright\@tempa}{0029}%
+  \pdfglyphtounicode{bracketleft\@tempa}{005B}\pdfglyphtounicode{bracketright\@tempa}{005D}%
+  \pdfglyphtounicode{braceleft\@tempa}{007B}\pdfglyphtounicode{braceright\@tempa}{007D}%
+  \pdfglyphtounicode{floorleft\@tempa}{230A}\pdfglyphtounicode{floorright\@tempa}{230B}%
+  \pdfglyphtounicode{ceilingleft\@tempa}{2308}\pdfglyphtounicode{ceilingright\@tempa}{2309}%
+  \pdfglyphtounicode{angbracketleft\@tempa}{27E8}\pdfglyphtounicode{angbracketright\@tempa}{27E9}%
+  \pdfglyphtounicode{slash\@tempa}{002F}\pdfglyphtounicode{backslash\@tempa}{005C}}
+\@for\@tempa:=text,text.1,display,display.1\do{%
+  \pdfglyphtounicode{summation\@tempa}{2211}\pdfglyphtounicode{product\@tempa}{220F}%
+  \pdfglyphtounicode{circleplus\@tempa}{2295}\pdfglyphtounicode{circlemultiply\@tempa}{2297}%
+  \pdfglyphtounicode{union\@tempa}{22C3}\pdfglyphtounicode{intersection\@tempa}{22C2}}
+\makeatother
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage[keys]{cryptocode}
+\usepackage{newtxtext}
+\usepackage[varvw]{newtxmath}
+\usepackage[scaled=0.93,varl]{inconsolata}
+\usepackage[final,protrusion=true,expansion=true,nopatch=footnote]{microtype}
+
+% ---------------------------------------------------------------- page geometry and rhythm
+\usepackage[a4paper,textwidth=145mm,textheight=231mm,top=31mm,headsep=8mm,headheight=14pt,footskip=12mm]{geometry}
+\linespread{1.05}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\frenchspacing
+\emergencystretch=1.2em
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\setlength{\textfloatsep}{16pt plus 3pt minus 3pt}
+\setlength{\floatsep}{14pt plus 3pt minus 2pt}
+\setlength{\intextsep}{14pt plus 3pt minus 2pt}
+\renewcommand{\topfraction}{0.86}
+\renewcommand{\bottomfraction}{0.70}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.78}
+% floats on a page of floats start at the top of the page
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{14pt plus 3pt minus 2pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
+
+% ---------------------------------------------------------------- colour, graphics, tables
+\usepackage{xcolor}
+\definecolor{accent}{HTML}{1B4F8F}
+\definecolor{figblue}{HTML}{1B64BE}
+\definecolor{figorange}{HTML}{F47230}
+\definecolor{figaqua}{HTML}{008A6E}
+\definecolor{figred}{HTML}{C53030}
+\definecolor{ink}{HTML}{191919}
+\definecolor{inksoft}{HTML}{4D4D4D}
+\definecolor{rulegray}{HTML}{9A9A9A}
+\definecolor{tintblue}{HTML}{EDF3FB}
+\definecolor{tintorange}{HTML}{FDF0E8}
+\definecolor{tintaqua}{HTML}{E6F4F0}
+\definecolor{tintgray}{HTML}{F4F4F4}
+\definecolor{tintred}{HTML}{FBECEC}
+\usepackage{graphicx}
+\usepackage[section]{placeins}
+\usepackage{float}
+\usepackage{flafter}
+\graphicspath{{figures/}}
+\usepackage{booktabs,array,tabularx,multirow}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\heavyrulewidth}{0.75pt}
+\setlength{\lightrulewidth}{0.4pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\usepackage[font=small,labelfont=bf,labelsep=period,skip=7pt]{caption}
+\captionsetup[table]{position=top,skip=6pt}
+\usepackage{enumitem}
+\setlist{leftmargin=1.7em,itemsep=2pt,topsep=4pt,parsep=0pt}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,decorations.pathreplacing,shapes.geometric}
+
+% ---------------------------------------------------------------- headings, running heads
+\usepackage{titlesec}
+\titleformat{\section}{\Large\bfseries}{\thesection}{0.75em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.7em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection}{0.65em}{}
+\titleformat{\paragraph}[runin]{\normalsize\bfseries}{}{0pt}{}[.]
+\titlespacing*{\section}{0pt}{3.4ex plus 0.8ex minus 0.3ex}{1.5ex plus 0.3ex}
+\titlespacing*{\subsection}{0pt}{2.6ex plus 0.6ex minus 0.2ex}{1.0ex plus 0.2ex}
+\titlespacing*{\subsubsection}{0pt}{2.0ex plus 0.5ex minus 0.2ex}{0.7ex plus 0.2ex}
+\titlespacing*{\paragraph}{0pt}{1.4ex plus 0.4ex minus 0.2ex}{0.6em}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\small\itshape\color{inksoft}\nouppercase{\leftmark}}
+\fancyhead[R]{\small\color{inksoft}\thepage}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\color{inksoft}\thepage}}
+
+% ---------------------------------------------------------------- hyperlinks, references
+\usepackage[hyphens,obeyspaces]{url}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,bookmarksnumbered=true,pdfusetitle=false]{hyperref}
+\hypersetup{
+  pdftitle={InkPool/Aliquot: Ring-Free Post-Quantum Cryptography without Trapdoors or Secret-Dependent Signing Restarts},
+  pdfauthor={Won Chul Yang},
+  pdfsubject={Post-quantum cryptography},
+  pdfkeywords={post-quantum cryptography, VOLE-in-the-head, TCitH, learning with rounding, rank metric, Gabidulin codes, linkable ring signatures, blind signatures, Lean 4, constant-time Rust}
+}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+\usepackage[capitalise,noabbrev,nameinlink]{cleveref}
+
+% ---------------------------------------------------------------- theorem-like environments
+% All statements share one counter per section; alias counters let cleveref name each kind correctly.
+\usepackage{aliascnt}
+\newcommand{\sharedtheorem}[2]{\newaliascnt{#1}{theorem}\newtheorem{#1}[#1]{#2}\aliascntresetthe{#1}}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\sharedtheorem{proposition}{Proposition}
+\sharedtheorem{lemma}{Lemma}
+\sharedtheorem{corollary}{Corollary}
+\sharedtheorem{conjecture}{Conjecture}
+\theoremstyle{definition}
+\sharedtheorem{definition}{Definition}
+\sharedtheorem{assumption}{Assumption}
+\sharedtheorem{construction}{Construction}
+\sharedtheorem{remark}{Remark}
+\newtheorem{openproblem}{Open Problem}
+\setcounter{tocdepth}{2}
+% contents list: the standard article layout with a smaller gap above section entries, so that it fits one page
+\makeatletter
+\renewcommand*\l@section[2]{%
+  \ifnum \c@tocdepth >\z@
+    \addpenalty\@secpenalty
+    \addvspace{0.5em \@plus\p@}%
+    \setlength\@tempdima{1.5em}%
+    \begingroup
+      \parindent \z@ \rightskip \@pnumwidth
+      \parfillskip -\@pnumwidth
+      \leavevmode \bfseries
+      \advance\leftskip\@tempdima
+      \hskip -\leftskip
+      #1\nobreak\hfil \nobreak\hb@xt@\@pnumwidth{\hss #2}\par
+    \endgroup
+  \fi}
+\makeatother
+\crefname{assumption}{Assumption}{Assumptions}
+\crefname{conjecture}{Conjecture}{Conjectures}
+\crefname{construction}{Construction}{Constructions}
+\crefname{openproblem}{Open Problem}{Open Problems}
+
+% ---------------------------------------------------------------- notation
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calB}{\mathcal{B}}
+\newcommand{\calC}{\mathcal{C}}
+\newcommand{\calD}{\mathcal{D}}
+\newcommand{\calF}{\mathcal{F}}
+\newcommand{\calO}{\mathcal{O}}
+\newcommand{\calP}{\mathcal{P}}
+\newcommand{\calR}{\mathcal{R}}
+\newcommand{\calS}{\mathcal{S}}
+\newcommand{\calW}{\mathcal{W}}
+\newcommand{\FPrep}{\mathcal{F}_{\mathsf{Prep}}}
+\newcommand{\bit}{\{0,1\}}
+% delimiters of fixed size for running text; \Floor is the sized variant for displayed expressions
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\Floor}[1]{\Bigl\lfloor #1\Bigr\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\sample}{\mathrel{\leftarrow\mkern-3mu{\scriptstyle\$}}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Gab}{\mathsf{Gab}}
+\newcommand{\cov}{\mathsf{cov}}
+\newcommand{\XOF}{\mathsf{XOF}}
+\newcommand{\Hash}{\mathsf{H}}
+\newcommand{\Setup}{\mathsf{Setup}}
+\newcommand{\KeyGen}{\mathsf{KeyGen}}
+\newcommand{\Enc}{\mathsf{Enc}}
+\newcommand{\Dec}{\mathsf{Dec}}
+\newcommand{\Encaps}{\mathsf{Encaps}}
+\newcommand{\Decaps}{\mathsf{Decaps}}
+\newcommand{\Sign}{\mathsf{Sign}}
+\newcommand{\Verify}{\mathsf{Verify}}
+\newcommand{\Link}{\mathsf{Link}}
+\newcommand{\Topen}{T_{\mathsf{open}}}
+\newcommand{\wgrind}{w_{\mathsf{g}}}
+\newcommand{\Hchk}{H_{\mathsf{chk}}}
+\newcommand{\byte}{\,\mathrm{B}}
+\newcommand{\kB}{\,\mathrm{kB}}
+\newcommand{\MB}{\,\mathrm{MB}}
+\newcommand{\ms}{\,\mathrm{ms}}
+\newcommand{\seconds}{\,\mathrm{s}}
+% scheme names (sans serif, breakable at hyphens) and code identifiers (typewriter, breakable)
+\newcommand{\sch}[1]{\textsf{#1}}
+\DeclareUrlCommand\code{\def\UrlFont{\upshape\ttfamily}}
+\newcommand{\nostd}{\texttt{\#![no\_std]}}
+\newcommand{\forbidunsafe}{\texttt{\#![forbid(unsafe\_code)]}}
+% A number that is recomputed from a result ledger, a formula or a named source by verify_paper_numbers.py.
+% The first argument is the key of that check; the second argument is what is printed.
+\newcommand{\nv}[2]{#2}
+% status marks used in summary tables
+\newcommand{\stproved}{\textbf{P}}
+\newcommand{\stlean}{\textbf{L}}
+\newcommand{\stsketch}{\textbf{S}}
+\newcommand{\stheur}{\textbf{H}}
+\newcommand{\stopen}{\textbf{O}}
+
+\begin{document}
+
+\input{sections/00_title_abstract}
+\input{sections/01_introduction}
+\input{sections/02_preliminaries}
+\input{sections/03_signatures}
+\input{sections/04_kems}
+\input{sections/05_privacy}
+\input{sections/06_transport_lean}
+\input{sections/07_evaluation}
+\input{sections/08_conclusion}
+
+\clearpage
+\phantomsection\addcontentsline{toc}{section}{References}
+\bibliographystyle{alphaurl}
+\bibliography{references}
+
+\clearpage
+\appendix
+\crefalias{section}{appendix}
+\input{sections/A_artifact_map}
+
+\end{document}

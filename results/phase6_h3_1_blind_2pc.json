@@ -1,0 +1,566 @@
+{
+  "schema_version": "phase6-h3.1-v1.2-phase61-closure",
+  "hypothesis_id": "H3.1",
+  "primitive_name": "InkPool-Blind-2PC-128",
+  "primary_single_pass_profile": "InkPool-Blind-2PC-ZeroGrind-128",
+  "omuf_proof_status": "OPEN_RESEARCH_OBLIGATION_TOY_HARNESS_ONLY",
+  "preprocessing_model": "ideal_F_Prep_hybrid_preallocated_single_use_tapes",
+  "open_research_obligations": [
+    "black_box_concurrent_omuf_reduction_under_shared_programmable_rom_and_real_spdz_transcript",
+    "two_phase_c2_consistency_concurrent_omuf_reduction_for_compact_profiles",
+    "distributed_ot_svole_preprocessing_replacing_ideal_F_Prep_tapes",
+    "full_malicious_session_abort_inclusive_blindness_beyond_ideal_F_Prep_otp_uniformity"
+  ],
+  "charter_compliance": {
+    "cyclotomic_rings": 0,
+    "euclidean_lattices": 0,
+    "secret_trapdoors": 0,
+    "rejection_sampling_aborts": 0,
+    "stateless_signer": true,
+    "extra_unblinding_witness_bits": 0,
+    "gf256_lift_irreducible_verified": true,
+    "online_dealer_calls": 0,
+    "nyberg_public_zero_status_bits_leaked": 0
+  },
+  "baseline_comparison": {
+    "phase5_blind_sign_bytes": 166364,
+    "zerogrind_128_sig_bytes": 3348,
+    "zerogrind_128_compression_x": 49.69,
+    "turbo_128_sig_bytes": 2952,
+    "turbo_128_compression_x": 56.36,
+    "onlineopt_128_sig_bytes": 3684,
+    "onlineopt_128_compression_x": 45.16,
+    "online_bandwidth_scaling": {
+      "zerogrind_leaves": 21504,
+      "onlineopt_leaves": 4096,
+      "exact_leaf_reduction_factor": 5.25,
+      "measured_nyberg_inversion_reduction_factor": 5.177,
+      "measured_online_wire_reduction_factor": 4.775
+    }
+  },
+  "profiles": {
+    "InkPool-Blind-2PC-Toy": {
+      "name": "InkPool-Blind-2PC-Toy",
+      "security_profile_tier": "AUDIT_TOY",
+      "topology": "shared_heap",
+      "hchk_bits": 144,
+      "qs_field": "GF(2^256)=GF(2^128)[Z]/(Z^2+Z+X^127)",
+      "parameters": {
+        "m_dim": 40,
+        "n_dim": 40,
+        "tau": 6,
+        "k_depths": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "b_chal_bits": 24,
+        "total_leaves": 96,
+        "t_open": 22,
+        "w_grind": 1,
+        "p_open_exact": 0.864946,
+        "p_open_method": "exact_repetition_complete_heap_fsc_dp",
+        "p_open_details": {
+          "p_open_exact": 0.864946,
+          "p_open_incl_zero_exact": 0.864946,
+          "admitted_tuples_incl_zero": "14511392",
+          "total_tuples": "16777216",
+          "all_zero_cover_len": 4,
+          "method": "exact_repetition_complete_heap_fsc_dp"
+        }
+      },
+      "sizes_bytes": {
+        "public_key_bytes": 37,
+        "secret_key_bytes": 101,
+        "signature_bytes": 926,
+        "extra_unblinding_witness_bits": 0,
+        "compression_vs_phase5_166364B": 179.66
+      },
+      "online_2pc_metrics": {
+        "nyberg_protocol": "10_step_private_Frobenius_Beaver_Itoh_Tsujii_zero_leak",
+        "signer_to_user_bytes": 868208,
+        "user_to_signer_bytes": 868480,
+        "mean_per_party_bytes": 868344.0,
+        "total_bidirectional_wire_bytes": 1736688,
+        "wire_rounds": 717,
+        "nyberg_sbox_rounds": 600,
+        "nyberg_inversions": 3756,
+        "post_mu_sboxes_exact": 666,
+        "ch1xof_sboxes_exact": 258,
+        "public_zero_status_bits_leaked": 0,
+        "beaver_triples": 43513
+      },
+      "security_and_parity": {
+        "end_to_end_verify_pass": true,
+        "bit_exact_single_party_parity": true,
+        "dfr_aborts": 0,
+        "mq2_dinur_classical_bits": 38.68,
+        "stage1_pair_coll_bits": 140.09,
+        "stage1_multiwit_chi_bits": 253.42,
+        "stage1_union_bits": 140.09,
+        "stage2_k0_bits": 24,
+        "kz20_rom_bits": 24.0,
+        "quantum_regime": "Toy"
+      },
+      "python_runtime_ms": {
+        "keygen_ms": 0.32,
+        "single_party_sign_ms": 566.87,
+        "blind_2pc_issue_ms": 7362.37,
+        "standard_verify_ms": 438.63
+      }
+    },
+    "InkPool-Blind-2PC-OnlineOpt-128": {
+      "name": "InkPool-Blind-2PC-OnlineOpt-128",
+      "security_profile_tier": "EXPERIMENTAL_2PHASE_COMPACT",
+      "topology": "shared_heap",
+      "hchk_bits": 144,
+      "qs_field": "GF(2^256)=GF(2^128)[Z]/(Z^2+Z+X^127)",
+      "parameters": {
+        "m_dim": 168,
+        "n_dim": 168,
+        "tau": 16,
+        "k_depths": [
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "b_chal_bits": 128,
+        "total_leaves": 4096,
+        "t_open": 124,
+        "w_grind": 1,
+        "p_open_exact": 0.996001,
+        "p_open_method": "exact_repetition_aut_orbit_partition_dp",
+        "p_open_details": {
+          "p_open_exact": 0.996001,
+          "p_open_incl_zero_exact": 0.996001,
+          "admitted_tuples_incl_zero": "338921674282202209676777094824335507456",
+          "total_tuples": "340282366920938463463374607431768211456",
+          "all_zero_cover_len": 8,
+          "method": "exact_repetition_aut_orbit_partition_dp"
+        }
+      },
+      "sizes_bytes": {
+        "public_key_bytes": 53,
+        "secret_key_bytes": 117,
+        "signature_bytes": 3684,
+        "extra_unblinding_witness_bits": 0,
+        "compression_vs_phase5_166364B": 45.16
+      },
+      "online_2pc_metrics": {
+        "nyberg_protocol": "10_step_private_Frobenius_Beaver_Itoh_Tsujii_zero_leak",
+        "signer_to_user_bytes": 29192304,
+        "user_to_signer_bytes": 29061408,
+        "mean_per_party_bytes": 29126856.0,
+        "total_bidirectional_wire_bytes": 58253712,
+        "wire_rounds": 1025,
+        "nyberg_sbox_rounds": 870,
+        "nyberg_inversions": 145866,
+        "post_mu_sboxes_exact": 2520,
+        "ch1xof_sboxes_exact": 1032,
+        "public_zero_status_bits_leaked": 0,
+        "beaver_triples": 1557650
+      },
+      "security_and_parity": {
+        "end_to_end_verify_pass": true,
+        "bit_exact_single_party_parity": true,
+        "dfr_aborts": 0,
+        "mq2_dinur_classical_bits": 129.62,
+        "stage1_pair_coll_bits": 137.09,
+        "stage1_multiwit_chi_bits": 252.0,
+        "stage1_union_bits": 137.09,
+        "stage2_k0_bits": 128,
+        "kz20_rom_bits": 128.0,
+        "quantum_regime": "NIST-Cat-1"
+      },
+      "python_runtime_ms": {
+        "keygen_ms": 6.94,
+        "single_party_sign_ms": 3141.97,
+        "blind_2pc_issue_ms": 52285.16,
+        "standard_verify_ms": 3269.02
+      }
+    },
+    "InkPool-Blind-2PC-Turbo-128": {
+      "name": "InkPool-Blind-2PC-Turbo-128",
+      "security_profile_tier": "EXPERIMENTAL_2PHASE_COMPACT",
+      "topology": "shared_heap",
+      "hchk_bits": 144,
+      "qs_field": "GF(2^256)=GF(2^128)[Z]/(Z^2+Z+X^127)",
+      "parameters": {
+        "m_dim": 168,
+        "n_dim": 168,
+        "tau": 12,
+        "k_depths": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "b_chal_bits": 120,
+        "total_leaves": 12288,
+        "t_open": 104,
+        "w_grind": 9,
+        "p_open_exact": 0.104753,
+        "p_open_method": "exact_repetition_complete_heap_fsc_dp",
+        "p_open_details": {
+          "p_open_exact": 0.104753,
+          "p_open_incl_zero_exact": 0.104753,
+          "admitted_tuples_incl_zero": "139241095919447775592919280341764096",
+          "total_tuples": "1329227995784915872903807060280344576",
+          "all_zero_cover_len": 10,
+          "method": "exact_repetition_complete_heap_fsc_dp"
+        }
+      },
+      "sizes_bytes": {
+        "public_key_bytes": 53,
+        "secret_key_bytes": 117,
+        "signature_bytes": 2952,
+        "extra_unblinding_witness_bits": 0,
+        "compression_vs_phase5_166364B": 56.36
+      },
+      "online_2pc_metrics": {
+        "nyberg_protocol": "10_step_private_Frobenius_Beaver_Itoh_Tsujii_zero_leak",
+        "signer_to_user_bytes": 81851152,
+        "user_to_signer_bytes": 81458512,
+        "mean_per_party_bytes": 81654832.0,
+        "total_bidirectional_wire_bytes": 163309664,
+        "wire_rounds": 1128,
+        "nyberg_sbox_rounds": 960,
+        "nyberg_inversions": 432426,
+        "post_mu_sboxes_exact": 2352,
+        "ch1xof_sboxes_exact": 1032,
+        "public_zero_status_bits_leaked": 0,
+        "beaver_triples": 4472338
+      },
+      "security_and_parity": {
+        "end_to_end_verify_pass": true,
+        "bit_exact_single_party_parity": true,
+        "dfr_aborts": 0,
+        "mq2_dinur_classical_bits": 129.62,
+        "stage1_pair_coll_bits": 137.96,
+        "stage1_multiwit_chi_bits": 252.42,
+        "stage1_union_bits": 137.96,
+        "stage2_k0_bits": 128,
+        "kz20_rom_bits": 128.0,
+        "quantum_regime": "NIST-Cat-1"
+      },
+      "python_runtime_ms": {
+        "keygen_ms": 23.81,
+        "single_party_sign_ms": 12177.15,
+        "blind_2pc_issue_ms": 145337.12,
+        "standard_verify_ms": 10661.9
+      }
+    },
+    "InkPool-Blind-2PC-ZeroGrind-128": {
+      "name": "InkPool-Blind-2PC-ZeroGrind-128",
+      "security_profile_tier": "PRIMARY_SINGLE_PASS_FIXED_ITER_NONCE_OMUF_OPEN",
+      "topology": "disjoint",
+      "hchk_bits": 144,
+      "qs_field": "GF(2^256)=GF(2^128)[Z]/(Z^2+Z+X^127)",
+      "parameters": {
+        "m_dim": 168,
+        "n_dim": 168,
+        "tau": 12,
+        "k_depths": [
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          10,
+          10,
+          10
+        ],
+        "b_chal_bits": 129,
+        "total_leaves": 21504,
+        "t_open": 129,
+        "w_grind": 0,
+        "p_open_exact": 1.0,
+        "p_open_method": "exact_disjoint_trees_unit_probability",
+        "p_open_details": {
+          "p_open_exact": 1.0,
+          "p_open_incl_zero_exact": 1.0,
+          "method": "exact_disjoint_trees_unit_probability",
+          "all_zero_cover_len": 129
+        }
+      },
+      "sizes_bytes": {
+        "public_key_bytes": 53,
+        "secret_key_bytes": 117,
+        "signature_bytes": 3348,
+        "extra_unblinding_witness_bits": 0,
+        "compression_vs_phase5_166364B": 49.69
+      },
+      "online_2pc_metrics": {
+        "nyberg_protocol": "10_step_private_Frobenius_Beaver_Itoh_Tsujii_zero_leak",
+        "signer_to_user_bytes": 139081456,
+        "user_to_signer_bytes": 139079456,
+        "mean_per_party_bytes": 139080456.0,
+        "total_bidirectional_wire_bytes": 278160912,
+        "wire_rounds": 1029,
+        "nyberg_sbox_rounds": 900,
+        "nyberg_inversions": 755076,
+        "post_mu_sboxes_exact": 2424,
+        "ch1xof_sboxes_exact": 1032,
+        "public_zero_status_bits_leaked": 0,
+        "beaver_triples": 7732530
+      },
+      "security_and_parity": {
+        "end_to_end_verify_pass": true,
+        "bit_exact_single_party_parity": true,
+        "dfr_aborts": 0,
+        "mq2_dinur_classical_bits": 129.62,
+        "stage1_pair_coll_bits": 137.96,
+        "stage1_multiwit_chi_bits": 252.42,
+        "stage1_union_bits": 137.96,
+        "stage2_k0_bits": 128,
+        "kz20_rom_bits": 128.0,
+        "quantum_regime": "NIST-Cat-1"
+      },
+      "python_runtime_ms": {
+        "keygen_ms": 25.05,
+        "single_party_sign_ms": 12764.58,
+        "blind_2pc_issue_ms": 359224.47,
+        "standard_verify_ms": 12434.43
+      }
+    }
+  },
+  "live_verification_suites": {
+    "svole_linear_pair_equivalence": {
+      "lanes_tested": 32,
+      "svole_bit_to_packed_pair_identity": "PASS_BIT_EXACT"
+    },
+    "multi_tweak_rain128_cryptanalysis": {
+      "theorem": "P6-H3.1-A (Monotone Quadratic Sparsification Under Round-Distinct Tweaks)",
+      "even_mansour_collapse": false,
+      "single_call_5m_xsl_bits": 166.64,
+      "tweak_scaling": {
+        "T=1": {
+          "f2_variables": 384,
+          "quadratic_monomials": 73536,
+          "courtois_pieprzyk_5m_eqs": 1920,
+          "underdefined_ratio": 38.3
+        },
+        "T=2": {
+          "f2_variables": 640,
+          "quadratic_monomials": 204480,
+          "courtois_pieprzyk_5m_eqs": 3840,
+          "underdefined_ratio": 53.25
+        },
+        "T=6": {
+          "f2_variables": 1664,
+          "quadratic_monomials": 1383616,
+          "courtois_pieprzyk_5m_eqs": 11520,
+          "underdefined_ratio": 120.11
+        },
+        "T=64": {
+          "f2_variables": 16512,
+          "quadratic_monomials": 136314816,
+          "courtois_pieprzyk_5m_eqs": 122880,
+          "underdefined_ratio": 1109.33
+        },
+        "T=1024": {
+          "f2_variables": 262272,
+          "quadratic_monomials": 34393169856,
+          "courtois_pieprzyk_5m_eqs": 1966080,
+          "underdefined_ratio": 17493.27
+        },
+        "T=16384": {
+          "f2_variables": 4194432,
+          "quadratic_monomials": 8796627804096,
+          "courtois_pieprzyk_5m_eqs": 31457280,
+          "underdefined_ratio": 279637.27
+        }
+      }
+    },
+    "nyberg_zero_and_branchless_suite": {
+      "mechanism": "10_step_Itoh_Tsujii_Frobenius_Beaver_chain_plus_fused_Frob1",
+      "public_W_Xrho_openings": 0,
+      "public_zero_status_bits_leaked": 0,
+      "host_zero_indicator_branches": 0,
+      "mixed_zero_and_nonzero_lanes": 64,
+      "exact_zero_lanes_verified": 4,
+      "lemma_p5c3_identities_verified": true,
+      "all_zero_256_otp_chi2_df255": 221.69,
+      "all_nonzero_256_otp_chi2_df255": 223.38,
+      "zero_otp_artifacts_on_all_zero_input": 0,
+      "corrupted_frob_triple_caught": true,
+      "dfr_aborts_on_honest_zero": 0
+    },
+    "offline_multiwit_kz20_suite": {
+      "production_profiles_stage1_bounds": {
+        "InkPool-Blind-2PC-Turbo-128": {
+          "stage1_uchk_bits": 144,
+          "stage1_qs_field_bits": 256,
+          "stage1_pair_coll_bits": 137.96,
+          "stage1_multiwit_chi_bits": 252.42,
+          "stage1_union_bits": 137.96,
+          "stage2_k0_bits": 128,
+          "kz20_min_bits": 128.0
+        },
+        "InkPool-Blind-2PC-ZeroGrind-128": {
+          "stage1_uchk_bits": 144,
+          "stage1_qs_field_bits": 256,
+          "stage1_pair_coll_bits": 137.96,
+          "stage1_multiwit_chi_bits": 252.42,
+          "stage1_union_bits": 137.96,
+          "stage2_k0_bits": 128,
+          "kz20_min_bits": 128.0
+        },
+        "InkPool-Blind-2PC-OnlineOpt-128": {
+          "stage1_uchk_bits": 144,
+          "stage1_qs_field_bits": 256,
+          "stage1_pair_coll_bits": 137.09,
+          "stage1_multiwit_chi_bits": 252.0,
+          "stage1_union_bits": 137.09,
+          "stage2_k0_bits": 128,
+          "kz20_min_bits": 128.0
+        }
+      },
+      "toy_multiwit_nonzero_delta_trials": 90,
+      "toy_multiwit_accepted": 0,
+      "verdict": "CLOSED_144B_HCHK_GF256_STAGE1_GE_137B"
+    },
+    "nonce_timing_independence_suite": {
+      "InkPool-Blind-2PC-ZeroGrind-128": {
+        "trials": 24,
+        "fixed_iters_exact": 1,
+        "c2_density_timing_leak_bits": 0.0,
+        "status": "PRIMARY_STRICT_TIMING_INDEPENDENT"
+      },
+      "InkPool-Blind-2PC-Turbo-128": {
+        "trials": 24,
+        "pearson_r_nonce_vs_grind_iters": -0.04823,
+        "normalized_nonce_u32_mean": 0.4369,
+        "min_grind_iters": 278,
+        "max_grind_iters": 23646,
+        "c2_density_timing_caveat": "Residual Pr[T=1|c_2]=|S_{c_2}|/2^32 variation; use ZeroGrind-128 for strict CT"
+      },
+      "InkPool-Blind-2PC-OnlineOpt-128": {
+        "trials": 24,
+        "pearson_r_nonce_vs_grind_iters": 0.17429,
+        "normalized_nonce_u32_mean": 0.5039,
+        "min_grind_iters": 1,
+        "max_grind_iters": 14,
+        "c2_density_timing_caveat": "Residual Pr[T=1|c_2]=|S_{c_2}|/2^32 variation; use ZeroGrind-128 for strict CT"
+      },
+      "verdict": "ZEROGRIND_STRICT_FIXED_ITER_1_AND_2PHASE_AFFINE_SCOPED"
+    },
+    "zero_online_dealer_isolation_suite": {
+      "preprocessing_model": "ideal_F_Prep_hybrid_preallocated_single_use_tapes",
+      "single_session_unbiased_mac_key": true,
+      "runner_holds_dealer_ref": false,
+      "single_use_tape_reuse_blocked": true,
+      "production_api_returns_only_sig_and_channel": true,
+      "pre_agreed_pk_s_mismatch_aborted": true,
+      "online_dealer_calls": 0,
+      "dealer_public_offline_api": [
+        "beaver_batch",
+        "frob_inv_chain_batch",
+        "input_masks_for_party",
+        "linear_op_batch",
+        "provision_custom_tapes",
+        "provision_session_tapes",
+        "unpack_bits_batch"
+      ],
+      "verdict": "CLOSED_PREALLOCATED_SINGLE_USE_F_PREP_TAPES"
+    },
+    "malicious_spdz_tamper_suite": {
+      "total_tamper_vectors": 19,
+      "caught_before_release": 19,
+      "catch_rate": "19/19 (100.0%)",
+      "vectors": {
+        "mismatched_pk_s_binding": "ABORTED_BEFORE_RELEASE (Pre-agreed public key pk_s mismatch between Signer and User)",
+        "malicious_signer_wrong_sk": "ABORTED_BEFORE_RELEASE (Signer detected SPDZ MAC / zero-constraint violation (aborting before unlock))",
+        "malicious_signer_input_non_bool": "ABORTED_BEFORE_RELEASE (Signer detected SPDZ MAC / zero-constraint violation (aborting before unlock))",
+        "malicious_user_input_non_bool": "ABORTED_BEFORE_RELEASE (Signer detected SPDZ MAC / zero-constraint violation (aborting before unlock))",
+        "nyberg_corrupted_frob_share_S": "ABORTED_BEFORE_RELEASE (Signer detected SPDZ MAC / zero-constraint violation (aborting before unlock))",
+        "tamper_private_output_S": "ABORTED_BEFORE_RELEASE (Signer detected SPDZ MAC / zero-constraint violation (aborting before unlock))",
+        "forged_precommitted_s_lock_S": "ABORTED_BEFORE_RELEASE (Signer detected SPDZ MAC / zero-constraint violation (aborting before unlock))",
+        "tamper_post_mac_unlock_S": "ABORTED_BEFORE_RELEASE (User detected Signer post-MAC output-lock commitment mismatch)",
+        "rushing_mac_bypass_attempt_U": "ABORTED_BEFORE_RELEASE (Signer detected SPDZ MAC / zero-constraint violation (aborting before unlock))",
+        "wire_flip_beaver_S": "ABORTED_BEFORE_RELEASE (Signer detected SPDZ MAC / zero-constraint violation (aborting before unlock))",
+        "wire_flip_beaver_U": "ABORTED_BEFORE_RELEASE (Signer detected SPDZ MAC / zero-constraint violation (aborting before unlock))",
+        "wire_flip_nyberg_IT0_S": "ABORTED_BEFORE_RELEASE (Signer detected SPDZ MAC / zero-constraint violation (aborting before unlock))",
+        "wire_flip_nyberg_IT5_U": "ABORTED_BEFORE_RELEASE (Signer detected SPDZ MAC / zero-constraint violation (aborting before unlock))",
+        "wire_flip_nyberg_IT9_S": "ABORTED_BEFORE_RELEASE (Signer detected SPDZ MAC / zero-constraint violation (aborting before unlock))",
+        "wire_flip_linear_unp_S": "ABORTED_BEFORE_RELEASE (Signer detected SPDZ MAC / zero-constraint violation (aborting before unlock))",
+        "wire_flip_c2_locked_S": "ABORTED_BEFORE_RELEASE (Signer detected SPDZ MAC / zero-constraint violation (aborting before unlock))",
+        "wire_flip_final_locked_U": "ABORTED_BEFORE_RELEASE (Signer detected SPDZ MAC / zero-constraint violation (aborting before unlock))",
+        "wire_flip_mac_coin_S": "ABORTED_BEFORE_RELEASE (SPDZ coin-toss commitment mismatch)",
+        "wire_flip_mac_zero_U": "ABORTED_BEFORE_RELEASE (SPDZ MAC-zero commitment mismatch)"
+      }
+    },
+    "blindness_indistinguishability_suite": {
+      "profile_tested": "InkPool-Blind-2PC-ZeroGrind-Toy",
+      "paired_blind_sessions": 16,
+      "public_W_Xrho_openings": 0,
+      "opened_nyberg_otp_bytes_tested": 30720,
+      "opened_nyberg_otp_chi2_df255": 319.17,
+      "opened_nyberg_otp_bit_mean": 0.49914,
+      "signer_rx_chi2_df255": 230.96,
+      "signer_rx_bit_mean": 0.4996,
+      "max_abs_view_to_sig_corr": 0.02272,
+      "max_abs_view_to_msg_corr": 0.08469,
+      "greedy_corr_distinguisher_win_rate": 0.5625,
+      "scope_note": "Empirical sanity check complementing formal Theorem P6-H3.1-1 (0-bit OTP TVD in F_Prep-hybrid)",
+      "blindness_verdict": "PASS_ZERO_LEAK_OTP_AND_RX_UNIFORM"
+    },
+    "concurrent_omuf_and_ros_suite": {
+      "profile_tested": "InkPool-Blind-2PC-ZeroGrind-Toy",
+      "harness_role": "ZeroGrind-Toy single-process interleaving and output-consistency harness (NOT a black-box concurrent OMUF reduction or loss_factor=1 proof)",
+      "omuf_proof_status": "OPEN_RESEARCH_OBLIGATION_TOY_HARNESS_ONLY",
+      "black_box_concurrent_omuf_proven": false,
+      "loss_factor_1_proven": false,
+      "interleaved_concurrent_honest_sessions": 8,
+      "interleaved_malicious_aborted_zero_oracle_queries": 2,
+      "pre_unlock_fault_note": "Counts the 2 pre-unlock SimPhase2 fault test cases only; oracle call at step_2 precedes abort-capable post-unlock SimUnlock2 check, so universal 0-query abort bound is unproved",
+      "custom_arbitrary_mac_forgery_aborted_zero_queries": true,
+      "asymmetric_wire_view_divergence_caught": true,
+      "prehash_oracle_queries_consumed": 8,
+      "simulator_sk_access": false,
+      "harness_reads_in_process_user_state": true,
+      "harness_omits_pre_unlock_circuit_gate_transcript": true,
+      "harness_uses_per_session_lock_dict": true,
+      "harness_calls_oracle_before_post_unlock_mac_check": true,
+      "stateless_signer_key_reused": true,
+      "distinct_joint_salts": 8,
+      "ros_and_splice_forgeries_rejected": "27/27",
+      "zerogrind_prehash_omuf_scope": "CONJECTURED_TARGET_OPEN_RESEARCH_OBLIGATION_TOY_HARNESS_ONLY",
+      "two_phase_modes_omuf_scope": "EXPERIMENTAL_OPEN_RESEARCH_OBLIGATION_PENDING_2PHASE_C2_SIMULATOR",
+      "disclosed_simulator_limitations": [
+        "reads_in_process_user_fields_salt_u_seed_u_mu_and_fault_mode",
+        "omits_real_pre_unlock_spdz_circuit_gate_messages",
+        "uses_deterministic_com_lock_and_per_session_rom_lock_table_instead_of_shared_rom_with_q_h_bound",
+        "calls_prehash_sign_oracle_before_abort_capable_post_unlock_simunlock2_mac_check"
+      ]
+    }
+  }
+}

@@ -1,0 +1,14 @@
+[package]
+name = "inkpool_v3_rs"
+version = "0.3.0"
+edition = "2021"
+authors = ["Won Chul Yang <wcy0969@gmail.com>"]
+license = "MIT"
+repository = "https://github.com/ycmath/inkpool-aliquot"
+description = "Phase 3 constant-time, zero-dependency pure safe-Rust crate implementing Aliquot-Rank-KEM, InkPool-Rank-VOLE-Sign (Unified BTree + PoW), Colloid-VRF-v2, and Threshold-InkPool-Sign"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+codegen-units = 1

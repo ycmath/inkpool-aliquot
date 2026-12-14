@@ -1,0 +1,272 @@
+% ============================================================================
+\section{Privacy-Preserving Primitives}
+\label{sec:privacy}
+% ============================================================================
+
+The privacy components are a linkable ring signature (\cref{sec:lrs}), a two-party protocol that issues an ordinary signature on a message the signer does not see (\cref{sec:blind}), and a verifiable random function (\cref{sec:vrf}). The ring signature and blind issuance prove statements that contain the Rain-style permutations of \cref{sec:rain}, a symmetric primitive with few multiplications over $\F_{2^{128}}$. The verifiable random function evaluates a binary map with mod-3 parity units (\cref{sec:vrf}).
+
+% ----------------------------------------------------------------------------
+\subsection{An inversion gadget and Rain-style permutations}
+\label{sec:rain}
+
+\paragraph{Total inversion gadget}
+Proving $Y=X^{-1}$ inside a quadratic constraint system by the single equation $XY=1$ fails at $X=0$, and handling that case by rejection would reveal it. The suite instead adds one bit $z$ and imposes
+\begin{equation}
+\label{eq:nyberg}
+ XY+z+1=0,\qquad Xz=0,\qquad Yz=0 .
+\end{equation}
+
+\begin{lemma}[Uniqueness of the gadget witness]
+\label{lem:nyberg}
+Over any field of characteristic two and for every $X$, the system~\eqref{eq:nyberg} has exactly one solution $(Y,z)$, namely $(X^{-1},0)$ if $X\ne 0$ and $(0,1)$ if $X=0$.
+\end{lemma}
+
+\begin{proof}
+If $X\neq 0$, the second equation gives $z=0$ and the first gives $Y=X^{-1}$. If $X=0$, the first gives $z=1$ and the third gives $Y=0$.
+\end{proof}
+
+Hence $Y=X^{2^{128}-2}$ in $\F_{2^{128}}$, the inversion map of Nyberg~\cite{Nyb93} extended by $0\mapsto 0$, at a cost of $129$ witness bits per S-box and without an exceptional case. \Cref{lem:nyberg} is machine-checked (\cref{sec:lean}).
+
+\paragraph{The permutations}
+The statements proved in this section need a pseudorandom function and hash functions with few multiplications over $\F_{2^{128}}=\F_2[X]/(X^{128}+X^7+X^2+X+1)$. The suite uses a family modelled on Rain~\cite{DKR+22}. A state of $\ell$ field elements is processed by three rounds. Each round adds a round tweak, applies the inversion S-box to every element, and applies an $\F_2$-linear bijection $M_r$ on all $128\ell$ state bits. The matrices are sampled from a seed as products of three unit-triangular matrices. The permutation $\pi$ is always used with feed-forward. A one-block instance outputs $\pi(x)\oplus x$, and the compressing instances output a truncation of $\pi(x)$ XORed with the input blocks. \Cref{tab:rain} lists the instances.
+
+\begin{table}[!tbp]
+\centering\small
+\caption{Rain-style instances. Every instance has three rounds and $\ell$ lanes of $128$ bits. One S-box costs $129$ witness bits.}
+\label{tab:rain}
+\setlength{\tabcolsep}{4.6pt}
+\begin{tabular}{@{}llccl@{}}
+\toprule
+Instance & Role & $\ell$ & Bits in $\to$ out & Used in \\
+\midrule
+\sch{Rain128}      & tweaked expansion of seeds       & 1 & $128\to 128$  & blind issuance \\
+\sch{Rain256DM}    & linking-tag PRF                  & 2 & $256\to 256$  & ring signature \\
+\sch{RainJive256}  & 2-to-1 compression               & 4 & $512\to 256$  & Phase-5.1 blind signature \\
+\sch{RainJive1024} & 4-to-1 compression               & 8 & $1024\to 256$ & blind issuance \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The instances differ from the published Rain cipher in several respects. Published Rain is a keyed permutation with the key added in every round, has designer-fixed linear layers and no linear layer after the last S-box, and claims security when the adversary sees a single plaintext--ciphertext pair. Here the secret enters as the permutation input and through the feed-forward. The linear layers are generated from a seed and follow every S-box layer. Wide states are coupled by dense $\F_2$-linear maps. In the tag application the adversary observes one output per scope under a single secret, for an unbounded number of scopes. The algebraic attacks of Liu, Mahzoun, {\O}ygarden and Meier~\cite{LMOM23} break two-round Rain with a 128-bit key in about $2^{\nv{lit.rain.r2}{111}}$ bit operations in the single-pair setting, and Rain uses three or four rounds.
+
+\paragraph{Multi-scope, trail, invariant and rebound analysis}
+We evaluated algebraic, statistical, structural and compression attacks against all four instances. Over $\F_{2^m}$, the $5m-1$ bilinear and zero-upper-bit equations capture the full degree-$2$ inversion ideal at $m\in\set{6,8}$ and span rank $\nv{rain.m4.rank}{19}$ of the $\nv{rain.m4.null}{21}$-dimensional degree-$2$ nullspace at $m=4$ (codimension $2$), with zero evaluation failures across all $2^m$ field inputs. In a multi-scope Macaulay experiment on a three-round $4$-bit toy instance, querying $Q\in\set{1,2,3}$ distinct scope tweaks under a fixed secret key $k$ reduces the degree-$2$ Macaulay fill ratio from $\nv{rain.toy.q1}{0.7215}$ ($Q=1$) to $\nv{rain.toy.q2}{0.5403}$ ($Q=2$) and $\nv{rain.toy.q3}{0.4201}$ ($Q=3$): each scope adds $256\ell$ private intermediate S-box variables, so monomials grow as $O(Q^D)$ while equations grow linearly in $Q$. Production XSL complexity estimates in the manner of~\cite{CP02} stay at $\nv{rain.r2}{116.02}$ bits for two rounds of \sch{Rain128}, $\nv{rain.r3}{166.64}$ bits for three rounds, and above exhaustive search for \sch{Rain256DM}. Reconstructing the exact seed-derived linear layers shows that $128\times 128$ $U_2LU_1$ blocks are singular with probability $\nv{vrf.singular}{0.711}$, giving exact lane branch numbers $B_{\mathrm{lane}}=2$ on \sch{Rain256DM} ($3$ active S-boxes along a $1\to 1\to 1$ trail with independent-round single-trail EDP and ELP squared-correlation model weight $2^{-\nv{rain.dm.dp}{378}}$ and single-trail linear bias $2^{-\nv{rain.dm.lin}{190}}$ assuming independent round keys), $B_{\mathrm{lane}}=4$ on \sch{RainJive256} ($5$ active S-boxes, single-trail EDP weight $2^{-\nv{rain.j256.dp}{630}}$) and $B_{\mathrm{lane}}=8$ on \sch{RainJive1024} ($9$ active S-boxes, single-trail EDP weight $2^{-\nv{rain.j1024.dp}{1{,}134}}$). No layer of \sch{Rain128} preserves any proper subfield $\F_{2^d}\subset\F_{2^{128}}$, all three \sch{Rain128} descriptor-tweak matrices have full rank $\nv{rain.desct.rank}{64}$, distinct matrices $M_0\neq M_1\neq M_2$ prevent Even--Mansour slide shifts~\cite{EM97}, and three-round free-start rebounds are blocked with zero free bits on both \sch{RainJive256} and \sch{RainJive1024} ($a_1+w_0\ge 4$ exceeding threshold $2$, and $a_1+w_0\ge 8$ exceeding threshold $6$). For the compressing instances, generic collision finding stands at $128$ bits classically, $\nv{rain.jive.cns}{102.40}$ QRAM-free quantum time via Chailloux--Naya-Plasencia--Schrottenloher~\cite{CNS17}, and $\nv{rain.jive.bht}{85.33}$ quantum queries with $2^{\nv{rain.jive.bht}{85.33}}$ QRAM via Brassard--H{\o}yer--Tapp~\cite{BHT98}, alongside $128$-bit Grover preimage security. The higher-level schemes use the following two assumptions.
+
+\begin{assumption}[Rain tag PRF]
+\label{ass:rain-tag}
+For the three-round two-lane permutation $\pi_{t}$ with round tweaks $t=(t_0,t_1,t_2)$ derived from a scope string by SHAKE256, the family $k\mapsto\bigl(\mathsf{scope}\mapsto\pi_{t(\mathsf{scope})}(k)\oplus k\bigr)$ is a pseudorandom function family against adversaries that query any number of scopes.
+\end{assumption}
+
+\begin{assumption}[Rain-style functions in \sch{Sign-RT}]
+\label{ass:rain-sign}
+In the signature scheme \sch{Sign-RT} of \cref{sec:blind}, let $\mathcal{T}$ be the set of tweaks with which the one-lane function $x\mapsto\pi_t(x)\oplus x$ expands tree nodes, expands leaves and produces leaf commitments. On independent uniform seeds, the outputs of these functions for all $t\in\mathcal{T}$ are jointly indistinguishable from uniform, and the commitment function binds a leaf to its commitment. The compressing instance \sch{RainJive1024} and the one-lane function in its challenge-expansion role behave as random oracles.
+\end{assumption}
+
+Both assumptions are new. The tag construction requires pseudorandomness under repeated scope queries to the same secret, and non-frameability under adversarial keys additionally states key-one-wayness on \sch{Rain256DM}.
+
+% ----------------------------------------------------------------------------
+\subsection{A linkable ring signature with ring-independent size}
+\label{sec:lrs}
+
+A linkable ring signature~\cite{RST01,LWW04} lets a member of an ad hoc ring $P=(\pk_0,\dots,\pk_{R-1})$ sign anonymously, while two signatures by the same key in the same linking context can be recognized. A verifier of \sch{LRS-Tensor} receives the ring, a \emph{scope} string, a message and a signature. It learns that the signer knows the secret key of one ring member, and it learns a 32-byte tag that is a function of that key and of the scope. Two signatures link when their tags are equal.
+
+\paragraph{Keys, admission and tags}
+A common reference string, expanded from a public label by SHAKE256, defines a quadratic map $(F,G)\colon\F_2^{264}\to\F_2^{424}\times\F_2^{256}$ with quadratic and linear terms and zero constant term. A secret key is $s\in\F_2^{264}$, derived from a 256-bit seed. The public key is $\pk=F(s)$, of $53$ bytes (resampling on the $2^{-264}$ accidental event $\pk=0$), and the tag key $k=G(s)$ stays private. An explicit admission predicate $\mathsf{Admit}(\mathsf{crs},\calR)$ accepts $\calR=(\pk_0,\dots,\pk_{R-1})$ if and only if (A1) $2\le R\le 2^{20}$, (A2) every $\pk_i$ is canonically $53$ bytes, (A3) every $\pk_i\neq 0^{424}$ (excluding the trivial zero witness $s=0$ directly in code, resolving the legacy admission condition), and (A4) all $\pk_i$ are pairwise distinct. The tag for a scope is
+\[
+ I \;=\; \pi_{t(\mathsf{scope})}(k)\oplus k \;\in\;\bit^{256},
+\]
+with $\pi$ the two-lane instance of \cref{sec:rain}. The tag depends on the signer and the scope and is independent of the ring and the message. $\Link$ compares tags in constant time.
+
+\paragraph{The proved statement}
+Write an index $i<32^4$ in radix $32$ as $(i_0,i_1,i_2,i_3)$ and pad an admitted ring with zero keys to $32^4$ entries. The signer proves knowledge of $s$, of four selector vectors $e^{(0)},\dots,e^{(3)}\in\F_2^{32}$, and of the S-box witnesses of the tag computation, such that
+\begin{align}
+ &\textstyle\sum_a e^{(d)}_a=1 \quad\text{and}\quad e^{(d)}_ae^{(d)}_b=0\ \ (a<b), \qquad d=0,\dots,3, \label{eq:lrs-onehot}\\
+ &\text{the index } i=\textstyle\sum_d i_d32^d \text{ selected by the } e^{(d)} \text{ satisfies } i<R, \label{eq:lrs-guard}\\
+ &\textstyle\sum_{i<R} e^{(0)}_{i_0}e^{(1)}_{i_1}e^{(2)}_{i_2}e^{(3)}_{i_3}\,\pk_i \;=\; F(s), \label{eq:lrs-contract}\\
+ &I=\pi_{t(\mathsf{scope})}(G(s))\oplus G(s). \label{eq:lrs-tag}
+\end{align}
+Constraint~\eqref{eq:lrs-contract} contracts the public ring tensor of shape $32^4$ against the rank-one one-out-of-many selector~\cite{GK15} $e^{(0)}\otimes\dots\otimes e^{(3)}$ (\cref{fig:lrs}). Constraint~\eqref{eq:lrs-guard} uses at most four selector products to exclude padding slots holding $\pk=0$. Constraint~\eqref{eq:lrs-tag} uses six gadgets~\eqref{eq:nyberg}. The witness has $264+128+774=\nv{lrs.wit}{1{,}166}$ bits across about two thousand constraints, of which $4\binom{32}{2}=\nv{lrs.pairs}{1{,}984}$ are~\eqref{eq:lrs-onehot}.
+
+\begin{figure}[!tbp]
+\centering
+\input{figures/tikz_lrs}
+\caption{The relation proved by \sch{LRS-Tensor}. Four radix-32 one-hot selectors, $128$ witness bits in total, pick one of up to $32^4=2^{20}$ ring members by a degree-4 tensor contraction. The selected key must equal $F(s)$, and the tag must be the Rain-style PRF of $G(s)$ under the scope tweaks. The ring enters as public coefficients, so the witness and the proof have the same size for every $R$. Both the guard $i<R$ and $\mathsf{Admit}$ exclude zero padding slots.}
+\label{fig:lrs}
+\end{figure}
+
+In characteristic two, the sum condition in~\eqref{eq:lrs-onehot} allows odd-weight selectors, so pairwise products are needed to force unit vectors.
+
+\begin{proposition}[Selector constraints, machine-checked]
+\label{prop:lrs-selector}
+Over any field of characteristic two, vectors $e^{(0)},\dots,e^{(3)}$ satisfy \eqref{eq:lrs-onehot} and \eqref{eq:lrs-guard} for a ring size $1\le R\le 32^4$ if and only if each $e^{(d)}$ is a unit vector and the selected index is smaller than $R$. In that case the left-hand side of \eqref{eq:lrs-contract} equals the selected public key.
+\end{proposition}
+
+\paragraph{Proof system and ring-size dependence}
+The statement uses the merged VOLE-in-the-head engine of \cref{sec:sig-engines} with degree four and two independent 128-bit checks sharing $\Delta\in\F_{2^{128}}$, plus a $256$-bit consistency check. Compact mode uses $\tau=7$ repetitions of depths $(17,17,17,16,16,16,16)$, $L=\nv{lrs.leaves}{655{,}360}$ leaves, $\Topen=104$ and $\wgrind=15$, giving $\nv{lrs.sig}{3{,}890}$-byte signatures ($32$-byte tag, $52$ header, $146$ masked witness, $32$ check sum, $96$ coefficients, $\nv{lrs.corr}{1{,}644}$ corrections, $\nv{lrs.seeds}{1{,}664}$ cover seeds, $224$ commitments) for every $2\le R\le 2^{20}$. Fast mode ($\tau=11$, depth $11$, $\Topen=107$, $\wgrind=9$) uses $\nv{lrs.sigf}{5{,}162}$ bytes. The first-stage error is $\bigl(\binom{7}{2}+7\bigr)2^{-256}<2^{-\nv{lrs.stage1}{251.19}}$ and the second stage satisfies $4\cdot 2^{-(115+15)}=2^{-128}$. Both signing and verification time remain $\Theta(R)$ (\cref{sec:eval-privacy}).
+
+\paragraph{Formal security definitions and classical ROM reductions}
+We formalize a scope-linkable ring signature with syntax $(\Setup,\KeyGen,\mathsf{Admit},\Sign,\Verify,\Link)$ and oracles $\mathsf{HonestKeyGen}$, $\mathsf{Corrupt}(u)$, $\Sign(u,\calR,\mathsf{scope},m)$ and random oracles, allowing adversaries to insert arbitrary unregistered keys satisfying $\mathsf{Admit}(\calR)=\mathsf{accept}$.
+\begin{itemize}
+\item \emph{Anonymity under adaptive corruptions and adversarial keys:} An adversary chooses $(\calR^\ast,\mathsf{scope}^\ast,m^\ast,u_0^\ast,u_1^\ast)$ with both targets uncorrupted and never signed at $\mathsf{scope}^\ast$, and distinguishes $\Sign(\sk_{u_b^\ast},\cdot)$.
+\item \emph{Linkability under adversarial keys:} An adversary outputs $k\ge 1$, scope $\mathsf{scope}^\ast$ and $k+1$ verifying pairwise-unlinkable signatures whose active ring keys contain at most $k$ corrupted, signed-at-$\mathsf{scope}^\ast$ or non-honest keys.
+\item \emph{Non-frameability against adversarial rings:} An adversary produces a fresh verifying signature on an uncorrupted user $u^\ast$ either inside an uncorrupted honest ring (Type~I ring forgery) or with $\Link(\sigma,\sigma^\ast)=1$ matching an honest signature of $u^\ast$ on $(\mathsf{scope}^\ast,m\neq m^\ast)$, even when $\pk_{u^\ast}\notin\calR^\ast$ (Type~II tag framing).
+\end{itemize}
+
+\begin{theorem}[Security of \sch{LRS-Tensor} in the classical ROM]
+\label{thm:lrs-sec}
+Model the SHAKE256 proof hashes (including \code{H_Rand}) as random oracles with $q_H$ total queries, $q_S$ signing queries and $q_U$ honest key-generation queries. Under $\mathsf{Admit}$ enforcing $\pk_i\neq 0^{424}$:
+\begin{enumerate}[label=(\roman*)]
+\item Assuming degree-$4$ two-lane capped-cover zero knowledge ($\varepsilon_{\mathrm{zk}}$ including \code{H_Rand}), PRG of $G(s)$ given $F(s)$, and \cref{ass:rain-tag} (PRF), \sch{LRS-Tensor} is anonymous under full adaptive user corruptions up to $2\varepsilon_{\mathrm{zk}}(q_H,q_S)+2q_U\bigl(\mathrm{Adv}^{\mathrm{prg}}_{G\mid F}+\mathrm{Adv}^{\mathrm{prf}}_{\mathrm{Rain256DM}}+q_H/2^{256}\bigr)$.
+\item Assuming one-wayness and collision resistance of $F$, PRG of $G(s)$ given $F(s)$, and online joint straight-line extraction ($\varepsilon_{\mathrm{ext}}^{\mathrm{joint}}$, Stage~1 $<2^{-\nv{lrs.stage1}{251.19}}$, Stage~2 $=2^{-128}$), \sch{LRS-Tensor} is linkable up to $\varepsilon_{\mathrm{zk}}+\varepsilon_{\mathrm{ext}}^{\mathrm{joint}}+q_U(\mathrm{Adv}^{\mathrm{prg}}_{G\mid F}+\mathrm{Adv}^{\mathrm{ow}}_F+\mathrm{Adv}^{\mathrm{cr}}_F+q_H/2^{256})+\mathrm{Adv}^{\mathrm{cr}}_F+q_U/2^{264}$.
+\item Adding $q_S$-adaptive-scope key one-wayness ($q_S$-AS-KOW, bounded by $\mathrm{Adv}^{q_S\text{-as-kow}}_{\mathrm{Rain256DM}}\le q_S\,\mathrm{Adv}^{1\text{-as-kow}}_{\mathrm{Rain256DM}}$) and \cref{ass:rain-tag} yields non-frameability up to $\varepsilon_{\mathrm{zk}}+\varepsilon_{\mathrm{ext}}^{\mathrm{joint}}+q_U(\mathrm{Adv}^{\mathrm{ow}}_F+\mathrm{Adv}^{\mathrm{prg}}_{G\mid F}+\mathrm{Adv}^{\mathrm{prf}}_{\mathrm{Rain256DM}}+\mathrm{Adv}^{q_S\text{-as-kow}}_{\mathrm{Rain256DM}}+q_H/2^{256})+\mathrm{Adv}^{\mathrm{cr}}_F+q_U^2 q_S/2^{256}+q_U/2^{264}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+By the degree-$4$ two-lane generalization of \cref{lem:zk-sim} and online extraction of \cref{thm:sig-euf}, replacing all $\Sign$ queries by witness-free capped-cover simulation (including decoupling \code{H_Rand} via fresh $256$-bit \code{opt_rand}) removes $s_u$ from every proof ($\varepsilon_{\mathrm{zk}}$). For (i), we introduce an intermediate random-tag hybrid $H_{\mathrm{rand}}$ that ignores $(u_0^\ast,u_1^\ast)$ and draws $I^\ast\sample\bit^{256}$ uniformly independently of $b$. For each branch $b\in\set{0,1}$, sampling one index $j^\ast\sample[q_U]$ embeds the challenge key at $u_{j^\ast}$ while answering adaptive $\mathsf{Corrupt}(u)$ ($u\neq j^\ast$) and cross-scope $\Sign(j^\ast,\cdot,\mathsf{scope}'\neq\mathsf{scope}^\ast,\cdot)$ queries cleanly via real user keys or the tag oracle, turning the quadratic $\binom{q_U}{2}$ union factor into exact $2q_U$. For (ii), partition the $k+1$ verifying outputs against the signing log: any replayed signature maps to its issuer key in $P_{\mathrm{signed}}(\mathsf{scope}^\ast)$ via statement binding without running witness extraction on simulated proofs, whereas joint online straight-line extraction on all remaining fresh signatures recovers witnesses $(s^{(j)},\pi^{(j)})$ with $\pk^{(j)}_{\pi^{(j)}}=F(s^{(j)})\neq 0^{424}$ by \cref{prop:lrs-selector} and $\mathsf{Admit}$. Collision and one-wayness of $F$ place all $k+1$ selected keys inside the $k$-element set of corrupted, adversarial or already-signed keys, forcing two signatures onto one key and matching tags by the pigeonhole principle. For (iii), Type~II tag collisions across users satisfy probability at most $q_U^2 q_S/2^{256}$; on fresh forgeries, Type~I reduces to one-wayness or collision resistance of $F$, while Type~II against an adversarial ring gives user $j^\ast$'s tag oracle access on up to $q_S$ adaptive scopes $\mathsf{scope}_j$ and outputs $(\mathsf{scope}^\ast,G(s^\ast))$ winning $q_S$-AS-KOW directly.
+\end{proof}
+
+Concrete $(q_H,q_S,q_U)$ evaluation confirms $\varepsilon_{\mathrm{zk}}\le 2^{-\nv{lrs.zk64}{63.96}}$ and $\varepsilon_{\mathrm{ext}}^{\mathrm{joint}}\le 2^{-\nv{lrs.ext64}{64.00}}$ at $(2^{64},2^{30},2^{20})$, and $\varepsilon_{\mathrm{zk}}\le 2^{-\nv{lrs.zk80}{47.42}}$ and $\varepsilon_{\mathrm{ext}}^{\mathrm{joint}}\le 2^{-\nv{lrs.ext80}{48.00}}$ at $(2^{80},2^{40},2^{20})$ uniformly across both \sch{LRS-128} ($\nv{lrs.sig}{3{,}890}$ B) and \sch{LRS-128f} ($\nv{lrs.sigf}{5{,}162}$ B). \Cref{tab:lrs-hyp} lists the concrete hardness estimates for $(F,G)$ and quantum collisions. Beyond generic BHT ($2^{\nv{lrs.coll.bht}{141.33}}$ queries and QRAM)~\cite{BHT98} and QRAM-free CNS ($2^{\nv{lrs.coll.cns}{169.60}}$ queries)~\cite{CNS17}, linearizing $F(s\oplus\delta)\oplus F(s)=D_\delta(s)\oplus F(\delta)$ with $\rk(D_\delta)\le 263$ yields a collision hit probability $2^{-(424-263)}=2^{-161}$ at $m_{\pk}=424$. Grover search takes $\frac{\pi}{4}\sqrt{2^{161}}\approx 2^{\nv{lrs.coll.iter}{80.15}}$ iterations with $2^{\nv{lrs.coll.unb}{104.97}}$ unbounded quantum gates (reversible $\F_2$ Gaussian elimination on $424\times 265$ matrices), scaling under NIST depth bounds to $2^{\nv{lrs.coll.64}{135.12}}$ gates at $\mathsf{MAXDEPTH}=2^{64}$ and $2^{\nv{lrs.coll.40}{159.12}}$ gates at $\mathsf{MAXDEPTH}=2^{40}$, above AES-128 gate references. Widening the public key by $+12$ bytes to $m_{\pk}=520$ ($65$-byte PK, $+0$ signature bytes) raises Grover differential-linearization iterations to $2^{\nv{lrs.m520.iter}{128.15}}$, BHT to $2^{\nv{lrs.m520.bht}{173.33}}$, and CNS to $2^{\nv{lrs.m520.cns}{208.00}}$ (\cref{op:lrs}).
+
+\begin{table}[!tbp]
+\centering\small
+\caption{Hypotheses and concrete attack estimates (in bits) for \sch{LRS-Tensor}.}
+\label{tab:lrs-hyp}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}L{41mm}L{33mm}L{62mm}@{}}
+\toprule
+Hypothesis & Needed for & Evidence \\
+\midrule
+Degree-4 proof soundness & linkability, non-frameability & first stage $<2^{-\nv{lrs.stage1}{251.19}}$, second stage $2^{-128}$ \\
+Degree-4 two-lane ZK & anonymity & \cref{lem:zk-sim} two-lane extension, machine-checked bijection \\
+OW of $F$, PRG of $G(s)\mid F(s)$ & non-frameability, anonymity & $\pk$ inversion \nv{lrs.pk.c}{208.39} C / \nv{lrs.pk.q}{135.34} Q, PRG \nv{lrs.prg.c}{167.77} C / \nv{lrs.prg.q}{130.44} Q \\
+Collision resistance of $F$ & pigeonhole key-to-tag uniqueness & classical $2^{\nv{lrs.coll.c}{161}}$, BHT $2^{\nv{lrs.coll.bht}{141.33}}$, CNS $2^{\nv{lrs.coll.cns}{169.60}}$, diff-lin Grover $2^{\nv{lrs.coll.40}{159.12}}$ ($\mathsf{MAXDEPTH}\ 2^{40}$) / $2^{\nv{lrs.coll.unb}{104.97}}$ (unb.) \\
+\Cref{ass:rain-tag} + $q_S$-AS-KOW & anonymity, tag framing & $3$-round XSL $301$ b, multi-scope Macaulay $\sim 1/Q$ decay, $3$ active S-boxes ($2^{-378}$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{A statistical diagnostic}
+A regression test on a toy instance compares signatures by ring positions $0$ and $7$ of an eight-key ring ($30$ signatures per signer). The Welch statistic on the $A_3$ lanes was $\nv{lrs.a3.t}{-2.203}$ ($p=\nv{lrs.a3.p}{0.0276}$, Holm-corrected $\nv{lrs.a3.holm}{0.0828}$ across $A_3$, selector wires $p=\nv{lrs.e.p}{0.5271}$ and tag--key correlation $p=\nv{lrs.tagpk.p}{0.7468}$), inside acceptance threshold $\lvert t\rvert<\nv{lrs.a3.thr}{3.5}$.
+
+\paragraph{Deployment properties and relation to prior work}
+Tags are independent of the ring, so linking per ring requires including the ring inside the scope. Against symmetric ring signatures~\cite{KKW18,FR23} (sizes $\nv{lit.kkw.min}{285}$--$\nv{lit.kkw.max}{492}$ kB and below $\nv{lit.fr.ring}{6}$ kB at $\nv{lit.fr.users}{4{,}000}$ users) and lattice/isogeny schemes~\cite{BKP20,YEL+21}, \sch{LRS-Tensor} offers constant $\nv{lrs.sig}{3{,}890}$-byte size up to $R=2^{20}$, formal SLRS proofs without a zero-key trap, constant-time ring scan, and machine-checked selector algebra, claiming no size advantage over~\cite{FR23}.
+
+% ----------------------------------------------------------------------------
+\subsection{Two-party blind issuance: \sch{ZeroGrind-CF-128}}
+\label{sec:blind}
+
+A blind signature~\cite{Cha82} lets a user obtain a signature on a message that the signer does not learn, satisfying blindness~\cite{JLO97} and one-more unforgeability (OMUF)~\cite{PS00,BNPS03}. In Phase~5.1, a two-move Fischlin-style construction~\cite{Fis06} reached $\nv{blind5.sig}{166{,}364}$ bytes because the full one-time signature entered the proof witness. Phase~6.1 replaced that construction by two-party SPDZ~\cite{DPSZ12} computation of the Rain-based signature \sch{Sign-RT} (\cref{fig:blind}), shrinking issued signatures by $\nv{zg.compression}{49.69}\times$ to $\nv{zg.sig}{3{,}348}$ bytes under an ideal preprocessing functionality $\FPrep$.
+
+\begin{figure}[!tbp]
+\centering
+\input{figures/tikz_blind}
+\caption{Two-party issuance of a \sch{Sign-RT} signature under \sch{ZeroGrind-CF-128}. Round~$0$ commits the user's blinded input first (\texttt{Input|U}), followed by Round~$1$ signer input and SPDZ evaluation using total 10-step Itoh--Tsujii Frobenius S-boxes (lower diagram) with zero public $W=X\rho$ openings. After \texttt{Phase2} MAC checks pass, the signer sends a 1-move 256-bit \texttt{DV-sVOLE-Lock} unlock message and terminates with zero post-release aborts.}
+\label{fig:blind}
+\end{figure}
+
+\paragraph{Simulation obstructions in baseline \sch{ZeroGrind-128}}
+The legacy \sch{ZeroGrind-128} schedule prevented a black-box OMUF reduction for three structural reasons: (1) Round~$0$ sent \code{Input|S} before \code{Input|U}, preventing early extraction of $\mu$ prior to evaluating secret-key SPDZ gates, (2) \code{OutUnlock|P2} was followed by a 4-round \code{Unlock2} check, enabling a malicious user to trigger post-release aborts after the simulator had already spent a signing-oracle query, and (3) wires lacked $(\mathsf{sid},\pk_S)$ transcript domain separation.
+
+\paragraph{The Commit-First protocol \sch{ZeroGrind-CF-128}}
+The output signature remains single-party \sch{Sign-RT} ($\tau=12$ disjoint GGM trees, $K=[11^9,10^3]$, $L=\nv{zg.leaves}{21{,}504}$, $\wgrind=0$, $p_{\mathsf{open}}=1$, $53$-byte PK, $\nv{zg.sig}{3{,}348}$-byte signature, using \sch{Rain128} and \sch{RainJive1024}). Every S-box evaluates $X^{2^{128}-2}=(X^{2^{127}-1})^2$ by the ten-step Itoh--Tsujii chain~\cite{IT88} with one Frobenius tuple $([r],[r^{2^n}],[r^{2^n}r'])$ per step (\cref{lem:frob}), while all multiplications use SPDZ-style Beaver triples~\cite{Bea91,DPSZ12}. \sch{ZeroGrind-CF-128} applies three surgical modifications:
+\begin{enumerate}
+\item \emph{Domain and transcript binding:} Both parties verify $\sk_S[64\dots]=\pk_S$ and constant-time equality of $53$-byte $\pk_S$, draw a default $256$-bit non-empty session identifier $\mathsf{sid}$ (removing pre-agreed public-key bypasses), and bind all transcript and SPDZ \code{Phase2} MAC hashes to $(\mathsf{param\_tag}\parallel\mathsf{sid}\parallel\pk_S\parallel h_{\mathrm{trans}})$ via \code{WireChannel}.
+\item \emph{Commit-First input ordering and pre-extraction validation:} Across the $\nv{zgcf.rounds}{1{,}024}$ online wire exchanges indexed $0$ to $\nv{zgcf.last}{1{,}023}$, Round~$0$ runs \code{Input|U} ($d_U=(\mathsf{salt}_U\parallel\mathsf{seed}_U\parallel\mu)\oplus r_{U,\mathrm{in}}$ in $512$ lanes), and Round~$1$ runs \code{Input|S} ($d_S=(x_{\mathrm{mq}}\parallel\mathsf{salt}_S\parallel\mathsf{seed}_S)\oplus r_{S,\mathrm{in}}$ in $424$ lanes). Before simulator extraction or oracle calls, the receiver enforces exact $\nv{p8.inu.bytes}{8{,}192}$-byte input sizing and checks Booleanity of all $512$ input lanes inside \code{Phase2} (validated against $5$ wrong-length inputs and $4$ non-Boolean adversarial payloads). Both signer and simulator consume single-use preprocessing tapes atomically before yielding \code{OutUnlock|P2} or querying the prehash signing oracle.
+\item \emph{One-move \code{DV-sVOLE-Lock} release:} $\FPrep$ provisions two independent random keys $\alpha_0,\alpha_1\sample\F_{2^{128}}$ and OTP vectors $\beta^{(0)},\beta^{(1)}\sample\F_{2^{128}}^{211}$ to the user, and $(s_{\mathrm{lock}}, T^{(0)}, T^{(1)})$ with $T^{(c)}_j = s_{\mathrm{lock}}[j]\alpha_c\oplus \beta^{(c)}_j$ to the signer. After Round $\nv{zgcf.lockrd}{1{,}018}$ exchanges masked shares $[\hat z]=[\mathsf{final\_out}]\oplus[s_{\mathrm{lock}}]\oplus[r_{\mathrm{pad},U}]$ and Rounds $\nv{zgcf.macstart}{1{,}019}$--$\nv{zgcf.macend}{1{,}022}$ run commit-then-open \code{Phase2} MAC checks (committing coin shares under \code{SHAKE256} \code{SPDZ-CoinCom}, deriving weights $\gamma$ via \code{SHAKE128} \code{SPDZ-Gammas} from the transcript digest, and opening \code{SHAKE256} \code{SPDZ-MacZero}), Round $\nv{zgcf.last}{1{,}023}$ sends $(s_{\mathrm{lock}}, T^{(0)}, T^{(1)})$ (\code{DV-sVOLE-Lock}, $\nv{zgcf.lockbytes}{10{,}128}$ B) and the signer returns \code{ISSUED} immediately (zero post-release rounds and zero post-release signer aborts). The user checks $T^{(c)}_j = s_{\mathrm{lock}}[j]\alpha_c\oplus\beta^{(c)}_j$ locally and accepts $\mathsf{out}=\hat z\oplus r_{\mathrm{pad},U}\oplus s_{\mathrm{lock}}$ when \code{StandardVerify} passes.
+\end{enumerate}
+
+\begin{lemma}[Uniform openings of the inversion gadget]
+\label{lem:frob}
+In the $\FPrep$-hybrid model and for parties that follow the protocol, the ten values opened during one S-box evaluation are independent and uniform in $\F_{2^{128}}$ for every input $X$, including $X=0$.
+\end{lemma}
+
+\begin{proof}
+Each opened value sums an intermediate value with a mask $r$ that is uniform, independent of all other masks, and used in no other opening. Reused operands $b_1,b_3$ enter later steps inside authenticated sharings.
+\end{proof}
+
+Compared with baseline \sch{ZeroGrind-128} (\cref{tab:blind}), \sch{ZeroGrind-CF-128} saves $5$ rounds ($\nv{zg.rounds}{1{,}029}\to\nv{zgcf.rounds}{1{,}024}$) while adding $\nv{zgcf.delta}{6{,}432}$ bytes ($\nv{zg.online}{278{,}160{,}912}\to\nv{zgcf.online}{278{,}167{,}344}$ bytes, $\nv{zgcf.online.mb}{278.17}$ MB), with identical $\nv{zg.tuples}{7{,}732{,}530}$ multiplications ($\nv{zg.frob}{7{,}550{,}760}$ Frobenius tuples over $\nv{zg.sbox}{755{,}076}$ S-boxes) and zero public $W=X\rho$ openings. Its single-pass structure avoids the linear challenge relations exploited by ROS attacks~\cite{BLL+21,Wag02}. Two experimental two-phase profiles (\sch{Turbo} and \sch{OnlineOpt}) leak grinding trial counts between phases and remain unproved.
+
+\begin{table}[!tbp]
+\centering\small
+\caption{Baseline profiles of the two-party blind-issuance prototype with ideal preprocessing. ``Online'' is total bidirectional communication. \sch{ZeroGrind-CF-128} preserves the $\nv{zg.sig}{3{,}348}$-byte output while cutting online rounds to $\nv{zgcf.rounds}{1{,}024}$ ($\nv{zgcf.online.mb}{278.17}$ MB) with provable OMUF and abort-inclusive blindness.}
+\label{tab:blind}
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+Profile & Trees & $\tau$ & $L$ & $\wgrind$ & Sig.\ (B) & Online (MB) & Rounds & Issue (s) \\
+\midrule
+\sch{ZeroGrind} (baseline)  & separate    & 12 & 21{,}504 & 0 & 3{,}348 & 278.16 & 1{,}029 & 359.2 \\
+\sch{Turbo} (exper.)        & shared heap & 12 & 12{,}288 & 9 & 2{,}952 & 163.31 & 1{,}128 & 145.3 \\
+\sch{OnlineOpt} (exper.)    & shared heap & 16 & 4{,}096  & 1 & 3{,}684 & 58.25  & 1{,}025 & 52.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Security theorems for \sch{ZeroGrind-CF-128}}
+Both concurrent one-more unforgeability and abort-inclusive blindness are proved in the $\FPrep$-hybrid model.
+
+\begin{theorem}[Black-box concurrent OMUF of \sch{ZeroGrind-CF-128}]
+\label{thm:zgcf-omuf}
+Model \code{SHAKE256} (\code{H_mu}, \code{WireChannel}, \code{SPDZ-CoinCom}, \code{SPDZ-MacZero}) and \code{SHAKE128} (\code{SPDZ-Gammas}) as independent domain-separated random oracles queried at most $q_H$ times in the $\FPrep$-hybrid model. For any PPT adversary $\calA$ interleaving at most $q_S$ concurrent issuance sessions (of which $\ell\le q_S$ reach \code{OutUnlock|P2}) and outputting $\ell+1$ valid signatures on pairwise distinct messages, there is a black-box simulator $\calB$ reading only serialized wire bytes and issuing at most $\ell$ queries to $\calO_{\mathrm{Prehash}}$ (zero queries on aborted sessions, zero rewinding and zero \code{H_Ch2} programming during sessions) such that
+\[
+ \mathrm{Adv}^{\mathrm{omuf}}_{\mathrm{ZG\text{-}CF}}(\calA)
+ \;\le\; \mathrm{Adv}^{\mathrm{pre\text{-}euf\text{-}cma}}_{\mathrm{Sign\text{-}RT}}(\calB)
+ +\frac{q_S}{2^{127}}+\frac{(q_H+\ell+1)^2+2(q_H+q_S)^2}{2^{257}}.
+\]
+Separately, under \cref{ass:rain-sign} and modelling \sch{RainJive1024} as a random oracle, applying one Bellare--Neven~\cite{BN06} general forking step to the unqueried forgery reduces $\mathrm{Adv}^{\mathrm{pre\text{-}euf\text{-}cma}}_{\mathrm{Sign\text{-}RT}}(\calB)$ to one-wayness of $\F_2$-MQ.
+\end{theorem}
+
+\begin{proof}
+In each session $s$, $\calB$ emulates $\FPrep$ and receives $d_U^{(s)}$ in Round~$0$, immediately extracting $\mu_s$ from $\mathsf{tape}_U^{(s)}$ and tracking $\calA$'s honest share locally from wire bytes alone. Throughout Rounds~$1$ to $\nv{zgcf.premac}{1{,}017}$, $\calB$ executes the signer with dummy witness $x_{\mathrm{dummy}}=0^{168}$ and adjusts \code{Check|ActivePK} MACs by $y_{\mathrm{mq}}\Delta^{(s)}$ because every wire opening uses a fresh uniform one-time mask from $\FPrep$, leaving the view identically distributed to real execution with $x_{\mathrm{mq}}$. At Round $\nv{zgcf.lockrd}{1{,}018}$, $\calB$ sends uniformly masked $\hat z_{\mathrm{rand}}^{(s)}$ with $\Delta$-shifted MACs and executes Rounds $\nv{zgcf.macstart}{1{,}019}$--$\nv{zgcf.macend}{1{,}022}$ of \code{Phase2}. Any pre-release abort or MAC failure aborts $s$ with zero queries to $\calO_{\mathrm{Prehash}}$ (soundness failure $\le q_S 2^{-127}$ plus ROM collision terms). Strictly after \code{Phase2} succeeds, $\calB$ queries $\sigma_s^\ast\gets\calO_{\mathrm{Prehash}}(\mu_s)$, solves $s_{\mathrm{lock,prog}}^{(s)}=\hat z_{\mathrm{rand}}^{(s)}\oplus r_{\mathrm{pad},U}^{(s)}\oplus\mathsf{out}_s^\ast$ with matching $T^{(c,s)\ast}_j$, transmits \code{OutUnlock|P2} at Round $\nv{zgcf.last}{1{,}023}$, and terminates session $s$ with zero post-release signer aborts. Because all $\ell+1$ output digests $\mu_k^\ast$ on the pairwise distinct messages are distinct outside SHAKE256 collisions, at least one was never queried to $\calO_{\mathrm{Prehash}}$ and yields a prehash forgery for \sch{Sign-RT}. Witness-free single-instance simulation of \sch{Sign-RT} under \cref{ass:rain-sign} and one 2-forking step~\cite{BN06} on the unprogrammed \code{Ch2} challenge then extract an $\F_2$-MQ preimage.
+\end{proof}
+
+\begin{theorem}[Malicious abort-inclusive blindness of \sch{ZeroGrind-CF-128}]
+\label{thm:zgcf-blind}
+In the $\FPrep$-hybrid model with \cref{ass:rain-sign} and the \code{SHAKE256} and \code{SHAKE128} (\code{SPDZ-Gammas}) ROMs, every PPT malicious signer $\calS^\ast$ choosing $\pk_S^\ast$ and $(m_0,m_1)$ and running two interleaved sessions on $(m_b,m_{1-b})$ distinguishes $b$ given $(\mathsf{View}_{\calS^\ast},(\mathsf{abort}_0,\mathsf{abort}_1),\mathsf{Out})$ with advantage at most $2(2^{-127}+2^{-256}+\mathrm{Adv}^{\mathrm{prg}}_{\mathrm{Rain128}}+\mathrm{Adv}^{\mathrm{wi}}_{\mathrm{Sign\text{-}RT}}+\mathrm{Adv}^{\mathrm{coll}}_{\mathrm{SHAKE}})$.
+\end{theorem}
+
+\begin{proof}
+Four hybrids transform each session symmetrically. First, \code{Phase2} MAC verification aborts any wire tampering before release with probability at least $1-2^{-127}$ independently of $m_b$, while the active Beaver-triple opening difference under a corrupt $\delta,\varepsilon$ probe forms a statistical malicious-abort hybrid with total variation distance $2(q-1)/q^2\approx 2^{-127}$ over $\F_{2^{128}}$ (verified exactly against $\F_4,\F_8,\F_{16}$ models). Second, uniform $\beta^{(0)},\beta^{(1)}$ bind \code{DV-sVOLE-Lock} up to $2^{-256}$ while \code{Check|Bool} and \code{Check|ActivePK} enforce \code{StandardVerify} deterministically, making $(\mathsf{abort}_0,\mathsf{abort}_1)$ message-independent. Third, by \cref{lem:frob} and one-time SPDZ/unlock masking, $\mathsf{View}_{\calS^\ast}$ has zero mutual information with $m_b$. Fourth, with $\wgrind=0, p_{\mathsf{open}}=1$ (zero timing leakage) and joint uniform $(\mathsf{salt},\mathsf{root\_seed})$, witness indistinguishability of \sch{Sign-RT} hides $b$ even under two distinct signer preimages $x_0^\ast\neq x_1^\ast$.
+\end{proof}
+
+An executable sanity suite verifies bit-exact signature parity against \sch{Sign-RT}, $\nv{zgcf.delta}{6{,}432}$ bytes / $-5$-round online deltas, $7/7$ active-malicious tamper rejections with zero post-release signer aborts, $4/4$ honest and $4/4$ malicious black-box concurrent sessions, toy witness reconstruction from two consistent covers, and Phase~8 protocol audits ($5/5$ wrong-length rejections, $4/4$ non-Boolean pre-oracle aborts, pre-yield tape atomicity, and cross-session \code{sid} replay detection).
+
+\paragraph{Concrete $\FPrep$ realization, \sch{ZeroGrind-CF-H1}, and Rank-\sch{837} (\sch{H2}) tensor compression}
+Replacing the ideal $\FPrep$ dealer with distributed OT/sVOLE generation on \sch{ZeroGrind-CF-128} requires $\nv{zgcf.authbits}{1{,}066{,}181{,}504}$ authenticated bits (\code{sVOLE}) plus $\nv{zg.tuples}{7{,}732{,}530}$ active MASCOT~\cite{KOS16} $\F_{2^{128}}$ multiplication triples and $\nv{zgcf.lockbits}{54{,}144}$ \code{DV-sVOLE-Lock} tuples. Under conservative triple checking, MASCOT spends $\approx\nv{prep.mascot.bpt}{24{,}817}$ bytes per active $\F_{2^{128}}$ triple, totaling $\nv{prep.zg.ferret}{192.01}$ GB ($\nv{prep.mascot.tau4}{128.78}$ GB under single-correction sensitivity at $\tau=4$, $\nv{prep.mascot.tau3}{97.00}$ GB at $\tau=3$, versus $\nv{prep.zg.ring}{153.30}$ MB under non-charter Ring-LPN PCG-OLE). In contrast to lattice blind signatures~\cite{dPK22} and generic concurrent boosting transforms~\cite{KLR21}, \sch{ZeroGrind-CF-128} and \sch{ZeroGrind-CF-H1} produce ordinary signatures directly from symmetric preprocessing, and live networked offline execution remains future work (\cref{op:omuf}).
+
+Phase~8 addresses this preprocessing bottleneck through two multiplicative reductions (\cref{tab:prep-costs}):
+\begin{enumerate}
+\item \emph{Protocol triple reduction (\sch{ZeroGrind-CF-H1}):} Replacing the $12$-tree \sch{Sign-RT} circuit with a compact single-heap Commit-First profile ($\tau=26, K=[5^{25},4^1], L=\nv{h1.leaves}{816}, \Topen=\nv{h1.topen}{129}, \wgrind=0$) trades $+\nv{h1.sig.delta}{1{,}442}$ output signature bytes ($\nv{h1.sig}{4{,}790}$ B, $53$-B PK) for a $\nv{h1.drop}{19.84}\times$ drop in $\F_{2^{128}}$ multiplications to $\nv{h1.triples}{389{,}734}$ triples ($\nv{h1.frob}{311{,}460}$ Frobenius tuples and $\nv{h1.beaver}{78{,}274}$ ordinary triples). A live Python Commit-First run executes $\nv{h1.rounds}{721}$ online rounds totaling $\nv{h1.online.mb}{16.07}$ MB ($\nv{h1.online.b}{16{,}067{,}664}$ B) with bit-exact single-party verification, $7/7$ tamper rejections, and zero post-release aborts, lowering conservative Ferret+MASCOT preprocessing to $\nv{h1.offline.gb}{9.68}$ GB ($\nv{h1.off.t4}{6.49}$ GB at single-correction $\tau=4$, $\nv{h1.off.t3}{4.89}$ GB at $\tau=3$).
+\item \emph{Bilinear tensor subfield compression (\sch{ZeroGrind-CF-H2}, \sch{Rank-837}):} Treating $\F_{2^{128}}\cong\F_{2^8}[Y]/(Y^{16}+\cdots)$ as a polynomial extension and combining three-way Karatsuba decomposition over $\F_{2^8}$ (exact bilinear rank $\nv{h2.subrank}{27}$ over $\F_2$) with $31$-point linear evaluation encodes $\F_{2^{128}}$ multiplication via $27\times 31=\nv{h2.rank}{837}$ correlated OT extensions per triple and a systematic $709\times 837$ syndrome parity check ($\rk(H)=\nv{h2.rankH}{709}$, $HA=0$, $127$-bit syndrome soundness). Exhaustive tests confirm zero errors across all $\nv{h2.gf256}{65{,}536}$ pairs in $\F_{2^8}$, all $\nv{h2.gf128b}{16{,}384}$ basis pairs in $\F_{2^{128}}$, and $64/64$ syndrome-tamper checks. \sch{ZeroGrind-CF-H2} compresses standalone \sch{ZeroGrind-CF-128} offline traffic from $\nv{prep.zg.ferret}{192.01}$ GB to $\nv{h2.stand.gb}{18.17}$ GB ($\nv{h2.stand.drop}{10.57}\times$), and composing \sch{H1}+\sch{H2} compresses preprocessing to $\nv{h2.comp.gb}{0.911}$ GB ($\nv{h2.comp.mb}{910.83}$ MB)---a $\nv{h2.comp.drop}{211}\times$ ($\nv{h2.comp.exact}{210.81}\times$) reduction relative to conservative \sch{ZeroGrind-CF-128}.
+\end{enumerate}
+
+\begin{table}[!tbp]
+\centering\footnotesize
+\caption{Distributed offline $\FPrep$ bandwidth across OT/sVOLE regimes (\sch{ZeroGrind-CF-128}, \sch{ZeroGrind-CF-H1}, \sch{OnlineOpt} and \sch{Turbo}). \sch{Rank-837} (\sch{H2}) applies ring-free Karatsuba $\F_{2^8}$ tensor COTs directly to CF profiles; Ring-LPN sits outside the zero-ring design target.}
+\label{tab:prep-costs}
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}L{37mm}L{31mm}rrrrr@{}}
+\toprule
+Preprocessing regime & Assumptions & \sch{CF-128} & \sch{CF-H1} & \sch{OnlineOpt} & \sch{Turbo} & Rds \\
+\midrule
+Ferret sVOLE + MASCOT~\cite{YWL+20,KOS16} & Regular-LPN, 0 rings & 192.01 GB & 9.68 GB & 38.68 GB & 111.06 GB & 11 \\
+\sch{Rank-837} (\sch{H2}) tensor COTs    & Regular-LPN, $\F_{2^8}$ Karat. & 18.17 GB & 0.911 GB & --- & --- & 4 \\
+SoftSpokenOT ($v=8$) + MASCOT~\cite{Roy22,KOS16} & 0-LPN, 0 rings ($16$ b/COT) & 226.96 GB & 11.40 GB & 45.70 GB & 131.28 GB & 9 \\
+IKNP + MASCOT~\cite{IKNP03,KOS16} & Base-OT + RO, 0 rings & 478.03 GB & 23.79 GB & 96.12 GB & 276.59 GB & 9 \\
+Ring-LPN PCG-OLE (non-charter) & Ring-LPN $\F_{2^{128}}[X]/(X^N-1)$ & 153.30 MB & 33.55 MB & 52.87 MB & 100.97 MB & 12 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ----------------------------------------------------------------------------
+\subsection{A verifiable random function and a retired predecessor}
+\label{sec:vrf}
+
+Phase~3 introduced a verifiable random function~\cite{MRV99} with output $y=A_3z\oplus C_3k$, where $k$ is a secret key vector, $z$ is a vector of nonlinear ``mod-3 parity'' bits computed from $k$ and the input, and $A_3,C_3$ are public binary matrices derived from the input. Correctness is proved with VOLE-in-the-head. In the original parameter set $A_3$ was square of size $256\times 256$.
+
+\paragraph{Linear leakage of the square parameter set}
+A uniformly random square binary matrix is singular with probability about $\nv{vrf.singular}{0.711}$. For a singular $A_3$ and any $v$ in its left kernel, $v^{\top}y=(v^{\top}C_3)k$ is a linear equation in the key because the nonlinear term vanishes. Of $\nv{vrf.scopes}{315}$ tested scopes on the legacy linking tag, $\nv{vrf.singular.scopes}{226}$ had a singular matrix, and Gaussian elimination recovered all $256$ key bits. Independently, a single nonlinear unit is zero with probability $683/\nv{vrf.den}{1{,}024}$, a bias of $171/512$.
+
+\paragraph{The rectangular parameter set}
+The square parameter set is retired. Its constructors refuse to instantiate it without an explicit audit-only override. For the VRF, the rectangular variant \sch{Colloid-VRF-v2} uses $A_3$ of size $256\times\nv{vrf.cols}{1{,}024}$ ($292$-byte PK, $32$-byte output, $\nv{vrf.proof}{19{,}969}$-byte proof), removing the kernel attack while leaving unit bias under an independence heuristic. New deployments requiring a PRF can use \sch{Rain256DM} (\cref{sec:lrs}) under \cref{ass:rain-tag}.

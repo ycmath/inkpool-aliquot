@@ -1,0 +1,173 @@
+{
+  "schema_version": "4.0.0",
+  "phase": "Phase 4 — Leap 1+2: 515x Faster Constant-Time O(N^2) Rank-Aliquot KEM (16.61 ms cold / 11.55 ms steady Decaps), Quad-Oracle Dual-ZeroDFR KEM (31.60 ms cold / 25.94 ms steady), and Sub-ML-DSA-44 Zero-Ring Zero-Lattice VOLEitH Signatures (2,364 B / 2,300 B)",
+  "revision_note": "v4.0.1 — Remediated MR4-128 double-gauge fixed-S leak (120b -> 132b), eliminated all 25 hardware div instructions from aliquot_lwr_ct (verified native + portable x86-64 ASM), upgraded Dual-ZeroDFR Dudect to full 128-bit scale (|t|=0.1603), fixed p95_us indexing, and synchronized 100% byte-for-byte with phase4_python_benchmarks.json, phase4_rust_ct_benchmarks.json, and phase4_redteam_elimination.json.",
+  "design_mandate": {
+    "cyclic_or_ideal_rings": 0,
+    "algebraic_secret_trapdoors": 0,
+    "unsafe_rust_allowed": false,
+    "external_rust_crates": 0,
+    "compiler_warnings": 0,
+    "rejection_sampling_aborts_sign": 0,
+    "kem_deterministic_dfr": 0.0,
+    "oracle_worlds": [
+      "O_Abelian (finite abelian HSP / Shor / quantum period finding)",
+      "O_SVP (unbounded Euclidean SVP / uSVP / BDD including Systematic-Row-Punctured Sub-Lattice SVP)",
+      "O_CodeAlg (generic unstructured Hamming-metric decoding oracle)",
+      "O_RankAlg (generic unstructured F_{2^m}-rank / F_q-MinRank oracle)",
+      "O_MQ (general unstructured F_q multivariate quadratic solving <=> NP-hard)"
+    ]
+  },
+  "leap1_fast_rank_and_dual_zerodfr_kem": {
+    "theorem_p4_1a_kotter_loidreau_o_n2": {
+      "algorithm": "Constant-time O(N^2) Kotter-Loidreau minimal reduced L_q-basis interpolation over F_{2^m}[x; sigma] with exact truncation v_len = t + 1, n_len = k_g + t, parity-guaranteed unique final winner (d0 + d1 = 2*(k_g + t) - 1 is strictly odd), constant-time rank-deficit Frobenius left-shift, pre-split SWAR Karatsuba GfScalarPlan, and bit-interleaving sq_ct (23.50 ns).",
+      "phase3_backward_wire_parity": true,
+      "dfr_exact": 0.0,
+      "m173_core_decode_ct_ms": 14.29,
+      "m191_core_decode_ct_ms": 16.16
+    },
+    "aliquot_rank_kem_128_v4": {
+      "id": "Aliquot-Rank-KEM-128",
+      "pk_bytes": 12964,
+      "sk_bytes": 13060,
+      "ct_bytes": 16025,
+      "pk_plus_ct_bytes": 28989,
+      "dfr_exact": 0.0,
+      "phase3_rust_ct_ms": { "keygen": 11.373, "encaps": 16.290, "decaps": 8556.592 },
+      "phase4_rust_ct_ms": { "keygen": 1.621, "encaps": 2.104, "decaps": 16.613, "decaps_median": 16.671, "decaps_dudect_steady_ms": 11.549 },
+      "speedup_vs_phase3_rust_x": { "keygen": 7.02, "encaps": 7.74, "decaps": 515.05 },
+      "dudect_128b_decaps_abs_t": 0.2580,
+      "dudect_gabidulin_m173_abs_t": 1.0427
+    },
+    "aliquot_rank_kem_128_m191_v4": {
+      "id": "Aliquot-Rank-KEM-128-m191",
+      "pk_bytes": 14310,
+      "sk_bytes": 14406,
+      "ct_bytes": 17716,
+      "pk_plus_ct_bytes": 32026,
+      "dfr_exact": 0.0,
+      "phase3_rust_ct_ms": { "keygen": 15.105, "encaps": 20.181, "decaps": 9020.157 },
+      "phase4_rust_ct_ms": { "keygen": 1.708, "encaps": 2.051, "decaps": 18.506, "decaps_median": 18.447 },
+      "speedup_vs_phase3_rust_x": { "keygen": 8.84, "encaps": 9.84, "decaps": 487.42 }
+    },
+    "aliquot_v4_dual_zerodfr_kem_128": {
+      "id": "Aliquot-v4-Dual-ZeroDFR-KEM-128",
+      "theorem": "Theorem P4-1B: Split-PRF Cross-Bound FO-CCA2 Hybrid combining Aliquot-LWR-128 (Leg 1: n=896, q=2^14, p=2^10, p_v=2^5, h_s=h_r=224, nbar=16, DFR=0, zero hardware div) + Fast-CT Aliquot-Rank-KEM-128 (Leg 2: F_{2^173}^{46x44}, DFR=0).",
+      "oracle_survival": {
+        "O_Abelian": "SURVIVES (both legs)",
+        "O_SVP": "SURVIVES (via Leg 2 Rank >=346b Dense-F_2 O_SVP, 0.0% BKZ-20)",
+        "O_CodeAlg": "SURVIVES (both legs)",
+        "O_RankAlg": "SURVIVES (via Leg 1 LWR 195.1b Core-SVP / 132.0b Hybrid-Primal-MITM)",
+        "O_MQ": "COLLAPSES (P = NP)"
+      },
+      "dfr_exact_both_legs": 0.0,
+      "sizes_bytes": {
+        "leg_lwr_pk_bytes": 17952,
+        "leg_lwr_ct_bytes": 18080,
+        "leg_rank_pk_bytes": 12964,
+        "leg_rank_ct_bytes": 16025,
+        "public_key_bytes": 30916,
+        "secret_key_bytes": 31044,
+        "ciphertext_bytes": 34105,
+        "pk_plus_ct_bytes": 65021
+      },
+      "compression_vs_phase2_dual_kem_x": {
+        "pk_x": 17.54,
+        "ct_x": 16.90,
+        "pk_plus_ct_x": 17.20
+      },
+      "phase4_rust_ct_ms": { "keygen": 16.359, "encaps": 14.913, "decaps": 31.602, "decaps_median": 31.810, "decaps_dudect_steady_ms": 25.945 },
+      "speedup_vs_phase2_dual_rust_x": { "keygen": 44.71, "encaps": 63.10, "decaps": 35.69 },
+      "dudect_128b_decaps_abs_t": 0.1603
+    },
+    "aliquot_v4_dual_zerodfr_kem_128_m191": {
+      "id": "Aliquot-v4-Dual-ZeroDFR-KEM-128-m191",
+      "dfr_exact_both_legs": 0.0,
+      "sizes_bytes": {
+        "public_key_bytes": 32262,
+        "secret_key_bytes": 32390,
+        "ciphertext_bytes": 35796,
+        "pk_plus_ct_bytes": 68058
+      },
+      "phase4_rust_ct_ms": { "keygen": 17.074, "encaps": 15.422, "decaps": 34.546, "decaps_median": 34.258 }
+    }
+  },
+  "leap2_sub_mldsa44_voleith_signatures": {
+    "impossibility_and_lower_bound_theorems": {
+      "theorem_p4_2a_minrank_witness_floor": "For any MinRank factorization witness E = S[I_r | C'] in F_q^{m x n} resisting row/col subspace guessing at >=128 bits, r*(m-r)*log2(q) >= 128 and r*(n-r)*log2(q) >= 128 imply |w_MinRank| = r*(m+n-r)*log2(q) >= 256 + r^2*log2(q) >= 272 bits (34 B). Any 192-224b MinRank witness breaks under 104b. Moreover, S must be sampled uniformly without fixing S[0..r,0..r] (double-gauge fixing leaks r(r+1)/2 linear equations and drops MR4-128 from 132b to 120b).",
+      "theorem_p4_2b_binary_tree_voleith_floor": "Under full 128-bit collision-resistant binary-tree VOLEitH (32B com_i, 32B c_2, 16B u_chk, 16B u_qs, 16B GGM seeds, B_chal + w_grind - 1 >= 128) with bounded expected grinding work W_grind = 2^w_grind / p_open <= 2^25 and verifier tree L <= 2^20, |sig| = 52 + tau*(w + 64) + 16*T_open >= 2,020 B even at w = 0 (at tau=7, B=115, w_grind=14, T_open=95) and >= 2,132 B for any 128-bit preimage-resistant witness w >= 16 B (>= 2,167 B for w = 21 B F_2-MQ)."
+    },
+    "canonical_subfield_embeddings_gf128": {
+      "irreducible_poly": "X^128 + X^7 + X^2 + X + 1 (0x87)",
+      "omega_1_f16": "0x8b49849339334e30987a355cbf0c842b",
+      "omega_2_f16": "0xa2134422cd4054c9ff1099c31bbe8f22",
+      "omega_3_f16": "0x7959d70ce1ee694253b85b6402b1e849",
+      "zeta_1_f4": "0x295ac0b1f4731af9676aac9fa4b20b09"
+    },
+    "surviving_128b_signatures": [
+      {
+        "id": "InkPool-v4-MQ2-VOLE-Sign-128",
+        "tier": "Primary Leap 2 (Beats ML-DSA-44 2,420 B on Sig alone AND PK+Sig = 2,417 B < 2,420 B!)",
+        "problem": "Unstructured F_2-MQ (n=168, m=168, 0 rings, 0 lattices, 0 trapdoors, 0 aborts)",
+        "witness_bits": 168,
+        "witness_bytes": 21,
+        "btree_cfg": { "tau": 8, "k_depths": [15, 15, 15, 15, 14, 14, 14, 14], "b_chal_bits": 116, "w_grind": 13, "t_open": 102, "rom_soundness_bits": 128 },
+        "security_bits": { "dinur_conservative": 129.62, "dinur_gate": 137.01, "crossbred_d1": 159.38, "classical_min": 129.62 },
+        "sizes_bytes": { "public_key_bytes": 53, "secret_key_bytes": 149, "signature_bytes": 2364, "pk_plus_sig_bytes": 2417 },
+        "vs_mldsa44": { "sig_bytes_saved": 56, "pk_plus_sig_bytes_saved": 1315, "pk_reduction_x": 24.75 },
+        "rust_ct_ms": { "keygen": 1.402, "sign": 358.026, "verify": 256.269 },
+        "dudect_quicksilver_abs_t": 1.1931
+      },
+      {
+        "id": "InkPool-v4-MQ2-VOLE-Sign-128xs",
+        "tier": "Ultra-Compact Bandwidth-Optimal Leap 2 (2,300 B Sig = -120 B below ML-DSA-44!)",
+        "problem": "Unstructured F_2-MQ (n=168, m=168)",
+        "witness_bits": 168,
+        "witness_bytes": 21,
+        "btree_cfg": { "tau": 8, "k_depths": [14, 14, 14, 14, 14, 14, 14, 14], "b_chal_bits": 112, "w_grind": 17, "t_open": 98, "rom_soundness_bits": 128 },
+        "security_bits": { "dinur_conservative": 129.62, "dinur_gate": 137.01, "crossbred_d1": 159.38, "classical_min": 129.62 },
+        "sizes_bytes": { "public_key_bytes": 53, "secret_key_bytes": 149, "signature_bytes": 2300, "pk_plus_sig_bytes": 2353 },
+        "vs_mldsa44": { "sig_bytes_saved": 120, "pk_plus_sig_bytes_saved": 1379, "pk_reduction_x": 24.75 },
+        "rust_ct_ms": { "keygen": 1.518, "sign": 1743.274, "sign_median": 623.636, "verify": 167.290 }
+      },
+      {
+        "id": "InkPool-v4-MQ16-VOLE-Sign-128",
+        "tier": "Small-Field F_16-MQ Companion (2,404 B Sig = -16 B below ML-DSA-44!)",
+        "problem": "Unstructured F_16-MQ (n=52, m=52, canonical F_16 -> F_{2^128} ring embedding)",
+        "witness_bits": 208,
+        "witness_bytes": 26,
+        "btree_cfg": { "tau": 8, "k_depths": [15, 15, 15, 15, 14, 14, 14, 14], "b_chal_bits": 116, "w_grind": 13, "t_open": 102, "rom_soundness_bits": 128 },
+        "security_bits": { "hybrid_wiedemann_xl": 132.27, "hybrid_strassen_xl": 153.40, "classical_min": 132.27 },
+        "sizes_bytes": { "public_key_bytes": 58, "secret_key_bytes": 154, "signature_bytes": 2404, "pk_plus_sig_bytes": 2462 },
+        "vs_mldsa44": { "sig_bytes_saved": 16, "pk_plus_sig_bytes_saved": 1270, "pk_reduction_x": 22.62 },
+        "rust_ct_ms": { "keygen": 0.586, "sign": 333.209, "verify": 255.694 },
+        "dudect_quicksilver_abs_t": 0.2740
+      },
+      {
+        "id": "InkPool-v4-MR4-VOLE-Sign-128",
+        "tier": "Hardened F_4-MinRank Diversity Companion (2,484 B Sig = -446 B below Phase 3, uniform S, immune to MQ algebraic breakthroughs)",
+        "problem": "Unstructured F_4-MinRank (25x25, r=3, k_par=141, K=484, uniform S)",
+        "witness_bits": 282,
+        "witness_bytes": 36,
+        "btree_cfg": { "tau": 8, "k_depths": [15, 15, 15, 15, 14, 14, 14, 14], "b_chal_bits": 116, "w_grind": 13, "t_open": 102, "rom_soundness_bits": 128 },
+        "security_bits": { "subspace_guess": 132.00, "kernel_hybrid_sm": 132.00, "classical_min": 132.00 },
+        "sizes_bytes": { "public_key_bytes": 68, "secret_key_bytes": 164, "signature_bytes": 2484, "pk_plus_sig_bytes": 2552 },
+        "vs_phase3_rank_sign": { "sig_bytes_saved": 446, "pk_bytes_saved": 5 },
+        "rust_ct_ms": { "keygen": 0.332, "sign": 363.423, "verify": 264.618 },
+        "dudect_quicksilver_abs_t": 0.0827
+      }
+    ]
+  },
+  "verification_seal": {
+    "python_rust_parity": "15/15 EXACT MATCH (41/41 cumulative Phases 1-4)",
+    "phase3_backward_parity": "4/4 EXACT MATCH",
+    "phase4_dudect_trials": 40000,
+    "phase4_dudect_max_abs_t": 1.1931,
+    "cumulative_inkpool_dudect_trials": 140000,
+    "cumulative_with_orthos_dudect_trials": 150000,
+    "phase4_redteam_rows_audited": 17,
+    "phase4_redteam_traps_eliminated": 12,
+    "cumulative_redteam_rows_audited": 79,
+    "assembly_div_free_lwr_native_and_portable_x86_64": true
+  }
+}

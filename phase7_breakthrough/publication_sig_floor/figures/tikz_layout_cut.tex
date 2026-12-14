@@ -1,0 +1,107 @@
+% Vector comparison of contiguous vs. interleaved complete-heap covers (tau=4, K=2, L=16).
+% Fits safely within LNCS 122 mm textwidth (2 x 56 mm + 8 mm gap).
+\begin{tikzpicture}[
+  font=\scriptsize,
+  nd/.style={circle,draw=rulegray,fill=white,inner sep=0pt,minimum size=3.4mm,font=\tiny},
+  punc/.style={circle,draw=figred,fill=tintred,inner sep=0pt,minimum size=3.4mm,font=\tiny\bfseries,text=figred},
+  cov/.style={rectangle,rounded corners=1.2pt,draw=figblue,fill=tintblue,inner sep=0pt,minimum width=3.4mm,minimum height=3.2mm,font=\tiny\bfseries,text=figblue},
+  ed/.style={draw=rulegray,line width=0.45pt},
+  ced/.style={draw=figblue,line width=0.65pt}
+]
+
+% ---------------- Left panel: Contiguous pos(e,d) = 4e + d ----------------
+\node[font=\footnotesize\bfseries,text=ink] at (2.7, 3.05) {(a) Contiguous ($\mathsf{pos}=e2^K+d$)};
+
+% Internal nodes levels 0,1,2,3 (heap indices 1..15); leaf indices L..2L-1
+% x coords for 16 leaves in left panel: 0.15 + i*0.34 (span 0.15 .. 5.25 = 5.1 cm)
+\foreach \i/\lbl/\st in {%
+  0/0/nd,1/0/punc,2/0/nd,3/0/nd,%
+  4/1/punc,5/1/nd,6/1/nd,7/1/nd,%
+  8/2/nd,9/2/nd,10/2/punc,11/2/nd,%
+  12/3/nd,13/3/punc,14/3/nd,15/3/nd} {
+  \pgfmathsetmacro{\lx}{0.15 + \i * 0.34}
+  \node[\st] (Lc-\i) at (\lx, 0) {\lbl};
+}
+% Level 3 (heap nodes 8..15)
+\foreach \i/\st in {0/nd,1/cov,2/nd,3/cov,4/cov,5/nd,6/nd,7/cov} {
+  \pgfmathsetmacro{\nx}{0.32 + \i * 0.68}
+  \pgfmathtruncatemacro{\lchild}{2*\i}
+  \pgfmathtruncatemacro{\rchild}{2*\i+1}
+  \node[\st] (L3-\i) at (\nx, 0.72) {};
+  \draw[ed] (L3-\i) -- (Lc-\lchild);
+  \draw[ed] (L3-\i) -- (Lc-\rchild);
+}
+% Cover siblings on leaves (for L3 nodes with 1 punctured leaf)
+\foreach \p in {0,5,11,12} {
+  \pgfmathsetmacro{\lx}{0.15 + \p * 0.34}
+  \pgfmathtruncatemacro{\lbl}{int(\p/4)}
+  \node[cov] at (\lx, 0) {\lbl};
+}
+% Level 2 (disjoint cut u_e = tau + e = 4..7)
+\foreach \i/\e in {0/4,1/5,2/6,3/7} {
+  \pgfmathsetmacro{\nx}{0.66 + \i * 1.36}
+  \pgfmathtruncatemacro{\lchild}{2*\i}
+  \pgfmathtruncatemacro{\rchild}{2*\i+1}
+  \node[nd,draw=figorange,fill=tintorange,text=figorange,font=\tiny\bfseries] (L2-\i) at (\nx, 1.44) {$u_{\i}$};
+  \draw[ed] (L2-\i) -- (L3-\lchild);
+  \draw[ed] (L2-\i) -- (L3-\rchild);
+}
+% Level 1 & Root
+\node[nd] (L1-0) at (1.34, 2.08) {$2$};
+\node[nd] (L1-1) at (4.06, 2.08) {$3$};
+\node[nd] (L0)   at (2.70, 2.58) {$1$};
+\draw[ed] (L1-0) -- (L2-0) (L1-0) -- (L2-1) (L1-1) -- (L2-2) (L1-1) -- (L2-3);
+\draw[ed] (L0) -- (L1-0) (L0) -- (L1-1);
+
+% Disjoint cut line
+\draw[dashed,figorange,line width=0.7pt] (-0.05, 1.76) -- (5.45, 1.76);
+\node[font=\tiny,text=figorange,fill=white,inner sep=1.2pt] at (2.70, 1.76) {cut $\set{4,\dots,7}$};
+\node[font=\scriptsize,text=inksoft] at (2.7, -0.45) {Always $0$ upper cover nodes $\Rightarrow \cov(S)=8$};
+
+% ---------------- Right panel: Interleaved pos(e,d) = 4d + e ----------------
+\begin{scope}[xshift=6.35cm]
+\node[font=\footnotesize\bfseries,text=ink] at (2.7, 3.05) {(b) Interleaved ($\mathsf{pos}=d\tau+e$)};
+
+\foreach \i in {0,...,15} {
+  \pgfmathsetmacro{\lx}{0.15 + \i * 0.34}
+  \pgfmathtruncatemacro{\lbl}{mod(\i,4)}
+  \ifnum\i<4
+    \node[punc] (Rc-\i) at (\lx, 0) {\lbl};
+  \else
+    \node[nd] (Rc-\i) at (\lx, 0) {\lbl};
+  \fi
+}
+\foreach \i in {0,...,7} {
+  \pgfmathsetmacro{\nx}{0.32 + \i * 0.68}
+  \pgfmathtruncatemacro{\lchild}{2*\i}
+  \pgfmathtruncatemacro{\rchild}{2*\i+1}
+  \node[nd] (R3-\i) at (\nx, 0.72) {};
+  \draw[ed] (R3-\i) -- (Rc-\lchild);
+  \draw[ed] (R3-\i) -- (Rc-\rchild);
+}
+\foreach \i in {0,...,3} {
+  \pgfmathsetmacro{\nx}{0.66 + \i * 1.36}
+  \pgfmathtruncatemacro{\lchild}{2*\i}
+  \pgfmathtruncatemacro{\rchild}{2*\i+1}
+  \ifnum\i=0
+    \node[nd] (R2-\i) at (\nx, 1.44) {};
+  \else
+    \ifnum\i=1
+      \node[cov] (R2-\i) at (\nx, 1.44) {$5$};
+    \else
+      \node[nd] (R2-\i) at (\nx, 1.44) {};
+    \fi
+  \fi
+  \draw[ed] (R2-\i) -- (R3-\lchild);
+  \draw[ed] (R2-\i) -- (R3-\rchild);
+}
+\node[nd] (R1-0) at (1.34, 2.08) {$2$};
+\node[cov] (R1-1) at (4.06, 2.08) {$3$};
+\node[nd] (R0)   at (2.70, 2.58) {$1$};
+\draw[ed] (R1-0) -- (R2-0) (R1-0) -- (R2-1);
+\draw[ced] (R1-1) -- (R2-2) (R1-1) -- (R2-3);
+\draw[ed] (R0) -- (R1-0) (R0) -- (R1-1);
+
+\node[font=\scriptsize,text=figblue] at (2.7, -0.45) {Upper-tree merging ($d_e=0$): $\cov(S)=2$ (vs.\ $8$)};
+\end{scope}
+\end{tikzpicture}

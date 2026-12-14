@@ -1,0 +1,144 @@
+{
+  "crate": "orthos_rs",
+  "safety_guarantees": {
+    "forbid_unsafe_code": true,
+    "external_dependencies_count": 0,
+    "keccak_f1600_fips202_self_contained": true,
+    "constant_time_primitives": [
+      "ct_eq_u8_slice",
+      "ct_select_bytes",
+      "ct_lt_u32",
+      "ct_sample_fixed_weight_indices (Floyd fixed-pass)",
+      "gf2_cyclic_mul_ct (9-stage logarithmic barrel shifter)",
+      "rm17_decode_ct (branchless 7-stage FWHT)",
+      "std::hint::black_box barriers"
+    ]
+  },
+  "total_wall_seconds": 22.885,
+  "kem_benchmarks": {
+    "Orthos-ZeroDFR": {
+      "correctness_trials": "100/100",
+      "cca2_tamper_rejections": "80/80",
+      "sizes_bytes": {
+        "public_key_bytes": 1736,
+        "secret_key_bytes": 1864,
+        "ciphertext_bytes": 2440,
+        "shared_secret_bytes": 32
+      },
+      "rust_latency_us": {
+        "keygen": { "mean_us": 268.73, "median_us": 239.4, "p95_us": 365.1, "stdev_us": 62.5 },
+        "encaps": { "mean_us": 647.35, "median_us": 596.6, "p95_us": 895.7, "stdev_us": 125.78 },
+        "decaps": { "mean_us": 807.53, "median_us": 741.85, "p95_us": 1121.5, "stdev_us": 135.13 }
+      },
+      "python_baseline_mean_us": {
+        "keygen_us": 3994.7,
+        "encaps_us": 6857.9,
+        "decaps_us": 10527.9
+      },
+      "speedup_vs_python": {
+        "keygen_x": 14.87,
+        "encaps_x": 10.59,
+        "decaps_x": 13.04
+      }
+    },
+    "Orthos-128": {
+      "correctness_trials": "100/100",
+      "cca2_tamper_rejections": "80/80",
+      "sizes_bytes": {
+        "public_key_bytes": 3269,
+        "secret_key_bytes": 3397,
+        "ciphertext_bytes": 5573,
+        "shared_secret_bytes": 32
+      },
+      "rust_latency_us": {
+        "keygen": { "mean_us": 400.26, "median_us": 364.7, "p95_us": 550.1, "stdev_us": 107.11 },
+        "encaps": { "mean_us": 1585.97, "median_us": 1451.1, "p95_us": 2148.2, "stdev_us": 365.97 },
+        "decaps": { "mean_us": 1879.05, "median_us": 1771.4, "p95_us": 2431.6, "stdev_us": 304.15 }
+      },
+      "python_baseline_mean_us": {
+        "keygen_us": 4948.6,
+        "encaps_us": 10503,
+        "decaps_us": 13893
+      },
+      "speedup_vs_python": {
+        "keygen_x": 12.36,
+        "encaps_x": 6.62,
+        "decaps_x": 7.39
+      }
+    }
+  },
+  "sign_benchmarks": {
+    "Orthos-Sign-Compact": {
+      "correctness_trials": "100/100",
+      "forgery_rejections": "100/100",
+      "mean_leg1_attempts": 2.04,
+      "sizes_bytes": {
+        "public_key_bytes": 1600,
+        "secret_key_bytes": 1728,
+        "signature_mean_bytes": 23693.48
+      },
+      "rust_latency_us": {
+        "keygen": { "mean_us": 626.76, "median_us": 595.65, "p95_us": 913.9, "stdev_us": 130.93 },
+        "sign": { "mean_us": 6692.97, "median_us": 6384.05, "p95_us": 8291.2, "stdev_us": 955.6 },
+        "verify": { "mean_us": 4313.07, "median_us": 4122.7, "p95_us": 5393.8, "stdev_us": 587.68 }
+      },
+      "python_baseline_mean_us": {
+        "keygen_us": 3095.9,
+        "sign_us": 41789,
+        "verify_us": 26990.8
+      },
+      "speedup_vs_python": {
+        "keygen_x": 4.94,
+        "sign_x": 6.24,
+        "verify_x": 6.26
+      }
+    },
+    "Orthos-Sign-128": {
+      "correctness_trials": "100/100",
+      "forgery_rejections": "100/100",
+      "mean_leg1_attempts": 1.75,
+      "sizes_bytes": {
+        "public_key_bytes": 1600,
+        "secret_key_bytes": 1728,
+        "signature_mean_bytes": 38796.44
+      },
+      "rust_latency_us": {
+        "keygen": { "mean_us": 645.75, "median_us": 592.9, "p95_us": 958.4, "stdev_us": 198.41 },
+        "sign": { "mean_us": 12256.78, "median_us": 12002, "p95_us": 15735.9, "stdev_us": 1837.08 },
+        "verify": { "mean_us": 7749.97, "median_us": 7619.5, "p95_us": 9633.6, "stdev_us": 1433.04 }
+      },
+      "python_baseline_mean_us": {
+        "keygen_us": 3421,
+        "sign_us": 75546.1,
+        "verify_us": 40678
+      },
+      "speedup_vs_python": {
+        "keygen_x": 5.3,
+        "sign_x": 6.16,
+        "verify_x": 5.25
+      }
+    }
+  },
+  "dudect_constant_time_audit": {
+    "Orthos-ZeroDFR": {
+      "total_decaps_measurements": 5000,
+      "valid_ct_mean_ns": 895165.62,
+      "invalid_ct_mean_ns": 894125.41,
+      "welch_t_statistic": 0.2063,
+      "welch_abs_t": 0.2063,
+      "welch_t_uncropped_raw": -0.0218,
+      "threshold_limit": 4.5,
+      "constant_time_pass": true
+    },
+    "Orthos-128": {
+      "total_decaps_measurements": 5000,
+      "valid_ct_mean_ns": 2322260.97,
+      "invalid_ct_mean_ns": 2318968.01,
+      "welch_t_statistic": 0.285,
+      "welch_abs_t": 0.285,
+      "welch_t_uncropped_raw": 1.4043,
+      "threshold_limit": 4.5,
+      "constant_time_pass": true
+    }
+  }
+}

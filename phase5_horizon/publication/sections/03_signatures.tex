@@ -1,0 +1,254 @@
+% ============================================================================
+\section{Seed-Tree Signatures: Size Floors, Streaming, and ROM Proofs}
+\label{sec:sig}
+% ============================================================================
+
+A seed-tree signature is a Fiat--Shamir proof of knowledge of a short witness, produced by VOLE-in-the-head over one GGM tree with a capped opening~\cite{BBD+23,BBM+24,FR23}. \Cref{sec:sig-floor} proves a universal size floor for this architecture, certifies uniform optimality up to $L\le 2^{24}$ and arbitrary-partition random-subtree pruning floors in Lean~4, and cuts the uniform-vs-arbitrary floor gap to $\nv{arb.gap}{80}$ bytes. \Cref{sec:sig-engines} presents the witness relations (including the enlarged Category-1 MinRank profile and a $192$-variable $\F_2$-MQ variant), explicit query-dependent ROM unforgeability, and witness-free simulation. \Cref{sec:sig-params} reports the $\nv{dp.total}{1{,}193}$-schedule dynamic-programming study, the closed-form contiguous layout penalty, safe streaming acceleration achieving $\nv{p8.tot.min}{8.34}\times$ to $\nv{p8.tot.max}{17.69}\times$ speedups under $200$ KiB OS working-set memory across five Phase~7 and three Phase~8 profiles, and depth-limited quantum witness costs (\cref{sec:sig-witness}).
+
+% ----------------------------------------------------------------------------
+\subsection{One tree, capped covers, and a universal size floor}
+\label{sec:sig-floor}
+
+\paragraph{The commitment structure}
+Fix a number of leaves $L$ and arrange a GGM tree~\cite{GGM86} as a \emph{complete binary heap}. Nodes are numbered $1,\dots,2L-1$, node $k$ has children $2k$ and $2k+1$, and nodes $L,\dots,2L-1$ are the leaves. Every node holds a 16-byte seed derived from its parent, and every leaf expands into a pseudorandom string and a 32-byte commitment. The proof has $\tau$ parallel repetitions. Repetition $e$ owns $2^{K_e}$ of the leaves, so $L=\sum_e 2^{K_e}$, and the second Fiat--Shamir challenge selects one \emph{hidden} leaf in each repetition. The signer reveals every other leaf by sending the \emph{cover} of the hidden set $S$, that is, the seeds of the maximal subtrees that contain no hidden leaf (\cref{fig:cover}). We write $\cov(S)$ for the number of nodes in the cover.
+
+\begin{figure}[!tbp]
+\centering
+\input{figures/tikz_cover}
+\caption{Covers in a complete binary heap with $L=16$ leaves and $\tau=2$ hidden leaves (orange). The signer reveals the seeds of the blue nodes, from which every unmarked leaf can be recomputed. Clustered hidden leaves (left) share most of their root path and need $4$ seeds. Spread hidden leaves (right) need $6$. A cap of $\Topen$ seeds fixes the cover at $16\,\Topen$ bytes and lengthens the challenge search.}
+\label{fig:cover}
+\end{figure}
+
+The size of the cover depends on the challenge. Following the one-tree technique of Baum et al.~\cite[Section~3.1 of the full version]{BBM+24}, the signer fixes a cap $\Topen$, hashes the transcript together with a counter, and accepts the first counter for which $\wgrind$ designated bits of the hash are zero and the selected hidden set satisfies $\cov(S)\le\Topen$. The signature then contains exactly $\Topen$ seed slots. The expected number of hash evaluations is $2^{\wgrind}/p_{\mathsf{open}}$, where $p_{\mathsf{open}}$ is the probability that a uniform challenge meets the cap. The search runs over public values. Its duration is a function of the transcript hash, which is part of the signature, so the search is compatible with invariant~I3.
+
+\paragraph{Cost model}
+All schemes of this section have signatures of
+\begin{equation}
+\label{eq:sigbytes}
+ \lvert\sigma\rvert \;=\; 52+\tau\,(w+c)+16\,\Topen \quad\text{bytes}.
+\end{equation}
+The constant $52$ accounts for a 16-byte salt, a 4-byte counter and a 32-byte challenge hash, $w$ is the witness length in bytes, and $c$ is the per-repetition overhead of the proof engine. The unmerged engine of \cref{sec:sig-engines} has $c=49$, one 17-byte field element and one 32-byte hidden-leaf commitment. The hardened merged engine has $c=67$. The legacy merged engine of Phase~4 had $c=64$.
+
+Two conditions define the admissible parameter sets. Let $\calC$ be the set of second challenges, so $\lvert\calC\rvert=2^{\sum_eK_e}$, and let $r_{\mathsf{bad}}$ be the number of second challenges that the accounting of \cref{sec:fs} allows a cheating prover to answer after a fixed first round. The suite sets $r_{\mathsf{bad}}=2$ for a merged engine and $r_{\mathsf{bad}}=2^{\tau}$ for the unmerged engine.
+\begin{description}[leftmargin=1.7em,itemsep=2pt]
+\item[(R1) Second-stage accounting.] $\lvert\calC\rvert\cdot 2^{\wgrind}\ \ge\ r_{\mathsf{bad}}\cdot 2^{128}$. A prover who can answer $r_{\mathsf{bad}}$ challenges then succeeds with probability at most $2^{-128}$ per hash query, the regime of the attacks of Kales and Zaverucha~\cite{KZ20}.
+\item[(R2) Search budget.] $2^{\wgrind}/p_{\mathsf{open}}\ \le\ 2^{25}$. An honest signer performs at most $2^{25}$ expected hash evaluations in the search.
+\end{description}
+Rule (R1) is a policy of the suite and a hypothesis of the results below. It charges an upper bound on the number of answerable challenges. Whether an attack of matching cost exists for a given profile is a separate question, which the size bound leaves aside.
+
+\begin{lemma}[Counting condition]
+\label{lem:counting}
+Let $M_{L,\tau}(T)$ be the number of $\tau$-element sets $S$ of leaves of the complete binary heap with $L$ leaves such that $\cov(S)\le T$. Every parameter set that satisfies (R1) and (R2) satisfies
+$M_{L,\tau}(\Topen)\ \ge\ r_{\mathsf{bad}}\cdot 2^{103}$.
+\end{lemma}
+
+\begin{proof}
+Distinct challenges select distinct hidden sets, because the repetitions own disjoint sets of leaves. Hence at most $M_{L,\tau}(\Topen)$ challenges meet the cap, $p_{\mathsf{open}}\le M_{L,\tau}(\Topen)/\lvert\calC\rvert$, and by (R2) and (R1), $M_{L,\tau}(\Topen)\ge\lvert\calC\rvert\,2^{\wgrind}/2^{25}\ge r_{\mathsf{bad}}\,2^{103}$.
+\end{proof}
+
+The conclusion of the lemma is independent of the assignment of leaves to repetitions, of the depths $K_e$ and of $\wgrind$. It depends on the shape of the tree alone. Minimizing~\eqref{eq:sigbytes} over all $(L,\tau,\Topen)$ that meet the counting condition therefore bounds every admissible parameter choice.
+
+\begin{theorem}[Size floor for capped complete-binary-heap seed trees]
+\label{thm:floor}
+Let $L\ge 1$, $\tau\ge 1$, $T\ge 0$ and $w\ge 0$ be integers.
+\begin{enumerate}[label=(\roman*)]
+\item If $L\le 2^{20}$ and $M_{L,\tau}(T)\ge 2^{\tau}\cdot 2^{103}$, then $52+\tau(w+49)+16T$ is at least $\nv{fl.20.0.u}{1{,}820}$, at least $\nv{fl.20.16.u}{1{,}948}$ when $w\ge 16$, and at least $\nv{fl.20.21.u}{1{,}988}$ when $w\ge 21$. If instead $M_{L,\tau}(T)\ge 2\cdot 2^{103}$, then $52+\tau(w+64)+16T$ is at least $\nv{fl.20.0.m}{1{,}828}$, $\nv{fl.20.16.m}{1{,}956}$ and $\nv{fl.20.21.m}{1{,}991}$ in the same three cases.
+\item If $L\le 2^{30}$, the corresponding bounds are $\nv{fl.30.0.u}{1{,}786}$, $\nv{fl.30.16.u}{1{,}881}$ and $\nv{fl.30.21.u}{1{,}906}$ for the first cost function and $\nv{fl.30.0.m}{1{,}796}$, $\nv{fl.30.16.m}{1{,}892}$ and $\nv{fl.30.21.m}{1{,}917}$ for the second.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}
+\label{cor:floor}
+Every parameter set of the unmerged engine admitted by (R1) and (R2) with a witness of at least $16$ bytes has signatures of at least $\nv{fl.20.16.u}{1{,}948}$ bytes if $L\le 2^{20}$ and at least $\nv{fl.30.16.u}{1{,}881}$ bytes if $L\le 2^{30}$. For the $21$-byte witness of the $\F_2$-MQ relation the bounds are $\nv{fl.20.21.u}{1{,}988}$ and $\nv{fl.30.21.u}{1{,}906}$ bytes. The bounds stated for $c=64$ apply to the hardened merged engine with $c=67$, whose cost function is larger.
+\end{corollary}
+
+\begin{proof}[Proof of \cref{thm:floor} (outline)]
+The count $M_{L,\tau}(T)$ obeys a recursion over the heap. The cover of a set that meets both children of a node is the disjoint union of the two child covers, and a child that contains no hidden leaf contributes its root alone. The resulting dynamic program computes, at the root, the bivariate generating function of $(\lvert S\rvert,\cov(S))$. Because $M_{L,\tau}(T)$ is not monotone in $L$, a complete heap with between $2^h$ and $2^{h+1}$ leaves consists of a root, a \emph{perfect} subtree with $2^{h-1}$ or $2^h$ leaves, and a complete heap from the octave below. Coefficient-wise upper envelopes $U_h$, which dominate the generating function of every heap in the octave $[2^h,2^{h+1}]$, are obtained from perfect-tree polynomials $P_h$ by $U_0=\max(P_0,P_1)$ and $U_h=\max(U_{h-1}\ast P_{h-1},\,U_{h-1}\ast P_h)$, where $\ast$ is the node recursion. One envelope per octave suffices except in the top octave, which is split dyadically at prefixes $(0,10,110,111)$. Unlike equal-quarter partitioning, which slightly exceeds target exponents on $(H=20,\tau=7,T=90)$ ($\nv{dyad.eq.20}{110.056986}>110$) and $(H=30,\tau=5,T=89)$ ($\nv{dyad.eq.30}{104.014149}>104$), the dyadic split tightens both bounds strictly below threshold ($\nv{dyad.ok.20}{109.992358}$ and $\nv{dyad.ok.30}{103.987621}$). This yields $23$ intervals for $L\le 2^{20}$ and $33$ for $L\le 2^{30}$. On each interval the minimum of the cost function subject to the envelope reaching the threshold is a finite computation, since $\tau\ge 37$ already costs more than the claimed bound.
+\end{proof}
+
+\Cref{thm:floor} is machine-checked in Lean~4 (\cref{sec:lean}), alongside specialized Lean~4 optimality and pruning theorems in three layers. First, \code{UniformGridOptL20} verifies across all $\nv{unif.adm20}{523{,}941}$ uniform pairs $(\tau,K)$ with $\tau\ge 1$, $K\ge 1$, $\tau\cdot 2^K\le 2^{20}$, and $\wgrind=\max(0,128+\tau-\tau K)\le 25$ ($\nv{unif.nontriv20}{191}$ non-trivial pairs in $7\le\tau\le 29$, none for $\tau\le 6$, and the remainder closed by $\tau\ge 30$ arithmetic) that every admissible uniform unmerged signature has at least $\nv{opt.min20}{2{,}142}$ bytes for $w\ge 21$ and $\nv{opt.min20.w16}{2{,}107}$ bytes for $w\ge 16$, with equality at $(\tau,K,\Topen)=(7,17,100)$. Second, \code{UniformGridOptL24} extends uniform optimality certification up to $L\le 2^{24}$ via $\nv{l24.prune}{5}$ integer pruning bounds and $\nv{l24.res}{5}$ residual DP exclusions $\set{(6,19,98),(6,20,98),(6,21,98),(7,18,94),(7,19,94)}$, proving tight uniform minima of $\nv{opt.min24}{2{,}056}$ bytes ($w\ge 21$) and $\nv{dp.u16.24}{2{,}026}$ bytes ($w\ge 16$) at witness $(\tau,K,\Topen)=(6,21,99)$ ($L=\nv{v7.6x21.leaves}{12{,}582{,}912}$). Third, \code{RandomSubtreePruning} proves a universal pruning inequality
+\[
+ A_T\,\tau^\tau\,a^{T+\tau-1}\,b^{H\tau} \;\le\; M_{L,\tau}(T)\,b^{T+\tau-1}
+ \qquad\text{for all rational }z=a/b\in[1/2,1),
+\]
+valid for \emph{arbitrary} partitions of the $L$ leaves into $\tau$ repetitions (establishing integer exclusions at $(H,\tau,T,z)\in\set{(20,7,94,3/5),(20,8,90,8/15),(24,5,102,4/5),(24,6,93,6/11)}$ plus large-$\tau$ thresholds $T\ge 87$ at $\tau\ge 9,H=20$ and $T\ge 90$ at $\tau\ge 7,H=24$). This lifts the arbitrary-partition floor to $\nv{arb.20.21}{2{,}062}$ bytes ($w\ge 21$) and $\nv{arb.20.16}{2{,}027}$ bytes ($w\ge 16$) at $L\le 2^{20}$---reducing the gap against uniform $\nv{opt.min20}{2{,}142}$ and $\nv{opt.min20.w16}{2{,}107}$ bytes from $\nv{opt.gap20}{154}$ bytes (and $159$ bytes) down to $\nv{arb.gap}{80}$ bytes---and establishes $\nv{arb.24.21}{1{,}976}$ bytes ($w\ge 21$) and $\nv{arb.24.16}{1{,}946}$ bytes ($w\ge 16$) at $L\le 2^{24}$ (likewise $\nv{arb.gap}{80}$ bytes below $\nv{opt.min24}{2{,}056}$ and $\nv{dp.u16.24}{2{,}026}$). A companion Lean~4 certificate for $17^8$ at $T=86$ ($\log_2 M_{2^{20},8}(86)=\nv{arb.loss.m}{111.080155}$ vs pruning upper bound $\nv{arb.loss.ub}{106.847281}$) proves $2^{\nv{arb.loss.num}{5{,}291}}A_{86}^{\nv{arb.loss.den}{1{,}250}}<M_{2^{20},8}(86)^{\nv{arb.loss.den}{1{,}250}}$, showing an unavoidable partition-coloring loss strictly above $\nv{arb.loss.4}{4.2328}$ bits ($\nv{arb.loss.6}{4.232874}$ bits exact) across every $8$-coloring of height-$\le 20$ binary trees.
+
+\paragraph{Scope of the bound}
+\Cref{thm:floor} is a statement about a cost model. Its hypotheses are 16-byte seeds, 32-byte commitments, a 52-byte header, a complete binary heap, a fixed-length cover encoding, the budget $2^{25}$ and rule (R1). For $k$-ary trees we observe only that a root-to-leaf path costs $16(k-1)/\log_2k$ bytes per challenge bit, which is minimal at $k=2$. Within its hypotheses the bound holds for all $L$, $\tau$, $\Topen$, depths $K_e$ and assignments of leaves to repetitions. It supersedes a Phase-4 statement that gave $\nv{p4.floor}{2{,}132}$ bytes as the minimum over merged parameter sets with $L\le 2^{20}$, obtained by numerical optimization.
+
+% ----------------------------------------------------------------------------
+\subsection{Relations, proof engines, and ROM unforgeability}
+\label{sec:sig-engines}
+
+\paragraph{Witness relations}
+A public key consists of a 32-byte seed, from which SHAKE256 expands a public system, and the image $y$ of the secret witness under that system. Three relations are instantiated.
+\begin{itemize}
+\item \emph{$\F_2$-MQ.} A uniformly random quadratic map $F\colon\F_2^{168}\to\F_2^{168}$ with quadratic and linear terms and zero constant term, and $y=F(x)$. The witness has $21$ bytes and the public key $53$. Phase~8 also instantiates a $192$-variable variant $F\colon\F_2^{192}\to\F_2^{192}$ (\sch{v8-MQ2-192var}, $24$-byte witness, $56$-byte PK, $\nv{p8.192.sig}{2{,}106}$-byte signature).
+\item \emph{$\F_{16}$-MQ.} The same over $\F_{16}=\F_2[\omega]/(\omega^4+\omega+1)$ with $52$ variables and $52$ equations. The witness has $26$ bytes and the public key $58$.
+\item \emph{$\F_4$-MinRank in syndrome form.} Phase~5.1 instantiated $E=[S\mid SC']\in\F_4^{25\times 25}$ of rank at most $3$ ($S\in\F_4^{25\times 3}, C'\in\F_4^{3\times 22}$) with $141$ syndromes, a 36-byte witness and a 68-byte public key (\sch{MR4-Turbo}). Because \cref{sec:sig-witness} shows that $25\times 25$ falls below AES-128 Category~1 under depth-limited quantum MinRank attacks, Phase~7 introduces the hardened profile \sch{MR4-v7-Cat1-Turbo} over $E\in\F_4^{28\times 28}$ ($S\in\F_4^{28\times 3}, C'\in\F_4^{3\times 25}$) with $159$ syndromes, a $318$-bit ($40$-byte) witness, a $\nv{mr4v7.pk}{72}$-byte public key and a $\nv{mr4v7.sig}{3{,}000}$-byte signature ($\tau=12, K=10, \Topen=104, \wgrind=9$). Key generation rejects $\rk(S)<3$ (probability below $2^{-\nv{mr4.weak}{45.6}}$ for $25\times 25$ and below $2^{-\nv{mr4v7.weak}{51.6}}$ for $28\times 28$).
+\end{itemize}
+In each case membership is a system of quadratic equations $f_j(w)=0$ in the witness $w$. We split $f_j=Q_j+\ell_j+c_j$ into its quadratic, linear and constant parts, where the constant is a coordinate of the public target. The QuickSilver check for polynomial sets~\cite[Section~5]{YSWW21} proves such a system over $\F_{2^{136}}=\F_{2^8}[Y]/(Y^{17}+Y+\texttt{0x02})$ ($17$ bytes per element), transmitting one element $A_1=p_1+u_\ast$ and hashing $q_\ast+P(\Delta)+A_1\Delta=A_0+p_2\Delta^2$, where $p_2=\sum_j\chi_j f_j(w)$ vanishes on valid witnesses. The base field $\F_{2^8}$ uses the irreducible AES polynomial \code{0x11b}: substituting \code{0x11d} renders $Y^{17}+Y+\texttt{0x02}$ reducible over $\F_{2^8}$ with roots \code{0x08} and \code{0x47}.
+
+\paragraph{Unmerged engine and 144-bit hardened merged engine}
+The unmerged engine~\cite{FR23} uses independent $\chi^{(e)}$ and $\Delta_e$ per repetition ($c=49$ bytes per repetition, $r_{\mathsf{bad}}=2^\tau$). The merged engine~\cite{BBD+23,Roy22} folds all $\Delta_e$ into one point $\Delta\in\F_{2^{136}}$ using corrections $c_e=u^{(0)}\oplus u^{(e)}$ and a 144-row universal consistency matrix $\Hchk$ derived from the first challenge ($c=67$, $r_{\mathsf{bad}}=2$), closing a Phase-4 attack at $2^{\nv{p4.merged.cost}{124.45}}$ evaluations against inconsistent witnesses in 128-bit checks. Both engines obey the following query-dependent classical ROM security reduction.
+
+\begin{lemma}[Witness-free capped-cover zero-knowledge simulator]
+\label{lem:zk-sim}
+Model the domain-separated SHAKE expansions (\textup{\texttt{H\_Rand}}, \textup{\texttt{H\_BTree}}, \textup{\texttt{H\_Leaf}}, \textup{\texttt{H\_Com}}, \textup{\texttt{H\_Ch1}}, \textup{\texttt{H\_Chi}}, \textup{\texttt{H\_Hchk}}, \textup{\texttt{H\_Hv}}, \textup{\texttt{H\_Ch2}}, \textup{\texttt{H\_Grind}}) as independent random oracles, assume fresh per-call randomness \code{opt_rand} enters \textup{\texttt{H\_Rand}}, and let $W=2^{\wgrind}/p_{\mathsf{open}}\le 2^{25}$. There is a witness-free simulator $\mathsf{Sim}$ that samples a uniform salt and a uniform second challenge $c_2$, invokes the exact honest grinding loop on \textup{\texttt{H\_Grind}} to obtain the conditional distribution of $(\mathsf{nonce},\Delta,\cov(S)\le\Topen)$, samples cover seeds, unopened leaf commitments and masked transcript wires uniformly, and programs \textup{\texttt{H\_Ch2}}. For any adversary making $q_S$ signing queries and $q_H$ random-oracle queries, $\mathsf{Sim}$ changes distinguishing advantage by at most
+\[
+ \varepsilon_{\mathsf{zk}}(q_H,q_S)\;\le\;\frac{q_H}{2^{256}}+\frac{q_S^2}{2^{257}}+\frac{q_S^2}{2^{129}}+\frac{q_H}{2^{128}}+\frac{q_Sq_H}{2^{256}}+\frac{q_S(q_H+q_S)}{2^{256}}+q_S(1-W^{-1})^{2^{32}},
+\]
+where the single-salt counter exhaustion term satisfies $(1-W^{-1})^{2^{32}}\le e^{-2^{32}/W}\le 2^{-\nv{sig.exhaust.w25}{184.66}}$ at $W\le 2^{25}$ and is reduced below $2^{-\nv{sig.nonce.exhaust}{256}}$ by multi-salt retry.
+\end{lemma}
+
+\begin{theorem}[Explicit query-dependent ROM strong unforgeability]
+\label{thm:sig-euf}
+Let $\calA$ be any adversary against either the unmerged engine (\sch{FloorBreaker}, \sch{TCitH-Compact}, \sch{TCitH-Turbo} or the unmerged streaming parameter sets of \cref{tab:sig-v7}, including \sch{v8-MQ2-192var}) or the 144-bit hardened merged engine (\sch{MQ2-Turbo}, \sch{MQ16-Turbo}, \sch{MR4-Turbo}, \sch{MR4-v7-Cat1-Turbo} or \sch{Merged67-6x19}) making $q_S$ signing queries and $q_H$ total random-oracle queries, of which $q_1$ go to \textup{\texttt{H\_Ch1}} and $q_2$ to \textup{\texttt{H\_Grind}}. Let $\varepsilon_{\mathsf{sound}}^{\mathsf{unm}}(q_1,q_2)=q_1\,\tau\,2^{-136}+q_2\,2^{-(\sum_e(K_e-1)+\wgrind)}$ and $\varepsilon_{\mathsf{sound}}^{\mathsf{mrg}}(q_1,q_2)=q_1\bigl(\binom{\tau}{2}2^{-144}+\tau\,2^{-136}\bigr)+q_2\,2^{-(b+\wgrind-1)}$, where $b=\sum_e K_e$. Then there is an online straight-line extractor and witness-inversion adversary $\calB$ running in time $t_\calA+O(q_H+q_S(L+W))$ with no rewinding such that
+\[
+ \begin{aligned}
+  \mathrm{Adv}^{\mathrm{suf\text{-}cma}}(\calA)
+  \;\le\; \mathrm{Adv}^{\mathrm{ow}}_{\mathrm{rel}}(\calB)
+  &+\varepsilon_{\mathsf{zk}}(q_H,q_S)+\varepsilon_{\mathsf{sound}}(q_1,q_2)\\
+  &+\frac{q_2+1}{2^{b+\wgrind}}+\frac{q_H+L}{2^{256}}
+  +\frac{4(q_H+q_S)^2+q_H(q_H+2q_S)}{2^{257}}\\
+  &+\frac{2(q_H+q_SL+L)^2}{2^{257}}+\frac{4q_H+4+q_1q_SL}{2^{256}}.
+ \end{aligned}
+\]
+\end{theorem}
+
+\begin{proof}[Proof (outline)]
+Replacing real signatures by $\mathsf{Sim}$ loses $\varepsilon_{\mathsf{zk}}(q_H,q_S)$ because sampling $c_2$ first and running the public grinding loop reproduces the exact joint distribution of $(\mathsf{nonce},\Delta)$ conditioned on $\wgrind$ zero bits and $\cov(S)\le\Topen$, while fresh 128-bit salts isolate each session's hidden tree path from $q_S$-factor guessing losses. For strong unforgeability against $(\mu^\ast,\sigma^\ast)\notin\mathcal{T}_{\mathsf{signed}}$, if $\sigma^\ast$ hits a programmed \textup{\texttt{H\_Ch2}} input of simulated session $j$, commitment and challenge bindings fix the Round-1 vectors (\code{d_all} or \code{d_0}, \code{c_corrs}), \code{a1_bytes} (and \code{u_tilde}), and $h_{\mathrm{com}}$. Canonical spare-bit zeroing in \code{verify_tcith} and \code{verify_merged} together with trailing-zero cover padding checks in \code{unpack_fixed_btree_cover} then rule out malleated bytes (Subcase~2A forces $\sigma^\ast=\sigma_j$ when $\mathsf{nonce}^\ast=\mathsf{nonce}_j$, outside \textup{\texttt{H\_BTree}}/\textup{\texttt{H\_Leaf}} collisions, whereas Subcase~2B for $\mathsf{nonce}^\ast\neq\mathsf{nonce}_j$ either collides on the full $(b+\wgrind)$-bit challenge with probability $(q_2+1)2^{-(b+\wgrind)}$ or opens an unqueried dummy commitment in \textup{\texttt{H\_Leaf}} with probability $(q_H+L)2^{-256}$). Otherwise, the forgery evaluates \texttt{H\_Ch2} on an unprogrammed input. At its ancestor \texttt{H\_Ch1} query, let $B_e\subseteq\set{0,\dots,2^{K_e}-1}$ be the leaves of repetition $e$ whose \texttt{H\_Leaf} preimages were not queried beforehand in the joint log $\mathcal{L}_{\mathsf{Leaf}}^{\calA}\cup\mathcal{L}_{\mathsf{Leaf}}^{\mathsf{Sim},\mathrm{open}}$ (outside probability $q_1 q_S L/2^{256}$ that a subsequent simulated signature generates a matching pre-committed leaf commitment). Any repetition with $\lvert B_e\rvert\ge 2$ accepts zero challenges, and $\lvert B_e\rvert=1$ accepts at most one challenge ($2^{-K_e}<2^{-(K_e-1)}$). In the unmerged engine, outside probability $q_1\,\tau\,2^{-136}$, every full repetition ($\lvert B_e\rvert=0$) without a valid witness yields a nonzero quadratic in $\Delta_e$ with at most two roots, so every \texttt{H\_Grind} query succeeds with probability at most $2^{-(\sum_e(K_e-1)+\wgrind)}$. In the merged engine, outside probability $q_1\bigl(\binom{\tau}{2}2^{-144}+\tau\,2^{-136}\bigr)$, all consistent full repetitions share one main witness vector via $\Hchk$ while inconsistent or incomplete repetitions pin their coordinates via $\tilde v_{\mathsf{chk}}$ and opened leaves, leaving at most two accepting tuples. Whenever a forgery bypasses these events, the pre-\texttt{H\_Ch1} joint \texttt{H\_Leaf} log holds a valid witness directly.
+\end{proof}
+
+For concrete query budgets $(q_H=2^{80}, q_S=2^{40})$, the first-stage exponents exceed $\nv{sig.merged.stage1}{132.38}$ (merged) and exceed $\nv{sig.unmerged.stage1}{132.41}$ (unmerged at $\tau=12$), the second-stage exponents equal $128$ bits throughout, and the concrete statistical SUF-CMA error lies below $2^{-\nv{op3.total80}{46.3}}$ (EUF-CMA below $2^{-\nv{op3.euf80}{46.6}}$). In the quantum random-oracle model~\cite{Zha19,DFMS19,LZ19}, compressed-oracle commitment extraction holds up to $O(q_H^3 2^{-256})$, whereas Grover search on the 128-bit leaf seeds or 128-bit second-stage predicate gives Category-1 security at $q_H\approx 2^{64}$ quantum queries, each expanding an $L$-leaf tree. Raising raw quantum query resistance to $2^{128}$ would require 256-bit seeds, 512-bit commitments and 256-bit challenge bounds (\cref{op:proofs}).
+
+% ----------------------------------------------------------------------------
+\subsection{Exact DP grids, layout dominance, and streaming profiles}
+\label{sec:sig-params}
+
+\begin{table}[!tbp]
+\centering\small
+\caption{Phase~5.1 signature parameter sets ($L=\tau 2^{K}$, interleaved layout). ``Search'' is the expected number of hash evaluations, exact for \sch{FloorBreaker} and \sch{TCitH-Compact} (\cref{tab:sig-optimum}) and from $\nv{sig.mc.samples}{20{,}000}$ samples for the other four. ``Floor'' is \cref{cor:floor}.}
+\label{tab:sig-params}
+\setlength{\tabcolsep}{4.3pt}
+\begin{tabular}{@{}lllrrrrrrrr@{}}
+\toprule
+Profile & Engine & Relation & $\tau$ & $K$ & $\Topen$ & $\wgrind$ & PK & Sig.\ (B) & Floor & Search \\
+\midrule
+\sch{FloorBreaker}  & unmerged & $\F_2$-MQ      & 6  & 19 & 103 & 20 & 53 & 2{,}120 & 1{,}906 & $2.4\cdot 10^{7}$ \\
+\sch{TCitH-Compact} & unmerged & $\F_2$-MQ      & 7  & 17 & 106 & 16 & 53 & 2{,}238 & 1{,}988 & $2.0\cdot 10^{6}$ \\
+\sch{TCitH-Turbo}   & unmerged & $\F_{16}$-MQ   & 12 & 11 & 115 & 8  & 58 & 2{,}792 & 1{,}988 & $3.3\cdot 10^{3}$ \\
+\sch{MQ2-Turbo}     & merged   & $\F_2$-MQ      & 12 & 10 & 104 & 9  & 53 & 2{,}772 & 1{,}991 & $4.8\cdot 10^{3}$ \\
+\sch{MQ16-Turbo}    & merged   & $\F_{16}$-MQ   & 12 & 10 & 104 & 9  & 58 & 2{,}832 & 1{,}991 & $4.8\cdot 10^{3}$ \\
+\sch{MR4-Turbo}     & merged   & $\F_4$-MinRank & 12 & 10 & 104 & 9  & 68 & 2{,}952 & 1{,}991 & $4.7\cdot 10^{3}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:sig-params} lists the six Phase~5.1 profiles. All follow~\eqref{eq:sigbytes}, with \sch{FloorBreaker} reaching $\nv{fb.sig}{2{,}120}$ bytes at expected search $\nv{opt.6-19.wm}{24.16}$ million hashes ($\nv{fb.budget.pct}{72}\%$ of $2^{25}$) and single-pass counter exhaustion below $2^{-\nv{sig.nonce.exhaust}{256}}$.
+
+\paragraph{Expanded exact integer DP study ($\nv{dp.total}{1{,}193}$ schedules)}
+With the interleaved layout \code{pos = leaf_pos(e, d)} of $L$ leaves, a candidate cap $T$ meets the $2^{25}$ search budget exactly in arbitrary-precision integers when
+\begin{equation}
+\label{eq:budget-int}
+ 2^{25}A_T\;\ge\;2^{\,b+\wgrind},\qquad b=\textstyle\sum_eK_e,
+\end{equation}
+where $A_T$ counts the $\tau$-tuples of challenges with $\cov(S)\le T$ (including zero for unmerged engines and excluding zero for merged engines). Evaluating all $\nv{dp.unif}{117}$ uniform schedules ($4\le\tau\le 16$, $L\le 2^{24}$) and $\nv{dp.mix}{1{,}076}$ two-depth mixed schedules ($\nv{dp.total}{1{,}193}$ rows, with mixed sweeps covering $L\le 2^{22}$, non-adjacent depths exhaustively for $\tau\in\set{6,7,8}$ and adjacent frontier schedules ($k_{\mathrm{hi}}=k_{\mathrm{lo}}+1$) at $13\le\tau\le 16$, including $\nv{dp.bgt136}{431}$ rows having $b>136$ whose challenge bits exceed $\F_{2^{136}}$) yields exact optima across every tested leaf cap (\cref{tab:sig-optimum}). For unmerged $\F_2$-MQ ($w=21$ B), the optima are $\nv{opt.min20}{2{,}142}$ bytes at $L\le 2^{20}$ (\code{7x17} and \code{18,17^6}), $\nv{v7.7x19.sig}{2{,}094}$ bytes at $L\le 2^{22}$ (\code{7x19} and \code{20,19^6}), and $\nv{v7.6x21.sig}{2{,}056}$ bytes at $L\le 2^{24}$ (\code{6x21}, compared with $\nv{opt.6-20.sig}{2{,}088}$ bytes at \code{6x20}). For $w=16$ bytes these minima become $\nv{opt.min20.w16}{2{,}107}$, $\nv{dp.u16.22}{2{,}059}$ and $\nv{dp.u16.24}{2{,}026}$ bytes. At \code{7x18}, $\nv{v7.7x18.sig}{2{,}110}$ bytes already beats \sch{FloorBreaker} on $\nv{v7.7x18.leaves}{1{,}835{,}008}$ leaves ($\nv{v7.7x18.leafdrop}{41.67}\%$ fewer leaves). Under the $c=67$ hardened merged engine, \code{Merged67-6x19} achieves $\nv{v7.m67.sig}{2{,}116}$ bytes at $\Topen=\nv{v7.m67.t}{96}$, saving $4$ bytes relative to unmerged \sch{FloorBreaker} on the identical $\nv{fb.leaves}{3{,}145{,}728}$-leaf tree, while at $b=104$ ($\wgrind=25$) all $40$ zero-excluding candidates fail~\eqref{eq:budget-int} because $2^{104}-1$ non-zero tuples cannot clear $2^{104}$. Integer arithmetic proves essential on boundaries such as $(6,20,100)$, where $W=\nv{opt.6-20.wbelow}{33{,}562{,}652.51}$ exceeds $\nv{opt.budget}{33{,}554{,}432}$ by $\nv{opt.6-20.excess}{8{,}220.51}$ evaluations, fixing the minimal cap at $\nv{opt.6-20.t}{101}$.
+
+\begin{table}[!tbp]
+\centering\small
+\caption{Selected minimal cover caps satisfying~\eqref{eq:budget-int} in exact integer arithmetic for the interleaved layout ($21$-byte witness). $W$ is the expected number of hash evaluations at the listed cap, in millions. ``Bits'' is the second-stage exponent.}
+\label{tab:sig-optimum}
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}llrrrrrrl@{}}
+\toprule
+Depths & Engine & Leaves $L$ & $\wgrind$ & min.\ $\Topen$ & $W$ ($10^6$) & Bits & Sig.\ (B) & Remark \\
+\midrule
+$21^{6}$    & unmerged & 12{,}582{,}912 & 8  & 99  & 26.16 & 128 & 2{,}056 & \sch{v7-6x21} ($L\le 2^{24}$ opt.) \\
+$20^{6}$    & unmerged & 6{,}291{,}456  & 14 & 101 & 19.67 & 128 & 2{,}088 & \sch{v7-6x20} \\
+$19^{7}$    & unmerged & 3{,}670{,}016  & 2  & 97  & 25.04 & 128 & 2{,}094 & \sch{v7-7x19} ($L\le 2^{22}$ opt.) \\
+$18^{7}$    & unmerged & 1{,}835{,}008  & 9  & 98  & 30.97 & 128 & 2{,}110 & \sch{v7-7x18} ($-41.7\%$ leaves) \\
+$19^{6}$    & merged   & 3{,}145{,}728  & 15 & 96  & 23.30 & 128 & 2{,}116 & \sch{v7-Merged67-6x19} \\
+$19^{6}$    & unmerged & 3{,}145{,}728  & 20 & 103 & 24.16 & 128 & 2{,}120 & \sch{FloorBreaker} \\
+$17^{7}$    & unmerged & 917{,}504      & 16 & 100 & 33.01 & 128 & 2{,}142 & Lean~4 $L\le 2^{20}$ opt. \\
+$18,17^{6}$ & unmerged & 1{,}048{,}576  & 15 & 100 & 33.49 & 128 & 2{,}142 & two-depth tie at $2^{20}$ \\
+$17^{8}$    & unmerged & 1{,}048{,}576  & 0  & 96  & 21.24 & 128 & 2{,}148 & $8$-rep perfect tree \\
+$16^{8}$    & unmerged & 524{,}288      & 8  & 97  & 29.99 & 128 & 2{,}164 & \\
+$15^{8}$    & unmerged & 262{,}144      & 16 & 100 & 24.69 & 128 & 2{,}212 & \\
+$16^{7}$    & unmerged & 458{,}752      & 23 & 105 & 26.34 & 128 & 2{,}222 & \\
+$18^{8}$    & unmerged & 2{,}097{,}152  & 0  & 104 & 19.41 & 136 & 2{,}276 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Contiguous layout penalty, partition dominance, and floor-gap decomposition}
+To test whether another assignment of leaves to repetitions outperforms interleaving (\cref{op:floor}), we analyze exact cover generating functions across eight leaf-assignment maps.
+
+\begin{proposition}[Exact generating function of contiguous repetition blocks]
+\label{prop:contig}
+Let a uniform schedule have $\tau$ repetitions of depth $K$ and $L=\tau 2^K$ leaves under contiguous block assignment $\mathsf{pos}(e,d)=e2^K+d$. Then every challenge tuple has deterministic cover size $\cov(S)=\tau K$, so the cover generating function is $G_{\mathrm{contig}}(z)=2^{\tau K}z^{\tau K}$.
+\end{proposition}
+
+\begin{proof}
+In the 1-indexed complete heap with leaves $L,\dots,2L-1$, each node $u_e=\tau+e$ ($0\le e<\tau$) spans the exact block $[L+e2^K,\,L+(e+1)2^K)$ owned by repetition $e$. The nodes $\set{\tau,\dots,2\tau-1}$ form an exact disjoint cut of height-$K$ subtrees, one per repetition. Inside subtree $u_e$, a single hidden leaf contributes exactly $K$ uncovered siblings. Every ancestor $v<\tau$ has left and right descendants spanning at least one full repetition block and therefore containing at least one hidden leaf, contributing zero cover nodes above the cut.
+\end{proof}
+
+Contiguous block assignment eliminates upper-tree sibling sharing completely, adding $+176$ to $+640$ bytes across every tested schedule ($\nv{lay.contig.178}{2{,}788}$ vs $\nv{opt.8-17.sig}{2{,}148}$ bytes on $17^8$, and $\nv{lay.contig.177}{2{,}446}$ vs $\nv{opt.min20}{2{,}142}$ bytes on $17^7$). Globally bit-reversing vat order, applying contiguous bit-reversal, and twisted-XOR heap automorphisms preserve every $\tau$-aligned subtree histogram and yield identical cover distributions (\code{+0} B) on uniform schedules, whereas global bit-reversal of the interleaved layout on $17^8$ moves low-order repetition bits to the root and collapses into the exact contiguous distribution ($\nv{lay.contig.178}{2{,}788}$ B). Across all $\nv{lay.parts}{5{,}775}$ distinct balanced $3$-partitions of $(2,2,2)$, interleaving attains the exact global maximum admitted counts ($24$ at $T\le 4$, $48$ at $T\le 5$). On $16$-leaf balanced $4$-partitions of $(2,2,2,2)$, exact enumeration over $T\in\set{4,5,6}$ shows interleaved $[32,72,136]$ dominates random samples (mean $[\nv{lay.rmean4}{17.20},\nv{lay.rmean5}{48.95},\nv{lay.rmean6}{111.75}]$) while three non-dominated Pareto partitions achieve $[32,76,136]$, $[30,78,136]$, and $[26,80,136]$. At $L=2^{20}$ and $\tau=8$, restricting subsets to balanced repetition blocks removes collision-free probability $p_{\mathrm{part}}\approx \nv{lay.ppart}{0.002403}$, a $\nv{lay.pen}{8.7008}$-bit penalty that shifts the unrestricted floor $M_{2^{20},8}(86)\ge 2^{111}$ ($\nv{fl.20.21.u}{1{,}988}$ B) up to the first random-expectation cap clearing $2^{111}$ at $T=96$ ($\nv{opt.8-17.sig}{2{,}148}$ B, $+160$ B). At $T=86$, interleaved $17^8$ improves over random balanced expectation by $+\nv{lay.gain}{0.16154}$ bits ($\log_2(A^{\mathrm{int}}_{86}/\mathbb{E}[A_{86}])$, leaving an $\nv{lay.def}{8.4591}$-bit deficit below $2^{111}$), and \code{7x17} reaches $\nv{opt.min20}{2{,}142}$ bytes ($\nv{opt.gap20}{154}$ B above the complete-heap floor, vs $\nv{arb.gap}{80}$ B above the arbitrary-partition floor of \code{RandomSubtreePruning}). Variable-length cover encoding would save $\nv{lay.varlen.min}{18.80}$ to $\nv{lay.varlen.max}{32.66}$ bytes on average across these interleaved trees (and zero bytes under contiguous blocks), yet violates fixed-packet invariant~I3 because unpadded cover counts reveal challenge structure.
+
+\paragraph{Streaming execution under $200$ KiB, Safe-Rust acceleration, and scratch hardening}
+Analytical heap budgets for unstreamed implementations total $69L$ bytes during signing and $56L$ bytes during verification (materializing the $32L$-byte heap, $32L$-byte commitment array and $5L$-byte index tables, reaching $\nv{v7.6x21.unstr.s}{828.0}$ MiB and $\nv{v7.6x21.unstr.v}{672.0}$ MiB estimated peak allocation at $L=\nv{v7.6x21.leaves}{12{,}582{,}912}$). Replacing lookup tables by exact modular arithmetic for \code{pos_to_rep} and \code{pos_to_vat} and traversing the complete heap in top-down chunks of at most $256$ leaves ($\le 8$ KiB scratch), the streaming engine absorbs each commitment directly into the SHAKE256 sponge and recomputes at most $C+t-1$ internal node re-expansions once grinding finishes ($\nv{p8.reexp.7x19}{103}$ for \code{7x19} and $\nv{p8.reexp.6x21}{104}$ for \code{6x21}). Phase~8 explicitly zeros unused punctured scratch slots (\code{[0u8; 16]}) and enforces uniqueness and leaf-cap ($L\le 2^{24}$) invariants at cover unpacking. On a 32-bit search counter, \code{7x18}, \code{7x19} and \code{6x21} have $W\in[\nv{v7.7x19.wm}{25.04},\,\nv{v7.7x18.wm}{30.97}]$ million, yielding single-salt tail probabilities below $2^{-\nv{v7.salt.min}{200.0}}$ to $2^{-\nv{v7.salt.max}{247.4}}$, and a salt re-seed step upon \code{u32} counter saturation prevents aborts at zero signature-size cost.
+
+To overcome multi-minute leaf expansion without adding \texttt{unsafe} code or external crates, Phase~8 introduces three orthogonal optimizations in Safe Rust: auto-vectorized four-way \code{Keccak-f[1600]x4} hashing ($\nv{p8.k4x.before}{1{,}191.12}\to\nv{p8.k4x.after}{454.80}$ ns, $\nv{p8.k4x.sp}{2.62}\times$, emitting $\nv{p8.avx.ymm}{1{,}316}$ \code{ymm} AVX2 vector operations and $\nv{p8.avx.vpxor}{152}$ \code{vpxor} instructions with zero hardware divisions), an $O(t\log t)$ longest-common-prefix cover-cardinality counter ($\nv{p8.lcp.t6.before}{4{,}305.51}\to\nv{p8.lcp.t6.after}{18.51}$ ns, $\nv{p8.lcp.t6.sp}{232.6}\times$ at $\tau=6$, and $\nv{p8.lcp.t98.before}{69{,}925.39}\to\nv{p8.lcp.t98.after}{200.78}$ ns, $\nv{p8.lcp.t98.sp}{348.27}\times$ at $T=98$), and prefix carry aggregation ($\nv{p8.carry.before}{21.601}\to\nv{p8.carry.after}{4.907}$ ms, $\nv{p8.carry.sp}{4.4}\times$). Across the five Phase~7 profiles, these speedups accelerate total sign-plus-verify time by $\nv{p8.tot.min}{8.34}\times$ to $\nv{p8.tot.max}{17.69}\times$ ($\nv{p8.sign.min}{7.87}\times$ to $\nv{p8.sign.7x19}{19.03}\times$ on signing, reducing \code{6x21} from $\nv{v7.6x21.sign}{123.66}$~s to $\nv{p8.6x21.sign.s}{13.11}$~s and \code{7x19} from $\nv{v7.7x19.sign}{103.23}$~s to $\nv{p8.7x19.sign.s}{5.42}$~s) with bit-exact SHA-256 signature parity ($5/5$) and isolated OS working-set deltas strictly under $200$ KiB ($\nv{p8.rss.min}{136}$--$\nv{p8.rss.max}{192}$ KiB across all eight streaming profiles in \cref{tab:sig-v7}, which adds \sch{v8-MQ2-7x19-T98}, \sch{v8-MQ2-6x21-T101}, and the $192$-variable \sch{v8-MQ2-192var}).
+
+\begin{table}[!tbp]
+\centering\footnotesize
+\caption{Streaming signature profiles ($\F_2$-MQ: PK $53$ B for $168$ variables, PK $56$ B for \sch{v8-MQ2-192var}) and hardened MinRank (\sch{MR4-v7-Cat1}, PK $72$ B). Sizes are in bytes. Phase~8 streamed times (total sign+verify speedup vs Phase~7 baseline) and isolated OS working-set RSS deltas (KiB) appear alongside unstreamed heap bounds in MiB.}
+\label{tab:sig-v7}
+\setlength{\tabcolsep}{2.7pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Profile & $\tau\times K$ & $\Topen$ & $\wgrind$ & Sig.\ (B) & P8 Sign / Ver (s) & Speedup & RSS S/V (KiB) & Unstr.\ (MiB) \\
+\midrule
+\sch{v7-MQ2-7x18}        & $7\times 18$  & 98  & 9  & 2{,}110 & 3.45 / 0.69   & 11.71$\times$ & 148 / 140 & 120.8 / 98.0  \\
+\sch{v7-MQ2-7x19}        & $7\times 19$  & 97  & 2  & 2{,}094 & 5.42 / 1.36   & 17.69$\times$ & 152 / 144 & 241.5 / 196.0 \\
+\sch{v7-MQ2-6x20}        & $6\times 20$  & 101 & 14 & 2{,}088 & 10.88 / 2.35  & 8.34$\times$  & 136 / 144 & 414.0 / 336.0 \\
+\sch{v7-MQ2-6x21}        & $6\times 21$  & 99  & 8  & 2{,}056 & 13.11 / 6.96  & 8.97$\times$  & 144 / 152 & 828.0 / 672.0 \\
+\sch{v7-Merged67-6x19}   & $6\times 19$  & 96  & 15 & 2{,}116 & 6.30 / 1.02   & 10.46$\times$ & 192 / 168 & 207.0 / 168.0 \\
+\midrule
+\sch{v8-MQ2-7x19-T98}    & $7\times 19$  & 98  & 2  & 2{,}110 & 11.02 / 1.43  & ---           & 176 / 164 & 241.5 / 196.0 \\
+\sch{v8-MQ2-6x21-T101}   & $6\times 21$  & 101 & 8  & 2{,}088 & 7.60 / 5.12   & ---           & 164 / 168 & 828.0 / 672.0 \\
+\sch{v8-MQ2-192var}      & $6\times 21$  & 101 & 8  & 2{,}106 & 9.20 / 4.43   & ---           & 176 / 172 & 828.0 / 672.0 \\
+\sch{MR4-v7-Cat1-Turbo}  & $12\times 10$ & 104 & 9  & 3{,}000 & 0.025 / 0.036 & ---           & ---       & ---           \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ----------------------------------------------------------------------------
+\subsection{Classical and depth-limited quantum witness cost}
+\label{sec:sig-witness}
+
+\paragraph{Classical sensitivity of $\F_2$-MQ}
+For $\F_2$-MQ ($n=168$), the baseline estimate $\nv{mq2.exp}{0.6943}\,n+\log_2(48n)=\nv{mq2.expterm}{116.64}+\nv{mq2.polyterm}{12.98}=\nv{mq2.classical}{129.62}$ bits over fast exhaustive search~\cite{BCC+10}, Crossbred~\cite{JV17} and polynomial methods~\cite{Din21a,Din21b} uses a $48n$ polynomial convention. Without that prefactor,~\cite{Din21b} spans $\nv{mq2.d1}{116.64}$ bits (constant $1$), $\nv{mq2.dn}{124.03}$ bits (factor $n$), $\nv{mq2.d16n}{128.03}$ bits ($16n$) and $\nv{mq2.d48n2}{137.01}$ bits ($48n^2$), while Crossbred~\cite{JV17} ($D=4,d=3,k=81$) attains $\nv{mq2.crossbred}{128.00}$ bits (zero-bit margin over $128$, memory-excluding).
+
+\paragraph{Quantum witness evaluation under NIST \textsf{MAXDEPTH}}
+Because bare Grover iteration counts ($2^{84}$ for $\F_2$-MQ, $2^{104}$ for $\F_{16}$-MQ, $2^{66}$ for $25\times 25$ $\F_4$-MinRank) neglect algebraic guessing inside Grover and circuit parallelization penalties, \cref{tab:witness-q} evaluates total quantum gate complexity under the reversible parallelization model and full $G$-cost AES-128 benchmark of~\cite[Table~13(a)]{JNRV20} ($\nv{aes.jnrv.c96}{1.34}\cdot 2^{83}$, $\nv{aes.jnrv.c40}{1.07}\cdot 2^{93}$, and $\nv{aes.jnrv.c40}{1.07}\cdot 2^{117}$ gates at $\mathsf{MAXDEPTH}=2^{96},2^{64},2^{40}$) across NIST depth limits $\mathsf{MAXDEPTH}\in\set{2^{40},2^{64},2^{96},\infty}$, pairing~\cite[Theorem~7]{FHK+17} ($\omega=\nv{lit.cw23715}{2.3715}$ and Wiedemann) for MQ against hybrid kernel+Support-Minors Grover for MinRank.
+
+\begin{table}[!tbp]
+\centering\footnotesize
+\caption{Independent classical and depth-limited quantum gate exponents ($\log_2\text{gates}$) for the witness relations against the AES-128 Category~1 benchmark~\cite{JNRV20}. Quantum MQ costs use Faug\`ere et al.~\cite{FHK+17} at $\omega=\nv{lit.cw23715}{2.3715}$.}
+\label{tab:witness-q}
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Problem instance & Classical best & Unbounded Q & $\mathsf{MAXDEPTH}\ 2^{96}$ & $\mathsf{MAXDEPTH}\ 2^{64}$ & $\mathsf{MAXDEPTH}\ 2^{40}$ \\
+\midrule
+AES-128 Cat-1 ref.\         & 128.00 & 83.42 & 83.42 & 93.10  & 117.10 \\
+$\F_2$-MQ ($168\times 168$) & 128.00 & 90.64 & 90.64 & 110.34 & 134.34 \\
+$\F_{16}$-MQ ($52\times 52$)& 134.27 & 95.97 & 95.97 & 100.83 & 124.83 \\
+$\F_4$-MinRank ($25\times 25, r=3$) & 133.22 & 76.88 & 76.88 & 80.68 & 104.68 \\
+\sch{MR4-v7} ($28\times 28, r=3$)   & 151.22 & 85.88 & 85.88 & 98.68 & 122.68 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two concrete conclusions emerge from \cref{tab:witness-q}. First, $\F_2$-MQ ($168$) and $\F_{16}$-MQ ($52$) exceed the AES-128 benchmark across $\mathsf{MAXDEPTH}=2^{40},2^{64},2^{96}$, whereas in the unbounded-depth $\omega=\nv{lit.cw23715}{2.3715}$ asymptotic model~\cite{FHK+17} $\F_2$-MQ drops to $\nv{wit.f2.unb}{90.64}$ bits (under the $\nv{lit.fhk.ssr}{0.17}$-strong semi-regular hypothesis~\cite{FHK+17}, giving $\nv{mq2.qexp}{0.462}\,n=\nv{mq2.qterm}{77.6}$ leading term). Second, Phase-5.1 $25\times 25$ $\F_4$-MinRank falls $\nv{wit.mr25.gap}{12.42}$ bits below AES-128 at both $\mathsf{MAXDEPTH}=2^{40}$ ($\nv{wit.mr25.40}{104.68}$ vs $\nv{wit.aes.40}{117.10}$) and $2^{64}$ ($\nv{wit.mr25.64}{80.68}$ vs $\nv{wit.aes.64}{93.10}$, plus $\nv{wit.mr25.gap96}{6.54}$ bits at $2^{96}$ vs $\nv{wit.aes.96}{83.42}$), and is therefore superseded for Category-1 equivalence by the $28\times 28$ instantiation \sch{MR4-v7-Cat1-Turbo} ($\nv{wit.mr27.c}{151.22}$ classical Strassen, $\nv{wit.mr27.40}{122.68}$ / $\nv{wit.mr27.64}{98.68}$ / $\nv{wit.mr27.96}{85.88}$ quantum).

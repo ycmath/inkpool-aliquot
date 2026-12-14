@@ -1,0 +1,1208 @@
+% Bibliography for the InkPool / Aliquot monograph (paper_phase5_en.tex).
+% Every record was checked on 2026-12-03 against the publisher page, Crossref or dblp
+% (authors and their order, title, venue, volume, pages, year, DOI); specifications are
+% cited by dated edition.  build_paper.py fails if an entry of this file is not cited.
+
+% ---------------------------------------------------------------- standards
+@techreport{FIPS203,
+  author      = {{NIST}},
+  institution = {National Institute of Standards and Technology},
+  title       = {Module-Lattice-Based Key-Encapsulation Mechanism Standard},
+  type        = {Federal Information Processing Standards Publication},
+  number      = {FIPS 203},
+  year        = {2024},
+  doi         = {10.6028/NIST.FIPS.203}
+}
+
+@techreport{FIPS204,
+  author      = {{NIST}},
+  institution = {National Institute of Standards and Technology},
+  title       = {Module-Lattice-Based Digital Signature Standard},
+  type        = {Federal Information Processing Standards Publication},
+  number      = {FIPS 204},
+  year        = {2024},
+  doi         = {10.6028/NIST.FIPS.204}
+}
+
+@techreport{FIPS205,
+  author      = {{NIST}},
+  institution = {National Institute of Standards and Technology},
+  title       = {Stateless Hash-Based Digital Signature Standard},
+  type        = {Federal Information Processing Standards Publication},
+  number      = {FIPS 205},
+  year        = {2024},
+  doi         = {10.6028/NIST.FIPS.205}
+}
+
+@techreport{FIPS202,
+  author      = {{NIST}},
+  institution = {National Institute of Standards and Technology},
+  title       = {{SHA-3} Standard: Permutation-Based Hash and Extendable-Output Functions},
+  type        = {Federal Information Processing Standards Publication},
+  number      = {FIPS 202},
+  year        = {2015},
+  doi         = {10.6028/NIST.FIPS.202}
+}
+
+@misc{NISTCall16,
+  author       = {{NIST}},
+  title        = {Submission Requirements and Evaluation Criteria for the Post-Quantum Cryptography Standardization Process},
+  year         = {2016},
+  month        = dec,
+  howpublished = {Call for proposals, \url{https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/call-for-proposals-final-dec-2016.pdf}}
+}
+
+% ---------------------------------------------------------- lattices / LWR
+@inproceedings{BPR12,
+  author    = {Abhishek Banerjee and Chris Peikert and Alon Rosen},
+  title     = {Pseudorandom Functions and Lattices},
+  booktitle = {Advances in Cryptology -- {EUROCRYPT} 2012},
+  series    = {LNCS},
+  volume    = {7237},
+  pages     = {719--737},
+  publisher = {Springer},
+  year      = {2012},
+  doi       = {10.1007/978-3-642-29011-4_42}
+}
+
+@inproceedings{BCD+16,
+  author    = {Joppe W. Bos and Craig Costello and L{\'e}o Ducas and Ilya Mironov and Michael Naehrig and Valeria Nikolaenko and Ananth Raghunathan and Douglas Stebila},
+  title     = {Frodo: Take off the Ring! {P}ractical, Quantum-Secure Key Exchange from {LWE}},
+  booktitle = {{ACM} {CCS} 2016},
+  pages     = {1006--1018},
+  publisher = {{ACM}},
+  year      = {2016},
+  doi       = {10.1145/2976749.2978425}
+}
+
+@misc{FrodoSpec,
+  author       = {Erdem Alkim and Joppe W. Bos and L{\'e}o Ducas and Patrick Longa and Ilya Mironov and Michael Naehrig and Valeria Nikolaenko and Chris Peikert and Ananth Raghunathan and Douglas Stebila},
+  title        = {{FrodoKEM}: Learning With Errors Key Encapsulation},
+  year         = {2021},
+  howpublished = {Algorithm specifications and supporting documentation, NIST Round~3 specification of June 4, 2021, \url{https://frodokem.org/files/FrodoKEM-specification-20210604.pdf}}
+}
+
+@inproceedings{ADPS16,
+  author    = {Erdem Alkim and L{\'e}o Ducas and Thomas P{\"o}ppelmann and Peter Schwabe},
+  title     = {Post-quantum Key Exchange -- {A} New Hope},
+  booktitle = {{USENIX} Security 2016},
+  pages     = {327--343},
+  publisher = {{USENIX} Association},
+  year      = {2016}
+}
+
+@article{APS15,
+  author  = {Martin R. Albrecht and Rachel Player and Sam Scott},
+  title   = {On the Concrete Hardness of Learning with Errors},
+  journal = {Journal of Mathematical Cryptology},
+  volume  = {9},
+  number  = {3},
+  pages   = {169--203},
+  year    = {2015},
+  doi     = {10.1515/jmc-2015-0016}
+}
+
+@misc{MATZOV22,
+  author       = {{MATZOV}},
+  title        = {Report on the Security of {LWE}: Improved Dual Lattice Attack},
+  year         = {2022},
+  howpublished = {Technical report, Zenodo},
+  doi          = {10.5281/zenodo.6412487}
+}
+
+@inproceedings{AG11,
+  author    = {Sanjeev Arora and Rong Ge},
+  title     = {New Algorithms for Learning in Presence of Errors},
+  booktitle = {{ICALP} 2011},
+  series    = {LNCS},
+  volume    = {6755},
+  pages     = {403--415},
+  publisher = {Springer},
+  year      = {2011},
+  doi       = {10.1007/978-3-642-22006-7_34}
+}
+
+@inproceedings{CDW17,
+  author    = {Ronald Cramer and L{\'e}o Ducas and Benjamin Wesolowski},
+  title     = {Short {S}tickelberger Class Relations and Application to {Ideal-SVP}},
+  booktitle = {Advances in Cryptology -- {EUROCRYPT} 2017},
+  series    = {LNCS},
+  volume    = {10210},
+  pages     = {324--348},
+  publisher = {Springer},
+  year      = {2017},
+  doi       = {10.1007/978-3-319-56620-7_12}
+}
+
+@inproceedings{PHS19,
+  author    = {Alice Pellet-Mary and Guillaume Hanrot and Damien Stehl{\'e}},
+  title     = {{Approx-SVP} in Ideal Lattices with Pre-processing},
+  booktitle = {Advances in Cryptology -- {EUROCRYPT} 2019},
+  series    = {LNCS},
+  volume    = {11477},
+  pages     = {685--716},
+  publisher = {Springer},
+  year      = {2019},
+  doi       = {10.1007/978-3-030-17656-3_24}
+}
+
+@inproceedings{Lyu09,
+  author    = {Vadim Lyubashevsky},
+  title     = {{Fiat--Shamir} with Aborts: Applications to Lattice and Factoring-Based Signatures},
+  booktitle = {Advances in Cryptology -- {ASIACRYPT} 2009},
+  series    = {LNCS},
+  volume    = {5912},
+  pages     = {598--616},
+  publisher = {Springer},
+  year      = {2009},
+  doi       = {10.1007/978-3-642-10366-7_35}
+}
+
+@inproceedings{DGJ+19,
+  author    = {Jan-Pieter D'Anvers and Qian Guo and Thomas Johansson and Alexander Nilsson and Frederik Vercauteren and Ingrid Verbauwhede},
+  title     = {Decryption Failure Attacks on {IND-CCA} Secure Lattice-Based Schemes},
+  booktitle = {Public-Key Cryptography -- {PKC} 2019},
+  series    = {LNCS},
+  volume    = {11443},
+  pages     = {565--598},
+  publisher = {Springer},
+  year      = {2019},
+  doi       = {10.1007/978-3-030-17259-6_19}
+}
+
+@inproceedings{GJS16,
+  author    = {Qian Guo and Thomas Johansson and Paul Stankovski},
+  title     = {A Key Recovery Attack on {MDPC} with {CCA} Security Using Decoding Errors},
+  booktitle = {Advances in Cryptology -- {ASIACRYPT} 2016},
+  series    = {LNCS},
+  volume    = {10031},
+  pages     = {789--815},
+  publisher = {Springer},
+  year      = {2016},
+  doi       = {10.1007/978-3-662-53887-6_29}
+}
+
+% ------------------------------------------------------------- rank metric
+@article{Gab85,
+  author  = {Ernst M. Gabidulin},
+  title   = {Theory of Codes with Maximum Rank Distance},
+  journal = {Problems of Information Transmission},
+  volume  = {21},
+  number  = {1},
+  pages   = {1--12},
+  year    = {1985}
+}
+
+@inproceedings{Loi06,
+  author    = {Pierre Loidreau},
+  title     = {A {W}elch--{B}erlekamp Like Algorithm for Decoding {G}abidulin Codes},
+  booktitle = {Coding and Cryptography -- {WCC} 2005},
+  series    = {LNCS},
+  volume    = {3969},
+  pages     = {36--45},
+  publisher = {Springer},
+  year      = {2006},
+  doi       = {10.1007/11779360_4}
+}
+
+@article{KK08,
+  author  = {Ralf K{\"o}tter and Frank R. Kschischang},
+  title   = {Coding for Errors and Erasures in Random Network Coding},
+  journal = {{IEEE} Transactions on Information Theory},
+  volume  = {54},
+  number  = {8},
+  pages   = {3579--3591},
+  year    = {2008},
+  doi     = {10.1109/TIT.2008.926449}
+}
+
+@article{Ove08,
+  author  = {Raphael Overbeck},
+  title   = {Structural Attacks for Public Key Cryptosystems Based on {G}abidulin Codes},
+  journal = {Journal of Cryptology},
+  volume  = {21},
+  number  = {2},
+  pages   = {280--301},
+  year    = {2008},
+  doi     = {10.1007/s00145-007-9003-9}
+}
+
+@inproceedings{GHPT17,
+  author    = {Philippe Gaborit and Adrien Hauteville and Duong Hieu Phan and Jean-Pierre Tillich},
+  title     = {Identity-Based Encryption from Codes with Rank Metric},
+  booktitle = {Advances in Cryptology -- {CRYPTO} 2017},
+  series    = {LNCS},
+  volume    = {10403},
+  pages     = {194--224},
+  publisher = {Springer},
+  year      = {2017},
+  doi       = {10.1007/978-3-319-63697-9_7}
+}
+
+@article{AGH+19,
+  author  = {Nicolas Aragon and Philippe Gaborit and Adrien Hauteville and Olivier Ruatta and Gilles Z{\'e}mor},
+  title   = {Low Rank Parity Check Codes: New Decoding Algorithms and Applications to Cryptography},
+  journal = {{IEEE} Transactions on Information Theory},
+  volume  = {65},
+  number  = {12},
+  pages   = {7697--7717},
+  year    = {2019},
+  doi     = {10.1109/TIT.2019.2933535}
+}
+
+@misc{RQCSpec,
+  author       = {Carlos {Aguilar Melchor} and Nicolas Aragon and Slim Bettaieb and Lo{\"\i}c Bidoux and Olivier Blazy and Maxime Bros and Alain Couvreur and Jean-Christophe Deneuville and Philippe Gaborit and Adrien Hauteville and Gilles Z{\'e}mor},
+  title        = {Rank Quasi-Cyclic ({RQC})},
+  year         = {2020},
+  howpublished = {Second-round submission to the NIST post-quantum cryptography standardization process, update of April 21, 2020, \url{https://pqc-rqc.org/doc/rqc-specification_2020-04-21.pdf}}
+}
+
+@inproceedings{BBB+20,
+  author    = {Magali Bardet and Pierre Briaud and Maxime Bros and Philippe Gaborit and Vincent Neiger and Olivier Ruatta and Jean-Pierre Tillich},
+  title     = {An Algebraic Attack on Rank Metric Code-Based Cryptosystems},
+  booktitle = {Advances in Cryptology -- {EUROCRYPT} 2020},
+  series    = {LNCS},
+  volume    = {12107},
+  pages     = {64--93},
+  publisher = {Springer},
+  year      = {2020},
+  doi       = {10.1007/978-3-030-45727-3_3}
+}
+
+@inproceedings{BBC+20,
+  author    = {Magali Bardet and Maxime Bros and Daniel Cabarcas and Philippe Gaborit and Ray Perlner and Daniel Smith-Tone and Jean-Pierre Tillich and Javier Verbel},
+  title     = {Improvements of Algebraic Attacks for Solving the Rank Decoding and {MinRank} Problems},
+  booktitle = {Advances in Cryptology -- {ASIACRYPT} 2020},
+  series    = {LNCS},
+  volume    = {12491},
+  pages     = {507--536},
+  publisher = {Springer},
+  year      = {2020},
+  doi       = {10.1007/978-3-030-64837-4_17}
+}
+
+@inproceedings{BB21,
+  author    = {Magali Bardet and Pierre Briaud},
+  title     = {An Algebraic Approach to the Rank Support Learning Problem},
+  booktitle = {Post-Quantum Cryptography -- {PQCrypto} 2021},
+  series    = {LNCS},
+  volume    = {12841},
+  pages     = {442--462},
+  publisher = {Springer},
+  year      = {2021},
+  doi       = {10.1007/978-3-030-81293-5_23}
+}
+
+@inproceedings{KS99,
+  author    = {Aviad Kipnis and Adi Shamir},
+  title     = {Cryptanalysis of the {HFE} Public Key Cryptosystem by Relinearization},
+  booktitle = {Advances in Cryptology -- {CRYPTO}~'99},
+  series    = {LNCS},
+  volume    = {1666},
+  pages     = {19--30},
+  publisher = {Springer},
+  year      = {1999},
+  doi       = {10.1007/3-540-48405-1_2}
+}
+
+@inproceedings{Cou01,
+  author    = {Nicolas T. Courtois},
+  title     = {Efficient Zero-Knowledge Authentication Based on a Linear Algebra Problem {MinRank}},
+  booktitle = {Advances in Cryptology -- {ASIACRYPT} 2001},
+  series    = {LNCS},
+  volume    = {2248},
+  pages     = {402--421},
+  publisher = {Springer},
+  year      = {2001},
+  doi       = {10.1007/3-540-45682-1_24}
+}
+
+% ---------------------------------------------------------- MQ cryptanalysis
+@inproceedings{Din21b,
+  author    = {Itai Dinur},
+  title     = {Improved Algorithms for Solving Polynomial Systems over {GF}(2) by Multiple Parity-Counting},
+  booktitle = {{ACM-SIAM} Symposium on Discrete Algorithms ({SODA}) 2021},
+  pages     = {2550--2564},
+  publisher = {{SIAM}},
+  year      = {2021},
+  doi       = {10.1137/1.9781611976465.151}
+}
+
+@inproceedings{Din21a,
+  author    = {Itai Dinur},
+  title     = {Cryptanalytic Applications of the Polynomial Method for Solving Multivariate Equation Systems over {GF}(2)},
+  booktitle = {Advances in Cryptology -- {EUROCRYPT} 2021},
+  series    = {LNCS},
+  volume    = {12696},
+  pages     = {374--403},
+  publisher = {Springer},
+  year      = {2021},
+  doi       = {10.1007/978-3-030-77870-5_14}
+}
+
+@inproceedings{BCC+10,
+  author    = {Charles Bouillaguet and Hsieh-Chung Chen and Chen-Mou Cheng and Tung Chou and Ruben Niederhagen and Adi Shamir and Bo-Yin Yang},
+  title     = {Fast Exhaustive Search for Polynomial Systems in {$\mathbb{F}_2$}},
+  booktitle = {Cryptographic Hardware and Embedded Systems -- {CHES} 2010},
+  series    = {LNCS},
+  volume    = {6225},
+  pages     = {203--218},
+  publisher = {Springer},
+  year      = {2010},
+  doi       = {10.1007/978-3-642-15031-9_14}
+}
+
+@misc{FHK+17,
+  author       = {Jean-Charles Faug{\`e}re and Kelsey Horan and Delaram Kahrobaei and Marc Kaplan and Elham Kashefi and Ludovic Perret},
+  title        = {Fast Quantum Algorithm for Solving Multivariate Quadratic Equations},
+  year         = {2017},
+  howpublished = {IACR Cryptology ePrint Archive, Report 2017/1236, and arXiv:1712.07211}
+}
+
+@inproceedings{CP02,
+  author    = {Nicolas T. Courtois and Josef Pieprzyk},
+  title     = {Cryptanalysis of Block Ciphers with Overdefined Systems of Equations},
+  booktitle = {Advances in Cryptology -- {ASIACRYPT} 2002},
+  series    = {LNCS},
+  volume    = {2501},
+  pages     = {267--287},
+  publisher = {Springer},
+  year      = {2002},
+  doi       = {10.1007/3-540-36178-2_17}
+}
+
+@inproceedings{JNRV20,
+  author    = {Samuel Jaques and Michael Naehrig and Martin Roetteler and Fernando Virdia},
+  title     = {Implementing {G}rover Oracles for Quantum Key Search on {AES} and {LowMC}},
+  booktitle = {Advances in Cryptology -- {EUROCRYPT} 2020},
+  series    = {LNCS},
+  volume    = {12106},
+  pages     = {280--310},
+  publisher = {Springer},
+  year      = {2020},
+  doi       = {10.1007/978-3-030-45724-2_10}
+}
+
+% ------------------------------------------- MPC/VOLE-in-the-head signatures
+@inproceedings{IKOS07,
+  author    = {Yuval Ishai and Eyal Kushilevitz and Rafail Ostrovsky and Amit Sahai},
+  title     = {Zero-Knowledge from Secure Multiparty Computation},
+  booktitle = {{ACM} {STOC} 2007},
+  pages     = {21--30},
+  publisher = {{ACM}},
+  year      = {2007},
+  doi       = {10.1145/1250790.1250794}
+}
+
+@inproceedings{KKW18,
+  author    = {Jonathan Katz and Vladimir Kolesnikov and Xiao Wang},
+  title     = {Improved Non-Interactive Zero Knowledge with Applications to Post-Quantum Signatures},
+  booktitle = {{ACM} {CCS} 2018},
+  pages     = {525--537},
+  publisher = {{ACM}},
+  year      = {2018},
+  doi       = {10.1145/3243734.3243805}
+}
+
+@inproceedings{BBD+23,
+  author    = {Carsten Baum and Lennart Braun and Cyprien {Delpech de Saint Guilhem} and Michael Kloo{\ss} and Emmanuela Orsini and Lawrence Roy and Peter Scholl},
+  title     = {Publicly Verifiable Zero-Knowledge and Post-Quantum Signatures from {VOLE}-in-the-Head},
+  booktitle = {Advances in Cryptology -- {CRYPTO} 2023},
+  series    = {LNCS},
+  volume    = {14085},
+  pages     = {581--615},
+  publisher = {Springer},
+  year      = {2023},
+  doi       = {10.1007/978-3-031-38554-4_19}
+}
+
+@inproceedings{BBM+24,
+  author    = {Carsten Baum and Ward Beullens and Shibam Mukherjee and Emmanuela Orsini and Sebastian Ramacher and Christian Rechberger and Lawrence Roy and Peter Scholl},
+  title     = {One Tree to Rule Them All: Optimizing {GGM} Trees and {OWF}s for Post-Quantum Signatures},
+  booktitle = {Advances in Cryptology -- {ASIACRYPT} 2024},
+  series    = {LNCS},
+  publisher = {Springer},
+  year      = {2024},
+  volume    = {15484},
+  pages     = {463--493},
+  note      = {Full version: IACR Cryptology ePrint Archive, Report 2024/490},
+  doi       = {10.1007/978-981-96-0875-1_15}
+}
+
+@article{FR23,
+  author  = {Thibauld Feneuil and Matthieu Rivain},
+  title   = {Threshold Computation in the Head: Improved Framework for Post-Quantum Signatures and Zero-Knowledge Arguments},
+  journal = {Journal of Cryptology},
+  volume  = {38},
+  number  = {3},
+  year    = {2025},
+  doi     = {10.1007/s00145-025-09543-8},
+  note    = {Article~28. Preprint: IACR Cryptology ePrint Archive, Report 2023/1573}
+}
+
+@inproceedings{YSWW21,
+  author    = {Kang Yang and Pratik Sarkar and Chenkai Weng and Xiao Wang},
+  title     = {{QuickSilver}: Efficient and Affordable Zero-Knowledge Proofs for Circuits and Polynomials over Any Field},
+  booktitle = {{ACM} {CCS} 2021},
+  pages     = {2986--3001},
+  publisher = {{ACM}},
+  year      = {2021},
+  doi       = {10.1145/3460120.3484556}
+}
+
+@inproceedings{Roy22,
+  author    = {Lawrence Roy},
+  title     = {{SoftSpokenOT}: Quieter {OT} Extension from Small-Field Silent {VOLE} in the Minicrypt Model},
+  booktitle = {Advances in Cryptology -- {CRYPTO} 2022},
+  series    = {LNCS},
+  volume    = {13507},
+  pages     = {657--687},
+  publisher = {Springer},
+  year      = {2022},
+  doi       = {10.1007/978-3-031-15802-5_23}
+}
+
+@inproceedings{AGH+23,
+  author    = {Carlos Aguilar-Melchor and Nicolas Gama and James Howe and Andreas H{\"u}lsing and David Joseph and Dongze Yue},
+  title     = {The Return of the {SDitH}},
+  booktitle = {Advances in Cryptology -- {EUROCRYPT} 2023},
+  series    = {LNCS},
+  volume    = {14008},
+  pages     = {564--596},
+  publisher = {Springer},
+  year      = {2023},
+  doi       = {10.1007/978-3-031-30589-4_20}
+}
+
+@inproceedings{KZ20,
+  author    = {Daniel Kales and Greg Zaverucha},
+  title     = {An Attack on Some Signature Schemes Constructed from Five-Pass Identification Schemes},
+  booktitle = {Cryptology and Network Security -- {CANS} 2020},
+  series    = {LNCS},
+  volume    = {12579},
+  pages     = {3--22},
+  publisher = {Springer},
+  year      = {2020},
+  doi       = {10.1007/978-3-030-65411-5_1}
+}
+
+@article{GGM86,
+  author  = {Oded Goldreich and Shafi Goldwasser and Silvio Micali},
+  title   = {How to Construct Random Functions},
+  journal = {Journal of the {ACM}},
+  volume  = {33},
+  number  = {4},
+  pages   = {792--807},
+  year    = {1986},
+  doi     = {10.1145/6490.6503}
+}
+
+@inproceedings{FS86,
+  author    = {Amos Fiat and Adi Shamir},
+  title     = {How to Prove Yourself: Practical Solutions to Identification and Signature Problems},
+  booktitle = {Advances in Cryptology -- {CRYPTO}~'86},
+  series    = {LNCS},
+  volume    = {263},
+  pages     = {186--194},
+  publisher = {Springer},
+  year      = {1987},
+  doi       = {10.1007/3-540-47721-7_12}
+}
+
+@inproceedings{BR93,
+  author    = {Mihir Bellare and Phillip Rogaway},
+  title     = {Random Oracles are Practical: {A} Paradigm for Designing Efficient Protocols},
+  booktitle = {{ACM} {CCS} 1993},
+  pages     = {62--73},
+  publisher = {{ACM}},
+  year      = {1993},
+  doi       = {10.1145/168588.168596}
+}
+
+@inproceedings{DFMS19,
+  author    = {Jelle Don and Serge Fehr and Christian Majenz and Christian Schaffner},
+  title     = {Security of the {Fiat--Shamir} Transformation in the Quantum Random-Oracle Model},
+  booktitle = {Advances in Cryptology -- {CRYPTO} 2019},
+  series    = {LNCS},
+  volume    = {11693},
+  pages     = {356--383},
+  publisher = {Springer},
+  year      = {2019},
+  doi       = {10.1007/978-3-030-26951-7_13}
+}
+
+% ------------------------------------------------------------ KEM transforms
+@inproceedings{HHK17,
+  author    = {Dennis Hofheinz and Kathrin H{\"o}velmanns and Eike Kiltz},
+  title     = {A Modular Analysis of the {Fujisaki--Okamoto} Transformation},
+  booktitle = {Theory of Cryptography -- {TCC} 2017},
+  series    = {LNCS},
+  volume    = {10677},
+  pages     = {341--371},
+  publisher = {Springer},
+  year      = {2017},
+  doi       = {10.1007/978-3-319-70500-2_12}
+}
+
+@inproceedings{SXY18,
+  author    = {Tsunekazu Saito and Keita Xagawa and Takashi Yamakawa},
+  title     = {Tightly-Secure Key-Encapsulation Mechanism in the Quantum Random Oracle Model},
+  booktitle = {Advances in Cryptology -- {EUROCRYPT} 2018},
+  series    = {LNCS},
+  volume    = {10822},
+  pages     = {520--551},
+  publisher = {Springer},
+  year      = {2018},
+  doi       = {10.1007/978-3-319-78372-7_17}
+}
+
+@inproceedings{JZC+18,
+  author    = {Haodong Jiang and Zhenfeng Zhang and Long Chen and Hong Wang and Zhi Ma},
+  title     = {{IND-CCA}-Secure Key Encapsulation Mechanism in the Quantum Random Oracle Model, Revisited},
+  booktitle = {Advances in Cryptology -- {CRYPTO} 2018},
+  series    = {LNCS},
+  volume    = {10993},
+  pages     = {96--125},
+  publisher = {Springer},
+  year      = {2018},
+  doi       = {10.1007/978-3-319-96878-0_4}
+}
+
+@inproceedings{GHP18,
+  author    = {Federico Giacon and Felix Heuer and Bertram Poettering},
+  title     = {{KEM} Combiners},
+  booktitle = {Public-Key Cryptography -- {PKC} 2018},
+  series    = {LNCS},
+  volume    = {10769},
+  pages     = {190--218},
+  publisher = {Springer},
+  year      = {2018},
+  doi       = {10.1007/978-3-319-76578-5_7}
+}
+
+@inproceedings{BBF+19,
+  author    = {Nina Bindel and Jacqueline Brendel and Marc Fischlin and Brian Goncalves and Douglas Stebila},
+  title     = {Hybrid Key Encapsulation Mechanisms and Authenticated Key Exchange},
+  booktitle = {Post-Quantum Cryptography -- {PQCrypto} 2019},
+  series    = {LNCS},
+  volume    = {11505},
+  pages     = {206--226},
+  publisher = {Springer},
+  year      = {2019},
+  doi       = {10.1007/978-3-030-25510-7_12}
+}
+
+% -------------------------------------------------------- symmetric / Rain
+@inproceedings{DKR+22,
+  author    = {Christoph Dobraunig and Daniel Kales and Christian Rechberger and Markus Schofnegger and Greg Zaverucha},
+  title     = {Shorter Signatures Based on Tailor-Made Minimalist Symmetric-Key Crypto},
+  booktitle = {{ACM} {CCS} 2022},
+  pages     = {843--857},
+  publisher = {{ACM}},
+  year      = {2022},
+  doi       = {10.1145/3548606.3559353}
+}
+
+@article{LMOM23,
+  author  = {Fukang Liu and Mohammad Mahzoun and Morten {\O}ygarden and Willi Meier},
+  title   = {Algebraic Attacks on {RAIN} and {AIM} Using Equivalent Representations},
+  journal = {{IACR} Transactions on Symmetric Cryptology},
+  volume  = {2023},
+  number  = {4},
+  year    = {2023},
+  pages   = {166--186},
+  doi     = {10.46586/tosc.v2023.i4.166-186}
+}
+
+@inproceedings{Nyb93,
+  author    = {Kaisa Nyberg},
+  title     = {Differentially Uniform Mappings for Cryptography},
+  booktitle = {Advances in Cryptology -- {EUROCRYPT}~'93},
+  series    = {LNCS},
+  volume    = {765},
+  pages     = {55--64},
+  publisher = {Springer},
+  year      = {1994},
+  doi       = {10.1007/3-540-48285-7_6}
+}
+
+@article{IT88,
+  author  = {Toshiya Itoh and Shigeo Tsujii},
+  title   = {A Fast Algorithm for Computing Multiplicative Inverses in {$\mathrm{GF}(2^m)$} Using Normal Bases},
+  journal = {Information and Computation},
+  volume  = {78},
+  number  = {3},
+  pages   = {171--177},
+  year    = {1988},
+  doi     = {10.1016/0890-5401(88)90024-7}
+}
+
+@article{EM97,
+  author  = {Shimon Even and Yishay Mansour},
+  title   = {A Construction of a Cipher from a Single Pseudorandom Permutation},
+  journal = {Journal of Cryptology},
+  volume  = {10},
+  number  = {3},
+  pages   = {151--161},
+  year    = {1997},
+  doi     = {10.1007/s001459900025}
+}
+
+@inproceedings{BN00,
+  author    = {Mihir Bellare and Chanathip Namprempre},
+  title     = {Authenticated Encryption: Relations among Notions and Analysis of the Generic Composition Paradigm},
+  booktitle = {Advances in Cryptology -- {ASIACRYPT} 2000},
+  series    = {LNCS},
+  volume    = {1976},
+  pages     = {531--545},
+  publisher = {Springer},
+  year      = {2000},
+  doi       = {10.1007/3-540-44448-3_41}
+}
+
+@article{Rab80,
+  author  = {Michael O. Rabin},
+  title   = {Probabilistic Algorithms in Finite Fields},
+  journal = {{SIAM} Journal on Computing},
+  volume  = {9},
+  number  = {2},
+  pages   = {273--280},
+  year    = {1980},
+  doi     = {10.1137/0209024}
+}
+
+% ------------------------------------------------- ring / blind signatures
+@inproceedings{RST01,
+  author    = {Ronald L. Rivest and Adi Shamir and Yael Tauman},
+  title     = {How to Leak a Secret},
+  booktitle = {Advances in Cryptology -- {ASIACRYPT} 2001},
+  series    = {LNCS},
+  volume    = {2248},
+  pages     = {552--565},
+  publisher = {Springer},
+  year      = {2001},
+  doi       = {10.1007/3-540-45682-1_32}
+}
+
+@inproceedings{LWW04,
+  author    = {Joseph K. Liu and Victor K. Wei and Duncan S. Wong},
+  title     = {Linkable Spontaneous Anonymous Group Signature for Ad Hoc Groups},
+  booktitle = {Information Security and Privacy -- {ACISP} 2004},
+  series    = {LNCS},
+  volume    = {3108},
+  pages     = {325--335},
+  publisher = {Springer},
+  year      = {2004},
+  doi       = {10.1007/978-3-540-27800-9_28}
+}
+
+@inproceedings{GK15,
+  author    = {Jens Groth and Markulf Kohlweiss},
+  title     = {One-Out-of-Many Proofs: Or How to Leak a Secret and Spend a Coin},
+  booktitle = {Advances in Cryptology -- {EUROCRYPT} 2015},
+  series    = {LNCS},
+  volume    = {9057},
+  pages     = {253--280},
+  publisher = {Springer},
+  year      = {2015},
+  doi       = {10.1007/978-3-662-46803-6_9}
+}
+
+@inproceedings{Cha82,
+  author    = {David Chaum},
+  title     = {Blind Signatures for Untraceable Payments},
+  booktitle = {Advances in Cryptology -- {CRYPTO}~'82},
+  pages     = {199--203},
+  publisher = {Plenum Press},
+  year      = {1983},
+  doi       = {10.1007/978-1-4757-0602-4_18}
+}
+
+@article{PS00,
+  author  = {David Pointcheval and Jacques Stern},
+  title   = {Security Arguments for Digital Signatures and Blind Signatures},
+  journal = {Journal of Cryptology},
+  volume  = {13},
+  number  = {3},
+  pages   = {361--396},
+  year    = {2000},
+  doi     = {10.1007/s001450010003}
+}
+
+@inproceedings{Fis06,
+  author    = {Marc Fischlin},
+  title     = {Round-Optimal Composable Blind Signatures in the Common Reference String Model},
+  booktitle = {Advances in Cryptology -- {CRYPTO} 2006},
+  series    = {LNCS},
+  volume    = {4117},
+  pages     = {60--77},
+  publisher = {Springer},
+  year      = {2006},
+  doi       = {10.1007/11818175_4}
+}
+
+@inproceedings{BLL+21,
+  author    = {Fabrice Benhamouda and Tancr{\`e}de Lepoint and Julian Loss and Michele Orr{\`u} and Mariana Raykova},
+  title     = {On the (in)security of {ROS}},
+  booktitle = {Advances in Cryptology -- {EUROCRYPT} 2021},
+  series    = {LNCS},
+  volume    = {12696},
+  pages     = {33--53},
+  publisher = {Springer},
+  year      = {2021},
+  doi       = {10.1007/978-3-030-77870-5_2}
+}
+
+@inproceedings{Wag02,
+  author    = {David Wagner},
+  title     = {A Generalized Birthday Problem},
+  booktitle = {Advances in Cryptology -- {CRYPTO} 2002},
+  series    = {LNCS},
+  volume    = {2442},
+  publisher = {Springer},
+  year      = {2002},
+  pages     = {288--304},
+  doi       = {10.1007/3-540-45708-9_19}
+}
+
+@inproceedings{KLR21,
+  author    = {Jonathan Katz and Julian Loss and Michael Rosenberg},
+  title     = {Boosting the Security of Blind Signature Schemes},
+  booktitle = {Advances in Cryptology -- {ASIACRYPT} 2021},
+  series    = {LNCS},
+  publisher = {Springer},
+  year      = {2021},
+  volume    = {13093},
+  pages     = {468--492},
+  doi       = {10.1007/978-3-030-92068-5_16}
+}
+
+@inproceedings{dPK22,
+  author    = {Rafael {del Pino} and Shuichi Katsumata},
+  title     = {A New Framework for More Efficient Round-Optimal Lattice-Based (Partially) Blind Signature via Trapdoor Sampling},
+  booktitle = {Advances in Cryptology -- {CRYPTO} 2022},
+  series    = {LNCS},
+  volume    = {13508},
+  pages     = {306--336},
+  publisher = {Springer},
+  year      = {2022},
+  doi       = {10.1007/978-3-031-15979-4_11}
+}
+
+@inproceedings{MRV99,
+  author    = {Silvio Micali and Michael O. Rabin and Salil P. Vadhan},
+  title     = {Verifiable Random Functions},
+  booktitle = {{IEEE} {FOCS} 1999},
+  pages     = {120--130},
+  publisher = {{IEEE}},
+  year      = {1999},
+  doi       = {10.1109/SFFCS.1999.814584}
+}
+
+% ---------------------------------------------------------------- MPC
+@inproceedings{DPSZ12,
+  author    = {Ivan Damg{\aa}rd and Valerio Pastro and Nigel P. Smart and Sarah Zakarias},
+  title     = {Multiparty Computation from Somewhat Homomorphic Encryption},
+  booktitle = {Advances in Cryptology -- {CRYPTO} 2012},
+  series    = {LNCS},
+  volume    = {7417},
+  pages     = {643--662},
+  publisher = {Springer},
+  year      = {2012},
+  doi       = {10.1007/978-3-642-32009-5_38}
+}
+
+@inproceedings{Bea91,
+  author    = {Donald Beaver},
+  title     = {Efficient Multiparty Protocols Using Circuit Randomization},
+  booktitle = {Advances in Cryptology -- {CRYPTO}~'91},
+  series    = {LNCS},
+  volume    = {576},
+  pages     = {420--432},
+  publisher = {Springer},
+  year      = {1992},
+  doi       = {10.1007/3-540-46766-1_34}
+}
+
+% ------------------------------------------------------ transport protocols
+@misc{Noise18,
+  author       = {Trevor Perrin},
+  title        = {The {Noise} Protocol Framework},
+  year         = {2018},
+  howpublished = {Revision~34 of July 11, 2018, \url{https://noiseprotocol.org/noise_rev34.html}}
+}
+
+@inproceedings{ADH+22,
+  author    = {Yawning Angel and Benjamin Dowling and Andreas H{\"u}lsing and Peter Schwabe and Florian Weber},
+  title     = {Post Quantum {Noise}},
+  booktitle = {{ACM} {CCS} 2022},
+  publisher = {{ACM}},
+  year      = {2022},
+  pages     = {97--109},
+  doi       = {10.1145/3548606.3560577}
+}
+
+@inproceedings{Kra03,
+  author    = {Hugo Krawczyk},
+  title     = {{SIGMA}: The `{SIGn-and-MAc}' Approach to Authenticated {D}iffie--{H}ellman and Its Use in the {IKE} Protocols},
+  booktitle = {Advances in Cryptology -- {CRYPTO} 2003},
+  series    = {LNCS},
+  volume    = {2729},
+  pages     = {400--425},
+  publisher = {Springer},
+  year      = {2003},
+  doi       = {10.1007/978-3-540-45146-4_24}
+}
+
+@inproceedings{SSW20,
+  author    = {Peter Schwabe and Douglas Stebila and Thom Wiggers},
+  title     = {Post-Quantum {TLS} Without Handshake Signatures},
+  booktitle = {{ACM} {CCS} 2020},
+  pages     = {1461--1480},
+  publisher = {{ACM}},
+  year      = {2020},
+  doi       = {10.1145/3372297.3423350}
+}
+
+% --------------------------------------------- formal methods / side channels
+@inproceedings{Lean4,
+  author    = {Leonardo de Moura and Sebastian Ullrich},
+  title     = {The {Lean} 4 Theorem Prover and Programming Language},
+  booktitle = {Automated Deduction -- {CADE} 28},
+  series    = {LNCS},
+  volume    = {12699},
+  pages     = {625--635},
+  publisher = {Springer},
+  year      = {2021},
+  doi       = {10.1007/978-3-030-79876-5_37}
+}
+
+@article{HP22,
+  author  = {Son Ho and Jonathan Protzenko},
+  title   = {Aeneas: {R}ust Verification by Functional Translation},
+  journal = {Proceedings of the {ACM} on Programming Languages},
+  volume  = {6},
+  number  = {{ICFP}},
+  pages   = {711--741},
+  year    = {2022},
+  doi     = {10.1145/3547647}
+}
+
+@inproceedings{ZBPB17,
+  author    = {Jean Karim Zinzindohou{\'e} and Karthikeyan Bhargavan and Jonathan Protzenko and Benjamin Beurdouche},
+  title     = {{HACL*}: {A} Verified Modern Cryptographic Library},
+  booktitle = {{ACM} {CCS} 2017},
+  pages     = {1789--1806},
+  publisher = {{ACM}},
+  year      = {2017},
+  doi       = {10.1145/3133956.3134043}
+}
+
+@inproceedings{EPG+19,
+  author    = {Andres Erbsen and Jade Philipoom and Jason Gross and Robert Sloan and Adam Chlipala},
+  title     = {Simple High-Level Code for Cryptographic Arithmetic -- With Proofs, Without Compromises},
+  booktitle = {{IEEE} Symposium on Security and Privacy 2019},
+  pages     = {1202--1219},
+  publisher = {{IEEE}},
+  year      = {2019},
+  doi       = {10.1109/SP.2019.00005}
+}
+
+@inproceedings{RBV17,
+  author    = {Oscar Reparaz and Josep Balasch and Ingrid Verbauwhede},
+  title     = {Dude, Is My Code Constant Time?},
+  booktitle = {Design, Automation \& Test in Europe -- {DATE} 2017},
+  pages     = {1697--1702},
+  publisher = {{IEEE}},
+  year      = {2017},
+  doi       = {10.23919/DATE.2017.7927267}
+}
+
+@inproceedings{ABB+16,
+  author    = {Jos{\'e} Bacelar Almeida and Manuel Barbosa and Gilles Barthe and Fran{\c{c}}ois Dupressoir and Michael Emmi},
+  title     = {Verifying Constant-Time Implementations},
+  booktitle = {{USENIX} Security 2016},
+  pages     = {53--70},
+  publisher = {{USENIX} Association},
+  year      = {2016}
+}
+
+@inproceedings{AAD+22,
+  author    = {Carlos Aguilar-Melchor and Nicolas Aragon and Victor Dyseryn and Philippe Gaborit and Gilles Z{\'e}mor},
+  title     = {{LRPC} Codes with Multiple Syndromes: Near Ideal-Size {KEM}s Without Ideals},
+  booktitle = {Post-Quantum Cryptography -- {PQCrypto} 2022},
+  series    = {LNCS},
+  volume    = {13512},
+  publisher = {Springer},
+  year      = {2022},
+  pages     = {45--68},
+  note      = {Full version: arXiv:2206.11961},
+  doi       = {10.1007/978-3-031-17234-2_3}
+}
+
+@article{BBBG22,
+  author  = {Lo{\"\i}c Bidoux and Pierre Briaud and Maxime Bros and Philippe Gaborit},
+  title   = {{RQC} Revisited and More Cryptanalysis for Rank-Based Cryptography},
+  journal = {{IEEE} Transactions on Information Theory},
+  volume  = {70},
+  number  = {3},
+  pages   = {2271--2286},
+  year    = {2024},
+  doi     = {10.1109/TIT.2023.3337945}
+}
+
+@article{BBB+22,
+  author  = {Magali Bardet and Pierre Briaud and Maxime Bros and Philippe Gaborit and Jean-Pierre Tillich},
+  title   = {Revisiting Algebraic Attacks on {MinRank} and on the Rank Decoding Problem},
+  journal = {Designs, Codes and Cryptography},
+  volume  = {91},
+  number  = {11},
+  pages   = {3671--3707},
+  year    = {2023},
+  doi     = {10.1007/s10623-023-01265-x},
+  note    = {Preprint: IACR Cryptology ePrint Archive, Report 2022/1031}
+}
+
+@misc{GYY26,
+  author       = {Jiangxia Ge and Kang Yang and Yu Yu},
+  title        = {Extract--Amplify--Measure: Single-Sided and Tight {O2H} with Applications to {CCA} Security in the Quantum Random Oracle Model},
+  year         = {2026},
+  howpublished = {IACR Cryptology ePrint Archive, Report 2026/2370, \url{https://eprint.iacr.org/2026/2370}}
+}
+
+@misc{MQOM,
+  author       = {Thibauld Feneuil and Matthieu Rivain},
+  title        = {{MQOM}: {MQ} on my Mind},
+  year         = {2023},
+  howpublished = {Algorithm specifications and supporting documentation, version~1.0 of May 31, 2023, submission to the NIST call for additional post-quantum digital signature schemes, \url{https://mqom.org/docs/mqom-v1.0.pdf}}
+}
+
+@misc{FAESTSpec,
+  author       = {Carsten Baum and Lennart Braun and Cyprien {Delpech de Saint Guilhem} and Michael Kloo{\ss} and Christian Majenz and Shibam Mukherjee and Sebastian Ramacher and Christian Rechberger and Emmanuela Orsini and Lawrence Roy and Peter Scholl},
+  title        = {{FAEST}: Algorithm Specifications},
+  year         = {2023},
+  howpublished = {Version~1.0 of June 1, 2023, submission to the NIST call for additional post-quantum digital signature schemes, \url{https://faest.info/faest-spec-v1.0.pdf}}
+}
+
+% ------------------------------------------- added in the referee revision
+@inproceedings{JV17,
+  author    = {Antoine Joux and Vanessa Vitse},
+  title     = {A Crossbred Algorithm for Solving {B}oolean Polynomial Systems},
+  booktitle = {Number-Theoretic Methods in Cryptology -- {NuTMiC} 2017},
+  series    = {LNCS},
+  volume    = {10737},
+  pages     = {3--21},
+  publisher = {Springer},
+  year      = {2018},
+  doi       = {10.1007/978-3-319-76620-1_1}
+}
+
+@inproceedings{FO99,
+  author    = {Eiichiro Fujisaki and Tatsuaki Okamoto},
+  title     = {Secure Integration of Asymmetric and Symmetric Encryption Schemes},
+  booktitle = {Advances in Cryptology -- {CRYPTO}~'99},
+  series    = {LNCS},
+  volume    = {1666},
+  pages     = {537--554},
+  publisher = {Springer},
+  year      = {1999},
+  doi       = {10.1007/3-540-48405-1_34}
+}
+
+@inproceedings{YEL+21,
+  author    = {Tsz Hon Yuen and Muhammed F. Esgin and Joseph K. Liu and Man Ho Au and Zhimin Ding},
+  title     = {{DualRing}: Generic Construction of Ring Signatures with Efficient Instantiations},
+  booktitle = {Advances in Cryptology -- {CRYPTO} 2021},
+  series    = {LNCS},
+  volume    = {12825},
+  pages     = {251--281},
+  publisher = {Springer},
+  year      = {2021},
+  doi       = {10.1007/978-3-030-84242-0_10}
+}
+
+@inproceedings{BKP20,
+  author    = {Ward Beullens and Shuichi Katsumata and Federico Pintore},
+  title     = {{Calamari} and {Falafl}: Logarithmic (Linkable) Ring Signatures from Isogenies and Lattices},
+  booktitle = {Advances in Cryptology -- {ASIACRYPT} 2020},
+  series    = {LNCS},
+  volume    = {12492},
+  pages     = {464--492},
+  publisher = {Springer},
+  year      = {2020},
+  doi       = {10.1007/978-3-030-64834-3_16}
+}
+
+@article{BNPS03,
+  author  = {Mihir Bellare and Chanathip Namprempre and David Pointcheval and Michael Semanko},
+  title   = {The One-More-{RSA}-Inversion Problems and the Security of {C}haum's Blind Signature Scheme},
+  journal = {Journal of Cryptology},
+  volume  = {16},
+  number  = {3},
+  pages   = {185--215},
+  year    = {2003},
+  doi     = {10.1007/s00145-002-0120-1}
+}
+
+@inproceedings{JLO97,
+  author    = {Ari Juels and Michael Luby and Rafail Ostrovsky},
+  title     = {Security of Blind Digital Signatures},
+  booktitle = {Advances in Cryptology -- {CRYPTO}~'97},
+  series    = {LNCS},
+  volume    = {1294},
+  pages     = {150--164},
+  publisher = {Springer},
+  year      = {1997},
+  doi       = {10.1007/BFb0052233}
+}
+
+% ------------------------------------------- added in Phase 7 consolidation
+@inproceedings{AHU19,
+  author    = {Andris Ambainis and Mike Hamburg and Dominique Unruh},
+  title     = {Quantum Security Proofs Using Semi-classical Oracles},
+  booktitle = {Advances in Cryptology -- {CRYPTO} 2019},
+  series    = {LNCS},
+  volume    = {11693},
+  pages     = {269--295},
+  publisher = {Springer},
+  year      = {2019},
+  doi       = {10.1007/978-3-030-26951-7_10}
+}
+
+@inproceedings{Zha12,
+  author    = {Mark Zhandry},
+  title     = {How to Construct Quantum Random Functions},
+  booktitle = {2012 {IEEE} 53rd Annual Symposium on Foundations of Computer Science ({FOCS})},
+  pages     = {679--687},
+  publisher = {{IEEE}},
+  year      = {2012},
+  doi       = {10.1109/FOCS.2012.37}
+}
+
+@article{Zha15,
+  author  = {Mark Zhandry},
+  title   = {A Note on the Quantum Collision and Set Equality Problems},
+  journal = {Quantum Information \& Computation},
+  volume  = {15},
+  number  = {7--8},
+  pages   = {557--567},
+  year    = {2015},
+  doi     = {10.26421/QIC15.7-8-2}
+}
+
+@inproceedings{Zha19,
+  author    = {Mark Zhandry},
+  title     = {How to Record Quantum Queries, and Applications to Quantum Indifferentiability},
+  booktitle = {Advances in Cryptology -- {CRYPTO} 2019},
+  series    = {LNCS},
+  volume    = {11693},
+  pages     = {239--268},
+  publisher = {Springer},
+  year      = {2019},
+  doi       = {10.1007/978-3-030-26951-7_9}
+}
+
+@inproceedings{LZ19,
+  author    = {Qipeng Liu and Mark Zhandry},
+  title     = {Revisiting Post-Quantum {F}iat--{S}hamir},
+  booktitle = {Advances in Cryptology -- {CRYPTO} 2019},
+  series    = {LNCS},
+  volume    = {11693},
+  pages     = {326--355},
+  publisher = {Springer},
+  year      = {2019},
+  doi       = {10.1007/978-3-030-26951-7_12}
+}
+
+@inproceedings{BHH+19,
+  author    = {Nina Bindel and Mike Hamburg and Kathrin H{\"o}velmanns and Andreas H{\"u}lsing and Edoardo Persichetti},
+  title     = {Tighter Proofs of {CCA} Security in the Quantum Random Oracle Model},
+  booktitle = {Theory of Cryptography -- {TCC} 2019},
+  series    = {LNCS},
+  volume    = {11892},
+  pages     = {61--90},
+  publisher = {Springer},
+  year      = {2019},
+  doi       = {10.1007/978-3-030-36030-4_3}
+}
+
+@inproceedings{BN06,
+  author    = {Mihir Bellare and Gregory Neven},
+  title     = {Multi-Signatures in the Plain Public-Key Model and a General Forking Lemma},
+  booktitle = {{ACM} {CCS} 2006},
+  pages     = {390--399},
+  publisher = {{ACM}},
+  year      = {2006},
+  doi       = {10.1145/1180405.1180453}
+}
+
+@inproceedings{IKNP03,
+  author    = {Yuval Ishai and Joe Kilian and Kobbi Nissim and Erez Petrank},
+  title     = {Extending Oblivious Transfers Efficiently},
+  booktitle = {Advances in Cryptology -- {CRYPTO} 2003},
+  series    = {LNCS},
+  volume    = {2729},
+  pages     = {145--161},
+  publisher = {Springer},
+  year      = {2003},
+  doi       = {10.1007/978-3-540-45146-4_9}
+}
+
+@inproceedings{KOS16,
+  author    = {Marcel Keller and Emmanuela Orsini and Peter Scholl},
+  title     = {{MASCOT}: Faster Malicious Arithmetic Secure Computation with Oblivious Transfer},
+  booktitle = {{ACM} {CCS} 2016},
+  pages     = {830--842},
+  publisher = {{ACM}},
+  year      = {2016},
+  doi       = {10.1145/2976749.2978357}
+}
+
+@inproceedings{YWL+20,
+  author    = {Kang Yang and Chenkai Weng and Xiao Lan and Jiang Zhang and Xiao Wang},
+  title     = {Ferret: Fast Extension for {coRRElated} {oT} with Small Communication},
+  booktitle = {{ACM} {CCS} 2020},
+  pages     = {1607--1626},
+  publisher = {{ACM}},
+  year      = {2020},
+  doi       = {10.1145/3372297.3417276}
+}
+
+@inproceedings{BHT98,
+  author    = {Gilles Brassard and Peter H{\o}yer and Alain Tapp},
+  title     = {Quantum Cryptanalysis of Hash and Claw-Free Functions},
+  booktitle = {Latin American Symposium on Theoretical Informatics -- {LATIN}~'98},
+  series    = {LNCS},
+  volume    = {1380},
+  pages     = {163--169},
+  publisher = {Springer},
+  year      = {1998},
+  doi       = {10.1007/BFb0054319}
+}
+
+@inproceedings{CNS17,
+  author    = {Andr{\'e} Chailloux and Mar{\'\i}a Naya-Plasencia and Andr{\'e} Schrottenloher},
+  title     = {An Efficient Quantum Collision Search Algorithm and Implications on Symmetric Cryptography},
+  booktitle = {Advances in Cryptology -- {ASIACRYPT} 2017},
+  series    = {LNCS},
+  volume    = {10625},
+  pages     = {211--240},
+  publisher = {Springer},
+  year      = {2017},
+  doi       = {10.1007/978-3-319-70697-9_8}
+}
+
+% ------------------------------------------------------------- this project
+@misc{InkPoolRepo,
+  author       = {Won Chul Yang},
+  title        = {{InkPool} / {Aliquot}: Reference Implementations, Result Ledgers and {Lean}~4 Proofs},
+  year         = {2026},
+  howpublished = {Source repository, \url{https://github.com/ycmath/inkpool-aliquot}. Version~8.0.0 spans Phases~1--8 (including pinned heritage baselines, arbitrary-partition pruning floors, accelerated streaming signature profiles, full-ciphertext Dual-KEM rejection, exploratory sub-30\,kB prototype analysis, Commit-First blind issuance optimizations, tightened ring-signature bounds, and machine-checked formalization)}
+}
+
+@misc{Orthos,
+  author       = {Won Chul Yang},
+  title        = {Orthos: Dual-Axis Post-Quantum Key Encapsulation and Signatures},
+  year         = {2026},
+  howpublished = {Companion ring-based baseline suite; the benchmark ledger used here is the pinned copy \texttt{baselines/orthos/orthos\_benchmarks.json} in the repository of this monograph}
+}
