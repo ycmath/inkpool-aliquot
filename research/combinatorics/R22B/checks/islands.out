@@ -1,0 +1,9 @@
+positive tile costs allowed (x4) [(3, 3, 3, 3), (4, 4, 4), (4, 8)]
+4*cost, gap and count [((0, 6), 120), ((3, 3), 640), ((4, 2), 1920), ((8, 0), 2880), ((8, 2), 1440)]
+half tilings C=0 [((0, 0, 0, 0), 30)]
+half tilings C=3 [((0, 0, 4, 8), 768), ((0, 4, 4, 4), 768), ((3, 3, 3, 3), 112)]
+islands without block labels 1483200 with block labels 59802624000
+example H weights 2 1/2
+cap thresholds 2/19 2/13 2/11
+first graph vertices, edges, components, cycle rank 128 1920 2 1794
+PASS

@@ -1,0 +1,9 @@
+t old new 0 1 0 cost 3 H 2
+t old new 1/4 1 0 cost 27/8 H 2
+t old new 1 1 0 cost 0 H 2
+t old new 3/100 3/50 1 cost 15423/5000 H 9/1000
+t old new 3/50 3/50 1 cost 1974/625 H 9/625
+t old new 3/50 1/50 1 cost 1974/625 H 1/125
+t old new 3/50 0 1 cost 1974/625 H 9/1250
+Per law: uniformity moments 7546 gamma tests 1 fifth moments 20349
+PASS
