@@ -1,0 +1,59 @@
+{
+  "release": "R21",
+  "date_kst": "2026-12-27",
+  "prior": {
+    "archive": "Balanced_Cuts_R20_Repro.zip",
+    "sha256": "6d67c8ed3c838a64f69591ada50515b948c7818ebc29542fc22604e680b65101",
+    "public_commit": "cbe6c05a11a2f4cf86f30e88caa3af25387d6ac7",
+    "public_directory": "research/combinatorics/R20"
+  },
+  "model": {
+    "fixed_rows": 128,
+    "blocks": 8,
+    "rows_per_block": 16,
+    "old_signs": 15,
+    "new_signs": 6,
+    "uniformity": 4,
+    "gamma": 0,
+    "max_cost": 3,
+    "coordinates": "labelled",
+    "law": "real conditional probabilities",
+    "endpoints": "R20 p. 17, common within a single chosen completion"
+  },
+  "replay": {
+    "command": "sh replay.sh",
+    "runtime": "CPython 3.12.16 tested, Python >=3.10 standard library, POSIX sh, cmp, mktemp",
+    "seed": null,
+    "PYTHONHASHSEED": 0,
+    "arithmetic": "integers and fractions.Fraction",
+    "assertions_required": true,
+    "output_path": "./replay.XXXXXXXX/ or a caller-specified fresh directory",
+    "expected_path": "checks/",
+    "scripts": [
+      "residual",
+      "alternative",
+      "crosscheck",
+      "levels",
+      "labelled"
+    ],
+    "comparison": "byte equality of five .out files",
+    "manifest": "SHA256SUMS covers the supplied files except itself"
+  },
+  "exploration": {
+    "scope": "coefficient selection before exact verification",
+    "methods": [
+      "scipy.optimize.linprog",
+      "scipy.optimize.milp"
+    ],
+    "seed": null,
+    "seed_note": "No explicit solver seed. Discovery is exploratory and is not replayed.",
+    "evidence": "fixed rational coefficients checked independently of numerical optimality"
+  },
+  "prose_only": [
+    "the R19/R20 inputs",
+    "the analytic inequalities between finite comparisons",
+    "the homotopy and integral homology arguments"
+  ],
+  "verification_scope": "finite checks only, no claim of a formal proof or a security result"
+}
+
