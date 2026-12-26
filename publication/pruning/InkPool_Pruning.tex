@@ -1,0 +1,242 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=26mm,headheight=15pt,headsep=10mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,hyperref}
+\definecolor{deep}{RGB}{19,53,79}
+\definecolor{teal}{RGB}{0,98,98}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+ pdftitle={Random pruning bounds for colored seed-tree covers},pdfauthor={Won Chul Yang}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\renewcommand{\arraystretch}{1.2}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cov}{\operatorname{cov}}
+\newcommand{\phead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\sect}[2]{\par\pdfbookmark[1]{#2}{sec#1}{\Large\sffamily\bfseries\color{deep}#1\quad #2\par}\vspace{4pt}}
+\newcommand{\subh}[1]{\par\smallskip{\large\sffamily\bfseries\color{deep}#1\par}}
+\newcommand{\topline}{\textcolor{teal}{\rule{\linewidth}{0.8pt}}}
+\makeatletter
+\def\ps@note{\def\@oddhead{\small\sffamily\color{deep}W. C. Yang\hfil Random pruning bounds for colored seed-tree covers}
+\let\@evenhead\@oddhead
+\def\@oddfoot{\small\sffamily\color{deep}InkPool/Aliquot\hfil\thepage}
+\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{note}
+\linespread{1.085}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+{\sffamily\small\color{teal}INKPOOL / ALIQUOT \hfill REVISED MANUSCRIPT \quad DECEMBER 2026}\par
+\topline\par
+{\fontsize{23}{26}\selectfont\sffamily\bfseries\color{deep}Random pruning bounds for\\colored seed-tree covers\par}
+\medskip
+\textbf{Won Chul Yang}\quad Independent Researcher
+
+\phead{Abstract.}How many ways can we hide one leaf of each color in a binary tree while revealing all other leaves with at most $T$ subtree roots? A count that ignores colors can overestimate the answer even when every color is equally frequent. We bound the colored count by a single moment of the number of leaves surviving random pruning. The bound applies to every full binary tree of bounded height and every assignment of colors. In a fixed signature format with a 21-byte witness, it implies lower bounds of 2,062 bytes at height 20 and 1,976 bytes at height 24. Each lies 80 bytes below an attainable uniform design. We give the complete counting proof and integer tests. These conclusions depend on the format and two budget inequalities. They leave the exact minimum over arbitrary layouts open.
+
+\sect{1}{Why count colors?}
+A seed tree lets a sender reveal all leaves below a node by sending one seed. A challenge hides one leaf in each of $r$ repetitions. Think of the repetition owning a leaf as its color. The sender may reveal a subtree precisely when it contains no hidden leaf. A fixed-length message reserves $T$ slots for the roots of such subtrees.
+
+Consider four leaves in two sibling pairs. With two hidden leaves, the cover costs one slot if they are siblings and two if they lie in different pairs. At $T=1$ only sibling pairs fit. Reordering the same two reds and two blues changes the answer.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Sibling pairs & Pairs fitting the cap & Fitting pairs with both colors\\
+\midrule
+$(R,R)\ (B,B)$ & 2 & 0\\
+$(R,B)\ (R,B)$ & 2 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+Even an exact count of uncolored pairs cannot see this distinction. We want a bound that holds before anyone chooses a layout. The key is to sample a set of surviving leaves. For each sample the number of ways to choose one surviving leaf of each color is just a product. The shorter the cover, the fewer ancestors must survive together.
+
+\phead{Relation to earlier work.}The one-tree setting comes from Baum et al.~[1]. Both earlier InkPool manuscripts [2,3] reported the pruning bounds. Here we isolate that argument, supply its missing steps, and derive the byte bounds with four finite moment tests and one ratio estimate. The layout optimization in [3] supplies a comparison on the last page.
+
+\newpage
+\sect{2}{The random pruning bound}
+Let $\mathcal T$ be a finite rooted full binary tree. Each internal vertex has two children. The tree height is the greatest number of edges on a root-to-leaf path and is at most $H$. Color its $L$ leaves with $r\ge1$ colors. A \emph{transversal} $S$ contains one leaf of each color. For nonempty $S$, the cover consists of the maximal rooted subtrees containing no leaf of $S$. Write $\cov(S)$ for their number and define
+\[
+ A_T=\#\{S:S\text{ is a transversal and }\cov(S)\le T\},\qquad T\in\mathbb Z_{\ge0}.
+\]
+Colors may have unequal populations. An absent color gives $A_T=0$.
+
+\phead{Theorem 1.}Fix $1/2\le z\le1$. Set $m_0(j)=1$ for all $j\ge0$, and $m_h(0)=1$ for every $h$. For positive $j$ define
+\begin{equation}
+ m_{h+1}(j)=z\sum_{i=0}^j \binom{j}{i}m_h(i)m_h(j-i).
+ \end{equation}
+Then every such tree and coloring satisfy
+\begin{equation}
+ \boxed{\displaystyle A_T\le U(H,r,T;z):=\frac{m_H(r)}{r^r z^{T+r-1}}.}
+ \end{equation}
+\phead{Proof.}Mark the union of paths from the root to $S$. Of the internal vertices on these paths, let $u$ have one marked child and $v$ have two. Each one-child vertex accounts for exactly one maximal disjoint subtree, so $u=\cov(S)$. Counting edges in the marked tree gives $u+2v=u+v+r-1$. Thus $v=r-1$ and the number of internal vertices on the paths is $\cov(S)+r-1$.
+
+Independently keep each internal vertex with probability $z$. A leaf survives if all its internal ancestors are kept. Let $N_i$ count surviving leaves of color $i$ and put $W=\sum_i N_i$. A fixed transversal survives with probability $z^{\cov(S)+r-1}$, since shared ancestors are tested only once. By linearity of expectation and the arithmetic--geometric mean inequality,
+\begin{equation}
+ A_T z^{T+r-1}
+ \le \sum_{S\ \mathrm{transversal}} z^{\cov(S)+r-1}
+ =\E\!\left[\prod_{i=1}^r N_i\right]\le r^{-r}\E[W^r].
+ \end{equation}
+The sum includes transversals above the cap. The $N_i$ need no independence.
+
+For a perfect tree of height $h$, $m_h(j)$ is the $j$th moment of $W$. Given a kept root, the two child counts are independent and add. A deleted root contributes zero to positive moments. This gives (1), with the zeroth moment always one.
+
+For an arbitrary tree of height at most $h$, all moments are bounded by the corresponding $m_h(j)$. Indeed $m_h(j)\ge1$ since the two end terms give $m_{h+1}(j)\ge2z\,m_h(j)$ for $j>0$. This handles a leaf at any height budget. At a branch, apply induction to both children in the same binomial expansion, whose coefficients are nonnegative. Now apply (3).\hfill$\square$
+
+\phead{Why the cutoff at one half?}A single leaf always survives. A perfect tree of height one has expected survivor count $2z$. If $z<1/2$, even the first moment of that tree fails to dominate the single leaf.
+
+\newpage
+\sect{3}{From a count to a byte bound}
+We use the unmerged format of [2,3]. The following accounting specifies the entire application of Theorem 1. Here $w$ is the packed witness length in bytes, $r$ the number of repetitions, and $T$ the padded cover capacity.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Field & Bytes\\ \midrule
+Salt, counter and digest & $16+4+32=52$\\
+Witness, field element and commitment per repetition & $r(w+17+32)$\\
+Padded cover of 16-byte seeds & $16T$\\ \midrule
+Total $B$ & $52+r(w+49)+16T$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\phead{Budget assumptions.}Suppose there are $C$ equally likely challenges, each identifying a distinct transversal. Let $D$ of them meet the cap, so $D\le A_T$. An independent test of $g$ specified uniform bits accepts with probability $2^{-g}$. The model charges $2^r$ answerable challenges against a $2^{128}$ target and permits $2^{25}$ expected trials under independent sampling. It requires
+\begin{equation}
+ C\,2^g\ge 2^{128+r},\qquad C\,2^g\le 2^{25}D .
+ \end{equation}
+The second inequality follows from per-trial success probability $D/(C\,2^g)$. Eliminating $C\,2^g$ gives the only condition used below,
+\begin{equation}
+ A_T\ge D\ge 2^{103+r}.
+ \end{equation}
+This implication goes one way. A large $A_T$ alone cannot establish either budget for a specific challenge map. The target and the charge in (4) are design assumptions. Variable-length openings, a different transcript format or a different per-trial charge require a fresh calculation.
+
+\subh{How to check a candidate cap}
+For $z=a/b$ with $1\le a\le b\le2a$, put $R_h(j)=b^{hj}m_h(j)$. Its initial row and column are all ones. Multiplying (1) by $b^{(h+1)j}$ gives the integer recurrence
+\begin{equation}
+ R_{h+1}(j)=a b^{j-1}\sum_{i=0}^j \binom{j}{i} R_h(i)R_h(j-i)\quad(j\ge1).
+ \end{equation}
+Write $d=T+r-1$. By (2), (5) is impossible if
+\begin{equation}
+ R_H(r)b^d < 2^{103+r} r^r a^d b^{Hr}.
+ \end{equation}
+For instance, take $H=20$, $r=7$, $T=94$ and $z=3/5$. Here $d=100$, so (7) reduces to $R_{20}(7)<2^{110}7^7 3^{100}5^{40}$. The test succeeds. Every smaller cap fails as well because $A_T$ is nondecreasing in $T$. Thus seven repetitions require at least 95 slots. At $w=21$ this already costs $52+7\cdot70+16\cdot95=2{,}062$ bytes. The next step is to exclude cheaper choices of $r$.
+
+\newpage
+\linespread{1.025}\selectfont
+\sect{4}{Why no other repetition count is cheaper}
+\phead{Corollary 2.}Assume (5) and integer $w\ge16$. Write $q=w+49$. Then
+\[
+ \begin{array}{ll}
+ H=20: & B\ge 52+7q+16\cdot95,\\[2pt]
+ H=24: & B\ge 52+\min\{5q+16\cdot103,\ 6q+16\cdot94\}.
+ \end{array}
+\]
+Here $H$ is an upper bound on height. In the second line the six-repetition expression is smaller for $w<95$ and the two agree at $w=95$.
+
+\phead{Few colors.}By AM--GM on all leaves, $A_T\le(2^H/r)^r$. At $H=20$, $r\le5$ gives $Hr\le100$ and $r=6$ gives $2^{120}/6^6<2^{109}$. At $H=24$, $r\le4$ gives $Hr\le96$. All these bounds contradict (5).
+
+\phead{Middle cases.}Each row below satisfies (7). The logarithms are rounded for readability. The last column is a necessary cap, with no assertion of attainability.
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$H$ & $r$ & Excluded $T$ & $z$ & $\log_2 U$ & $103+r$ & Required $T$\\ \midrule
+20 & 7 & 94 & $3/5$ & 109.407993 & 110 & $\ge95$\\
+20 & 8 & 90 & $8/15$ & 110.474844 & 111 & $\ge91$\\
+24 & 5 & 102 & $4/5$ & 107.862453 & 108 & $\ge103$\\
+24 & 6 & 93 & $6/11$ & 108.599723 & 109 & $\ge94$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At height 20 the eight-color lower bound exceeds the seven-color bound by $q-64\ge1$ bytes. The other two rows give the stated minimum at height 24.
+
+For each row, this integer test returns true with $a/b$ set to the listed $z$.
+{\small
+\begin{verbatim}
+from math import comb
+def excluded(H, r, T, a, b):
+    R = [1]*(r+1)
+    for _ in range(H):
+        R = [1] + [a*b**(j-1)*sum(comb(j,i)*R[i]*R[j-i]
+             for i in range(j+1)) for j in range(1,r+1)]
+    d = T+r-1
+    return R[r]*b**d < 2**(103+r)*r**r*a**d*b**(H*r)
+\end{verbatim}
+}
+\phead{Many colors.}At $z=1/2$, we have $m_h(j)\le j!x^{j-1}$ for $j\ge1$ and $x=(h+1)/2$. Initially $j!\ge2^{j-1}$. The first moment stays one. For $j\ge2$, induction in (1) bounds the two end terms together by $j!x^{j-1}$ and each interior term by $j!x^{j-2}/2$. The sum is at most $j!(x+1/2)^{j-1}$ by the binomial theorem. Thus (2) and (5) require
+\[
+ 1\le F_H(r,T):=\frac{r!(H+1)^{r-1}2^T}{r^r\,2^{103+r}} .
+\]
+A cheaper design would satisfy $T<t_*-(r-r_*)q/16$, where $(r_*,t_*)=(7,95)$ or $(6,94)$ respectively. Since $q\ge65$, at $r=9$ or $7$ respectively this forces $T\le86$ or $89$. Direct substitution gives $F_{20}(9,86)<0.53$ and $F_{24}(7,89)<0.72$. Each further color lowers the permitted integer cap by at least four, and
+\[
+ \frac{F_H(r+1,T-4)}{F_H(r,T)}
+ =\frac{H+1}{32}\left(\frac{r}{r+1}\right)^r<1.
+\]
+This excludes all remaining repetition counts.\hfill$\square$
+\newpage
+\linespread{1.065}\selectfont
+\sect{5}{A cap that passes the uncolored test}
+For a perfect tree of height 20, hide eight leaves and allow 86 cover slots. Condition (5) requires $2^{111}$ choices. Counting all eight-element sets gives slightly more than that. We will see why \emph{no coloring} can supply the required number of transversals.
+
+\subh{Counting without colors}
+Let $P_{h,j}(x)$ count sets of $j\ge1$ leaves in a perfect tree of height $h$, with exponent equal to the cover size. Set $P_{0,1}=1$ and $P_{0,j}=0$ for $j>1$. If only one child contains selected leaves, the other child contributes one cover root. Otherwise both children contribute their own covers. Thus
+\[
+ P_{h+1,j}(x)=2xP_{h,j}(x)+\sum_{i=1}^{j-1}P_{h,i}(x)P_{h,j-i}(x).
+\]
+There is no binomial factor because the leaves are chosen as sets in two fixed subtrees. For example, $P_{2,2}=2x+4x^2$ recovers the four-leaf count on page 1. Retaining only $j\le8$ and powers through $x^{86}$ is exact for the required coefficients. Twenty iterations give
+\[
+ M=\sum_{k=0}^{86}[x^k]P_{20,8}(x)
+   =2744470056250970054305056175292416>2^{111}.
+\]
+
+\subh{Putting the colors back}
+Use (6) with $a=8$, $b=15$, $H=20$, $r=8$ and $d=93$. The result is
+\[
+ A_{86}\le U=\frac{R_{20}(8)\,15^{93}}{8^8\,8^{93}\,15^{160}},
+ \qquad \log_2 U\approx106.847281<111 .
+\]
+An integer comparison gives $1429\,U<76\,M$. Together with $2^{5291}76^{1250}<1429^{1250}$ this yields
+\[
+ \boxed{2^{5291} A_{86}^{1250}< M^{1250}} .
+\]
+For $A_{86}>0$ the loss $\log_2(M/A_{86})$ exceeds $5291/1250=4.2328$ bits. The integer inequality also covers $A_{86}=0$. This compares every coloring with the same uncolored perfect-tree benchmark. The exact best coloring remains unknown here.
+
+\subh{Why the moment matters}
+A two-leaf tree exposes a possible error in converting (2) to integers. Give each leaf its own color and set $T=0$, $z=1/2$. Both the colored and uncolored counts equal one. The survivor count is either zero or two, so $m_1(2)=2$ and $R_1(2)=8$. In the inequality
+\[
+ A_T r^r a^d b^{Hr}\le R_H(r)b^d
+\]
+both sides equal 16. Substituting the uncolored count for $R_H(r)$ would give the false inequality $16\le2$.
+
+\phead{Where the bound can lose precision.}Equation (3) counts surviving transversals even above the cap. Its AM--GM step also forgets any imbalance among surviving colors. Equality in the second step would require equal surviving populations in every outcome of positive probability. Optimizing a layout requires information about both effects.
+
+\newpage
+\sect{6}{What the 80 bytes mean}
+The general lower bound and the best uniform construction concern different sets of designs. In the uniform family, a complete heap has $L=r2^K$ leaves for $K\ge1$. Number the nodes from 1 in heap order. Leaf $j$ has color $(j-L)\bmod r$. Every transversal is a challenge, so $C=2^{rK}$ and $D=A_T$. Choose $g=\max(0,128+r-rK)$, the smallest value allowed by (4). The uniform comparison requires $L\le2^H$, $g\le25$ and $2^{rK+g}\le2^{25}A_T$.
+
+\begin{center}
+\begin{tabular}{@{}ccrrcr@{}}
+\toprule
+Height limit & $w$ & Lower bound & Uniform minimum & $(r,K,T)$ & Difference\\
+\midrule
+20 & 16 & 2,027 & 2,107 & $(7,17,100)$ & 80\\
+20 & 21 & 2,062 & 2,142 & $(7,17,100)$ & 80\\
+24 & 16 & 1,946 & 2,026 & $(6,21,99)$ & 80\\
+24 & 21 & 1,976 & 2,056 & $(6,21,99)$ & 80\\
+\bottomrule
+\end{tabular}
+\end{center}
+All costs are bytes. For example, at height 24 with $w=21$, the minimum over admissible layouts lies in $[1976,2056]$ whenever the class contains the displayed construction and satisfies the hypotheses of Corollary 2. The endpoints differ by five seed slots. No saving of five slots has been shown. A leaf limit alone implies the height limit for complete heaps, but an unbalanced full tree can be taller.
+
+\phead{Checking the witnesses.}To reproduce their counts, use the polynomial recurrence on page 5 with a nonempty color set $I$ in place of $j$. A leaf contributes one exactly for its singleton color. At a branch use $x(P_{\mathrm{left},I}+P_{\mathrm{right},I})$ plus the products $P_{\mathrm{left},J}P_{\mathrm{right},I\setminus J}$ over nonempty proper $J\subset I$. Summing through $T$ for the full set gives $\log_2 A_T\approx110.023750$ and $109.359085$, respectively. The thresholds are 110 and 109 in log units. The uniform minima also require excluding all cheaper uniform choices, a separate result of [3,4].
+
+\phead{Proof scope.}The rational pruning inequality, the four tabulated lower bounds and the strict coloring loss have Lean counterparts in \texttt{RandomSubtreePruning} [4]. The uniform results come from \texttt{UniformGridOptL20} and \texttt{UniformGridOptL24}. The real-$z$ proof and the variable-$w$ expressions above are paper arguments. The signature reductions in [3] separately assume an ideal random oracle and rely on hardness assumptions for the chosen witness relation. Counting alone cannot establish MQ or MinRank hardness, security of a concrete hash function, quantum security, or constant-time execution of compiled code.
+
+\subh{References}
+{\small\setlength{\parskip}{3pt}
+[1] C. Baum et al. \href{https://eprint.iacr.org/2024/490}{One Tree to Rule Them All: Optimizing GGM Trees and OWFs for Post-Quantum Signatures}. ASIACRYPT 2024, pp. 463--493.
+
+[2] W. C. Yang. \href{https://github.com/ycmath/inkpool-aliquot/blob/dcaf12dfc8280d47ccddbbc2acd4a18b2ca87e14/phase5_horizon/publication/paper_phase5_en.pdf}{InkPool/Aliquot: Ring-Free Post-Quantum Cryptography without Trapdoors or Secret-Dependent Signing Restarts}. December 2026, \S3 and \S6.
+
+[3] W. C. Yang. \href{https://github.com/ycmath/inkpool-aliquot/blob/dcaf12dfc8280d47ccddbbc2acd4a18b2ca87e14/phase7_breakthrough/publication_sig_floor/sig_floor_paper.pdf}{Universal Cover Floors, Layout Dominance, and Chunk-Streaming Seed-Tree Signatures}. December 2026, \S2.3 and pp. 12--13.
+
+[4] W. C. Yang. \href{https://github.com/ycmath/inkpool-aliquot/tree/dcaf12dfc8280d47ccddbbc2acd4a18b2ca87e14/phase6_frontier/h4_4_lean4/InkPoolProofs}{InkPoolProofs, Lean 4 sources}. Repository revision \texttt{dcaf12dfc828}, 2026.\par}
+\end{document}

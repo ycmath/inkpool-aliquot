@@ -1,0 +1,18 @@
+{
+  "source_commit": "dcaf12dfc8280d47ccddbbc2acd4a18b2ca87e14",
+  "as_of_KST": "2026-12-23",
+  "seed": null,
+  "python": "3.12.16",
+  "commands": [
+    "python3 check.py > replay.json",
+    "tectonic InkPool_Pruning.tex"
+  ],
+  "reference_output": "checks.json",
+  "output_pdf": "InkPool_Pruning.pdf",
+  "pdf_sha256": "64797df0624f11e4ed8c6b06c9c12e8f5b4f74cb9dbef5d01c3f1a20c368633a",
+  "input_pdfs": {
+    "paper_phase5_en.pdf": "fce910174f17f1303ee03123fe61a8ae5fb850c64b5ce6275f00f458922536a1",
+    "sig_floor_paper.pdf": "f39ed64de070b806cb5faefa2bb3d2f145c9142d1d3d298be32a30d0dc249494"
+  },
+  "pdf_build": "XeLaTeX, two passes, 2026-12-27"
+}
