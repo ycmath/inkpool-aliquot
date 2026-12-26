@@ -1,0 +1,126 @@
+{
+  "cases": {
+    "A": {
+      "outcomes": 3,
+      "positive_source_dimension": 0,
+      "interacting_rank": 0,
+      "sign_choices": 12,
+      "negative_sums": 0,
+      "zero_sums": 2,
+      "cross_term_necessary": 0
+    },
+    "AC": {
+      "outcomes": 15,
+      "positive_source_dimension": 0,
+      "interacting_rank": 0,
+      "sign_choices": 120,
+      "negative_sums": 0,
+      "zero_sums": 30,
+      "cross_term_necessary": 0
+    },
+    "AB": {
+      "outcomes": 15,
+      "positive_source_dimension": 0,
+      "interacting_rank": 0,
+      "sign_choices": 120,
+      "negative_sums": 0,
+      "zero_sums": 12,
+      "cross_term_necessary": 0
+    },
+    "AA": {
+      "outcomes": 105,
+      "positive_source_dimension": 54,
+      "interacting_rank": 0,
+      "sign_choices": 1680,
+      "negative_sums": 0,
+      "zero_sums": 684,
+      "cross_term_necessary": 0
+    },
+    "AD": {
+      "outcomes": 105,
+      "positive_source_dimension": 0,
+      "interacting_rank": 7,
+      "sign_choices": 1680,
+      "negative_sums": 26,
+      "zero_sums": 432,
+      "cross_term_necessary": 0
+    },
+    "AAA": {
+      "outcomes": 10395,
+      "positive_source_dimension": 4926,
+      "interacting_rank": 0,
+      "sign_choices": 665280,
+      "negative_sums": 6464,
+      "zero_sums": 241944,
+      "cross_term_necessary": 0
+    },
+    "AAC": {
+      "outcomes": 945,
+      "positive_source_dimension": 486,
+      "interacting_rank": 0,
+      "sign_choices": 30240,
+      "negative_sums": 0,
+      "zero_sums": 13308,
+      "cross_term_necessary": 0
+    },
+    "AAD": {
+      "outcomes": 10395,
+      "positive_source_dimension": 5346,
+      "interacting_rank": 1161,
+      "sign_choices": 665280,
+      "negative_sums": 16932,
+      "zero_sums": 258912,
+      "cross_term_necessary": 0
+    },
+    "AAB": {
+      "outcomes": 945,
+      "positive_source_dimension": 174,
+      "interacting_rank": 0,
+      "sign_choices": 30240,
+      "negative_sums": 0,
+      "zero_sums": 6456,
+      "cross_term_necessary": 0
+    },
+    "DD": {
+      "outcomes": 105,
+      "positive_source_dimension": 0,
+      "interacting_rank": 45,
+      "sign_choices": 1680,
+      "negative_sums": 158,
+      "zero_sums": 624,
+      "cross_term_necessary": 0
+    },
+    "DC": {
+      "outcomes": 15,
+      "positive_source_dimension": 0,
+      "interacting_rank": 5,
+      "sign_choices": 120,
+      "negative_sums": 9,
+      "zero_sums": 48,
+      "cross_term_necessary": 0
+    },
+    "two_bridge_interaction": {
+      "outcomes": 1,
+      "positive_source_dimension": 1,
+      "interacting_rank": 1,
+      "sign_choices": 1024,
+      "negative_sums": 0,
+      "zero_sums": 768,
+      "cross_term_necessary": 256
+    }
+  },
+  "chain_lengths": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ]
+}

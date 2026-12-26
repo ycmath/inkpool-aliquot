@@ -1,0 +1,14 @@
+Fresh results in <fresh-output-directory>
+MATCH exact/threshold.json
+MATCH exact/distinct.json
+MATCH exact/same_size.json
+MATCH exact/anchors.json
+MATCH exact/scaling.json
+MATCH exact/roots.json
+MATCH extra/gap/gap.json
+MATCH extra/gap/trades.jsonl
+MATCH extra/parallel/parallel.json
+MATCH extra/parallel/inertia.json
+MATCH extra/repeat/repeated.json
+MATCH extra/repeat/sparse_copies.json
+ALL 12 OUTPUTS MATCHED

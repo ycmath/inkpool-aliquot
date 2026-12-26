@@ -1,0 +1,927 @@
+{
+  "seed": null,
+  "convention": "characters XOR to the prescribed offset",
+  "cases": [
+    {
+      "case": "four_equal",
+      "ranks": [
+        2,
+        2
+      ],
+      "edges": [
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "total_injection_count": 576,
+      "offsets": 16,
+      "subprofile_offsets": 81,
+      "full_count_histogram": {
+        "0": 8,
+        "64": 6,
+        "96": 2
+      },
+      "kernel_dimension": 3,
+      "threshold": 2,
+      "filtration": [
+        {
+          "k": 0,
+          "dimension": 0,
+          "normalized_mse": "29/27"
+        },
+        {
+          "k": 2,
+          "dimension": 3,
+          "normalized_mse": "0"
+        }
+      ]
+    },
+    {
+      "case": "axes_plus_sum_2",
+      "ranks": [
+        2,
+        2
+      ],
+      "edges": [
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          2,
+          2
+        ],
+        [
+          0,
+          1,
+          3,
+          3
+        ]
+      ],
+      "total_injection_count": 576,
+      "offsets": 8,
+      "subprofile_offsets": 27,
+      "full_count_histogram": {
+        "64": 4,
+        "80": 4
+      },
+      "kernel_dimension": 1,
+      "threshold": 3,
+      "filtration": [
+        {
+          "k": 0,
+          "dimension": 0,
+          "normalized_mse": "1/81"
+        },
+        {
+          "k": 3,
+          "dimension": 1,
+          "normalized_mse": "0"
+        }
+      ]
+    },
+    {
+      "case": "axes_plus_sum_3",
+      "ranks": [
+        3,
+        3
+      ],
+      "edges": [
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          2,
+          2
+        ],
+        [
+          0,
+          1,
+          4,
+          4
+        ],
+        [
+          0,
+          1,
+          7,
+          7
+        ]
+      ],
+      "total_injection_count": 2822400,
+      "offsets": 16,
+      "subprofile_offsets": 81,
+      "full_count_histogram": {
+        "176256": 8,
+        "176544": 8
+      },
+      "kernel_dimension": 1,
+      "threshold": 4,
+      "filtration": [
+        {
+          "k": 0,
+          "dimension": 0,
+          "normalized_mse": "1/1500625"
+        },
+        {
+          "k": 4,
+          "dimension": 1,
+          "normalized_mse": "0"
+        }
+      ]
+    },
+    {
+      "case": "axes_plus_sum_4",
+      "ranks": [
+        4,
+        4
+      ],
+      "edges": [
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          2,
+          2
+        ],
+        [
+          0,
+          1,
+          4,
+          4
+        ],
+        [
+          0,
+          1,
+          8,
+          8
+        ],
+        [
+          0,
+          1,
+          15,
+          15
+        ]
+      ],
+      "total_injection_count": 274743705600,
+      "offsets": 32,
+      "subprofile_offsets": 243,
+      "full_count_histogram": {
+        "8585736192": 16,
+        "8585745408": 16
+      },
+      "kernel_dimension": 1,
+      "threshold": 5,
+      "filtration": [
+        {
+          "k": 0,
+          "dimension": 0,
+          "normalized_mse": "1/3471607400625"
+        },
+        {
+          "k": 5,
+          "dimension": 1,
+          "normalized_mse": "0"
+        }
+      ]
+    },
+    {
+      "case": "repeated_and_triple_3",
+      "ranks": [
+        3,
+        3
+      ],
+      "edges": [
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          2,
+          2
+        ],
+        [
+          0,
+          1,
+          4,
+          4
+        ],
+        [
+          0,
+          1,
+          6,
+          6
+        ]
+      ],
+      "total_injection_count": 45158400,
+      "offsets": 32,
+      "subprofile_offsets": 243,
+      "full_count_histogram": {
+        "1379328": 8,
+        "1385472": 8,
+        "1436672": 8,
+        "1443328": 8
+      },
+      "kernel_dimension": 2,
+      "threshold": 3,
+      "filtration": [
+        {
+          "k": 0,
+          "dimension": 0,
+          "normalized_mse": "51251/121550625"
+        },
+        {
+          "k": 2,
+          "dimension": 1,
+          "normalized_mse": "626/121550625"
+        },
+        {
+          "k": 3,
+          "dimension": 2,
+          "normalized_mse": "0"
+        }
+      ]
+    },
+    {
+      "case": "repeated_and_triple_4",
+      "ranks": [
+        4,
+        4
+      ],
+      "edges": [
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          2,
+          2
+        ],
+        [
+          0,
+          1,
+          4,
+          4
+        ],
+        [
+          0,
+          1,
+          6,
+          6
+        ]
+      ],
+      "total_injection_count": 274743705600,
+      "offsets": 32,
+      "subprofile_offsets": 243,
+      "full_count_histogram": {
+        "8546803712": 8,
+        "8548360192": 8,
+        "8623120384": 8,
+        "8624678912": 8
+      },
+      "kernel_dimension": 2,
+      "threshold": 3,
+      "filtration": [
+        {
+          "k": 0,
+          "dimension": 0,
+          "normalized_mse": "5556885283/281200199450625"
+        },
+        {
+          "k": 2,
+          "dimension": 1,
+          "normalized_mse": "2313442/281200199450625"
+        },
+        {
+          "k": 3,
+          "dimension": 2,
+          "normalized_mse": "0"
+        }
+      ]
+    },
+    {
+      "case": "triangle_repeated",
+      "ranks": [
+        2,
+        3,
+        4
+      ],
+      "edges": [
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          1,
+          1
+        ],
+        [
+          2,
+          0,
+          1,
+          1
+        ]
+      ],
+      "total_injection_count": 161280,
+      "offsets": 8,
+      "subprofile_offsets": 27,
+      "full_count_histogram": {
+        "20096": 4,
+        "20224": 4
+      },
+      "kernel_dimension": 1,
+      "threshold": 3,
+      "filtration": [
+        {
+          "k": 0,
+          "dimension": 0,
+          "normalized_mse": "1/99225"
+        },
+        {
+          "k": 3,
+          "dimension": 1,
+          "normalized_mse": "0"
+        }
+      ]
+    },
+    {
+      "case": "mixed_3_4_short",
+      "ranks": [
+        3,
+        4
+      ],
+      "edges": [
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          4,
+          4
+        ],
+        [
+          0,
+          1,
+          6,
+          7
+        ]
+      ],
+      "total_injection_count": 3522355200,
+      "offsets": 32,
+      "subprofile_offsets": 243,
+      "full_count_histogram": {
+        "110023680": 16,
+        "110123520": 16
+      },
+      "kernel_dimension": 1,
+      "threshold": 3,
+      "filtration": [
+        {
+          "k": 0,
+          "dimension": 0,
+          "normalized_mse": "1/4862025"
+        },
+        {
+          "k": 3,
+          "dimension": 1,
+          "normalized_mse": "0"
+        }
+      ]
+    },
+    {
+      "case": "mixed_3_4_short_b",
+      "ranks": [
+        3,
+        4
+      ],
+      "edges": [
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2,
+          4
+        ],
+        [
+          0,
+          1,
+          4,
+          8
+        ],
+        [
+          0,
+          1,
+          6,
+          12
+        ]
+      ],
+      "total_injection_count": 3522355200,
+      "offsets": 32,
+      "subprofile_offsets": 243,
+      "full_count_histogram": {
+        "110023680": 16,
+        "110123520": 16
+      },
+      "kernel_dimension": 1,
+      "threshold": 3,
+      "filtration": [
+        {
+          "k": 0,
+          "dimension": 0,
+          "normalized_mse": "1/4862025"
+        },
+        {
+          "k": 3,
+          "dimension": 1,
+          "normalized_mse": "0"
+        }
+      ]
+    },
+    {
+      "case": "mixed_3_4_zero",
+      "ranks": [
+        3,
+        4
+      ],
+      "edges": [
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2,
+          4
+        ],
+        [
+          0,
+          1,
+          4,
+          8
+        ],
+        [
+          0,
+          1,
+          6,
+          13
+        ]
+      ],
+      "total_injection_count": 3522355200,
+      "offsets": 32,
+      "subprofile_offsets": 243,
+      "full_count_histogram": {
+        "110073600": 32
+      },
+      "kernel_dimension": 0,
+      "threshold": 0,
+      "filtration": [
+        {
+          "k": 0,
+          "dimension": 0,
+          "normalized_mse": "0"
+        }
+      ]
+    },
+    {
+      "case": "mixed_3_4",
+      "ranks": [
+        3,
+        4
+      ],
+      "edges": [
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2,
+          4
+        ],
+        [
+          0,
+          1,
+          4,
+          8
+        ],
+        [
+          0,
+          1,
+          6,
+          15
+        ]
+      ],
+      "total_injection_count": 3522355200,
+      "offsets": 32,
+      "subprofile_offsets": 243,
+      "full_count_histogram": {
+        "110072832": 16,
+        "110074368": 16
+      },
+      "kernel_dimension": 1,
+      "threshold": 5,
+      "filtration": [
+        {
+          "k": 0,
+          "dimension": 0,
+          "normalized_mse": "1/20542055625"
+        },
+        {
+          "k": 5,
+          "dimension": 1,
+          "normalized_mse": "0"
+        }
+      ]
+    },
+    {
+      "case": "ladder_2",
+      "ranks": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "edges": [
+        [
+          0,
+          2,
+          1,
+          1
+        ],
+        [
+          1,
+          3,
+          1,
+          1
+        ],
+        [
+          0,
+          2,
+          2,
+          2
+        ],
+        [
+          1,
+          3,
+          2,
+          2
+        ],
+        [
+          0,
+          1,
+          3,
+          3
+        ],
+        [
+          2,
+          3,
+          3,
+          3
+        ]
+      ],
+      "total_injection_count": 331776,
+      "offsets": 64,
+      "subprofile_offsets": 729,
+      "full_count_histogram": {
+        "5120": 32,
+        "5248": 32
+      },
+      "kernel_dimension": 1,
+      "threshold": 6,
+      "filtration": [
+        {
+          "k": 0,
+          "dimension": 0,
+          "normalized_mse": "1/6561"
+        },
+        {
+          "k": 6,
+          "dimension": 1,
+          "normalized_mse": "0"
+        }
+      ],
+      "ordinary_dimension": 3,
+      "ordinary_generators_le_4": [
+        5,
+        10,
+        51
+      ]
+    },
+    {
+      "case": "ladder_3",
+      "ranks": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "edges": [
+        [
+          0,
+          3,
+          1,
+          1
+        ],
+        [
+          1,
+          4,
+          1,
+          1
+        ],
+        [
+          2,
+          5,
+          1,
+          1
+        ],
+        [
+          0,
+          3,
+          2,
+          2
+        ],
+        [
+          2,
+          5,
+          2,
+          2
+        ],
+        [
+          0,
+          1,
+          3,
+          2
+        ],
+        [
+          1,
+          2,
+          3,
+          3
+        ],
+        [
+          3,
+          4,
+          3,
+          2
+        ],
+        [
+          4,
+          5,
+          3,
+          3
+        ]
+      ],
+      "total_injection_count": 191102976,
+      "offsets": 512,
+      "subprofile_offsets": 19683,
+      "full_count_histogram": {
+        "372736": 256,
+        "373760": 256
+      },
+      "kernel_dimension": 1,
+      "threshold": 9,
+      "filtration": [
+        {
+          "k": 0,
+          "dimension": 0,
+          "normalized_mse": "1/531441"
+        },
+        {
+          "k": 9,
+          "dimension": 1,
+          "normalized_mse": "0"
+        }
+      ],
+      "ordinary_dimension": 4,
+      "ordinary_generators_le_4": [
+        9,
+        20,
+        163,
+        326
+      ]
+    },
+    {
+      "case": "ladder_4",
+      "ranks": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "edges": [
+        [
+          0,
+          4,
+          1,
+          1
+        ],
+        [
+          1,
+          5,
+          1,
+          1
+        ],
+        [
+          2,
+          6,
+          1,
+          1
+        ],
+        [
+          3,
+          7,
+          1,
+          1
+        ],
+        [
+          0,
+          4,
+          2,
+          2
+        ],
+        [
+          3,
+          7,
+          2,
+          2
+        ],
+        [
+          0,
+          1,
+          3,
+          2
+        ],
+        [
+          1,
+          2,
+          3,
+          2
+        ],
+        [
+          2,
+          3,
+          3,
+          3
+        ],
+        [
+          4,
+          5,
+          3,
+          2
+        ],
+        [
+          5,
+          6,
+          3,
+          2
+        ],
+        [
+          6,
+          7,
+          3,
+          3
+        ]
+      ],
+      "total_injection_count": 110075314176,
+      "offsets": 4096,
+      "subprofile_offsets": 531441,
+      "full_count_histogram": {
+        "26869760": 2048,
+        "26877952": 2048
+      },
+      "kernel_dimension": 1,
+      "threshold": 12,
+      "filtration": [
+        {
+          "k": 0,
+          "dimension": 0,
+          "normalized_mse": "1/43046721"
+        },
+        {
+          "k": 12,
+          "dimension": 1,
+          "normalized_mse": "0"
+        }
+      ],
+      "ordinary_dimension": 5,
+      "ordinary_generators_le_4": [
+        17,
+        40,
+        579,
+        1158,
+        2316
+      ]
+    }
+  ],
+  "total_offsets": 4944,
+  "total_subprofile_offsets": 553770
+}

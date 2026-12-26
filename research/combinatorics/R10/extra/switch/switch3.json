@@ -1,0 +1,238 @@
+{
+  "config": {
+    "seed": null,
+    "arithmetic": "exact integers and fractions",
+    "small_M": [
+      1,
+      7
+    ],
+    "large_M_start": 8,
+    "output": "switch3.json"
+  },
+  "ratio_sanity": 3116,
+  "small": {
+    "counts": {
+      "before_repair_negative": 17,
+      "level2_states": 1066,
+      "level3_endpoint_tests": 1687
+    },
+    "minimum_after_excluding_special": "6",
+    "coarse_failures_before_two_step": [
+      [
+        1,
+        0,
+        3,
+        3,
+        0,
+        3,
+        "-3"
+      ]
+    ],
+    "minimum_paths_per_ordered_pair_special": 4
+  },
+  "large": {
+    "polynomials": 22,
+    "total_coefficients": 2376,
+    "minimum": 0,
+    "details": [
+      {
+        "a": 0,
+        "j0": 0,
+        "j1": 0,
+        "count": 108,
+        "positive": 95,
+        "minimum": 0,
+        "minimum_nonzero": 1866240
+      },
+      {
+        "a": 1,
+        "j0": 0,
+        "j1": 0,
+        "count": 108,
+        "positive": 95,
+        "minimum": 0,
+        "minimum_nonzero": 1866240
+      },
+      {
+        "a": 1,
+        "j0": 0,
+        "j1": 1,
+        "count": 108,
+        "positive": 95,
+        "minimum": 0,
+        "minimum_nonzero": 1866240
+      },
+      {
+        "a": 1,
+        "j0": 1,
+        "j1": 0,
+        "count": 108,
+        "positive": 95,
+        "minimum": 0,
+        "minimum_nonzero": 1866240
+      },
+      {
+        "a": 1,
+        "j0": 1,
+        "j1": 1,
+        "count": 108,
+        "positive": 95,
+        "minimum": 0,
+        "minimum_nonzero": 1866240
+      },
+      {
+        "a": 2,
+        "j0": 0,
+        "j1": 0,
+        "count": 108,
+        "positive": 95,
+        "minimum": 0,
+        "minimum_nonzero": 1866240
+      },
+      {
+        "a": 2,
+        "j0": 0,
+        "j1": 2,
+        "count": 108,
+        "positive": 95,
+        "minimum": 0,
+        "minimum_nonzero": 1866240
+      },
+      {
+        "a": 2,
+        "j0": 2,
+        "j1": 0,
+        "count": 108,
+        "positive": 95,
+        "minimum": 0,
+        "minimum_nonzero": 1866240
+      },
+      {
+        "a": 2,
+        "j0": 2,
+        "j1": 2,
+        "count": 108,
+        "positive": 95,
+        "minimum": 0,
+        "minimum_nonzero": 1866240
+      },
+      {
+        "a": 3,
+        "j0": 0,
+        "j1": 0,
+        "count": 108,
+        "positive": 95,
+        "minimum": 0,
+        "minimum_nonzero": 1451520
+      },
+      {
+        "a": 3,
+        "j0": 0,
+        "j1": 3,
+        "count": 108,
+        "positive": 95,
+        "minimum": 0,
+        "minimum_nonzero": 1451520
+      },
+      {
+        "a": 3,
+        "j0": 3,
+        "j1": 0,
+        "count": 108,
+        "positive": 95,
+        "minimum": 0,
+        "minimum_nonzero": 1866240
+      },
+      {
+        "a": 3,
+        "j0": 3,
+        "j1": 3,
+        "count": 108,
+        "positive": 95,
+        "minimum": 0,
+        "minimum_nonzero": 1866240
+      },
+      {
+        "a": 4,
+        "j0": 1,
+        "j1": 1,
+        "count": 108,
+        "positive": 95,
+        "minimum": 0,
+        "minimum_nonzero": 967680
+      },
+      {
+        "a": 4,
+        "j0": 1,
+        "j1": 3,
+        "count": 108,
+        "positive": 95,
+        "minimum": 0,
+        "minimum_nonzero": 967680
+      },
+      {
+        "a": 4,
+        "j0": 3,
+        "j1": 1,
+        "count": 108,
+        "positive": 95,
+        "minimum": 0,
+        "minimum_nonzero": 1866240
+      },
+      {
+        "a": 4,
+        "j0": 3,
+        "j1": 3,
+        "count": 108,
+        "positive": 95,
+        "minimum": 0,
+        "minimum_nonzero": 1866240
+      },
+      {
+        "a": 5,
+        "j0": 2,
+        "j1": 2,
+        "count": 108,
+        "positive": 95,
+        "minimum": 0,
+        "minimum_nonzero": 483840
+      },
+      {
+        "a": 5,
+        "j0": 2,
+        "j1": 3,
+        "count": 108,
+        "positive": 95,
+        "minimum": 0,
+        "minimum_nonzero": 483840
+      },
+      {
+        "a": 5,
+        "j0": 3,
+        "j1": 2,
+        "count": 108,
+        "positive": 95,
+        "minimum": 0,
+        "minimum_nonzero": 1866240
+      },
+      {
+        "a": 5,
+        "j0": 3,
+        "j1": 3,
+        "count": 108,
+        "positive": 95,
+        "minimum": 0,
+        "minimum_nonzero": 1866240
+      },
+      {
+        "a": 6,
+        "j0": 3,
+        "j1": 3,
+        "count": 108,
+        "positive": 94,
+        "minimum": 0,
+        "minimum_nonzero": 1866240
+      }
+    ]
+  }
+}

@@ -1,0 +1,302 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=14pt,headsep=10mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,hyperref}
+\definecolor{ink}{HTML}{173449}
+\definecolor{sea}{HTML}{145984}
+\definecolor{pale}{HTML}{EEF5FA}
+\hypersetup{pdftitle={When do lower margins determine a matching count?},pdfauthor={Won Chul Yang, working draft},colorlinks=true,linkcolor=sea,urlcolor=sea}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.17}
+\setlength{\emergencystretch}{1.4em}
+\makeatletter
+\def\ps@note{\def\@oddhead{\small\sffamily\color{sea}COMBINATORICS\quad / \quad RESEARCH NOTE 06\hfil\color{ink}Balanced cuts}
+\def\@oddfoot{\small\sffamily\color{ink}Working draft\quad\textperiodcentered\quad 24 December 2026\hfil\color{sea}\thepage}
+\let\@evenfoot\@oddfoot\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{note}
+\newcommand{\head}[2]{\newpage\pdfbookmark[1]{#2}{p#1}{\color{sea}\sffamily\bfseries #1\par}\vspace{1mm}{\color{ink}\sffamily\LARGE\bfseries #2\par}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{1.5mm}{\sffamily\bfseries\large\color{sea}#1}\par\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par}
+\newcommand{\E}{\mathbb E}
+\newcommand{\fin}{\hfill\(\square\)}
+\linespread{1.10}\begin{document}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Id}{\mathrm{Id}}
+
+\newcommand{\abs}[1]{\left|#1\right|}
+\pdfbookmark[1]{Main result}{front}
+{\color{ink}\sffamily\bfseries\fontsize{24}{28}\selectfont\raggedright When do lower margins determine\\a matching count?\par}
+\vspace{2mm}
+{\sffamily Won Chul Yang\quad\textcolor{sea}{/}\quad Author review copy}\par
+\vspace{2mm}
+
+Each of four labeled cuts splits the same twelve colors into equal halves. In each round choose one color from each half, using no color twice in the four rounds. Suppose we know, for every three cuts, how many colors have each of the eight possible sign patterns. Can we count the lists of choices?
+
+Two tables with exactly that information in common give $110{,}880$ and $111{,}024$ lists. Twelve is the first number of colors for which this can happen. We explain why, and give the threshold for any number of cuts.
+
+\sub{Two ways of choosing colors}
+Let $I=\{1,\ldots,s\}$ with $s\ge2$. The $n$ colors of $P$ carry signs $a_i(c)\in\{-1,1\}$. Write $F(P)$ for the number of lists above, with $s$ rounds. For a second statistic, take just one color per round, with either sign, still without replacement. Sum the products of the chosen signs,
+\[
+ H(P)=\sum_{\phi:I\hookrightarrow P}\ \prod_{i\in I}a_i(\phi(i)).
+\]
+The margin on $J\subseteq I$ is the histogram of sign words restricted to $J$. Throughout, cuts have fixed orientations when margins are compared.
+
+\boxnote{\lead{Main theorem}If $P,Q$ agree on every proper margin, then
+\[
+ F(P)-F(Q)=\frac{(-1)^s}{2^{s+1}}\left(H(P)^2-H(Q)^2\right).
+\]
+Among balanced cuts, the smallest number of colors for which the two counts can differ is
+\[
+ n_{\min}(s)=2^{s-1}+2\lceil s/2\rceil .
+\]
+The identity itself allows unbalanced cuts.}
+
+The proof uses an elementary symmetry of polynomials counting distinct choices. With two orders of margins missing, a matrix of pairwise inner products controls the curvature of the count. From seven rounds onward its two blocks always have opposite signs whenever two distinct integer tables are possible.
+
+\head{01}{The first difference at four cuts}
+Write the signs of a color as a word of length four. Words of product $+1$ form $E$ and those of product $-1$ form $O$. Each has eight members. Start with four distinct colors having words
+\[
+                 X=\{++++,++++,----,----\}.
+\]
+Add one copy of every word of $E$ to make $P$, or of $O$ to make $Q$. Equal words always represent distinct colors. After deleting any coordinate, either addition supplies one copy of every three-letter word. Both tables are balanced.
+
+\sub{What stays visible?}
+Every count using at most three labels is the same. Indeed, a matching on those labels uses only the restricted words, whose multiplicities agree. The two tables even agree on the numbers of colors in every cell of each triple, a stronger requirement than equality of triple matching counts.
+
+In $X$ every bijection from the four rounds to the four colors has positive product, so $H(X)=4!=24$. Our key identity, proved next, is
+\[
+          F(X+E)-F(X+O)=-3!\,H(X)=-144.
+\]
+Here and below addition means multiset union. Direct enumeration by filling slots one color at a time gives the following values.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Table & Colors & $H$ & $F$\\ \midrule
+$X+E$ &12&$-24$&$110{,}880$\\
+$X+O$ &12&$72$&$111{,}024$\\
+$E+E$ &16&$-96$&$2{,}614{,}336$\\
+$E+O$ &16&$0$&$2{,}614{,}048$\\
+$O+O$ &16&$96$&$2{,}614{,}336$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last three rows share another set of proper margins. They show why a change to the table need not change the count. In particular the two endpoints of this three-table family give the same answer.
+
+\boxnote{\lead{Scope}These examples concern exact recovery from lower margins. An inequality using pairs or triples may still hold on every member of the family. No partition into endpoint blocks is imposed here.}
+
+\head{02}{An alternating difference has only one term}
+For general $s$ let $E,O$ be the two product classes. If the multiplicity difference of two tables has zero proper margins, the two entries obtained by changing any one sign sum to zero. Starting at the all-positive word, the difference must therefore be $q\prod_i w_i$ on a word $w$. After interchanging the two tables if necessary, they have the form
+\[
+                     P=X+qE,\qquad Q=X+qO
+\]
+with $q$ a nonnegative integer. The table $X$ consists of their common multiplicities.
+
+\sub{A polynomial for distinct choices}
+Introduce variables $x_{i,+},x_{i,-}$ with every variable squared equal to zero. Use rational coefficients and commuting variables. Put
+\[
+ L(P)=\prod_{c\in P}\left(1+\sum_{i\in I}x_{i,a_i(c)}\right),
+ \qquad D=\prod_{i\in I}(x_{i,+}-x_{i,-}).
+\]
+Each factor supplies at most one slot. The coefficient of all $2s$ variables is $F(P)$. The coefficient of $\prod_i x_{i,w_i}$ counts single choices with signs $w$. Weighting these coefficients by $\prod_i w_i$ and adding gives $H(P)$.
+
+\boxnote{\lead{Alternation lemma}
+$L(qE)-L(qO)=q(-1)^{s-1}(s-1)!\,D$.}
+
+\lead{Proof}Exchange $x_{i,+}$ and $x_{i,-}$ for any one $i$. The difference changes sign. A monomial containing both variables or neither stays fixed and must have coefficient zero. All surviving monomials therefore have one variable from each row, and their signs alternate. It remains to compute the coefficient of the all-positive monomial.
+
+Take the finite logarithm of each product, using $\log(1+u)=\sum_{j\ge1}(-1)^{j-1}u^j/j$ for nilpotent $u$. The difference of the logarithms has the same alternation, so starts at degree $s$. Exponentiating preserves its degree-$s$ difference, since each logarithm has zero constant term. Only the all-positive word contributes to the requested logarithmic coefficient. It occurs $q$ times on one side and gives $(-1)^{s-1}s!/s$ each time.\fin
+
+\head{03}{The common colors measure the difference}
+Multiply the alternation lemma by $L(X)$. To fill all slots after choosing one term of $D$, the common colors must fill exactly the opposite slots. Reversing all $s$ signs multiplies their product by $(-1)^s$. Consequently
+\[
+                    F(P)-F(Q)=-q(s-1)!\,H(X).                 \tag{1}
+\]
+For $H$ itself the difference is read off at degree $s$. Each of the $2^s$ monomials of $D$ contributes the same signed value, so
+\[
+                H(P)-H(Q)=q(-1)^{s-1}2^s(s-1)!.              \tag{2}
+\]
+For a nonempty proper subset of rows, the signed single-choice sum on $qE$ is zero. Flip one used and one unused coordinate. This permutes the colors and reverses the sign of every summand. The same holds for $qO$. For the full row set a flip of just one coordinate exchanges the two tables and reverses the product. Splitting the single choices according to which rows use common colors therefore gives
+\[
+                         H(P)+H(Q)=2H(X).                     \tag{3}
+\]
+Multiplying (2) by (3) and using (1) proves the square identity, including $q=0$.
+
+\sub{All feasible values on fixed margins}
+Let $P_0$ be any table with the given margins. Add $t\prod_i w_i$ to the multiplicity of each word $w$. The feasible integers range from minus the smallest entry on $E$ to the smallest entry on $O$. These tables $P_t$ exhaust the possibilities. With $b=(-1)^{s-1}2^s(s-1)!$,
+\[
+ H(P_t)=H(P_0)+bt,\qquad
+ F(P_t)=F(P_0)+\frac{(-1)^s}{2^{s+1}}
+               \left[(H(P_0)+bt)^2-H(P_0)^2\right].
+\]
+Thus $F$ is strictly convex along this line for even $s$ and strictly concave for odd $s$. The second difference is $(-1)^s2^s((s-1)!)^2$. The extrema can be found by checking the endpoints and the feasible integers closest to $-H(P_0)/b$.
+
+\boxnote{At fixed proper margins, $|H|$ is both sufficient and necessary for the value of $F$. The sign of $H$ need not be recoverable from that value.}
+
+\head{04}{The sharp number of colors}
+Suppose $P,Q$ are balanced and $F(P)\ne F(Q)$. Then $q\ge1$. Both product classes are balanced because $s\ge2$, so the common table $X$ is balanced as well. By (1) it admits an injection from all $s$ rows. Its size is even and at least $s$. Hence
+\[
+                  n=q2^{s-1}+|X|\ge 2^{s-1}+2\lceil s/2\rceil .
+\]
+We attain the bound with $q=1$ in both parities.
+
+\sub{Even number of rounds}
+Use $s/2$ all-positive and $s/2$ all-negative common colors. Every injection is a bijection and all products agree. Thus $H(X)=(-1)^{s/2}s!$.
+
+\sub{Odd number of rounds}
+On $s+1$ common colors construct three balanced rows $A,B,C$. Use the four words of product $+1$ once each, followed by $(s-3)/2$ pairs of opposite words. Then $\sum_c A_cB_cC_c=4$. Use row $A$ in $s-2$ rounds and use $B,C$ once each.
+
+Write $b,c$ for the colors assigned to $B,C$ and $h$ for the unused color. The other colors can be assigned in $(s-2)!$ orders. With $U=\prod_x A_x=(-1)^{(s+1)/2}$, balance gives
+\[
+\begin{aligned}
+ H(X)&=(s-2)!\,U\sum_{b\ne c}B_b C_c A_b A_c
+                         \sum_{h\notin\{b,c\}} A_h\\
+ & =-(s-2)!\,U\sum_{b\ne c}B_b C_c(A_b+A_c)\\
+ & =2(s-2)!\,U\sum_x A_x B_x C_x=8(s-2)!\,U .
+\end{aligned}
+\]
+For the penultimate equality, the unrestricted double sums vanish by balance of $B$ and $C$, leaving the two diagonal terms. This completes the proof.\fin
+
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Rounds $s$&2&3&4&5&6\\\midrule
+First size $n_{\min}$&4&8&12&22&38\\
+$F(X+E)-F(X+O)$&2&$-16$&$-144$&$1{,}152$&$86{,}400$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are thresholds for equality of all proper \emph{histograms}. Matching counts alone give coarser observations.
+
+\head{05}{One fewer order of information}
+Now fix all margins through size $s-2$, with $s\ge4$ and balanced rows. For each $S\subseteq I$ put $M_S=\sum_c\prod_{i\in S} a_i(c)$. The identity
+\[
+ N(w)=2^{-s}\sum_{S\subseteq I} M_S\prod_{i\in S}w_i
+\]
+recovers the word multiplicities, by expanding the indicator of a word. Thus the free coordinates are $z_0=M_I$ and $z_i=M_{I\setminus\{i\}}$ for $1\le i\le s$. They can vary only where all $N(w)$ remain nonnegative integers.
+
+For derivatives extend $L$ polynomially by writing it as the exponential of $\sum_w N(w)\log(1+\sum_i x_{i,w_i})$. All series terminate. Set
+\[
+ G_{ij}=\sum_c a_i(c)a_j(c),\quad m=s-1,\quad
+ \lambda=n+m^2-2(n/2-m)^2.
+\]
+Here $m$ abbreviates $s-1$ only in this calculation. The entire matrix $G$, including $G_{ii}=n$, is fixed by the known margins.
+
+\boxnote{\lead{Curvature theorem}On these coordinates $F$ has degree at most two. Its Hessian is
+\[
+ \nabla_z^2 F=\frac{(-1)^s((s-2)!)^2}{2^s}
+ \begin{pmatrix}m^2&0\\0&\lambda\,\Id_s-G\end{pmatrix}.
+ \tag{4}
+\]
+The linear and constant terms can depend on other fixed margins.}
+
+\sub{A table with both signs of curvature}
+Take one copy of each four-letter word. Here $n=16$, $G=16\Id_4$ and $\lambda=-25$. The scalar block inside (4) is $9$, the other is $-41\Id_4$. For a set $S$ of three or four rows change the multiplicity of word $w$ from one to $1\pm\prod_{i\in S}w_i$. All pair margins stay fixed. The two choices of sign have the same count by a coordinate flip. The only changed coordinate is $M_S=\pm16$.
+\[
+\begin{array}{c|rrr}
+&\text{Original}& |S|=3 & |S|=4\\\hline
+F&2{,}614{,}048 &2{,}612{,}736&2{,}614{,}336\\
+\text{Change}&0&-1{,}312&+288
+\end{array}
+\]
+All three are actual integer tables. Thus a single convexity direction cannot describe the larger family.
+
+\head{06}{Why the Gram matrix appears}
+Set $p_i=(x_{i,+}+x_{i,-})/2$, $d_i=(x_{i,+}-x_{i,-})/2$ and $X_i=x_{i,+}x_{i,-}$. Then $p_i d_i=0$ and $p_i^2=-d_i^2=X_i/2$. Use subscripts on products to indicate sets of rows. For a single word, the summand in its logarithm uses $p_i+w_i d_i$ in row $i$. This expression squares to zero, so
+\[
+ \log L=\sum_{\varnothing\ne A\subseteq I}
+ (-1)^{|A|-1}(|A|-1)!\sum_{S\subseteq A} M_S\, d_S p_{A\setminus S}.       \tag{5}
+\]
+For $c=(-1)^{s-2}(s-2)!$ the respective derivatives of this logarithm are
+\[
+    D_0=-mc\,d_I,\qquad D_i=c\, d_{I\setminus\{i\}}(1-m p_i).
+\]
+Each uses at least $s-1$ slots. Three derivatives of $L$ multiply it by three such factors and give zero since $3(s-1)>2s$. For the second derivatives take the coefficient of $X_I$ in $L D_iD_j$.
+
+\sub{Four possible entries}
+Divide each entry by $c^2(-1/2)^s$. Squaring $D_0$ gives $m^2$. Multiplying it by $D_i$ leaves a single signed choice in row $i$, of sum zero by balance.
+
+For $D_i^2$ all other rows are full. In row $i$ the restricted polynomial is $1+n p_i+(n/2)^2 X_i$. Its product with $(1-m p_i)^2$ has coefficient $(n/2)^2-mn+m^2/2$ at $X_i$. Multiplying by $-2$ gives $\lambda-n$.
+
+For $i\ne j$ both positive, $p_i d_i=p_j d_j=0$ removes the correction factors. The remaining coefficient of $X_i X_j$ in $d_i d_j L$ is one quarter of the signed sum on two distinct colors. By balance the unrestricted double sum is zero, so subtracting the diagonal gives $-G_{ij}/4$. The scaling supplies a factor of four, proving (4).\fin
+
+\boxnote{\lead{General degree bound}If margins through size $k<s$ are given, every remaining coordinate in (5) uses at least $k+1$ slots. Thus the degree in all unknown coordinates together is at most $\lfloor2s/(k+1)\rfloor$. The argument uses the capacity of the slots alone.}
+
+\sub{An automatic sign split from seven rounds onward}
+Suppose $s\ge7$ and two distinct integer tables share the specified margins. A different margin on $s-1$ rows would have to contain at least $2^{s-2}$ colors by the alternating difference on page 3. If these margins also agree, the full tables need at least $2^{s-1}$. Thus $n\ge2^{s-2}\ge32$ and $m=s-1\le3n/16$. Consequently
+\[
+ \lambda\le n+9n^2/256-50n^2/256<0.
+\]
+Since $G$ is positive semidefinite, the second block inside (4) is negative definite while the first is positive. This is a statement about the Hessian. Some directions may have no feasible step at a particular table.
+
+\head{07}{Missing words at a minimum}
+The curvature calculation also restricts the tables worth considering in a lower-bound problem. Fix any feasible set of margins through size $s-2$. Call a word missing if its multiplicity is zero.
+
+\boxnote{\lead{Corollary}For even $s\ge6$, every balanced table minimizing $F$ with these margins has the following property. For each $i\ne j$, some missing word has $w_i=w_j$ and another has $w_i=-w_j$. In particular there must be at least $1+\lceil\log_2 s\rceil$ missing words. The same holds if $M_I$ is fixed as well.}
+
+\lead{Proof}Write $\chi_S(w)=\prod_{i\in S}w_i$. Suppose every word with $w_iw_j=\varepsilon$ is present, for some $\varepsilon=\pm1$. The integer change
+\[
+ u(w)=\frac{\chi_{I\setminus\{i\}}(w)+
+                      \varepsilon\chi_{I\setminus\{j\}}(w)}{2}
+\]
+is $\pm1$ there and zero elsewhere. Thus both $N+u$ and $N-u$ are feasible. The only changed coordinates are $z_i,z_j$, with increments $2^{s-1}(1,\varepsilon)$ for the first move, by orthogonality.
+
+The occupied half of the cube requires $n\ge2^{s-1}$. Even at $s=6$ this gives $n\ge32$ and $s-1\le3n/16$, so $\lambda<0$ as on page 7. By (4) the centered second difference along $u$ is strictly negative. At least one move decreases $F$. This contradicts minimality.
+
+With $h$ missing words, each row now gives a sign vector of length $h$. No two are equal up to reversal. Hence $s\le2^{h-1}$.\fin
+
+\sub{Why this matters for lower bounds}
+A proposed lower bound depending on pair and triple margins is constant along these moves. Any counterexample can therefore be replaced by a minimizing counterexample satisfying the corollary. For odd $s\ge5$, strict concavity on page 4 instead forces at least one missing word at a minimum, by fixing every proper margin.
+
+For $s=6$, take one copy of each word with $w_1=w_2$. The initial count is $31{,}982{,}135{,}534{,}592$. Either move gives $31{,}982{,}133{,}239{,}808$. These are exact counts. The reduction is necessary for a minimum and provides no universal lower bound by itself.
+
+\head{08}{A smaller move with an exact sign}
+Fix $t\ge2$ varying rows $T$ and fix one sign word $y$ on all remaining rows $R=I\setminus T$. This gives a coordinate face of $2^t$ words. Split the face into $E_y,O_y$ by the sign product on $T$. For any background $X$, form the centered difference
+\[
+ \Delta^2 F=F(X+2E_y)-2F(X+E_y+O_y)+F(X+2O_y).
+\]
+Write $X_R$ for the common colors restricted to $R$ and $F_R$ for a matching using just these rows, with empty count one.
+
+\boxnote{\lead{Face identity}With $b=2^t-2t$ and $by$ denoting $b$ additional colors of outside word $y$,
+\[
+               \Delta^2 F=(-2)^t((t-1)!)^2 F_R(X_R+by).           \tag{6}
+\]
+In particular, the sign is determined by $t$ whenever an outside completion exists.}
+
+\lead{Proof}Set $v=\sum_{i\in R}x_{i,y_i}$. Each face color contributes $1+v$ plus its slot sum on $T$. Factor out $1+v$ in all $2^{t-1}$ factors and apply the alternation lemma on $T$ with the remaining variables divided by $1+v$. The inverse exists by nilpotence. Thus
+\[
+ L(E_y)-L(O_y)=(-1)^{t-1}(t-1)!\,(1+v)^{2^{t-1}-t}
+                   \prod_{i\in T}(x_{i,+}-x_{i,-}).
+\]
+The polynomial for the centered difference is $L(X)(L(E_y)-L(O_y))^2$. Squaring the product fills both slots of each varying row and supplies $(-2)^t$. The remaining factors count exactly the outside completions in (6).\fin
+
+\sub{Reduction for any bound using pairs and triples}
+Take $t=5$. Whenever all 32 face words occur, both unit exchanges preserve every margin through size four. The centered difference is nonpositive everywhere along this integer line. At least one endpoint therefore has count no larger than the initial count. Moving there removes a word without restoring any previously missing word. Repetition terminates.
+
+Consequently a counterexample to any lower bound depending only on margins through size four can, for $s\ge5$, be chosen with no complete five-dimensional coordinate face. This is an existence statement. If the outside count vanishes, another minimizing table may still contain the face.
+
+For one copy of each six-letter word and the last sign fixed positive, the outside count is $32(32-10)=704$. The second difference is $-12{,}976{,}128$.
+
+\head{09}{What the counts can tell us}
+\sub{A direct check using only integer addition}
+A color can be unused or fill one compatible slot. Store an array $A$ indexed by subsets of the $2s$ slots, initialized to one at the empty set and zero elsewhere. For each color $c$ make the update
+\[
+ A_{\rm new}(T)=A(T)+
+ \sum_{(i,a_i(c))\in T} A(T\setminus\{(i,a_i(c))\}).
+\]
+The full index gives $F$. A separate array on subsets of rows gives $H$ by multiplying each transition by its row sign. Neither update uses the two theorems.
+
+The accompanying calculations compare the identities with these counts on 873 balanced common tables, including empty tables, and twelve further tests allowing imbalance and multiple exchanges. They verify both threshold constructions for $2\le s\le6$. For (4) there are 192 centered differences at nine balanced tables in dimensions $s=4,5,6$. Half-sums of two coordinate moves test the off-diagonal entries, including examples with nonzero inner products. Six additional checks test the descent from page 8. Seven cases test (6), including zero outside counts.
+
+\sub{Which information is specified?}
+The basic data here are the histograms of colors on specified rows. The question concerns all distinct choices without any restriction on which block supplies an endpoint. With prescribed endpoint blocks a different question becomes natural. A separate note asks what can be recovered from the counts on all subgraphs with \emph{at most} a given number of retained edges. There the local cuts are known binary characters up to signs.
+
+The two settings share an algebraic step. Requiring distinct colors introduces factorials from the logarithm of the single-color polynomial. In this note, symmetry isolates a single coefficient and gives the square law. In the block problem, prime divisibility prevents certain coefficients from vanishing and makes a linear test for reconstruction possible.
+
+\sub{Limits}
+The minimum size on page 5 does not claim minimality for observations of matching counts alone. The curvature theorem concerns the polynomial extension. Only directions preserving nonnegative integral multiplicities give combinatorial examples. The calculations check proofs by hand-derived identities and do not constitute formal verification or a claim of priority.
+
+{\small\color{sea}Reproduction files\quad\texttt{margins/}\quad\texttt{verify.py}, \texttt{curvature.py}, \texttt{descent.py}, \texttt{faces.py}}\par
+\end{document}

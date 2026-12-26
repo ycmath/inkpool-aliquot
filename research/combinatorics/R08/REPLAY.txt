@@ -1,0 +1,11 @@
+Fresh results in <fresh-output-directory>
+MATCH extra/four/four.json
+MATCH extra/four/pair_lift.json
+MATCH checks/spectral.json
+MATCH checks/bounds.json
+MATCH checks/crosscheck.json
+MATCH checks/example.json
+MATCH extra/multiplicity/multiplicity.json
+MATCH extra/multiplicity/mixed.json
+MATCH extra/joint/joint.json
+ALL 9 OUTPUTS MATCHED

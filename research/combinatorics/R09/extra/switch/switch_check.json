@@ -1,0 +1,51 @@
+{
+  "arithmetic": "exact integers and fractions",
+  "checks": {
+    "endpoint_weights": 16520,
+    "half_cut_pair_endpoint_checks": 42304,
+    "kernel_ratios": 1596,
+    "negative_endpoints": 116
+  },
+  "config": {
+    "direct": "eight deterministic quadruples per m, every feasible h,p,q",
+    "direct_m": [
+      5,
+      7
+    ],
+    "local": "all pairs up to cut reversals and row order, all choices of x up to permutation",
+    "local_m": [
+      5,
+      7
+    ],
+    "output": "switch_check.json",
+    "ratio_m": [
+      5,
+      60
+    ],
+    "seed": null
+  },
+  "direct": {
+    "5": {
+      "direct_lower_bounds": 24,
+      "direct_third_differences": 8
+    },
+    "6": {
+      "direct_lower_bounds": 48,
+      "direct_third_differences": 16
+    },
+    "7": {
+      "direct_lower_bounds": 80,
+      "direct_third_differences": 24
+    }
+  },
+  "failure": {
+    "ell": 4,
+    "h": 0,
+    "m": 5,
+    "neighbor_weight": 2,
+    "r": 6,
+    "w": -1,
+    "y": 0
+  },
+  "role": "exploratory checks of analytic proof"
+}

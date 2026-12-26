@@ -1,0 +1,337 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=14pt,headsep=10mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,hyperref}
+\definecolor{ink}{HTML}{173449}
+\definecolor{sea}{HTML}{145984}
+\definecolor{pale}{HTML}{EEF5FA}
+\hypersetup{pdftitle={The matching bound at full occupancy},pdfauthor={Won Chul Yang, working draft},colorlinks=true,linkcolor=sea,urlcolor=sea}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.17}
+\setlength{\emergencystretch}{1.4em}
+\makeatletter
+\def\ps@note{\def\@oddhead{\small\sffamily\color{sea}COMBINATORICS\quad / \quad SUPPLEMENT 10\hfil\color{ink}Balanced cuts}
+\def\@oddfoot{\small\sffamily\color{ink}Working draft\quad\textperiodcentered\quad 24 December 2026\hfil\color{sea}\thepage}
+\let\@evenfoot\@oddfoot\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{note}
+\newcommand{\head}[2]{\newpage\pdfbookmark[1]{#2}{p#1}{\color{sea}\sffamily\bfseries #1\par}\vspace{1mm}{\color{ink}\sffamily\LARGE\bfseries #2\par}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{1.5mm}{\sffamily\bfseries\large\color{sea}#1}\par\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par}
+\newcommand{\E}{\mathbb E}
+\newcommand{\fin}{\hfill\(\square\)}
+\linespread{1.01}\begin{document}
+
+
+
+\pdfbookmark[1]{The matching bound at full occupancy}{cover}
+{\color{sea}\sffamily\bfseries BALANCED CUTS\quad /\quad COMPUTATION-ASSISTED PROOF\par}
+\vspace{3mm}
+{\color{ink}\sffamily\fontsize{24}{28}\selectfont\bfseries The matching bound at full occupancy\par}
+\vspace{4mm}
+\boxnote{\textbf{Theorem.} For every $m\ge4$, let $m$ balanced cuts on $2m$ labeled colors be given. Count choices of one color on each side of every cut with no color reused. With the notation below,
+\[
+                       f\ \ge\ 1-Q+\sum_{i<j<k}H_{ijk}.
+\]
+Equality holds exactly when all but at most one row agree up to reversal, or when just two types occur and one exchange turns either into the other up to reversal.}
+\sub{01\quad What must be counted}
+
+Each of $m$ labeled rows splits $2m$ colors into two halves. A row requires one edge across its halves. All selected colors must be distinct. Rows may be reversed, and $d_{ij}$ is the minimum number of exchanges to pass from row $i$ to row $j$ up to reversal. Write $F_J$ for the number of injective assignments on rows in $J$, $(m)_k$ for a falling factorial, and
+\[
+ f_J=F_J/(m)_{|J|}^2,\quad
+ Q_J=\sum_{i<j\in J}\frac{2d_{ij}(m-d_{ij})}{m^2(m-1)},\qquad
+ H_J=Q_J+(m-|J|+1)(f_J-1).
+\]
+Write $f,Q$ for the full list, $T=\sum_{i<j<k}H_{ijk}$, $G=Q+f-1-T$. We seek $G>0$ except when all but one cut agree or there are exactly two types at distance one. Both exceptions give $G=0$ by the calculation on this page.
+
+For row signs $a_i$ let $\rho$ be the Gram matrix of the unit vectors $a_i/\sqrt{2m}$. The six-slot calculation on the next page gives, with $z_{ijk}=\mu_{\{i,j,k\}}$,
+\[
+ m^2(m-1)^2(m-2)H_{ijk}=m^3\det\rho_{ijk}/2-z_{ijk}^2 .
+\]
+Under uniform measure on colors the function $a_i a_j-\rho_{ij}$ is orthogonal to both $a_i,a_j$ and has squared norm $1-\rho_{ij}^2$. Its pairing with the part of $a_k$ perpendicular to both rows is $z_{ijk}/m$. Thus Cauchy–Schwarz gives $z_{ijk}^2/m^2\le\det\rho_{ijk}$, also in the dependent case. For any triple $J$,
+\[
+ \frac{\det\rho_J}{2(m-1)^2}
+ \le H_J\le
+ \frac{m\det\rho_J}{2(m-1)^2(m-2)}.
+ \tag{1}
+\]
+
+\sub{Why the exceptional lists give equality}
+After $q$ copies of one cut, the two remaining half sizes at a cut one exchange away are either equal or differ by two. The second event occurs with probability $2q(m-q)/m^2$ since the two exchanged colors have independent use probabilities $q/m$. In this event $p$ copies of the second cut incur relative loss $p/[(m-q)(m-p-q+1)]$ by cancelling falling factorials. For a single outlier used first take $q=1$ with event probability $2d(m-d)/m^2$ at distance $d$. Substitution gives $H=0$ on all sublists of either kind.
+
+\textbf{Proof map.} Sections 02--06 prove strictness from $m=28$ onwards. The start of the argument also supplies necessary conditions used at smaller sizes. Sections 07--08 treat $11\le m\le27$. Sections 09--10 cover $4\le m\le10$. The replay package contains the exact certificates.
+
+
+\head{02}{A reference cut and the size of a failure}
+\sub{The triple identity}
+Count injections into the six signed slots by inclusion-exclusion. For any subset $D$ of slots and a fixed $e\in D$, sum $(-1)^{|B|-1}(|B|-1)!\,u_B\,F(D\setminus B)$ over all $e\in B\subseteq D$, starting with $F(\varnothing)=1$. This groups signed permutations by the cycle containing $e$, so repeated colors cancel. The common acceptable color count $u_B$ is zero for repeated rows. Otherwise it equals $2^{1-|B|}\sum_{S\subseteq B}\mu_S\prod_{i\in S}\sigma_i$ for slot signs $\sigma_i$ and half-moments $\mu_S=\tfrac12\sum_c\prod_{i\in S}a_i(c)$. Substitution gives
+\[
+ F_{ijk}=(m)_3^2-(m-1)(m-2)\sum_{a<b\ {\rm in}\ ijk}2d_{ab}(m-d_{ab})
+                +m^3\det\rho_{ijk}/2-z_{ijk}^2 ,
+\]
+which gives the identity on page one. The file \texttt{checks/identity.py} checks its polynomial form.
+\sub{Compare to a common cut}
+Fix a nonexceptional list. Choose a balanced reference cut $O$ with halves $+,-$, and row orientations minimizing $R=\sum_i r_i$, with $r_i$ defect colors in each half of row $i$. A defect is a color with sign different from the reference. Write
+\[
+ g_i=m-r_i,\quad \tau=R/m,\quad U=\sum_i r_i^2/m^2,\quad
+ A=\sum_i r_i g_i/m^2=\tau-U,\quad z=1-1/m .
+\]
+Let $d_c$ count defects in column $c$ and $e_L=\sum_{c\in L}d_c^2/m^2$ for each half $L$, $e=e_++e_-$. Then $r_i\le m/2$ and the two maximal column counts sum to at most $m$ by exchanging their colors in the reference. Consequently $e\le\tau$.
+
+\sub{The first restriction for large sizes}
+Suppose $G\le0$. Write $E_j$ for the sum of Gram principal minors of order $j$. Thus $E_2=2(m-1)Q$. First $E_3\le (m-2) E_2/3$ by projecting off a pair and summing. Hence $Q\le2$ from (1), $G\le0$ and $f\ge0$. A sharper estimate is
+\[
+ E_3\le 2E_2^2/(3m),\qquad T\le4Q^2/[3(m-2)].
+\]
+Indeed the derivative of $\det(I+t\rho)$ has only real negative roots, hence is log-concave for positive $t$, giving $(2E_2)^2\ge E_1\cdot6E_3$ at zero.
+
+For the next step suppose $m\ge28$. The incidence matrix of the two signed slots per row against all colors has every row and column sum $m$. The van der Waerden permanent theorem for a doubly stochastic $n$ by $n$ matrix gives a permanent at least $n!/n^n$. Applied after division by $m$ it gives $f\ge\binom{2m}m/4^m\ge1/(2\sqrt m)$, the last inequality following by induction. Since $q-4q^2/[3(m-2)]$ increases on $[0,2]$, and
+\[
+ \frac1{2\sqrt m}>\frac1{m-1}+\frac4{3(m-2)}\qquad(m\ge28),
+\]
+we must have $Q<1-1/(m-1)$. The displayed inequality holds at 28 and remains true on multiplying by $\sqrt m$ and increasing $m$.
+
+
+\head{03}{Counting changed incidences}
+For all $m$, taking each row in turn as reference gives $\tau\le2zQ$, which is less than two for $m\ge28$, since $2d_{ij}(m-d_{ij})\ge m d_{ij}$. Let $c_{ij}$ count common defects. The directed exchange distance is $r_i+r_j-c_{ij}$, so direct summation gives
+\[
+ zQ=2A-e+\frac{4U-2\tau^2}{m}
+      +\frac2{m^3}\sum_{i<j}c_{ij}(2r_i+2r_j-c_{ij}).             \tag{2}
+\]
+On each defect incidence $(i,c)$ in half $L$, use $d_c\le D_L(1-2r_i/m)+2r_i d_c/m$, where $D_L$ is the maximal degree in that half. Sum, using $D_++D_-\le m$, to get
+\[
+ e\le 2A-\tau+\frac2{m^3}\left(2\sum_i r_i^2+\sum_{i<j}c_{ij}(r_i+r_j)\right).
+\]
+Thus $Q\ge(\tau-2\tau^2/m)/z$. For $m\ge28$ the numerator increases up to $\tau=2$, hence $\tau<1$ by the bound on $Q$. In particular
+\[
+ Q\ge q_0(\tau)=\tau-\frac{2\tau^2-\tau}{27}\quad\text{if }\tau\ge1/2,
+ \qquad T\le\frac{4}{3\cdot26}.                                      \tag{3}
+\]
+
+\sub{A two-row contribution}
+A \textbf{mixed} edge has one color from each reference half. Choose independent uniform permutations of the halves, each assigning a color to every row. Let $B_i$ be the event that the mixed edge at row $i$ fails to cross its cut. Then exactly one assigned color is a defect. Let $W_{ij}$ denote the normalized count of choices of two disjoint crossing edges, one inside each reference half, at rows $i,j$ in either order. The denominator is $(m)_2^2$. Similarly $W_{ij}B_k$ denotes the normalized count of that pattern together with a bad mixed row $k$, with denominator $(m)_3^2$. Every partial pattern has equal numbers of used colors on either side, and unrestricted completion by mixed rows cancels in this normalization.
+
+Keeping matchings with all edges mixed or exactly two edges within halves, and applying Bonferroni through degree three on all-mixed matchings and the union bound on the remaining rows of a within-half pair, yields
+
+\[ f\ge1-\sum_i\Pr(B_i)+\sum_{i<j}(\Pr(B_i B_j)+W_{ij})-\mathcal L, \]
+\[ \mathcal L=\sum_{i<j<k}\Pr(B_i B_j B_k)+\sum_{i<j,\ k\notin\{i,j\}} W_{ij}B_k .\]
+Intersections are denoted by juxtaposition. Let $N_{ij}$ count ordered disjoint crossing edges for $i,j$ both contained in the same reference half, summed over the two halves. Then
+\[
+ G\ge\frac{3\sum_{i<j}N_{ij}}{(m)_2^2}+(m-2)\sum_{i<j} H_{ijO}-T-\mathcal L .       \tag{4}
+\]
+
+\textbf{Interpretation.} The positive term counts disjoint edges lying in the same reference half. Such pairs cannot appear alone in a full matching. Their weight comes from the difference between full and partial counts. The next page verifies the factor three.
+
+\head{04}{Paying for the neglected intersections}
+To see the coefficient, replace all rows except $i,j$ by $O$. The displayed Bonferroni estimate then holds with equality, $\Pr(B_i)=2r_i g_i/m^2$, and all single-row terms of $G$ vanish. For completeness, append $p$ copies of $O$ to rows $i,j$ and put $b=m-2$. For an initial matching using $2+h$ colors of one reference half, the normalized extension factor multiplied by $b-p+1$ is
+\[
+ (b-p+1)(b+h)_p(b-h)_p/(b)_p^2 .
+\]
+This is affine in $p$ for $|h|\le1$. For $|h|=2$ it equals $(b+1)(b+2)(b-p)(b-p-1)/[b(b-1)(b-p+2)]$. At $p=b$ it exceeds its affine extrapolation from $p=0,1$ by three. All other terms in $G$ are affine, and $G$ vanishes at $p=0,1$. Thus the two-row contribution is $3N_{ij}/(m)_2^2$, plus the $(m-2)H_{ijO}$ correction when assembling (4). The decomposition follows by linearity since the pair sum $Q$ is of degree at most two in the active row indicators.
+
+\sub{Charging the third event}
+Let $C_{ij}^L$ count choices of one defect of row $i$ and one of row $j$ in half $L$, at distinct colors. Put $M_{ij}=(C_{ij}^++C_{ij}^-)g_i g_j=(2r_i r_j-c_{ij})g_i g_j$, $M=\sum M_{ij}$. Nonexceptionality gives $M>0$. Otherwise there is at most one active row, or each active pair is forced to share both singleton defect sets, which also gives an exceptional list. After choosing the two defects we may choose the two good colors of the edges in that half in at least $(g_i-1)(g_j-2)$ ways. Consequently
+\[
+ N_{ij}\ge M_{ij}(1-1/g_i)(1-2/g_j).
+\]
+In each loss term of (4) every row uses one defect and one good color. If two defects are in $L$ and one is opposite, charge the two in $L$, say at rows $i,j$. The third row is $k$. There are three patterns, all mixed or a mixed row at $i$ or $j$ with the other two using within-half edges. Each costs at most $C_{ij}^L g_i g_j r_k g_k$ raw choices. If all three defects are in $L$, all edges must be mixed. Distribute this pattern equally over its three defect pairs. Thus
+\[
+ \mathcal L\le\frac{10}{3(m)_3^2}
+   \sum_{i<j}M_{ij}(m^2 A-r_i g_i-r_j g_j).                      \tag{5}
+\]
+
+\sub{The triple correction}
+Write $\rho=P+vv^T$ by orthogonally projecting all normalized rows off the reference unit vector. Then $E_2(P)=\sum_{i<j}\det\rho_{ijO}$. In an eigenbasis of $P$, each order-three minor of $P+vv^T$ is the product of the three eigenvalues plus three terms $v_i^2\lambda_j\lambda_k$. Hence $E_3(\rho)\le(\operatorname{tr}P/3+\|v\|^2)E_2(P)\le m E_2(P)$. Also $\det\rho_{ijO}\le16r_i g_i r_j g_j/m^4$ by projection. For $M_{ij}=0$ the determinant is zero, and otherwise $r_i r_j\le 2r_i r_j-c_{ij}$ by integrality and $c_{ij}\le2\min(r_i,r_j)$. From (1),
+\[
+ T-(m-2)\sum H_{ijO}\le\frac{2E_2(P)}{(m-1)(m-2)}
+ \le\frac{M}{(m)_2^2}\frac{32(m-1)}{m^2(m-2)} .                    \tag{6}
+\]
+
+
+\head{05}{Two independent avoidance counts}
+By (4)–(6), a failure requires $A\ge a_m$ where
+\[
+ a_m=\frac3{10}(1-2/m)^2\left[3(1-1/(m-1))(1-2/(m-1))
+ -\frac{32(m-1)}{m^2(m-2)}\right]+\frac{2z}m .
+\]
+Indeed the per-pair threshold replaces each $m-1$ in the first product by $g_i,g_j$ and $2z/m$ by $(r_i g_i+r_j g_j)/m^2$. Relative to its value at $r_i=r_j=1$, increasing one $r$ costs at most $1.8(r-1)/[(m-1)(m-r)]$ in that product and gains $(r-1)(m-1-r)/m^2$ in the last term, which dominates for $m\ge28$.
+We have $a_m\ge a_{28}>a=749/1000$. To check monotonicity put $u=1/m$. The leading positive term is
+$0.9(1-2u)^2(1-u/(1-u))(1-2u/(1-u))$.
+Its derivative is at most $-3.6(1-2/28)(1-1/27)(1-2/27)<-2$. The subtracted term $9.6u^2(1-u)(1-2u)$ is increasing on this interval and $2u(1-u)$ has derivative at most two.
+
+\sub{Keep zero defects or one on each side}
+The inequality $A\ge a$ puts $\tau$ in $[a,1]$, with $U\le\tau-a$. For a uniform permutation of $n$ slots into $n$ colors, let $r$ be the number of forbidden cells and $u,v$ the sums of squares of row and column degrees. The number of ordered disjoint pairs of forbidden cells is $D=r^2+r-u-v$. At most $rD$ ordered triples are disjoint. Bonferroni gives
+\[
+ \Pr(\text{avoid})\ge1-\frac rn+\frac{D}{2n(n-1)}
+               \left(1-\frac r{3(n-2)}\right).                         \tag{7}
+\]
+
+Retain the matchings using no defects, or exactly one defect in each reference half. The first count is the product of two ordinary avoidance probabilities. For half $L$, apply (7) with $n=m,\ r=R\le m$ to obtain the lower bound
+\[
+ h(e_L)=1-\tau+(\tau^2-\tau+a-e_L)/3 .
+\]
+Indeed the multiplier of $D$ in (7) is at least $(1-2/[(m-1)(m-2)])/(3m^2)$ for $m\ge6$. Here $D/m^2=\tau^2+\tau/m-U-e_L\le\tau^2\le\tau$. The loss $2D/[m^2(m-1)(m-2)]\le\tau/m$ is absorbed by the term $\tau/m$, and $U\le\tau-a$. A negative bound can be replaced by zero.
+
+For the second count, choose the two defect incidences $(i,c)$ in the positive reference half and $(j,d)$ in the negative reference half. Color $c$ fills the negative slot of $i$ and $d$ fills the positive slot of $j$. All remaining positive slots must be filled from the positive reference half and likewise for the negatives. Writing $n=m-1$, the normalized contribution of these choices is the product of two residual avoidance probabilities divided by $m^2$. The positive-side board deletes column $c$ and row $j$, the other deletes column $d$ and row $i$.
+
+For either side, denote its deleted color by $c$, write $\beta_c=d_c/m$, and note $r\le m(\tau-\beta_c)$, $u+v\le m^2(U+e_L-\beta_c^2)$. The multiplier of $D$ in (7) is at least $z/(3n^2)$ for $m\ge12$. The bound with this multiplier and the indicated upper estimate of $u+v$ decreases in $r\le m$ by differentiation. Thus the avoidance probability is bounded below by the positive part of
+\[
+ 1-\frac{\tau-\beta_c}{z}+
+ \frac{(\tau-\beta_c)^2+(\tau-\beta_c)/m-U-e_L+\beta_c^2}{3z}.
+\]
+
+
+\head{06}{A polynomial on two cubes}
+This depends only on the deleted color in its own half. Sum over choices with weights $\beta_c$, using $\sum\beta_c=\tau$ and $\sum\beta_c^3\ge e_L^2/\tau$. The resulting lower bound is
+\[
+ \tau-\frac{\tau^2-e_L}{z}+
+ \frac{\tau^3-\tau U-3\tau e_L+2 e_L^2/\tau+(\tau^2-e_L)/m}{3z}.
+\]
+The last term may be replaced by zero if negative, since the probability also satisfies the union bound before adding the correction in (7). As $e_L\le\tau^2$, $z\ge27/28$, $U\le\tau-a$, we may use the simpler bound
+\[
+ g(v)=\tau-\frac{28}{27}(\tau^2-v)
+            +\frac{\tau^3-\tau(\tau-a)-3\tau v+2v^2/\tau}{3}.
+\]
+At most one $h(e_L)$ can be negative since $e\le1$ and $3(1-\tau)+\tau^2-\tau+a\ge a>1/2$. The function $g$ increases on $v\ge0$ and is positive at zero since $\tau^2-\tau+a\ge a-1/4$. This proves
+\[
+ f\ge h(e_+)h(e_-)+g(e_+)g(e_-).                                  \tag{8}
+\]
+
+\sub{The final comparison}
+In (2), the overlap term is at least $(2e-4\tau/m)/m$ since $2r_i+2r_j-c_{ij}\ge2$ on overlaps and $\sum c_{ij}=(m^2 e-2m\tau)/2$. Thus
+\[
+ Q\ge 2A-e+\frac{4\tau-2A-2\tau^2+e-4\tau/m}{m-1}\ge 2a-e
+\]
+when $e\ge4/m$ as $A\le\tau\le1$. For $e<4/m$ the first bound already exceeds one, impossible.
+
+By (3) and (8), a failure implies
+\[
+ P=\tau^2\left[h(e_+)h(e_-)+g(e_+)g(e_-)+\max\{2a-e,q_0(\tau)\}-1-\frac4{78}\right]\le0 .
+\]
+Use the cube $0\le X,Y,Z\le1$ with $\tau=a+(1-a)X$ and $L=2a-q_0(\tau)$, so $0<L<1$. Take $e=LY$ on the first cube and $e=L+(1-L)Y$ on the second. Use $e_+=eZ/2,\ e_-=e-e_+$ by symmetry. The maximum selects the first branch on the first cube and the second on the second cube. In both cases $P$ is a polynomial of coordinate degrees $(8,4,4)$, and all its Bernstein coefficients in those degrees exceed $1/1000$. The exact certificate in the archive proves this finite arithmetic statement. Since the Bernstein basis functions are nonnegative and form a partition of unity on the cube, this contradicts $P\le0$ and proves the theorem.
+
+For a monomial $x^k$ its coefficient at Bernstein index $j$ in degree $d$ is $\binom jk/\binom dk$ when $k\le j$ and zero otherwise, by expanding $(x+1-x)^{d-k}x^k$. Apply that formula in each coordinate. The program \texttt{full\_check.py} expands both polynomials with rational arithmetic and verifies all 450 inequalities. Run with assertions enabled, Python 3.10 or later.
+
+This proves strictness for $m\ge28$.\fin
+
+\head{07}{Remaining degree sequences at sizes 11 to 27}
+In Sections 07--10 write $U=\sum r_i^2$, $e_L=\sum_{c\in L}d_c^2$ and $E=e_++e_-$ \textbf{without normalization}. Write $N=m^2(m-1)$ and $q=NQ$, an integer. From the start of Section 2, a possible failure requires $Q\le2$ and
+\[
+ Q-4Q^2/[3(m-2)]\le1-4^{-m}\binom{2m}m .
+\]
+The left side increases on this interval, so binary search gives a necessary upper bound $q_*$ on $q$. The reference argument of Sections 02 and 03 yields $m^2R\le2q$ and $q\ge m^2R-2R^2$ independently of any large-$m$ cutoff. Testing these integers gives $R\le m$ for $12\le m\le27$ and $R\le12$ for $m=11$.
+
+Generate nonincreasing positive row counts summing to $R$, at most $m$ entries and each at most $m/2$. Omitted rows have zero defects. Skip lists with fewer than two positive entries. In each half the sorted positive column counts $t$ also partition $R$, with at most $m$ entries bounded by the number of positive rows. The two maxima sum to at most $m$. If every positive row has one defect per half and $E=2R^2$, all positive rows share the same pair, another exception.
+
+\sub{A weighted rejection test}
+
+Index row pairs by their degrees $i\ge j>0$, put $x=m-i,y=m-j$ and $H(i,j)=xy-(m-i-j)$. This bounds the number of distinct good color choices for two rows in one half, by excluding collisions. Define
+\[
+ L_{ij}(k)=k\left[4H(i,j)(m-k)+3(x-\mathbf1_{i=1})H(j,k)+3(y-\mathbf1_{j=1})H(i,k)\right],
+\]
+\[
+ a_{ij}=9(m-2)^2m^2(x-1)(y-2)-96(m-1)(m-2)xy
+ -m^2\sum_{k\text{ other row}}L_{ij}(k).
+\]
+Multiplying (4) by $3m^2(m-2)^2(m)_2^2$ and using (6) gives a lower bound for this multiple of $G$ of
+\[
+ \sum_{i,j\text{ row pair}} a_{ij}(2ij-c_{ij}).
+\]
+In detail, after fixing the distinct same-half defects, the all-mixed losses of (5) pay $kH(i,j)(m-k)$ once for an opposite third defect and one third as much for a same-side third defect. If the within-half edge belongs to row $i$ on the chosen side, its good choice avoids the defect of $j$. When $i=1$ this excludes one extra good choice. On the other side the good choices of $j,k$ must differ. Exchange $i,j$ for the last term. These bounds give $L_{ij}$ after multiplication by three.
+
+Since $0\le c_{ij}\le2j$ and $\sum c_{ij}=E/2-R$, subtract from $\sum 2ij a_{ij}$ the largest $E/2-R$ coefficients in the multiset containing $2j$ copies of each $a_{ij}$. A positive result suffices. The program first tests all possible prefix lengths to discard some row lists immediately.
+
+
+\head{08}{Bounding shared columns}\small
+For each half, the sum of the first $j$ entries of $t$ cannot exceed $\sum_i\min(r_i,j)$. For each level $k=1,\ldots,\max r_i$ let
+\[
+ b_j=\min\left(\sum_{a\le j}t_a,\sum_{i:r_i<k}\min(r_i,j)\right),\qquad b_0=0 .
+\]
+The sorted column counts restricted to these low rows have prefix sums at most $b_j$, with equal final sum. The sequence $b$ is concave as the minimum of two concave sequences. Thus, by convexity and majorization, twice the number of shared columns counted over low row pairs is at most $\sum_j (b_j-b_{j-1})_2$. Put
+\[
+ p_L=\sum_k\left[e_L-R-\sum_j(b_j-b_{j-1})_2\right].
+\]
+A pair of degrees $i\ge j$ survives the low-row subtraction at exactly $i$ levels. Hence $p_++p_-\le2\sum c_{ij}\max(i,j)$. Since $c_{ij}\le2j$, (2) implies
+\[
+ q\ge 2m^2R-2mU+4U-2R^2-mE+2(p_++p_-).
+\]
+Dropping the last nonnegative term gives an early lower bound on $E$. For a half of maximal degree $d$ we use $e_L\le Rd$.
+
+\sub{A lower bound for the count}
+
+Let $P(n,r,B)=1-r/n+B[1-(r-2)/(3(n-2))]/[2n(n-1)]$. This improves (7) because each ordered disjoint forbidden pair extends to a triple in at most $r-2$ ways when pairs exist. With $B=R^2+R-U-e_L$, take
+\[
+ h_L=[P(m,R,B)]_+,\quad
+ g_L=\sum_{d\in t}\frac{d}{m}\left[P(m-1,R-d,[B-2d(R-d)]_+)\right]_+ .
+\]
+As in Section 5, $f\ge h_+ h_-+g_+g_-$. Indeed deletion of a degree-$d$ column leaves $r=R-d$ forbidden cells and destroys at most $2dr$ ordered pairs. Deleting an arbitrary row with $u$ more forbidden cells destroys at most $2u(r-1)$ more pairs for $r\ge1$. This loss is covered by the gain $u/n$ in the first-order term, as $(r-1)(1-(r-2)/(3(n-2)))\le n-1$ for $2\le r\le n+1$, $n=m-1$. For fewer cells there are no pairs.
+
+The code scales $h,g$ by $6m(m-1)(m-2)(m-3)$ and groups columns by $(e_L,\max t)$. Independent minima of $p_L,g_L$ are safe, and $h_L$ is fixed. Test the resulting lower bounds for $f$ and $Q$ in $G\ge f-1+Q-4Q^2/[3(m-2)]$ or discard if the lower bound on $q$ exceeds $q_*$.
+
+For $m=11$ only, eight groups survive this last test. Delete one largest row of degree $a$. Its distance from each other row is at least $a-r_i$, by the triangle inequality. Therefore the residual second Gram sum is bounded by
+\[
+ Y=\max\left(0,2q_*-4\sum_{i\text{ other}}(a-r_i)(m-a+r_i)\right)/m^2 .
+\]
+Include zero rows here. Triples involving that row have determinant sum at most $Y$ by projection. The others contribute at most $2Y^2/[3(m-1)]$ by §2 on the smaller matrix. Use (1) with this total instead of the quadratic upper bound on $T$ to discharge these groups.
+
+The exact programs \texttt{finite.py} and \texttt{eleven.py} exclude every remaining group for $11\le m\le27$. At $m=10$ these estimates alone leave 25 groups. The next section uses actual incidence matrices.\fin
+
+\head{09}{Incidence matrices at sizes 4 to 10}
+Use the minimizing reference from Section 01. Keep the unnormalized notation of Sections 07 and 08, including $N=m^2(m-1)$ and $q=NQ$. A possible failure must satisfy
+\[
+ q\le q_{\rm lin}=\left\lfloor N(1-4^{-m}\binom{2m}m)\frac{3(m-1)}{2m-3}\right\rfloor .
+\]
+Indeed (1) and $E_3\le (m-2) E_2/3$ give $T\le mQ/[3(m-1)]$. Each pair occurs in exactly $m-2$ triples, and each triple determinant is at most any of its pair determinants by projection. Apply the van der Waerden lower bound for $f$ as in Section 02. At $m\ge7$ also impose the quadratic bound of Section 07 on $[0,q_{\rm lin}/N]$, where its left side is increasing. At $m=7$ the derivative changes sign at $15/8$, above the linear cap, and even at $Q=2$ the left side $14/15$ is greater than the right side. Thus the feasible part of $[0,2]$ is still a prefix, as needed for the binary search. For $m\ge8$ the derivative is positive on $[0,2]$. Call the resulting integer cap $q_*$. The two reference bounds
+\[
+ m^2 R\le 2q,\qquad m^2R-2R^2\le q
+\]
+follow exactly as in Sections 02 and 03 without invoking the subsequent large-size threshold.
+
+Use just the degree and column constraints of Sections 07--08. In particular the weighted loss test is unnecessary in this range. Partition each possible $R$ by nonincreasing positive row counts $r_i\le m/2$, leaving out zero rows. A list with at most one positive row is exceptional. Partition $R$ again on each side into the positive column counts $t$. The maximum column counts on the two sides must sum to at most $m$. As in Section 08, group columns by $(\sum t_j^2,\max t_j)$ and use the minimum overlap bound in each group. Discard a pair of groups if the resulting lower bound on $q$ exceeds $q_*$. Swapping the two reference halves leaves the problem unchanged, so order the groups arbitrarily, once per unordered pair. A list of unit positive rows with $E=2R^2$ is exceptional.
+
+For each remaining group pair, generate every binary incidence matrix of the given row and column degrees on each half, modulo permuting columns. The row order is fixed on both sides. \textbf{Equal row counts never justify identifying rows independently on the two halves.} For the columns, start with blocks of equal degree. At each row, a block of $n$ columns with the same prefix and residual degree $d$ splits after choosing $k$ of the $n$ columns to receive a one. Every choice of $k$ is equivalent to the first $k$ columns by a permutation preserving previous rows. Try every feasible $k$, forcing all $n$ when $d$ equals the remaining row count. Drop exhausted blocks and restore the zero columns implicitly. Induction on the row index proves coverage. Take the full Cartesian product of the two sets of matrices.
+
+\sub{Exact test}
+
+The program first computes $q$ and rejects if $q>q_*$. It also rejects if any row, used as a reference, gives total unoriented distance less than $R$. The remaining tests ignore lists with at least $m-1$ equal cuts, or two types at distance one.
+
+Write $D=N(m-1)(m-2)$. For a triple let $x,y,z$ be its three signed correlations multiplied by $m$ and $v$ half the sum of the products of its three signs over all colors. If a row is represented by the two defect masks together, a pair has $x=m-\operatorname{popcount}(\text{XOR})$. For a triple, $v$ is the number of odd incidences on the negative half minus the corresponding number on the positive half. The three-row identity in Section 01 gives
+\[
+ DT=\sum_{i<j<k}\left(\frac{m^3-m(x^2+y^2+z^2)+2xyz}{2}-v^2\right).
+\]
+The numerator of the fraction is even, also directly because $x,y,z$ have the parity of $m$. Set $L=D+DT-(m-1)(m-2)q$. Strict positivity is equivalent to $Df>L$.
+
+
+\head{10}{A final count by two methods}\normalsize
+Test first with the universal lower bound $f\ge4^{-m}\binom{2m}m$. When $m\ge7$ and $R\le m+1$, also use the estimate $h_+h_-+g_+g_-$ in Section 08 with the actual column counts. Its proof needs only $n=m-1\ge6$ on this range. For any remaining list use inclusion-exclusion on the colors. Writing $A_i$ for the positive set of row $i$ and $C$ for all colors,
+\[
+ F=\sum_{X\subseteq C}(-1)^{|X|}\prod_i |X\cap A_i|\,|X\setminus A_i| .
+\]
+Indeed the product counts assignments of all slots allowing repeated colors in $X$. Inclusion-exclusion keeps only surjections, hence bijections since there are $2m$ slots. The strict integer test is $DF>L(m!)^2$.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$m$ & $q_*$ & $R_{\max}$ & Matrix pairs & After $q$ & After bound & Exact\\
+\midrule
+4 & 62 & 7 & 538 & 538 & 146 & 146\\
+5 & 129 & 10 & 51,950 & 51,950 & 874 & 874\\
+6 & 232 & 12 & 92,373,748 & 4,911,377 & 599 & 599\\
+7 & 332 & 13 & 193,841,714 & 176,626 & 1,103 & 11\\
+8 & 469 & 11 & 1,073,683 & 163,413 & 3,663 & 35\\
+9 & 653 & 11 & 1,121,442 & 282,536 & 12,339 & 3\\
+10 & 887 & 11 & 2,534,103 & 592,340 & 55,396 & 46\\
+\bottomrule\end{tabular}\end{center}
+The bound column includes the reference and exception tests, followed by the universal permanent lower bound. All exact comparisons gave strict positivity.
+The counts include repeated representations of lists. The 290,997,178 matrix pairs are not claimed to be distinct isomorphism types. All 1,714 inclusion-exclusion checks were cross-checked with a second dynamic program assigning columns to slots. For each of these lists a six-slot recurrence independently checked the triple sum. If $F_J$ counts assignments to the six slots of a triple, then
+\[
+ DT=(m-1)(m-2)^2q+\sum_{|J|=3}\left(F_J-(m)_3^2\right).
+\]
+This follows from the definition of $H_J$. The two recurrences in audit.hpp use this definition directly, without the determinant formula.
+
+An additional check counted all half matrices with labeled columns for each requested margin pair by choosing the rows for one column at a time. For a representative with column degrees $t$ the restored orbit size is the product of factorials of degree multiplicities divided by the product of factorials of identical-column multiplicities. We checked the margins, uniqueness up to column permutations and the sum of orbit sizes against the separate labeled recurrence. The 3,666 margin pairs produced 404,235 representatives accounting for 16,021,036 labeled matrices.
+
+The largest possible absolute sum of inclusion-exclusion terms is at most $2^{20}10^{20}$, inside signed 128-bit arithmetic. The final count and the slot recurrence are bounded by $20!$ in signed 64-bit arithmetic. The six-slot recurrence counts at most $(20)_6$ assignments for each mask. The script compares the generated and consumed pair totals for every size.
+
+\boxnote{Reproduce all three ranges with \texttt{bash replay.sh} in the archive root. The endpoint procedure first regenerates the incidence matrices, then verifies the matching counts and the single-side enumeration separately.}
+\end{document}

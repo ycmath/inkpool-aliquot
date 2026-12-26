@@ -1,0 +1,9 @@
+attempt,obstruction,resolution,remaining_limit
+"Extend the R9 constant 7/3 to every size","m=s=4 yields 8/9","Use the exact residue-dependent quartet score","General s has no universal explicit cutoff here"
+"Minimize by independent signs after four uniform marginals","At s=5 m=16 parity has 9216 fewer matchings","The two five-cycles have coefficient -36","Full independence is suboptimal in this comparison"
+"Use only the largest fifth moment at s=5","Residue 2 allows two different graphs with d=6","The triple-triple-quartet term breaks the tie","Restricted cutoff 18"
+"Replace all four blocks with opposite pairs","The four-block difference vanishes at total mass four","Retain two blocks in the polarization identity","No sign claim for arbitrary higher differences"
+"Use the first transfer for the repeated-row bound","At m=6 a lower estimate reaches -3","Retain the two-step transfer counting at least 24 paths","Four free rows may require new estimates"
+"Keep only grouped degree inequalities","At m=10 the deletion refinement leaves 25 groups","Retain incidence matrices with aligned row labels","The matrix test is for full occupancy"
+"Apply pairwise orthogonality of degree-five characters at eight rows","Two five-sets can differ at six indices","Use nonnegative counts at distances one and eight","The cubic interaction must also be controlled"
+"Assume the two-distance bound is sharp at nine and ten","Equality density would be 6 or 12 on the support","Quantify the defect by rounding the density","Exact maxima remain open"

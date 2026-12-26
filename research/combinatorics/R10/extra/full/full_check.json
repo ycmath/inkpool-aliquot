@@ -1,0 +1,36 @@
+{
+  "seed": null,
+  "threshold28": "1458293/1944810",
+  "branches": [
+    {
+      "degrees": [
+        8,
+        4,
+        4
+      ],
+      "nonzero_monomials": 90,
+      "verified": 225,
+      "minimum": "3918325144583512183/2901667860000000000000",
+      "index": [
+        6,
+        4,
+        3
+      ]
+    },
+    {
+      "degrees": [
+        8,
+        4,
+        4
+      ],
+      "nonzero_monomials": 198,
+      "verified": 225,
+      "minimum": "3918325144583512183/2901667860000000000000",
+      "index": [
+        6,
+        0,
+        3
+      ]
+    }
+  ]
+}

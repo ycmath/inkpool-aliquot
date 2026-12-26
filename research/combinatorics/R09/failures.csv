@@ -1,0 +1,13 @@
+id,attempt,obstruction,lesson,scope,location
+1,Claim positivity on the full permutation space,Negative sign eigenvalue in even orders,Use a projection difference on the independent tensor average,Resolved for the required average,Sections 04 and 06
+2,Bound the first repeated draw separately,The loss can have the same scale as the fourth order term,Pair its contribution with exactly two varying draws,Resolved,Section 07
+3,Sum absolute errors up to full occupancy,Polynomial weights are no longer summable when s/m tends to one,Center the defect expansion at a minimizing reference,Resolved asymptotically,Sections 09 and 10
+4,Read the sign from a Gaussian approximation alone,The leading term can vanish and a single external incidence matters,Recover an integer support condition and isolate the dominant group,Resolved asymptotically,Sections 12 and 19
+5,Divide every local factor by its constant,F may vanish at alpha one half and theta pi,Use positive exponential bounds before summing derivatives,Resolved,Sections 15 and 16
+6,Apply only a Cauchy estimate to degree three,Bound loses a factor sqrt of b over tau,Separate row collisions and column collisions with a pivot count,Resolved,Section 17
+7,Compare spectra using only additive errors,Normalization may tend to zero when the cuts cluster,Charge far pairs to replacements and keep orders four and five,Resolved,Sections H and I
+8,Use seven thirds at every finite size,Walsh example m=s=4 gives eight ninths,Retain finite size corrections,Open exact minimum,Section K
+9,Use a pointwise switching weight,m=5 h=0 ell=4 y=0 gives minus one,Swap an endpoint and sum the resulting group,Resolved on two free rows,extra/switch/SWITCH.md
+10,Use the scalar spectral estimate starting at order 41,Lower certificate bound is negative at 41,Use direct trace enumeration through 41,Resolved in optional supplement,extra/spectrum/ALL_ORDERS.md
+11,Use only the product of row norms in dimension six,The ratio bound is three tenths versus a quarter,Partition by parity and project away preceding groups,Resolved in optional supplement,extra/spectrum/ALL_ORDERS.md
+12,Extend the switching proof to three free rows,Initial imbalance three also contributes,Find a comparison keeping the extra imbalance term,Open extension,extra/switch/SWITCH.md

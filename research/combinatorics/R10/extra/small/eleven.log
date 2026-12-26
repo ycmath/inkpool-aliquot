@@ -1,0 +1,3 @@
+Config m=11, exhaustive integer bounds, seed=None, output=eleven.log
+m 11 Qmax numerator 1175 Rmax 12
+rows 91 columns 3585 pairs 636 unresolved 0

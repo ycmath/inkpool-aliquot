@@ -1,0 +1,22 @@
+Config m=4..10, exhaustive single-side orbit counts, seed=None, output=columns.log
+m 10 Qmax numerator 887 Rmax 11
+rows 143 columns 2763 pairs 1879
+verified 10 margin pairs 658 representatives 46570 labeled 6996798
+m 9 Qmax numerator 653 Rmax 11
+rows 113 columns 2256 pairs 1329
+verified 9 margin pairs 511 representatives 23711 labeled 885408
+m 8 Qmax numerator 469 Rmax 11
+rows 109 columns 2005 pairs 1472
+verified 8 margin pairs 558 representatives 20915 labeled 325055
+m 7 Qmax numerator 332 Rmax 13
+rows 85 columns 2001 pairs 2567
+verified 7 margin pairs 1100 representatives 241422 labeled 6971456
+m 6 Qmax numerator 232 Rmax 12
+rows 64 columns 978 pairs 1929
+verified 6 margin pairs 723 representatives 69952 labeled 831927
+m 5 Qmax numerator 129 Rmax 10
+rows 18 columns 139 pairs 172
+verified 5 margin pairs 89 representatives 1585 labeled 10123
+m 4 Qmax numerator 62 Rmax 7
+rows 11 columns 47 pairs 42
+verified 4 margin pairs 27 representatives 80 labeled 269

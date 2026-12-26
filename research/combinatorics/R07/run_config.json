@@ -1,0 +1,107 @@
+{
+  "project": "Balanced Cuts R7",
+  "date": "2026-12-24",
+  "type": "analytic proofs with deterministic examples and finite checks",
+  "parent": {
+    "filename": "Balanced_Cuts_R6_Repro.zip",
+    "sha256": "f00620921a1d7abe5b30c8907ddc4b30de42aab224af10e102adce49507728ac"
+  },
+  "python": "3.12.16",
+  "dependencies": "Python standard library, bash, cmp, sha256sum, mktemp",
+  "tex_engine": "Tectonic 0.17.0",
+  "seed": null,
+  "randomized": false,
+  "assertions": true,
+  "command": "bash replay.sh [new_directory]",
+  "default_directory": "mktemp -d, printed by replay.sh",
+  "clean_run": "<fresh-output-directory>",
+  "match": "bytewise cmp of 12 files",
+  "exact": true,
+  "main_parameters": {
+    "k": 3,
+    "s": 47,
+    "m": 47,
+    "r": [
+      8,
+      24
+    ],
+    "a": 6,
+    "b": 38,
+    "tau": 1
+  },
+  "jobs": [
+    {
+      "script": "exact/anchors.py",
+      "reference": "exact/anchors.json",
+      "output": "<fresh_directory>/anchors.json",
+      "sha256": "cb8da350d741f0c18a2dd2579c7dcc0b77a8fec8e357090190fb86c835ea5d9e"
+    },
+    {
+      "script": "exact/distinct.py",
+      "reference": "exact/distinct.json",
+      "output": "<fresh_directory>/distinct.json",
+      "sha256": "95664534bcf31e945c8fb79782e3b1d75fa14f194c53693739faf4deba5c66d6"
+    },
+    {
+      "script": "exact/roots.py",
+      "reference": "exact/roots.json",
+      "output": "<fresh_directory>/roots.json",
+      "sha256": "4df5b972ea9fc2f45e1ce943e3d22d6b9701b2b11ef20910603e3073e37b16d8"
+    },
+    {
+      "script": "exact/same_size.py",
+      "reference": "exact/same_size.json",
+      "output": "<fresh_directory>/same_size.json",
+      "sha256": "42bb4d284c59050615ffefb0ed566a64eb8be3622e0e093e164fa9fbc21239a8"
+    },
+    {
+      "script": "exact/scaling.py",
+      "reference": "exact/scaling.json",
+      "output": "<fresh_directory>/scaling.json",
+      "sha256": "36fa2565105e82768679fbc41956a0bfd5537514905f410087a09076a6fa1ea4"
+    },
+    {
+      "script": "exact/threshold.py",
+      "reference": "exact/threshold.json",
+      "output": "<fresh_directory>/threshold.json",
+      "sha256": "0fe862acc44ee2f064ae1fb6c1ea26e9b04289cb23fa5f665c3e5580fe2d7abf"
+    },
+    {
+      "script": "extra/gap/enumerate_trades.py",
+      "reference": "extra/gap/trades.jsonl",
+      "output": "<fresh_directory>/trades.jsonl",
+      "sha256": "e27d322d786d4a74c46a1e194140873a3b76998ccf4a6999732b24592cd437fd"
+    },
+    {
+      "script": "extra/gap/gap.py",
+      "reference": "extra/gap/gap.json",
+      "output": "<fresh_directory>/gap.json",
+      "sha256": "cedd3ef5bd1e7719a0c18d5cc59ada2475621708c3b6f306589c333e0ef163f0"
+    },
+    {
+      "script": "extra/parallel/inertia.py",
+      "reference": "extra/parallel/inertia.json",
+      "output": "<fresh_directory>/inertia.json",
+      "sha256": "0f13260f5efba385b2ca1a3d04834fd912d53eed3af51bcc5462e8fdd7c27ff2"
+    },
+    {
+      "script": "extra/parallel/parallel.py",
+      "reference": "extra/parallel/parallel.json",
+      "output": "<fresh_directory>/parallel.json",
+      "sha256": "af2b0b518604e7f357297e0e9212ed6fce2455cda379091b9b26c5d5f9b37486"
+    },
+    {
+      "script": "extra/repeat/repeated.py",
+      "reference": "extra/repeat/repeated.json",
+      "output": "<fresh_directory>/repeated.json",
+      "sha256": "6ebdab248fea5fe8ecab00ae4832dc236f4de669157968952bb9988467400ae9"
+    },
+    {
+      "script": "extra/repeat/sparse_copies.py",
+      "reference": "extra/repeat/sparse_copies.json",
+      "output": "<fresh_directory>/sparse_copies.json",
+      "sha256": "52b461f8ccdeb10c8093019edb40e7da698d83391ca0fecbe0855e8a6404e571"
+    }
+  ],
+  "inputs": "Explicit loops and constructions in the scripts. roots.py also reads the already compared same_size.json."
+}

@@ -1,0 +1,33 @@
+Config m=12..27, exhaustive integer bounds, seed=None, output=finite.log
+m 12 Qmax numerator 1524 Rmax 12
+rows 66 columns 2884 pairs 657 unresolved 0
+m 13 Qmax numerator 1938 Rmax 13
+rows 81 columns 4607 pairs 641 unresolved 0
+m 14 Qmax numerator 2423 Rmax 14
+rows 95 columns 6971 pairs 604 unresolved 0
+m 15 Qmax numerator 2985 Rmax 15
+rows 112 columns 10292 pairs 632 unresolved 0
+m 16 Qmax numerator 3629 Rmax 16
+rows 135 columns 15241 pairs 880 unresolved 0
+m 17 Qmax numerator 4361 Rmax 17
+rows 158 columns 21514 pairs 816 unresolved 0
+m 18 Qmax numerator 5187 Rmax 18
+rows 186 columns 30005 pairs 776 unresolved 0
+m 19 Qmax numerator 6113 Rmax 18
+rows 110 columns 21535 pairs 805 unresolved 0
+m 20 Qmax numerator 7144 Rmax 19
+rows 130 columns 30666 pairs 925 unresolved 0
+m 21 Qmax numerator 8286 Rmax 20
+rows 154 columns 42617 pairs 851 unresolved 0
+m 22 Qmax numerator 9546 Rmax 21
+rows 185 columns 59185 pairs 983 unresolved 0
+m 23 Qmax numerator 10927 Rmax 22
+rows 212 columns 78100 pairs 903 unresolved 0
+m 24 Qmax numerator 12437 Rmax 23
+rows 252 columns 104706 pairs 937 unresolved 0
+m 25 Qmax numerator 14082 Rmax 24
+rows 297 columns 137820 pairs 892 unresolved 0
+m 26 Qmax numerator 15866 Rmax 25
+rows 352 columns 178383 pairs 861 unresolved 0
+m 27 Qmax numerator 17796 Rmax 26
+rows 413 columns 227034 pairs 820 unresolved 0

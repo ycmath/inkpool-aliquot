@@ -1,0 +1,10 @@
+Fresh output directory <fresh-output-directory>
+bridge replayed
+endpoints replayed
+profile replayed
+dense replayed
+four/four replayed
+switch/switch_check replayed
+spectrum/equality replayed
+spectrum/verify replayed
+All eight checks agree.
