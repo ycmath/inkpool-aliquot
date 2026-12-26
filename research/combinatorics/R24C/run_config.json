@@ -1,0 +1,39 @@
+{
+  "date_kst": "2026-12-27",
+  "verified": {
+    "command": "sh replay.sh",
+    "runtime": "Python 3.10+ standard library, CPython 3.12.16 tested, POSIX sh, cmp, mktemp",
+    "seed": null,
+    "arithmetic": "integer and fractions.Fraction",
+    "assertions_required": true,
+    "PYTHONHASHSEED": 0,
+    "output_path": "./replay.XXXXXXXX/ or a supplied new directory",
+    "expected_path": "./checks/",
+    "comparison": "byte comparison with .out files",
+    "checks": [
+      "blind",
+      "choose",
+      "refine",
+      "policy",
+      "adaptive",
+      "fixed",
+      "factor",
+      "memory_codes",
+      "identity_queries"
+    ]
+  },
+  "scope": "Mathematical manuscript with finite checks. No Lean build or security claim.",
+  "release": "R24C",
+  "model": "Two separate experiments. Folded sign model with a charged half. Graph model with hidden selections.",
+  "input": "4,528 positive half partitions capped at 4, 28 representatives, 30 opposite zero covers. First 496 comparisons at t=2/3. Follow-up z<=1 on active cross-row pairs. All labelled simple graphs without isolates on 2..6 vertices. Independent cycle-message and distance tests specified in the last two scripts.",
+  "prose_only": "General graph query bounds, continuous optimum imported from R23A, general memory formulas and error thresholds",
+  "exploratory": {
+    "method": "Searched the threshold family and discovered the pair factorization on the same finite domain. No holdout or distributional claims.",
+    "seed": null,
+    "outputs": "scratch only, excluded from the delivered checks"
+  },
+  "references": {
+    "R23A": "a22efc85a70ac02147430cede23f819459eeedd0",
+    "R23B": "76dc11c939862ac7b5ba13856dff0ae7806985d6"
+  }
+}

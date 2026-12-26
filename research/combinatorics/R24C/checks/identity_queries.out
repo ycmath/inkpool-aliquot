@@ -1,0 +1,18 @@
+weighted read sets 2048 prepared / issued / all [(3, ((4, 1), (4, 2), (4, 3))), (4, ((0, 4), (4, 1), (4, 2), (4, 3))), (18, ((0, 4), (4, 1), (4, 2), (4, 3), (4, 5), (4, 6)))]
+g 3 read menus ('blind',) distances [0] first failure 0 transcripts 8
+g 3 read menus ('loop',) distances [2] first failure 1 transcripts 16
+g 3 read menus ('loop', 'loop') distances [2, 2] first failure 2 transcripts 256
+g 3 read menus ('full', 'loop', 'path') distances [3, 2, 1] first failure 3 transcripts 8192
+g 3 read menus ('full', 'full', 'full', 'full') distances [3, 3, 3, 3] first failure 3 transcripts 16777216
+g 3 read menus ('path', 'path', 'path') distances [1, 1, 1] first failure 1 transcripts 512
+g 4 read menus ('blind',) distances [0] first failure 0 transcripts 16
+g 4 read menus ('loop',) distances [2] first failure 1 transcripts 32
+g 4 read menus ('loop', 'loop') distances [2, 2] first failure 2 transcripts 1024
+g 4 read menus ('full', 'loop', 'path') distances [3, 2, 1] first failure 3 transcripts 131072
+g 4 read menus ('full', 'full', 'full', 'full') distances [3, 3, 3, 3] first failure 3 transcripts 4294967296
+g 4 read menus ('path', 'path', 'path') distances [1, 1, 1] first failure 1 transcripts 4096
+direct world intersections 4 ('loop',) first failure 1 worlds x transcripts 512
+direct world intersections 4 ('loop', 'loop') first failure 2 worlds x transcripts 262144
+direct world intersections 3 ('full', 'path') first failure 2 worlds x transcripts 32768
+direct world intersections 3 ('path', 'path', 'path') first failure 1 worlds x transcripts 262144
+PASS
