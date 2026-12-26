@@ -1,0 +1,9 @@
+widths 3 6 matched subsets per input 21 first difference 3 cycles 2 0 height at q 8464/3 1547536/27
+widths 4 8 matched subsets per input 92 first difference 4 cycles 2 0 height at q 3844 82369
+widths 5 10 matched subsets per input 385 first difference 5 cycles 2 0 height at q 97344/5 53816896/125
+widths 6 12 matched subsets per input 1585 first difference 6 cycles 2 0 height at q 70688/3 14364800/27
+widths 7 14 matched subsets per input 6475 first difference 7 cycles 2 0 height at q 193600/7 217385536/343
+widths 8 16 matched subsets per input 26332 first difference 8 cycles 2 0 height at q 31752 1471369/2
+widths 4 16 matched subsets per input 696 first difference 4 cycles 4 0 height at q 15876 1181569
+widths 5 20 matched subsets per input 6195 first difference 5 cycles 4 0 height at q 399424/5 756030016/125
+PASS
