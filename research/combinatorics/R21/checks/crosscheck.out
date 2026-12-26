@@ -1,0 +1,6 @@
+T 0 row gaps 3 3
+T 1/5 row gaps 1 11/5
+L 0 row gaps 2 2
+L 1/5 row gaps 6/5 6/5
+Full vectors match the Gram expansion on all 2560 atoms.
+PASS

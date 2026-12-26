@@ -1,0 +1,6 @@
+ten tilings, strict checks 2480
+group (0, -15) maximum 185453200/222332607
+group (0, 1) maximum 51706000/59108049
+group (1, 1) maximum 50000/57591
+group (2, 1) maximum 20132275/23147208
+PASS
