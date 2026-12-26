@@ -1,0 +1,12 @@
+scramble LCG 20261227, grid 8 x 32, capacity four
+swaps components rank added dim_conserved primitive excess_primitive
+0 8 196 196 60 1048 1008
+1 7 202 6 54 474 434
+2 6 207 5 49 220 180
+3 5 211 4 45 110 70
+4 4 214 3 42 64 24
+5 3 216 2 40 46 6
+6 2 217 1 39 40 0
+7 1 217 0 39 40 0
+all three-swap row histories at capacities 2,3,2,2 216
+PASS

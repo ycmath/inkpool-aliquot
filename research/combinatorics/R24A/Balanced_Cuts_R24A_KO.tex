@@ -1,0 +1,202 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=23mm,headheight=25pt,headsep=8mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xetexko,tikz,booktabs,array,tabularx,fancyhdr}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\setmainfont{Lato}
+\setmainhangulfont{Noto Sans CJK KR}[BoldFont={Noto Sans CJK KR Bold}]
+\definecolor{ink}{HTML}{142F46}\definecolor{muted}{HTML}{485E72}
+\definecolor{sea}{HTML}{006D67}\definecolor{blue}{HTML}{225E95}
+\definecolor{rust}{HTML}{AB4326}\definecolor{pale}{HTML}{EAF5F2}
+\definecolor{grid}{HTML}{CEDCDE}
+\hypersetup{urlcolor=sea,linkcolor=sea,pdftitle={묶음을 찾은 뒤에도 남는 가짜 보존식},pdfsubject={맞교환을 통한 선형 보존량의 능동 식별}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\small\bfseries 균형 분할 연구\quad / \quad R24A}
+\fancyhead[R]{\color{muted}\small 2026.12.27\qquad 저자 검토용}
+\fancyfoot[L]{\color{muted}\footnotesize 유한 조합론\qquad 묶음을 찾은 뒤에도 남는 가짜 보존식}
+\fancyfoot[R]{\color{sea}\bfseries\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{grid}\leaders\hrule height 0.65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}\linespread{1.31}\renewcommand{\arraystretch}{1.22}
+\newcommand{\head}[3]{\newpage\pdfbookmark[1]{#3}{p#1}{\color{sea}\bfseries #1 \quad #2\par}\vspace{1mm}{\color{ink}\fontsize{19}{25}\selectfont\bfseries #3\par}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{1.5mm}{\bfseries\large\color{sea}#1}\par\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{blue}#1}\enspace}
+\newcommand{\note}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par}
+\newcommand{\E}{\mathbb E}\newcommand{\dd}{\triangle}
+\newcommand{\fin}{\hfill\(\square\)}\newcommand{\one}{\mathbf 1}
+\newcommand{\wh}{\widehat}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\cost}{\mathcal M}
+\begin{document}\XeTeXlinebreaklocale "" \color{ink}
+
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\bn}{\overline}
+\newcommand{\HG}{\mathcal H}
+
+\newcommand{\cc}{\mathcal C}
+\newcommand{\sq}{\mathcal S}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\loss}{\Delta}
+\newcommand{\st}{^{*}}
+\newcommand{\nn}{\mathcal N}
+\newcommand{\br}{\bar r}
+\newcommand{\xx}{\mathcal X}
+\newcommand{\Op}{\mathcal O}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\qq}{\frac{128}{137}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\K}{\mathcal K}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\mc}{\mathop{\rm min}}
+
+\head{01}{결과}{묶음을 찾은 뒤에도 남는 가짜 보존식}
+점 32개가 네 개씩 여덟 묶음에 들어 있다. 점을 다른 묶음으로 옮기면 어떤 칸의 값이 1만큼 줄고 다른 칸의 값이 1만큼 늘어난다. 계기판에는 칸마다 임의의 번호가 붙어 있다. 어느 번호가 어떤 묶음과 어떤 점을 가리키는지 모른다.
+
+\sub{한 배정에서 두 가지를 물어보자}
+서로 다른 두 묶음에서 점을 하나씩 맞바꾼다고 가정하자. 줄어드는 칸 두 개와 늘어나는 칸 두 개를 모든 가능한 맞교환에 대해 읽는다. 이렇게 얻은 목록 하나를 \textbf{전수 관측}이라 부른다. 448건의 기록으로 원래의 묶음과 점을 모두 찾아낼 수 있다.
+
+그 기록만으로 늘 일정해 보이는 가중합을 구하면 상황이 달라진다. 행과 열의 합으로 만들 수 있는 선형식은 39차원이다. 관측된 모든 교환에서 변하지 않는 선형식은 60차원이다. 계수에 음수를 금지해도 여전히 문제가 남는다.
+
+\begin{center}
+\begin{tikzpicture}
+\foreach \x in {0,4.9,9.8}{\draw[grid,rounded corners=4pt,fill=pale] (\x,0) rectangle ++(4.45,1.85);}
+\node[sea,font=\bfseries\Large] at (2.225,1.25){448건};
+\node at (2.225,.55){교환 목록 한 번};
+\node[blue,font=\bfseries\Large] at (7.125,1.25){60차원};
+\node at (7.125,.55){한 배정에서 일정};
+\node[rust,font=\bfseries\Large] at (12.025,1.25){39차원};
+\node at (12.025,.55){모든 배정에서 일정};
+\end{tikzpicture}
+\end{center}
+
+\sub{어떤 변화를 실제로 일으켜야 하는가}
+맞교환 하나를 실행한 뒤 다시 전수 관측한다. 지금까지 실제로 점을 주고받은 묶음끼리 선을 잇자. 이 그래프의 연결 성분 수가 남은 가짜 보존식의 수를 정확히 결정한다.
+
+\note{\lead{주정리}용량이 모두 2 이상인 $m\ge2$개 묶음에서 모든 가짜 선형 보존식을 관측으로 탈락시키는 데 필요한 최소 맞교환 횟수는 $m-2$다. 여덟 묶음에서는 여섯 번이다. 매 단계의 전수 관측 비용은 별도로 든다.}
+
+\head{02}{관측에서 대상 만들기}{줄어드는 두 칸이 다시 만나는 방식}
+점 $z$가 현재 행 $i$에 있으면 $x_{iz}=1$이고 나머지는 0이다. 열합은 1이며 행합은 용량이다. 첫 전수 관측에서 칸 이름만 주어진다. 누락과 오기는 없으며 실행 뒤에도 칸 번호는 유지된다.
+
+\sub{단계 1 \quad 어느 칸들이 한 묶음인가}
+한 번이라도 감소하는 칸을 모은다. 모든 점이 다른 행의 한 점과 맞바뀔 수 있으므로 이는 정확히 점유된 칸이다. 각 칸을 우선 점의 임시 이름으로 삼는다. 서로 다른 두 이름이 감소 쌍으로 한 번도 함께 나타나지 않으면 같은 행이다. 이 판정으로 행의 수와 각 용량도 읽힌다.
+
+\sub{단계 2 \quad 지금 비어 있는 칸은 누구의 것인가}
+빈 칸 $u$ 하나를 늘리는 기록들만 모아서 감소 쌍을 그린다. 예를 들어 $u$가 점 $z$를 다른 행에 넣는 칸이면 다음 모양이 된다.
+\begin{center}
+\begin{tikzpicture}
+\node[fill=sea,text=white,circle,minimum size=9mm] (a) at (0,0){$z$};
+\foreach \y/\n in {1.2/1,.4/2,-.4/3,-1.2/4}{
+\node[draw=blue,circle,inner sep=2pt] (v\n) at (3,\y){$y_{\n}$};
+\draw[blue] (a)--(v\n);}
+\draw[sea,dashed,rounded corners] (2.4,-1.7) rectangle (3.6,1.7);
+\node[anchor=west] at (4.1,.5){잎 전체가 도착 행};
+\node[anchor=west] at (4.1,-.45){중심이 이동할 점};
+\end{tikzpicture}
+\end{center}
+도착 행에 두 점 이상이 있어 교집합은 중심 하나다. 잎은 도착 행 전체다. 따라서 빈 칸에 점과 행의 두 이름을 붙일 수 있다. 이로써 행과 열의 순서를 따지지 않으면 배정 전체가 정해진다.\fin
+
+\lead{경계}용량 1의 행에 들어가는 기록은 잎이 하나다. 이 증명에 필요한 중심의 유일성이 사라진다. 모든 용량이 1이면 전치한 해석도 가능하다.
+
+\head{03}{정리와 증명}{순환 방향이 숨긴 자유도의 수}
+행은 $0,\ldots,m-1$, 점은 총 $n$개다. 처음 점 $z$가 속한 행을 $h(z)$라 쓴다. 실행한 맞교환들의 행 그래프에서 $i$의 성분을 $A_i$, 점의 초기 성분을 $a(z)=A_{h(z)}$라 하자. 점은 끝까지 자기 성분 안에 있다.
+
+\sub{정리 1 \quad 전수 관측을 모두 통과하는 계수}
+각 방문 상태에서 측정한 모든 교환에 대해 $\sum W_{iz}x_{iz}$가 불변일 필요충분조건은 어떤 $r,t$와 반대칭 행렬 $\Gamma$에 대해
+\[
+ W_{iz}=r_i+t_z+\Gamma_{a(z),A_i}
+\]
+가 성립하는 것이다. 성분 수가 $c$이면 이 공간의 차원은
+\[
+ m+n-1+\binom{c-1}{2}.
+\]
+
+\lead{증명}처음 $i$에 있던 $z$와 $j$에 있던 $y$를 바꿔 보면
+$W_{jz}-W_{iz}=W_{jy}-W_{iy}$다. 이 값은 $z,y$에 무관해 $d_{ij}$라 둘 수 있고 $d_{ji}=-d_{ij}$다. $d_{ii}=0$으로 둔다.
+
+같은 시각 한 행에 있던 두 점의 계수 열은 상수 차이만 난다. 다른 각 행에서 같은 상대를 골라 두 교환을 비교하면 된다. 실제 교환 한 번은 이 두 행에 남은 점을 통해 두 집단을 잇는다. 처음부터 함께 있었던 관계를 전 시각에 걸쳐 추이적으로 닫으면 정확히 실행 그래프의 성분별 점 집합을 얻는다.
+
+따라서 $A_i=A_k$이면 $d_{ij}-d_{kj}$는 $j$에 무관하다. $r_i=d_{0i}$로 놓고 $d_{ij}-(r_j-r_i)$를 취하면 첫 행과 열이 0이고 같은 성분 안의 행들이 일치한다. 반대칭이므로 열도 일치한다. 이 행렬이 성분 위의 $\Gamma$이며, $t_z=W_{h(z),z}-r_{h(z)}$이다.
+
+역으로 어느 관측에서나 두 성분 사이의 항은 반대 방향끼리 상쇄된다. 기준 성분의 행을 0으로 고정하면 남은 반대칭 항은 독립이고 행과 열의 상수 이동 하나만 중복된다.\fin
+
+\head{04}{개입 설계}{세 성분이 남으면 무엇을 놓치는가}
+서로 다른 세 성분 $A,B,C$가 남았다고 하자. $A$ 출신이 $B$ 행에 들어가는 칸에 $+1$, $B$ 출신이 $A$ 행에 들어가는 칸에 $-1$을 붙인다. 나머지는 0이다. 출신과 현재 성분이 항상 같은 동안에는 모든 맞교환에서 이 양이 일정해 보인다.
+
+\begin{center}
+\begin{tikzpicture}[every node/.style={font=\small}]
+\foreach \x in {0,7.3}{
+\node[circle,draw=sea,fill=pale] at (\x,1.35){$A$};
+\node[circle,draw=sea,fill=pale] at (\x+3.8,1.35){$B$};
+\node[circle,draw=sea,fill=pale] at (\x+1.9,-.6){$C$};}
+\draw[->,blue,thick] (.35,1.4) to[bend left=18] node[above]{$+1$} (3.45,1.4);
+\draw[->,rust,thick] (3.45,1.3) to[bend left=18] node[below]{$-1$} (.35,1.3);
+\draw[->,blue,thick] (7.7,1.35)--node[above]{$+1$}(10.7,1.35);
+\draw[->,blue,thick] (10.82,1.05)--node[right]{$0$}(9.48,-.3);
+\draw[->,blue,thick] (8.92,-.3)--node[left]{$0$}(7.58,1.05);
+\node at (1.9,-1.46){맞교환 합계 0};
+\node at (9.2,-1.46){세 점 순환 합계 1};
+\end{tikzpicture}
+\end{center}
+
+\sub{두 성분에서 멈춰도 되는 이유}
+세 성분을 도는 이동에서 위 합이 변하므로 보존식이 될 수 없다. 반면 두 성분 사이의 반대칭 가중치는 언제나 두 행 효과의 차이로 흡수된다. 모든 가능한 배정에서 참인 선형식만 남았다는 뜻이다. 한 번의 실행은 성분 수를 최대 하나 줄인다. 매번 다른 성분을 고르면 정확히 하나 줄어든다.
+
+\begin{center}\small
+\begin{tabular}{lrrrrrrrr}
+\toprule
+실행 횟수 &0&1&2&3&4&5&6&7\\
+\midrule
+성분 수 &8&7&6&5&4&3&2&1\\
+가짜 차원 &21&15&10&6&3&1&0&0\\
+비음수 극단선 수 &1,048&474&220&110&64&46&40&40\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{해석}구조 가설을 이미 채택하면 첫 관측에서 참 보존식을 쓸 수 있다. 여섯 번이라는 값은 관측에 직교하는 모든 실수 계수를 실제로 걸러내는 비용이다. 세 점을 한 번에 돌려 관측하는 다른 실험은 이 하한의 대상에서 벗어난다.
+
+\head{05}{원시적인 보존량}{양의 계수를 요구해도 남는 1,008개}
+비음수인 두 보존식의 합으로 분해할 때 두 항이 항상 원래 보존식의 배수이면 그 방향을 극단선이라 하자. 가장 단순한 비음수 법칙을 고르는 기준으로 생각할 수 있다.
+
+\sub{정리 2 \quad 모든 극단선의 목록}
+행 하나와 열 하나의 지시함수들이 있다. 그 밖에는 성분 $A$를 하나 잡고 다른 성분들의 공집합도 전체도 아닌 부분집합 $S$를 골라 다음 영역에 1을 놓는다. 화살표의 시작은 점의 출신 성분이고 끝은 계수 칸의 행 성분이다.
+\[
+ A\to A,\qquad A\to B\ (B\in S),\qquad
+ B\to A\ (B\notin S\cup\{A\}).
+\]
+나머지는 0이다. 따라서 개수는 $m+n+c\max(0,2^{c-1}-2)$다.
+
+\lead{생성 증명}정리 1에서 성분별로 $r_i$와 $t_z$의 최솟값을 뺀 나머지는 비음수 행과 열의 합으로 먼저 떼어 낸다. 남은 $A\to B$의 상수 $T_{AB}$는 그 영역의 최솟값이고
+\[
+ T_{AB}+T_{BA}=T_{AA}+T_{BB},\qquad T_{AB}\ge0.
+\]
+각 성분 $A$에 질량 $T_{AA}$를 둔다. 성분 쌍마다 양쪽 질량을 두 방향으로 나눠 $T_{AB},T_{BA}$를 만들 수 있다. 예컨대 $T_{AB}$에 먼저 $A$의 질량을 가능한 만큼 쓰고 부족분을 $B$에서 쓴다. 한 성분의 질량에 대해 상대별 배분 비율을 독립확률로 삼으면 모든 방향 선택의 곱분포가 원하는 총합을 동시에 재현한다. 질량 0인 성분은 건너뛴다.
+
+전부 안쪽 또는 전부 바깥쪽을 고른 것은 행 또는 열의 합이다. 혼합 선택은 완전한 행과 열을 하나도 포함하지 않고 대각 성분도 하나뿐이다. 같은 중심의 다른 선택은 적어도 한 방향을 바꾼다. 따라서 그 지지에 포함되는 다른 생성자가 없다. 행과 열 한 개도 마찬가지이므로 목록은 정확하다.\fin
+
+\head{06}{다른 관측에서의 검산}{기록이 사라질 때 먼저 잃는 것}
+이번에는 모든 칸이 양수인 기준 상태에서 두 행과 두 열을 골라 대각선 한쪽에 더하고 다른 쪽에서 뺀다. 반대 방향은 같은 기록으로 센다. 이 실험은 앞의 정수 배정 전수 관측과 표본 공간이 다르다.
+
+\sub{최악의 누락 경계}
+$m\ge4,\ n\ge 2m-1$이라 하자. 행과 열을 모르는 상태에서 직사각형 기록만 받는다. 다음 수는 적절히 골라 지웠을 때 처음 실패할 수 있는 누락 건수다.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+격자 & 전체 기록 & 선형식의 오판 & 격자 자체의 모호성\\
+\midrule
+$4\times16$ & 720 & 45 & 75\\
+$8\times32$ & 13,888 & 217 & 403\\
+일반식 & $\binom m2\binom n2$ & $(m-1)(n-1)$ & $(2m-3)(n-1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+한 칸이 등장하는 기록을 모두 지우면 그 칸의 값이 보존되는 듯 보인다. 그러나 한 칸이 비어 있는 자리는 나머지 구조로 채울 수 있다. 같은 열의 두 칸을 모두 숨기면 두 번호를 바꿔도 관측으로 판별할 수 없다. 그 전까지 다른 모양의 모호성이 없다는 증명은 별첨 \texttt{RECONSTRUCTION\_KO.md} 2--4절에 있다.
+
+\sub{어디까지 검산했는가}
+\texttt{active.py}는 계기판을 섞은 뒤 매 단계의 행과 열을 복원한다. 이진 소거의 독립 하한과 정리 1의 실수 상한을 맞추고 각 극단선 지지에서 여차원이 1인지 확인했다. 별도로 용량 $(2,3,2,2)$인 세 번의 행 쌍 선택 216개를 모두 검사했다. \texttt{recover.py}는 누락 경계의 예와 복원 절차를 검사한다.
+
+\note{묶음 가설, 선형 법칙의 후보, 관측 위반으로 탈락한 후보를 분리해 기록한다. 가중합의 값까지 필요하면 기준 배정도 기억해야 한다. 비선형 법칙은 이 판정의 범위 밖이다.}
+\end{document}
