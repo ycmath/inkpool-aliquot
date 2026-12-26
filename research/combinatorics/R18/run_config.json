@@ -1,0 +1,34 @@
+{
+  "id": "Balanced_Cuts_R18",
+  "date_kst": "2026-12-26",
+  "source": "Balanced_Cuts_R17_Repro.zip",
+  "source_sha256": "09b461eddeae54db524c6f0cb17ad2b4391760447b90e69c75ad2d45aee9d071",
+  "input": "words.txt",
+  "input_sha256": "d9f7fb6cef1760121c62ae45fa0f1cc10687bc3808bd3fe9af7d67249e904908",
+  "scope": "Fixed 128-row base, gamma=0, arbitrary real conditional laws. Full path probabilities continuous. Intermediate H unrestricted.",
+  "seed": null,
+  "random_sampling": false,
+  "python_hash_seed": 0,
+  "python": "3.12.16",
+  "requires": "Python 3.10+ standard library, bash, cmp. Assertions enabled.",
+  "working_directory": "Balanced_Cuts_R18",
+  "command": "bash replay.sh",
+  "output_path": "./replay.XXXXXX/*.out, unique mktemp path echoed by script",
+  "expected": "./checks/*.out",
+  "tests": [
+    "base",
+    "audit",
+    "boundary",
+    "barrier",
+    "squares",
+    "local_four",
+    "twist"
+  ],
+  "arithmetic": "exact integers and fractions.Fraction",
+  "search": "Exploratory candidate paths and optimizer probes are not evidence. Only exact certificates enter replay.",
+  "scope_limits": [
+    "no Lean verification",
+    "no priority claim",
+    "no repository edits or external submission"
+  ]
+}

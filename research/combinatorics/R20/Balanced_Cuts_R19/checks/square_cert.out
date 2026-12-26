@@ -1,0 +1,18 @@
+rays 6512 distinct tuples 87
+t 19/10 k 0 L 0 y 0 1/40 max -4267/120000 at x 1/2 y 0
+t 19/10 k 0 L 0 y 1/40 9/200 max -45427/120000 at x 1/2 y 1/40
+t 19/10 k 0 L 0 y 9/200 3/40 max -383567/600000 at x 1/2 y 9/200
+t 19/10 k 0 L 0 y 3/40 3/40 max -120907/120000 at x 1/2 y 3/40
+t 19/10 k 9/10 L 9/10 y 0 1/40 max -68393/855000 at x 1/2 y 0
+t 19/10 k 9/10 L 3/4 y 1/40 9/200 max -8773363/36480000 at x 1/2 y 1/40
+t 19/10 k 9/10 L 3/5 y 9/200 3/40 max -80618851/228000000 at x 1/2 y 9/200
+t 19/10 k 9/10 L 0 y 3/40 3/40 max -1211833/2280000 at x 1/2 y 3/40
+t 3 k 9/10 L 9/10 y 0 1/40 max -407/96000 at x 1/2 y 0
+t 3 k 9/10 L 3/4 y 1/40 9/200 max -881/48000 at x 1/2 y 1/40
+t 3 k 9/10 L 3/5 y 9/200 3/40 max -137/12000 at x 1/2 y 3/40
+t 3 k 9/10 L 0 y 3/40 3/40 max -259/12000 at x 1/2 y 3/40
+discarded charge max 131/1280
+discarded penalty max 129/500
+discarded anti max 2273/24000
+discarded mass max 9821/12000
+PASS

@@ -1,0 +1,38 @@
+{
+  "id": "Balanced_Cuts_R17",
+  "date_kst": "2026-12-26",
+  "source": "Balanced_Cuts_R16_Repro.zip",
+  "source_sha256": "4ff7fc99dc3452f502c40187ef7440c4f9267e6f1c570446a0977143544b5485",
+  "input": "words.txt",
+  "input_sha256": "d9f7fb6cef1760121c62ae45fa0f1cc10687bc3808bd3fe9af7d67249e904908",
+  "scope": "Fixed 8 blocks of 16 rows, 15 old signs and 6 new signs. Four-wise uniform, arbitrary real conditional probabilities. Main problem: gamma=0.",
+  "seed": null,
+  "random_sampling": false,
+  "python_hash_seed": 0,
+  "reference_python": "3.12.16",
+  "requirements": "Python 3.10+, standard library, no -O. bash, cmp for replay.",
+  "command": "bash replay.sh",
+  "working_directory": "Balanced_Cuts_R17/",
+  "output_path": "./replay.XXXXXX/*.out (mktemp, echoed at runtime)",
+  "expected_outputs": [
+    "checks/*.out",
+    "frame/*.out"
+  ],
+  "manuscript": "Balanced_Cuts_R17_KO.pdf",
+  "checks": [
+    "base",
+    "local",
+    "near",
+    "triple_extremes",
+    "four_points",
+    "twist",
+    "ten_circuit",
+    "fano",
+    "tilings",
+    "frame/gates",
+    "frame/dimension",
+    "frame/distortion"
+  ],
+  "arithmetic": "integers, fractions.Fraction and exact bounded-minor rank mod 1009",
+  "status": "Hand proofs plus a finite computation for the triple vertex lemma. Discovery searches are exploratory and not needed for proof replay. No Lean verification or priority claim."
+}

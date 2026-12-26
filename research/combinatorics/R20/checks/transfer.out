@@ -1,0 +1,7 @@
+completions 84 block-point tests 21504
+max contraction norms squared 2/9 2/9
+minimal positive gaps inside=8 outside=9613162/38861775 square=111753/4900
+minimal relative margins inside=1/36 outside=4806581/2014594416 square=4139/23814
+nontrivial tight cases [((0, 0), 10), ((1, 1), 10)] tilings 20
+common binary directions [((2,), 18), ((2, 4), 10), ((2, 8), 10), ((4,), 18), ((4, 8), 10), ((8,), 18)]
+PASS

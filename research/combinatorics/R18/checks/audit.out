@@ -1,0 +1,19 @@
+table A words 512 scores 42 0 115/4 17/4 0 0 V 75
+  cost at end, peak time, cost at peak 2 1/2 3
+  cost at end, peak time, cost at peak 3/2 4/9 26/9
+  cost at end, peak time, cost at peak 3/2 1/2 21/8
+  cost at end, peak time, cost at peak 0 1/3 2
+table B words 512 scores 42 0 115/4 17/4 0 0 V 75
+  cost at end, peak time, cost at peak 5/2 5/9 61/18
+  cost at end, peak time, cost at peak 0 2/9 49/18
+inside min and outside max (0, 1, 2, 3) 6 0
+inside min and outside max (0, 1, 2, 4) 9/2 3/2
+inside min and outside max (0, 1, 3, 7) 4 2
+inside min and outside max (0, 1, 6, 7) 4 2
+concave lower at 5/4 10945/169344
+concave lower at 2 2468/1323
+cut m and three two-cycle lower bounds 1 27/8 3 27/8
+cut m and three two-cycle lower bounds 10/9 559/162 287/81 61/18
+free target, t and margin 32/25 62074/1378125
+free target, t and margin 83/40 38983025/7225344
+all exact checks passed

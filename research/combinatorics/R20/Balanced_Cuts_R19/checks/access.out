@@ -1,0 +1,10 @@
+two-star orbits, depth from all squares [(1, 24), (2, 10), (3, 1)]
+star + 7/4: normalized accessible partners 18
+shape, total, accessible from some square partition
+squares 16065 16065
+two-stars 371520 371520
+two-paths 2396160 1710720
+321 146880 0
+star+7/4 1463040 1082880
+two-stars+path 8876160 0
+total 13269825 3181185

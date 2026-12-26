@@ -1,0 +1,58 @@
+binary costs 39 29 65/3 18 34/3 23/3 4 0
+binary cut 3528/289
+raw kept distinct 69454 8349 7164
+certificate 2 0 0 0 0 1 0 0 0 1 2 2 1 2 1 1 lambda 5 bound_ceil_1e6 26430858
+certificate 2 0 0 0 1 1 0 0 1 1 2 1 1 1 1 2 lambda 3 bound_ceil_1e6 21860443
+certificate 2 0 0 0 1 1 2 2 1 1 2 1 1 1 1 0 lambda 5/2 bound_ceil_1e6 27860385
+certificate 2 0 0 1 1 1 0 1 1 1 1 1 1 2 2 2 lambda 1/2 bound_ceil_1e6 26206905
+certificate 2 0 0 1 1 1 2 1 1 1 1 1 1 0 0 2 lambda 5/2 bound_ceil_1e6 23110066
+certificate 2 0 0 1 1 2 2 1 1 0 1 1 0 0 1 1 lambda 2 bound_ceil_1e6 20599445
+certificate 3 0 0 1 2 2 1 2 1 1 2 1 1 2 2 3 lambda 2 bound_ceil_1e6 24392803
+certificate 3 1 1 1 1 1 1 1 1 1 1 1 1 3 3 3 lambda 3/2 bound_ceil_1e6 26440711
+certificate 3 1 1 1 1 3 1 1 3 1 3 1 1 1 1 1 lambda 1/2 bound_ceil_1e6 23758003
+certificate 3 1 1 1 2 2 1 1 2 2 1 2 2 2 2 3 lambda 1/100 bound_ceil_1e6 26538571
+certificate 4 0 0 2 2 3 2 2 2 1 2 2 1 2 3 3 lambda 5 bound_ceil_1e6 22266896
+certificate 4 0 1 1 2 3 1 3 2 1 2 1 2 3 2 3 lambda 4 bound_ceil_1e6 22073626
+certificate 4 0 1 2 2 2 1 2 2 2 1 1 3 4 2 2 lambda 3 bound_ceil_1e6 22539881
+certificate 4 1 1 1 2 2 2 2 1 1 2 1 1 3 3 4 lambda 4 bound_ceil_1e6 23285985
+certificate 4 1 1 1 3 3 2 2 2 2 2 2 2 2 2 4 lambda 1 bound_ceil_1e6 26217293
+certificate 4 1 1 2 2 3 2 1 3 2 1 3 2 2 3 3 lambda 1 bound_ceil_1e6 25611132
+certificate 4 2 2 2 2 3 2 2 2 3 2 2 3 2 3 3 lambda 1/100 bound_ceil_1e6 27380651
+certificate 5 1 1 2 3 4 3 2 3 2 2 3 2 2 3 4 lambda 1 bound_ceil_1e6 24601102
+certificate 5 1 1 3 3 3 3 1 3 3 1 3 3 3 3 3 lambda 1 bound_ceil_1e6 24338513
+certificate 5 1 2 2 2 4 2 2 4 2 1 3 3 3 3 3 lambda 1/2 bound_ceil_1e6 24300764
+certificate 5 1 2 2 3 3 2 2 3 3 3 2 2 2 2 5 lambda 1/2 bound_ceil_1e6 24796405
+certificate 5 2 2 2 3 4 3 3 2 3 3 2 3 2 3 4 lambda 1/2 bound_ceil_1e6 26574702
+certificate 5 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 lambda 1/100 bound_ceil_1e6 27889576
+certificate 6 1 1 3 4 4 4 2 3 3 2 3 3 3 3 4 lambda 5/2 bound_ceil_1e6 23468167
+certificate 6 1 2 2 3 5 3 3 4 2 2 3 3 3 3 4 lambda 5/2 bound_ceil_1e6 23517735
+certificate 6 1 2 2 4 4 3 3 3 3 2 2 4 4 2 4 lambda 3 bound_ceil_1e6 23415180
+certificate 6 1 2 3 3 4 3 2 4 3 1 3 4 4 3 3 lambda 3 bound_ceil_1e6 23341231
+certificate 6 1 2 3 3 4 3 2 4 3 3 3 2 2 3 5 lambda 5/2 bound_ceil_1e6 23561889
+certificate 6 2 2 2 2 5 2 2 4 3 2 4 3 4 3 3 lambda 2 bound_ceil_1e6 23495278
+certificate 6 2 2 2 3 4 2 2 3 4 4 3 2 3 2 5 lambda 2 bound_ceil_1e6 23635652
+certificate 6 2 2 3 3 3 2 3 3 3 3 3 3 2 2 6 lambda 3/2 bound_ceil_1e6 23930196
+certificate 6 2 2 3 3 5 4 3 3 3 3 3 3 2 4 4 lambda 1/2 bound_ceil_1e6 25567853
+certificate 6 2 2 3 4 4 4 3 2 4 3 2 4 3 3 4 lambda 1/2 bound_ceil_1e6 25505546
+certificate 6 3 3 3 4 4 4 4 3 3 4 3 3 3 3 4 lambda 1/100 bound_ceil_1e6 26833596
+certificate 7 2 2 4 4 5 5 3 3 4 3 3 4 3 4 4 lambda 1/2 bound_ceil_1e6 24747315
+certificate 7 2 3 3 3 6 4 4 4 3 3 3 4 3 4 4 lambda 1/2 bound_ceil_1e6 24836095
+certificate 7 2 3 3 4 5 4 4 3 4 3 2 5 4 3 4 lambda 1/8 bound_ceil_1e6 24695692
+certificate 7 3 3 3 3 5 3 3 3 5 3 3 5 5 3 3 lambda 1/8 bound_ceil_1e6 24715088
+certificate 7 3 3 4 4 5 5 4 4 3 4 4 3 3 4 4 lambda 1/100 bound_ceil_1e6 26032697
+certificate 8 2 3 4 4 6 5 4 4 4 3 3 5 4 4 4 lambda 1 bound_ceil_1e6 24158673
+certificate 8 2 3 4 5 5 5 4 3 5 3 4 4 3 5 4 lambda 1 bound_ceil_1e6 24135072
+certificate 8 2 4 4 4 5 4 4 4 5 2 4 5 4 5 3 lambda 3/2 bound_ceil_1e6 24127125
+certificate 8 3 3 3 3 7 4 4 4 4 4 4 4 4 4 4 lambda 1 bound_ceil_1e6 24275375
+certificate 8 3 3 3 4 6 4 4 3 5 4 3 5 5 3 4 lambda 1/2 bound_ceil_1e6 24163498
+certificate 8 3 3 3 4 6 4 4 5 3 4 5 3 5 3 4 lambda 1/2 bound_ceil_1e6 24152875
+certificate 8 3 3 5 5 5 6 4 4 4 4 4 4 4 4 4 lambda 1/100 bound_ceil_1e6 25443375
+certificate 8 3 4 4 5 5 5 5 4 4 4 3 5 5 3 4 lambda 1/100 bound_ceil_1e6 25404139
+certificate 9 3 4 5 5 6 6 5 5 4 4 4 5 5 4 4 lambda 1/100 bound_ceil_1e6 24897457
+certificate 9 3 5 5 5 5 5 5 5 5 3 5 5 5 5 3 lambda 1/100 bound_ceil_1e6 24900632
+certificate 9 4 4 4 4 7 5 5 5 4 5 5 4 5 4 4 lambda 1/8 bound_ceil_1e6 24946105
+certificate 10 3 5 5 6 6 6 6 5 5 4 5 5 5 5 4 lambda 1/100 bound_ceil_1e6 24482280
+certificate 10 4 4 5 5 7 6 5 5 5 5 5 5 6 4 4 lambda 1/100 bound_ceil_1e6 24484642
+certificate 10 4 4 5 6 6 6 5 4 6 5 6 4 5 5 4 lambda 1/100 bound_ceil_1e6 24480698
+multiplicities [('1', 7), ('1/100', 12), ('1/2', 11), ('1/8', 3), ('2', 4), ('3', 4), ('3/2', 3), ('4', 2), ('5', 2), ('5/2', 5), ('binary', 3)]
+max bound 2216524/79475 ceiling 1e-6 27889576
