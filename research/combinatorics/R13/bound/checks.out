@@ -1,0 +1,8 @@
+eight signs: 32768 normalized graphs, 26 classes, row bound 15/17
+matching density verified for all 128 antipodal pairs
+9 six 41 threshold 3/20
+9 seven 1 t 3/20 nodes 832815 points 3492 depth 30 edges 159551
+9 seven -1 t 3/20 nodes 955675 points 4011 depth 28 edges 187082
+10 six 46 threshold 3/20
+10 seven 1 t 3/20 nodes 145229 points 1210 depth 25 edges 43005
+10 seven -1 t 3/20 nodes 219203 points 1609 depth 26 edges 61165

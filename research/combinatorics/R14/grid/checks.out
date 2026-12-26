@@ -1,0 +1,10 @@
+eight signs: 32768 normalized graphs, 26 classes, row bound 61/75 for |m8|<=1/15
+matching density verified for all 128 antipodal pairs
+9 1 16 728 670 CacheInfo(hits=390, misses=728, maxsize=None, currsize=728) [(0, 0, 0, 0, 0, 0, 2), (0, 0, 0, 0, 0, 0, 3)]
+9 1 32 15984 1759 CacheInfo(hits=464430, misses=16951, maxsize=None, currsize=16951) [(0, 0, 0, 0, 0, 0, 8), (0, 0, 0, 0, 0, 1, 8)]
+9 1 64 82358 159 CacheInfo(hits=5410496, misses=164784, maxsize=None, currsize=164784) [(7, 7, 7, 7, 7, 9, 13), (7, 7, 7, 7, 7, 10, 13)]
+9 1 128 5724 0 CacheInfo(hits=5643579, misses=173855, maxsize=None, currsize=173855) []
+9 -1 16 728 722 CacheInfo(hits=104, misses=728, maxsize=None, currsize=728) [(0, 0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 0, 1)]
+9 -1 32 16430 3087 CacheInfo(hits=424206, misses=17179, maxsize=None, currsize=17179) [(0, 0, 0, 0, 0, 0, 6), (0, 0, 0, 0, 0, 1, 6)]
+9 -1 64 133932 19 CacheInfo(hits=8345406, misses=240382, maxsize=None, currsize=240382) [(0, 0, 0, 0, 0, 0, 63), (0, 0, 0, 0, 0, 0, 64)]
+9 -1 128 221 0 CacheInfo(hits=8347276, misses=240741, maxsize=None, currsize=240741) []

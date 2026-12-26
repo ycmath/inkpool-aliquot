@@ -1,0 +1,49 @@
+{
+  "round": "R15",
+  "date_KST": "2026-12-25",
+  "input_readonly": {
+    "Balanced_Cuts_R14_Repro.zip": "c629cafda9cb5a00dda81ea4fb7dfc4510d3228e61b347d7cc37874dddeb1bfb"
+  },
+  "command": "bash replay.sh --full",
+  "seed": null,
+  "randomness": "None in proof replay",
+  "runtime": "Python 3.12.16, Bash, C++17 with GNU builtins, optional NumPy int64",
+  "outputs": "New temporary directory announced at start, baseline under checks/, base/, den/, local/, grid/. Recorded full run <fresh-output-directory>. New folder for each replay.",
+  "proof": {
+    "base_representatives": 26,
+    "prime": 101,
+    "psd_order": 84,
+    "matching_direction_bits": [
+      1,
+      2,
+      4,
+      8,
+      15
+    ],
+    "example_matching": 26,
+    "local_radii": [
+      "4/25",
+      "13/100"
+    ],
+    "shell_size": 192,
+    "box_resolutions": [
+      8,
+      16,
+      32,
+      64,
+      128,
+      256,
+      512
+    ],
+    "grid_targets": [
+      "391/2000",
+      "369/2000"
+    ],
+    "arithmetic": "integers and fractions; positive semidefinite checks by exact positive-pivot elimination",
+    "notes": "Numerical LP estimates do not certify any inequality. Rounded dual tables supplied and rechecked entry by entry."
+  },
+  "deliverables": [
+    "Balanced_Cuts_R15_KO.pdf",
+    "Balanced_Cuts_R15_Repro.zip"
+  ]
+}

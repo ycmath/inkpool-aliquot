@@ -1,0 +1,13 @@
+{
+  "purpose": "deterministic exact verification after exploratory optimization",
+  "command": "(python3 rows.py && python3 exact.py) > checks.out",
+  "python": "3.10+ stdlib, assertions enabled",
+  "seed": null,
+  "inputs": ["dual.json"],
+  "output": "checks.out",
+  "tau": "3/20",
+  "small_moment_cutoffs": {"9":"41/1000","10":"46/1000"},
+  "seven_row_radii": {"positive":"15/17","negative":"1"},
+  "six_slopes": "i/200 for -50 <= i <= 0",
+  "seven_slopes": "i/20 for -6 <= i <= 6"
+}

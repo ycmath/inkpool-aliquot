@@ -1,0 +1,35 @@
+{
+  "release": "R13",
+  "date_KST": "2026-12-25",
+  "seed": null,
+  "sampling": false,
+  "python": "3.12.16",
+  "sympy": "1.14.0",
+  "discovery_only": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "solver": "highs-ds",
+    "workers": 4,
+    "threads_per_solver": 1
+  },
+  "dimensions": [
+    9,
+    10
+  ],
+  "strength": 4,
+  "main_n": 10,
+  "H": [
+    937,
+    818,
+    964
+  ],
+  "radius": "1/1024",
+  "probe": "signed individual character means unless explicit bounded response",
+  "output": "checks/ and bound/checks.out, auxiliary/adaptive.json, auxiliary/packing.out",
+  "replay_output": "${TMPDIR:-/tmp}/BalancedR13.XXXXXXXX",
+  "command": "bash replay.sh",
+  "optional": "bash replay.sh --discover",
+  "archival_inputs": {
+    "Balanced_Cuts_R12_Repro.zip": "1d30589abcef956a028a6a98925e32ef2383db832236d10350df0182cbc6b649"
+  }
+}

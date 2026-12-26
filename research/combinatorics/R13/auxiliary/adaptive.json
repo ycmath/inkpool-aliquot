@@ -1,0 +1,72 @@
+{
+  "config": {
+    "seed": null,
+    "arithmetic": "integers and fractions",
+    "command": "python3 adaptive.py",
+    "output": "stdout, saved as adaptive.json"
+  },
+  "finite_checks": {
+    "null_edge_masks": {
+      "0": 48,
+      "3": 5,
+      "5": 5,
+      "6": 5
+    },
+    "norm_squares": [
+      "1459/9",
+      "1459/9",
+      "1459/9",
+      "191"
+    ],
+    "even_kernel_minima": [
+      [
+        "-6",
+        "-6",
+        "-6",
+        "-7"
+      ],
+      [
+        "-6",
+        "-6",
+        "-6",
+        "-7"
+      ],
+      [
+        "-6",
+        "-6",
+        "-6",
+        "-7"
+      ]
+    ]
+  },
+  "witnesses": [
+    {
+      "n": 9,
+      "rule_masks": [
+        481,
+        410,
+        124
+      ],
+      "V5": "14/9",
+      "support": 192,
+      "low_moments_checked": 255
+    },
+    {
+      "n": 10,
+      "rule_masks": [
+        481,
+        410,
+        124
+      ],
+      "V5": "3",
+      "support": 192,
+      "low_moments_checked": 385
+    }
+  ],
+  "robust": {
+    "cut": "13/20",
+    "max_bad_mass": "1/80",
+    "V9_bound": "3189/1600",
+    "V10_bound": "3189/800"
+  }
+}

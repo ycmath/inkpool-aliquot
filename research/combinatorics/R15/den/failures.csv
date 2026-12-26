@@ -1,0 +1,4 @@
+attempt,outcome,next
+Direct shell LP,No closure for either threshold,Use modulo-two degree and affine support
+Excluding triples from every nine-sign candidate,Not established,Exploit singles adjacent to triple-free shifts
+Excluding all eighth energies,Only vanishing branch closed,Handle small nonzero complementary graphs

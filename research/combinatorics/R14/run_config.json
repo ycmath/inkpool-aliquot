@@ -1,0 +1,57 @@
+{
+  "round": "Balanced Cuts R14",
+  "date_kst": "2026-12-25",
+  "scope": "four-wise uniform sign laws; original dimensions 9 and 10",
+  "inputs_read_only": {
+    "Balanced_Cuts_R13_Repro.zip": "faf0906e042175b4ac841768a31a6e4f612ab7e6bad34e10d28306c17df11f54"
+  },
+  "checks": {
+    "seed": null,
+    "randomized": false,
+    "runtime": "Python 3.12.16, standard library, Bash",
+    "python_hash_seed": 0,
+    "command": "bash replay.sh --full",
+    "outputs": "mktemp -d, printed as first output line. Recorded full run <fresh-output-directory>. Reference outputs kept inside checks/, finite/*.out, grid/*.out.",
+    "candidate_N": [
+      96,
+      112,
+      128,
+      144,
+      160,
+      176
+    ],
+    "coordinate_reference": "last bit 9 in finite/classes.py; remove reference via XOR",
+    "modular_rank_prime": 101,
+    "grid_resolutions": [
+      16,
+      32,
+      64,
+      128
+    ],
+    "pair_denominator": 60720648192,
+    "enumeration": {
+      "rooted": 26,
+      "classes": 5,
+      "neighborhood_columns": 10400,
+      "walsh_entries": 65536
+    },
+    "proof_status": "Mathematical argument with exact finite certificates. Not Lean."
+  },
+  "discovery": {
+    "proof_dependency": false,
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "sympy": "1.14.0",
+    "seed": 77,
+    "command": "python3 exploration/hunt.py",
+    "output": "exploration/hunt.log",
+    "trials_per_reference": 4,
+    "max_steps": 6,
+    "scope": "Restricted symmetry families only. Float-only exploration. Not used in replay.",
+    "certificate_method": "Positive pair weights: QR choice of independent columns, HiGHS LP proposal, move to 5/4, rational solve, all coefficient and positivity checks independently in cross.py. Graph weights checked by grid/rows.py. No randomized choices needed for certificate verification."
+  },
+  "outputs": [
+    "Balanced_Cuts_R14_KO.pdf",
+    "Balanced_Cuts_R14_Repro.zip"
+  ]
+}

@@ -1,0 +1,8 @@
+9 1 16 728 684 CacheInfo(hits=285, misses=728, maxsize=None, currsize=728) [(0, 0, 0, 0, 0, 0, 2), (0, 0, 0, 0, 0, 0, 3)]
+9 1 32 16135 2886 CacheInfo(hits=430680, misses=17021, maxsize=None, currsize=17021) [(0, 0, 0, 0, 0, 0, 8), (0, 0, 0, 0, 0, 1, 8)]
+9 1 64 128485 207 CacheInfo(hits=7728105, misses=205983, maxsize=None, currsize=205983) [(7, 7, 7, 7, 7, 9, 13), (7, 7, 7, 7, 7, 10, 13)]
+9 1 128 7860 0 CacheInfo(hits=8071310, misses=218283, maxsize=None, currsize=218283) []
+9 -1 16 728 725 CacheInfo(hits=68, misses=728, maxsize=None, currsize=728) [(0, 0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 0, 1)]
+9 -1 32 16450 3322 CacheInfo(hits=418086, misses=17185, maxsize=None, currsize=17185) [(0, 0, 0, 0, 0, 0, 6), (0, 0, 0, 0, 0, 1, 6)]
+9 -1 64 144501 65 CacheInfo(hits=8878700, misses=252743, maxsize=None, currsize=252743) [(0, 0, 0, 0, 0, 0, 63), (0, 0, 0, 0, 0, 0, 64)]
+9 -1 128 1610 0 CacheInfo(hits=8945875, misses=257314, maxsize=None, currsize=257314) []
