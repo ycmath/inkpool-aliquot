@@ -1,0 +1,9 @@
+unique pairs on eight probe endpoints ((2, 5), (3, 13), (4, 10), (11, 12)) links ((0, 1), (0, 2), (1, 3), (2, 3))
+two signatures, (common first, common terminal) [((False, False), 48), ((False, True), 8), ((True, False), 64)]
+depths (3, 5, 5)
+vertices 2 labelled graphs without isolates 1 direct lower check True
+vertices 3 labelled graphs without isolates 4 direct lower check True
+vertices 4 labelled graphs without isolates 41 direct lower check True
+vertices 5 labelled graphs without isolates 768 direct lower check False
+vertices 6 labelled graphs without isolates 27449 direct lower check False
+PASS

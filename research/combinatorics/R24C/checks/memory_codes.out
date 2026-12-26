@@ -1,0 +1,12 @@
+ray check g, orientations, rays per world, optima per world 3 8 176 16
+ray check g, orientations, rays per world, optima per world 4 16 2144 32
+decision / support / cyclic order / prepared / directed / all
+n,g,m 6 3 2 messages 1 10 10 40 80 640 bits 0 4 4 6 7 10 full enumeration True
+n,g,m 7 3 1 messages 1 35 35 140 280 280 bits 0 6 6 8 9 9 full enumeration True
+n,g,m 8 4 2 messages 1 35 105 840 1680 80640 bits 0 6 7 10 11 17 full enumeration True
+n,g,m 8 8 1 messages 1 1 2520 322560 645120 645120 bits 0 0 12 19 20 20 full enumeration True
+n,g,m 9 3 3 messages 1 28 28 112 224 143360 bits 0 5 5 7 8 18 full enumeration True
+n,g,m 10 3 2 messages 1 84 84 336 672 134400 bits 0 7 7 9 10 18 full enumeration True
+n,g,m 12 4 3 messages 1 165 495 3960 7920 638668800 bits 0 8 9 12 13 30 full enumeration False
+nontransitive compatibility and triple obstruction verified
+PASS

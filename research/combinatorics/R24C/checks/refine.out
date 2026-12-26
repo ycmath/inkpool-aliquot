@@ -1,0 +1,5 @@
+complete routes from each choice of a minimizing first move 81
+cuts (8,) compatible maps 13263 orbits missing a common first move 8 nonunique optimal move sets 9 nonunique optimum price 0 nonunique charged-side Gram 18
+cuts (1, 8) compatible maps 629 orbits missing a common first move 0 nonunique optimal move sets 0 nonunique optimum price 0 nonunique charged-side Gram 15
+cuts (1, 8, 19) compatible maps 128 orbits missing a common first move 0 nonunique optimal move sets 0 nonunique optimum price 0 nonunique charged-side Gram 0
+PASS

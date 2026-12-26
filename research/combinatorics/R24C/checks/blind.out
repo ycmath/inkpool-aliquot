@@ -1,0 +1,7 @@
+four ((0, 1, 2, 5), (3, 6, 7, 11), (4, 8, 9, 12), (10, 13, 14, 15)) mass 96 receives next (2, 4, 13, 11)
+four ((0, 1, 2, 5), (3, 6, 7, 11), (4, 8, 10, 12), (9, 13, 14, 15)) mass 192 receives next (2, 4, 14, 11)
+pass counts 2 [59, 61, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72]
+pass counts 4 [73, 76]
+number of covers before tie break {1: 810, 2: 30}
+verified 840 representative pairs
+PASS
