@@ -1,0 +1,11 @@
+case,status,observation,next_step
+four_color_domination,refuted,"The reported gain 72 to 76 at T=5 is paid back by a loss 8 to 4 at T=3.","Compare full distributions and use the mean identity."
+pair_positivity,refuted,"At T=95 the height 7 and 17 weights for distances 2 and 3 have opposite signs.","Use the signed Laplacian eigenvalues."
+pair_model_at_90,refuted,"Right-half order 14570632 gives a discrepancy. A mixed third difference of 120259084288 rules out every pair-only model.","Compute the triple contribution using quartet partitions."
+scaling_check,implementation_fixed,"An initial assertion required both spectral extrema to be multiples of 2^60. The upper extreme at T=91 scales to 141495/8.","Use rational scaling for both columns."
+root_split_34,implementation_fixed,"Counting only one side of a swap missed half the changed edges. The order 01452367 changes 16 pairs.","Recompute changes directly by color masks."
+height8_pair_relaxation,too_weak,"Upper 7424 exceeds target 6848. 257 population pairs remained.","Completed the 1081 residual comparisons directly."
+height24_r6_t94,open,"4000 of 4003 exponent profiles excluded. Three survive the bound.","Keep a separate nonuniform analysis."
+all_balanced_t95,open,"An improvement outside the optimum-mean class requires at least 528 label edits.","Control penalties of duplicated colors across cells."
+interaction_order,scope,"Theorem 5 identifies the first required cap for each order. Smaller caps need not preserve it.","Classify the interval rather than extrapolating."
+formal_status,scope,"No new Lean build or security inference. Priority relative to outside literature was not assessed.","Independent proof audit before public claims."

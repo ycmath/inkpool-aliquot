@@ -1,0 +1,45 @@
+{
+  "date_kst": "2026-12-23",
+  "seed": null,
+  "run": "bash replay.sh replay_01",
+  "outputs": "replay_01/",
+  "reference": "results/",
+  "environment": {
+    "python": "3.12.16",
+    "compiler": "g++ 14.2.0",
+    "compiler_flags": "-std=c++17 -O3",
+    "tectonic": "0.17.0",
+    "exploration_only": "SciPy 1.17.0 linprog"
+  },
+  "source_context": "dcaf12dfc8280d47ccddbbc2acd4a18b2ca87e14",
+  "inputs": {
+    "r": 8,
+    "k_inclusive": [
+      17,
+      33
+    ],
+    "T_inclusive": [
+      "k+1",
+      "6*k+5"
+    ],
+    "additional_case": [
+      16,
+      34
+    ],
+    "scale": 120,
+    "local_t_inclusive": [
+      0,
+      20
+    ],
+    "cut_check_colors": [
+      8,
+      10
+    ],
+    "two_cut_check_half_sizes": [
+      2,
+      12
+    ]
+  },
+  "previous_pdf_sha256": "747c3133f1f5109b2fcbafe1af7621b728841538d2e740b7e1059e132dfa69b5",
+  "replay": "Every reference data file reproduced in a separate directory and byte-compared. Supplement checks replayed separately."
+}

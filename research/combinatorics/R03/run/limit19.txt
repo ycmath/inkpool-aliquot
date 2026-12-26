@@ -1,0 +1,1 @@
+negative test k 17 n 20 x 2 0 0 d 0 0 -2 -2  step -1 offset 0 18 0 0 0  raw -6566400

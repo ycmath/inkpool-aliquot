@@ -1,0 +1,423 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=14pt,headsep=10mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,hyperref}
+\definecolor{ink}{HTML}{173449}
+\definecolor{sea}{HTML}{07695F}
+\definecolor{pale}{HTML}{EFF6F5}
+\hypersetup{pdftitle={A sharp pairwise bound for matchings across balanced cuts},pdfauthor={Won Chul Yang, working draft},colorlinks=true,linkcolor=sea,urlcolor=sea}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.17}
+\setlength{\emergencystretch}{1.4em}
+\makeatletter
+\def\ps@note{\def\@oddhead{\small\sffamily\color{sea}COMBINATORICS\quad / \quad RESEARCH NOTE 03\hfil\color{ink}Balanced cuts}
+\def\@oddfoot{\small\sffamily\color{ink}Working draft\quad\textperiodcentered\quad 24 December 2026\hfil\color{sea}\thepage}
+\let\@evenfoot\@oddfoot\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{note}
+\newcommand{\head}[2]{\newpage\pdfbookmark[1]{#2}{p#1}{\color{sea}\sffamily\bfseries #1\par}\vspace{1mm}{\color{ink}\sffamily\LARGE\bfseries #2\par}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{1.5mm}{\sffamily\bfseries\large\color{sea}#1}\par\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par}
+\newcommand{\E}{\mathbb E}
+\newcommand{\fin}{\hfill\(\square\)}
+\linespread{1.12}\begin{document}
+\pdfbookmark[1]{Main result}{p1}
+{\color{ink}\sffamily\bfseries\fontsize{24}{28}\selectfont\raggedright A sharp pairwise bound for\\matchings across balanced cuts\par}
+\vspace{2mm}
+{\sffamily Won Chul Yang\quad\textcolor{sea}{/}\quad Author review copy}\par
+\vspace{2mm}
+Split the same $2m$ colors into equal halves in $s$ rounds. In each round choose one color from each half. No color may be used twice. How many choices are lost when the splits change from round to round?
+
+Write $I$ for the set of round labels, $s=|I|$, and $F_I$ for the number of valid lists. Repeated cuts are allowed. An edge is an unordered pair of colors. A cut and its complement count as the same type. Write $(a)_b=\prod_{j=0}^{b-1}(a-j)$, including $(a)_0=1$.
+
+For each pair $i,j$ let $h_{ij}$ count the edges crossing $i$ and missing $j$. Either direction gives the same number. If $d_{ij}$ is the fewest exchanges of one color on each side needed to turn one cut into the other, then
+\[
+  h_{ij}=2d_{ij}(m-d_{ij}),\qquad S_I=\sum_{i<j}h_{ij}.
+\]
+Indeed, the four intersection sizes are $d,d,m-d,m-d$ after a choice of orientation.
+
+\boxnote{\lead{Theorem 1}For $2\le s\le m$, the following bound holds if $s\le18$, if $m\le21$, if $m\ge256s$, or if there are at most two cut types.
+\[
+  0\ \le\ 1-\frac{F_I}{(m)_s^2}\
+  \le\ \frac{S_I}{m^2(m-1)(m-s+1)} .
+\]
+The coefficient is sharp for every covered $(m,s)$. In the range $m\ge256s$ the upper bound is strict as soon as three types occur.}
+
+\sub{Why three cuts matter}
+For a concrete consequence, suppose $m\ge256s$. Give each triple the number of surviving lists above its own lower bound. After rescaling those numbers to the full list size, at least 45\% of their sum survives in the final slack (page 11). This detects the presence of a third type even if all other rounds use a common cut.\par
+
+The loss for two rounds is exactly $h_{12}$. The difficulty is the dependence induced by used colors. We track that dependence in two ways. Averaging the next choice over all labels reduces an induction to triples (pages 3--5). A second argument isolates the part of each count depending on all its labels. Its first variation vanishes in the leading term. This permits both parameters to grow without a fixed limit (pages 6--11).
+
+Page 2 gives sharpness and a numerical example. Page 12 gives the exact minimum slack for every multiplicity pattern at four rounds. The proofs use finite integer certificates, documented on page 13. Page 14 examines a two-step extension in the open region.
+
+
+\head{01}{Two cuts already force the constant}
+Once $j$ edges have been chosen, the next cut splits the unused colors into sets of sizes $a,b$ with $a+b=2(m-j)$. There are $ab\le(m-j)^2$ possible next edges. Multiplication gives $F_I\le(m)_s^2$, attained when all cuts agree. We will measure the slack in the other direction in units of whole lists,
+\[
+ G_I=F_I-(m)_s^2+(m-2)_{s-2}(m-1)_{s-2} S_I .
+ \tag{1}
+\]
+The upper bound in Theorem 1 says exactly $G_I\ge0$.
+
+\sub{A sample without replacement}
+Suppose cuts $A,B$ occur $p,q$ times respectively, with $p+q=s$ and $p,q\ge1$. Choose all $A$ edges first, uniformly from their $(m)_p^2$ possible lists. This uses independent uniform $p$-subsets of the two halves of $A$. Let $p+Z$ count used colors in a fixed half of $B$. The success fractions in the two samples are $d/m$ and $1-d/m$. Adding their sampling variances gives
+\[
+ \E Z=0,\qquad
+ \E Z^2=\frac{p(m-p)}{m-1}\frac{2d(m-d)}{m^2}.
+\]
+There remain $m-p\pm Z$ colors on the two sides of $B$. Relative to the aligned count, the fraction of completions is $f(Z^2)$ where
+\[
+ f(u)=\prod_{\ell=m-s+1}^{m-p}(1-u/\ell^2)_+,\qquad x_+=\max(x,0).
+\]
+Before its first zero this product is convex, by differentiating twice. Its extension by zero is convex as the derivative jumps upward or stays zero. For integers $u\ge1$ the secant slope from $0$ is at least the slope to $1$. Telescoping the product at $1$ gives
+\[
+ 1-f(u)\le u[1-f(1)]=\frac{uq}{(m-p)(m-s+1)} .
+\]
+This also holds at zero. Take expectations and use $S_I=pq\,h_{AB}$ to finish. When $q=1$ the estimate is exact for every feasible $Z$. This proves sharpness.\fin
+
+\boxnote{\lead{Eight colors}Use the split $0123\mid4567$ three times and $0124\mid3567$ once. Then $m=s=4$, $h=6$ and $S_I=18$. The aligned count is $576$. The loss is $576\cdot18/48=216$, so exactly $360$ lists survive.}
+
+A second comparison will matter later. Take two copies each of the same two cuts. The count is $288$, $S_I=24$ and $G_I=0$. The $2+1+1$ minimizer on page 12 also has $288$ lists, but $S_I=30$. Its slack is $72$. The number of lists alone cannot distinguish these two kinds of near equality.
+\head{02}{Keeping the imbalance after a deletion}
+A deletion can destroy balance in every remaining cut. With $2n$ colors and $k$ remaining labels write $a_i(v)\in\{-1,1\}$ for the sign of color $v$ at cut $i$, and set
+\[
+ x_i=\tfrac12\sum_v a_i(v),\qquad z_{ij}=\tfrac12\sum_v a_i(v)a_j(v),\qquad
+ Q=(n-k+1)\left(1-\frac{F}{(n)_k^2}\right).
+\]
+Here $F$ counts completions on this state. Let $T_i$ sum over the edges crossing cut $i$ and divide by $n^2$. A prime denotes the state with that edge and label removed. There are $n^2-x_i^2$ such edges, giving the exact recursion
+\[
+ Q=(n-k+1)x_i^2/n^2+T_i Q'.\tag{2}
+\]
+Introduce a pair correction $W_{n,k}=E_n+D_{n,k}$ with $D\ge0$ and $D(0,0,z)=0$, where
+\[
+ E_n(x,y,z)=\frac{n^2-z^2}{2}-(n-\tfrac12)(x^2+y^2)+2xyz-x^2y^2.
+\]
+Our inductive upper bound on $Q$ is
+\[
+ L=\frac1n\sum_i x_i^2+
+ \frac1{n^2(n-1)}\sum_{i<j} W_{n,k}(x_i,x_j,z_{ij}).\tag{3}
+\]
+Omit the pair sum at $k=1$, when equality holds. Initially all $x_i=0$ and $E_m(0,0,z_{ij})=h_{ij}$. Thus $Q\le L$ gives the required result.
+
+\sub{The exact contribution of one other cut}
+On an edge $\{u,v\}$ crossing $i$ put $B=(a_j(u)+a_j(v))/2$. Write $(x,y,z)=(x_i,x_j,z_{ij})$. The sides of $i$ have sizes $n\pm x$ and sums of $a_j$ equal to $y\pm z$. Multiplying these counts gives
+\[
+ n^2T_i B=ny-xz,\qquad 2n^2T_i B^2=n^2-x^2+y^2-z^2.
+\]
+Since $y'=y-B$, substitution yields
+\[
+ T_i\frac{(y')^2}{n-1}=\frac{y^2}n+\frac{x^2}{n^2}
+       +\frac{E_n(x,y,z)}{n^2(n-1)} .\tag{4}
+\]
+This proves (3) at $k=2$. It also tells us exactly which terms cancel when averaging (2) over the next label. Only $D$ remains to be chosen.
+\sub{A useful boundary condition}
+If both cuts are balanced, $z=m-2d$ up to a sign at the initial state. Their pair correction is already fixed by the two-round problem. We require any additional correction to disappear on that boundary, so sharpness survives the induction.
+
+
+\head{03}{The local test uses just three labels}
+For a triple $R$ with $k\ge3$, abbreviate the arguments of a pair by its labels. Write $W'(R-i\mid e)$ for the remaining pair's $W_{n-1,k-1}$ after deletion of edge $e$ at $i$. It suffices to prove the following inequality on every triple of every allowed state,
+\[
+ (n-1)(n-2)\!\!\sum_{\{j,l\}\subset R}
+ \left(E_n(j,l)+\frac{k}{k-2}D_{n,k}(j,l)\right)
+ \ \ge\ \sum_{i\in R}\sum_{e\ {\rm crossing}\ i}W'(R-i\mid e).
+ \tag{5}
+\]
+\lead{Proof}Sum $L-(n-k+1)x_i^2/n^2-T_i L'$ over $i$. After multiplying by $n^2(n-1)$ and applying (4), the result is
+\[
+ \sum_{j<l}(kW_{n,k}-2E_n)(j,l)
+ -\frac{\sum_{|R|=3}\sum_{i\in R}\sum_{e\ {\rm crossing}\ i}W'(R-i\mid e)}
+ {(n-1)(n-2)}.
+\]
+Each pair belongs to $k-2$ triples. Dividing its contribution among them gives (5). Thus the average is nonnegative, and the induction hypothesis on $Q'$ and (2) imply $Q\le L$. This argument allows individual choices of the first cut to have negative slack.\fin
+
+\sub{Certificate A covers all orders through 42 colors}
+For $m\le21$ take $k\le n\le21$ and $|x_i|\le21-n$. These conditions survive deletion. Use $D_{n,k}=D_n$, with $D_2=0$. Set $t=x^2+y^2$, $p=xyz$ and $f=x^2y^2$. For $n\ge3$ take
+\[
+\begin{aligned}
+300n^5D_n={}&3n^3(191n-273)(nf-p)\\
+ &-(n-3)[753 n^2(t-2)p+50(3n-10)(nt-2p)f]\\
+ &-7(n-13)_+n^4(t-2)p .
+\end{aligned}
+\]
+The coefficient choice was exploratory. Its verification is finite. Check $D_n\ge0$ on every feasible pair, then replace $k/(k-2)$ in (5) by its lower bound $n/(n-2)$. Enumerate the eight joint sign counts with sum $2n$, retaining $21-n\ge x_1\ge x_2\ge x_3\ge0$ by symmetry. Each pair of distinct classes contributes its product of counts for every sign on which it differs.
+
+The exact test covers 21,362 pair profiles and 1,248,477 triple profiles, with 3,099 tight triple tests and no failures. Page 13 specifies the arithmetic and files.
+
+\boxnote{The reduction in (5) has no built-in bound on $n$ or $k$. Only the verification of a particular $D$ limits the conclusion. This distinction lets us change $D$ for larger color sets and keep the same induction.}
+
+\head{04}{A finite check with no upper limit on colors}
+For $m\ge22$ and $s\le18$, deletion preserves $n\ge k+4$ and $|x_i|\le18-k$. Set $D_{n,2}=0$. For $k\ge3$ use
+\[
+ D_{n,k}=\left(1+\frac{k-3}{25}\right)(x^2y^2-xyz/n).
+\]
+This is nonnegative since $xy$ is integral and $|z|\le n$. We check (5) on entire families of integer points.
+
+\sub{Parameterizing every triple}
+By symmetry fix $18-k\ge x_1\ge x_2\ge x_3\ge0$. Take the four sign vectors
+\[
+ v_0=(+++),\quad v_1=(+--),\quad v_2=(-+-),\quad v_3=(--+).
+\]
+Let $d_i$ be the count of $v_i$ minus that of $-v_i$. Write $b_i=v_i\cdot x$ and $t$ for half the sum of the triple products. Orthogonality gives $2d_i=b_i+t$. All $b_i$ have the same parity. For each $t_0$ from $-\max b_i$ to $-\min b_i$ in steps of two use $t=t_0$ in the interior. At the lower and upper endpoints allow $t=t_0-2u$ and $t=t_0+2u$, respectively, with $u\ge0$. Use both when the endpoints coincide.
+
+Within each family the counts $r_i+(d_i)_+$ and $r_i+(-d_i)_+$ are affine in nonnegative integer variables $w=(r_0,\ldots,r_3)$ and, when present, $u$. Their sum is $2n$. This covers every triple. Multiply the left side of (5) minus the right side by $200n(n-1)(k-2)$. The resulting polynomial $P$ has degree at most six. Indeed $E_n$ has degree at most two for fixed imbalances, $nD_{n,k}$ is linear and each edge multiplicity is quadratic. Evaluate the cleared polynomial even at small excluded $n$.
+
+\sub{Checking a whole family at once}
+For instance, at $x=(0,0,0)$ the endpoints coincide. One direction adds one copy of each $v_i$, the other adds one of each $-v_i$. Both also allow arbitrary numbers of opposite pairs. This is why even the balanced case requires two families.
+Compute $C_\alpha=\Delta^\alpha P(0)$ from values on $|w|\le6$. Iterating the one-variable Newton formula gives $P(w)=\sum_{|\alpha|\le6}C_\alpha\prod_i\binom{w_i}{\alpha_i}$. Nonnegative coefficients suffice. Otherwise split the first free variable $w_j$ at zero. On the zero face drop terms with $\alpha_j>0$. On $w_j\ge1$ translate by one, replacing $C_\alpha$ by $C_\alpha+C_{\alpha+e_j}$. Recurse, excluding a fixed point only if $n<k+4$.
+
+Of 62,032 families, 61,264 passed immediately. The full trees have 72,626 nonnegative leaves and 4,844 excluded points. Maximum depth was 18. This proves the stated range without truncating $m$.\fin
+
+
+\head{05}{Isolating the part that uses every label}
+Here is a second route to Theorem 1. Its purpose is to let $s$ grow. Set $F_\varnothing=1$, $A_t=(m)_t(m+1)_t$ and, for $|T|=t$, define
+\[
+ K_T=\sum_{J\subseteq T}(-1)^{t-j}
+ (m-j)_{t-j}(m+1-j)_{t-j}F_J,\qquad j=|J|.
+ \tag{6}
+\]
+For $t\le m$ the multiplier without its sign is $A_t/A_j$. Inverting the subset sum gives $F_I/A_s=\sum_{T\subseteq I} K_T/A_t$. The first entries are $1,-m,-h_{ij}$ for sizes zero, one and two. The first two sizes contribute $(m)_s^2$ after multiplication by $A_s$. Thus
+\[
+ \boxed{\displaystyle \frac{G_I}{A_s}=\sum_{\substack{T\subseteq I\\t\ge3}}\frac{K_T}{A_t}.}\tag{7}
+\]
+For $t\ge3$ aligned lists and lists with one outlier have $K_T=0$, by page 2 and induction in (7).
+
+\sub{The degree drops from twice the order to the order}
+Let $N_J$ be $(-1)^j$ times the sum of $\prod_{i\in J} a_i(u_i)a_i(v_i)$ over injections of all $2j$ labeled endpoints into the colors. Expanding the crossing indicators and allowing both orders of each edge gives
+\[
+ 4^t F_T=\sum_{J\subseteq T}(2m-2j)_{2t-2j}N_J .
+\]
+Substitution in (6) yields
+\[
+ K_T=\sum_{J\subseteq T}(-1)^{t-j}4^{-j}(m-j)_{t-j}
+             (3/2)_{t-j} N_J .\tag{8}
+\]
+Indeed, for $a=m-j$, $r=t-j$, split the even and odd factors of $(2a)_{2u}$. The remaining convolution is
+\[
+ \sum_{u=0}^r\binom ru (a-\tfrac12)_u(r-a-2)_{r-u}
+  =(r-\tfrac52)_r=(-1)^r(3/2)_r .
+\]
+Here $(-1)^{r-u}(a+1-u)_{r-u}=(r-a-2)_{r-u}$.
+
+To impose distinctness, partition the slots. A block $B$ gives $(-1)^{|B|-1}(|B|-1)!$ times the sum over colors of its sign product. This follows by summing permutation signs within each equality class. Singletons vanish by balance. Thus there are at most $j$ blocks and $\deg N_J\le j$ in the joint sign counts. Equation (8) gives $\deg K_T\le t$, and (7) gives $\deg G_I\le 2s-3$.
+
+\head{06}{Positive contributions of triples and quartets}
+\lead{Triples}Let $A,B,C$ be three types with $d=d_{AB}$ and $e=\min(d_{AC},d_{BC})$. Write $R$ for the Gram matrix of the sign columns with entries $\E a_i a_j$ under the uniform measure on colors, and $y=\E a_A a_B a_C$. Then
+\[
+ K_{ABC}=\tfrac12 m^3\det R-m^2y^2\ \ge\ m d e\quad(m\ge4).
+ \tag{9}
+\]
+For the identity, apply the partition rule on page 6. With $n=2m$, $D=\sum_{i<j}(1-R_{ij}^2)$ over the triple and superscript $0$ denoting alignment, it gives
+\[
+\begin{aligned}
+ N_{ij}-N_{ij}^0&=-2n^2(1-R_{ij}^2),\\
+ N_{ABC}-N_{ABC}^0&=-6n^2(n-4)D+4n^2(n\det R-4y^2).
+\end{aligned}
+\]
+The second line uses block sizes $222,24,33,6$, with respective signed weights $-1,6,4,-120$ before the outer sign. Substitution in (8) cancels $D$.
+
+Use the four antipodal classes of page 5, with sizes $c_i$ and masses $p_i=c_i/(2m)$. Balance forces each signed mass difference to equal $y/4$. Every three representatives have determinant of absolute value four. Cauchy--Binet yields $\det R=16e_3(p)$, where $e_3$ sums the products of three different coordinates. Expanding about $p_i=|y|/4$ and keeping constant and linear terms gives $\det R\ge(3-2|y|)y^2$.
+
+Group the four classes by agreement of $A,B$. The totals are $2d,2(m-d)$. The two smaller entries within the groups, say $b,c$, satisfy $b+c=2e$, since the four choices $\pm A,\pm B$ choose the preferred sign independently in the two groups. Thus $e_3(c_i)\ge2d(m-d)(b+c)\ge2mde$. Now $K_{ABC}\ge(1-2/m)e_3(c_i)$, proving (9). At $m=3$ the determinant estimate still gives nonnegativity and strictness for three distinct types.
+
+\sub{Quartets}
+We need $K_T\ge0$ at order four and the stronger fact that adding any balanced collection of colors cannot decrease it. The next page proves both. For a quartet $A,A,B,B$ the triple terms vanish, and page 2 with $p=q=2$ gives
+\[
+ K_{AABB}=G_{AABB}=24d(d-1)(m-d)(m-d-1).\tag{10}
+\]
+Indeed only $|Z|=2$ contributes to the slack, with probability $2\binom d2\binom{m-d}2/\binom m2^2$ and multiplier $12(m)_2^2$.
+
+
+\head{07}{Forty-eight balanced building blocks}
+Represent a color by the four-bit mask of its negative signs. Remove opposite pairs of words. For $0\le i<8$ let $y_j=(-1)^{i_j}$ on its three low bits. The excess $D(y)$ of word $i$ over its complement is orthogonal to $1,y_1,y_2,y_3$ by balance. The other four characters give
+\[
+ D(y)=y_1y_2y_3(a+b y_1+c y_2+f y_3).
+\]
+All coefficients are half-integers, by changing one sign and then evaluating at $(1,1,1)$. If the largest two absolute coefficients sum to more than the other two, take half the sum of their signed characters, using either sign at a zero coefficient. Where the two characters agree, their common sign is the sign of the parenthesis, of magnitude at least one. Elsewhere their sum is zero. After multiplying by $y_1y_2y_3$, this removes four colors without reversing any excess.
+
+In a tie all four magnitudes agree. Unless zero, remove half the sum of all four signed characters in the same way. The sum of the absolute excesses removed is six. Each removal preserves balance. Iteration gives 8 opposite pairs, 24 possible four-color blocks and 16 possible six-color blocks.
+
+\sub{A finite test for monotonicity}
+For a block $g$ put $\Delta_g H(X)=H(X+g)-H(X)$. On a list of blocks, expand the product of shifts $\prod(1+\Delta_g)$ at the empty configuration. Every mixed difference of order above the degree vanishes. For $K_4$ we need orders through four. For $G_4$ we need five. Here subscripts indicate the number of labels.
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\toprule
+Order &1&2&3&4&5\\\midrule
+Multisets&48&1,176&19,600&249,900&2,598,960\\
+Signed permutation orbits&3&22&143&1,142&8,979\\
+Negative differences of $G_4$ or $K_4$&0&0&0&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The exact enumeration on page 13 proves nonnegativity of every term. Adding blocks retains all previous terms, hence proves monotonicity. In particular, (7) gives
+\[
+ G_I\ge(m-2)(m-3)\sum_{|J|=3}G_J\qquad (|I|=4).
+\]
+The same test with label five repeating label one and the first coordinate fixed under permutations gives 34,761 orbits through order five. Every difference of $K_5$ is nonnegative, proving $K_5\ge0$ whenever a type repeats. No sign assertion for general $K_5$ is needed.
+
+\head{08}{Why changing a few colors costs less}
+We now prove the growing-order case. Suppose $m\ge256s$. For $s\le4$ pages 2, 7 and 8 suffice. For $s\ge5$ we have $m\ge1280$. 
+
+\lead{Variation estimate}Let $m\ge1280$. Consider two lists on $t\ge5$ labels with chosen signs. In each list assume every pair correlation differs from $1$ by at most $8d/m$. Assume corresponding columns disagree on at most $2e$ colors, with $d\ge1$. Then
+\[
+ |K_T-K'_T|\le M_t m^{t-2}de .\tag{11}
+\]
+We give explicit constants below. The gain of a second factor $1/m$ is essential.
+
+Divide (8) by $m^t$. A subset of size $j$ has absolute prefactor $2^{-j}|(3/2)_{t-j}|b_j$ after scaling $N_J$ by $(2m)^{-j}$, where $b_j=(m-j)_{t-j}/m^{t-j}$. A partition into $j$ pairs now contributes a product of $j$ correlations. With $b_j$ replaced by $1$, these pairings alone give the limit under uniform replication of all colors. Every other surviving partition has fewer blocks. If $c_{uv}$ denotes an off-diagonal correlation, the polynomial under consideration is the signed sum over pairings of products of $c_{uv}$, with within-label correlations fixed at one.
+
+\boxnote{\lead{Cancellation}The limiting polynomial is symmetric in the labels. All first partial derivatives in the independent entries above the diagonal are equal at alignment. With one outlier its value vanishes identically by (7), for every rational exchange fraction in $[0,1/2]$. Varying that fraction varies $t-1$ correlations together. Differentiation forces their common derivative to be zero.}
+
+For each product, telescope the change one correlation at a time. Each change has magnitude at most $4e/m$. Subtracting the sum of those changes leaves at most $32j(j-1)de/m^2$, since the other factors have magnitude at most one and differ from one by at most $8d/m$. The linear terms cancel in the full sum. Restoring $b_j$ costs at most $2j(t-j)(t+j-1)de/m^2$ per pairing by $1-b_j\le\sum_{i=j}^{t-1} i/m$.
+
+Other partitions change by at most $4je/m$ per product of block means, by summing over the $2j$ slots. Their total absolute weight is $W_j(m)-w_j$, where $w_j=(2j-1)!!$ and
+\[
+ W_j(m)=\frac{D_{2j}}{(2m)^j},\qquad D_0=1,\quad D_1=0,\quad
+ D_h=(h-1)(D_{h-2}\,2m+D_{h-1}).
+\]
+Indeed the partition weights count permutations without fixed points, weighted by $2m$ per cycle. The last element either forms a two-cycle or enters an existing cycle.
+
+
+\head{09}{Explicit bounds for the variation}
+Since $W_j(m)-w_j$ is a polynomial in $1/m$ with nonnegative coefficients and zero constant term, for any integer $b\le m$ set
+\[
+ U_j(b)=\lceil b(W_j(b)-w_j)\rceil,\qquad
+ m(W_j(m)-w_j)\le U_j(b).
+\]
+The estimates on page 9 prove (11) with any $M_t$ at least
+\[
+ \sum_{j=2}^t \binom tj\frac{|(3/2)_{t-j}|}{2^j}
+ \left\{\big[32j(j-1)+2j(t-j)(t+j-1)\big]w_j+4jU_j(b)\right\}.
+ \tag{12}
+\]
+The $j=1$ term is constant because both slots have the same label. At $b=1280$ the ceilings of (12) are as follows.
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule $M_5$&$M_6$&$M_7$&$M_8$&$M_9$\\\midrule
+68,738&699,232&7,741,848&93,275,271&1,217,711,498\\\bottomrule
+\end{tabular}
+\end{center}
+For $t\ge10$ use $M_t=104t^3 2^t t!$. To see this, take $b=16t$. In the recurrence at $b$, divide $D_h$ by $(2b)^{h/2}\sqrt{h!}$. The two coefficients are at most $1$ and $\sqrt{h/(2b)}\le1/4$ for $h\le2t$. Induction gives $W_j(b)\le(5/4)^{2j}2^j j!$. We may omit the ceiling in $U_j$ when using this real upper bound. With $w_j\le2^j j!$, the braces in (12) are bounded by $(96t^2+2t^3)4^j j!$ since $25/16<2$. Sum using $|(3/2)_r|\le2r!$ and $\sum_{j=0}^t2^j<2^{t+1}$.
+
+\sub{A short check for two types}
+For fixed multiplicities $p,q$ the function $K_T$ of $d,l=m-d$ has degree at most $t=p+q$. It vanishes at $d+l<t$, since each term in (6) has either too few colors or a zero falling factor. Newton expansion therefore gives
+\[
+ K_T(d,l)=\sum_{i=0}^t K_T(i,t-i)\binom di\binom l{t-i}.
+\]
+For $5\le t\le7$ all coefficients are nonnegative. To reproduce them in (6), use the count for $a$ labels of the first type and $b$ of the second,
+\[
+ F_{a,b}=(a!)^2\sum_{i,j=0}^a
+ \binom di\binom dj\binom l{a-i}\binom l{a-j}
+ (m-a+i-j)_b(m-a-i+j)_b.
+\]
+This counts the two samples on page 2 by their occupancies in the cells of size $d$. Terms with infeasible binomial indices are zero. The full coefficient table is in \texttt{run/linear.json}.
+
+\head{10}{Paying for every higher-order term}
+Apply (7). Terms on one type vanish. Group all terms using exactly two types by their unordered type pair. Each group sums to $G_J/A_{|J|}\ge0$ by page 2, with $J$ all labels of those types. Among the remaining terms, each triple contributes positively by (9) and each quartet contributes nonnegatively by page 8.
+
+For a remaining $T$ of size $t\ge5$, choose a pair $A,B$ at maximal exchange distance $d$. Replace every cut by its nearer endpoint, keeping the endpoints. Let $e>0$ be the largest distance moved, attained at $C$. The triple $A,B,C$ has $K_3\ge mde$. Orient $B$ toward $A$ and each cut toward its replacement. Each original cut then lies within $d+e$ oriented exchanges of $A$. If $d<m/3$ this is at most $2d<m-d$, so the maximality of the unoriented diameter forces distance at most $d$ from $A$. If $d\ge m/3$, the bound $8d/m\ge2$ suffices by itself. In the first case any two columns are at most $2d$ exchanges apart, so their correlation is at least $1-8d/m$. Thus (11) applies to the replacement. It also applies to comparison with alignment, using $e=d$ and orienting toward $A$.
+
+\lead{Triple assignment}For $t\le7$ the replacement has $K_t\ge0$. The same holds at every order if one endpoint occurs just once. Assign the possible negative part of $K_T$ to $A,B,C$, bounded by $M_t m^{t-3}K_3$. At $t\ge8$ with $e\ge d/8$, alignment gives the same bound with factor eight.
+
+\lead{Quartet assignment}Otherwise $t\ge8$, $e<d/8$ and both endpoints occur at least twice after replacement. Take $A,B,C$ and another label mapped to the endpoint opposite the image of $C$, distinct from $A,B$. At most $4e$ colors spoil the two duplicate pairs. Retain $d-4e$ and $m-d-4e$ colors in each of the respective small and large intersection classes. The remainder is balanced. By monotonicity and (10), as $d>8$, this quartet has $K_4\ge3m^2d^2/32$. Alignment bounds the negative part by $11M_t m^{t-4}K_4$.
+
+\sub{Summing the assignments}
+Each chosen $r$-set has at most $s^{t-r}/(t-r)!$ extensions. Since $m\ge256s$, $A_r/A_t\le(1.01/m^2)^{t-r}$. The fraction used of any one positive term is at most
+\[
+ \sum_{t\ge t_0} c_t M_t\frac{(1.01/256)^{t-r}}{(t-r)!}.
+\]
+For $r=3$ start at 5 with $c_t=1$ through 7, then 8. For $r=4$ start at 8 with $c_t=11$. Successive ratios from $t=10$ on are at most $2(11/10)^3(11/7)(1.01/256)<1/50$. Summing through 9 and adding $50/49$ times term 10 gives bounds $0.543$ and $0.034$. In particular, for $s\ge3$,
+\[
+ \boxed{\displaystyle
+ G_I\ \ge\ \frac9{20}\frac{A_s}{A_3}\sum_{|J|=3}G_J .}
+\]
+Every triple of distinct types retains positive slack. For $s=3,4$ this bound also follows directly from (7) and positivity at order four.\fin
+
+
+\head{11}{How close can four rounds get to equality?}
+\lead{Theorem 2}For $s=4$ and $m\ge4$, record the multiplicities of the cut types. The exact slack or its smallest possible value in (1) is as follows.
+\begin{center}
+\begin{tabular}{lll}
+\toprule Multiplicities& Value of $G_I$ & Status\\\midrule
+$4$ or $3+1$ & $0$& exact\\
+$2+2$ & $24d(d-1)(m-d)(m-d-1)$& exact\\
+$2+1+1$ & $12(m-3)(m-2)(m-1)$ & minimum\\
+$1+1+1+1$ & $12(m-3)(2m^2-5m-2)$ & minimum\\
+\bottomrule
+\end{tabular}
+\end{center}
+Equality in the upper bound occurs in the first row and at $d=1$ in the second. The smallest positive slack over all patterns is
+\[
+ 12(m-3)(m-2)\min(m-1,4).
+\]
+In the second row the smallest positive value occurs at $d=2$, by monotonicity of $d(m-d)$ and $(d-1)(m-d-1)$ up to $m/2$. At eight colors the two last rows have minima 72 and 120.
+
+\sub{Proof of the last two rows}
+Fix the pattern and call its proposed minimum $C(m)$. Decompose the colors as on page 8. Select one color and orient every column positive there. Whenever two distinct columns still agree on all selected colors, add a color separating them. At most four colors suffice. Keep the blocks containing them and add blocks until their half-size is at least four. This uses at most four blocks. Remove redundant blocks to obtain a minimal subcollection $B$ retaining the pattern and size condition.
+
+Expand $G_4-C$ in block differences at $B$. Differences of orders four and five kill $C$ and are nonnegative by translating the page 8 differences from the origin. Higher orders vanish. For orders zero to three, enumerate all minimal $B$ up to symmetry and all multisets of at most three extra blocks, keeping the same polynomial $C$ even if a test changes the pattern. There are 8 and 26 minimal representatives, respectively. All 166,600 and 541,450 tests are nonnegative.
+
+In each pattern one representative gives equality at order zero, and only the opposite pair $(0,15)$ gives zero at order one there. In the mask convention of page 8 the extremal counts are, up to symmetry,
+\[
+\begin{array}{ll}
+ 2+1+1& n_0=m-2,\quad n_{15}=m-1,\quad n_2=n_4=n_9=1,\\
+ 1+1+1+1& n_0=m-3,\quad n_{15}=m-1,\quad n_1=n_2=n_4=n_8=1 .
+\end{array}
+\]
+All other counts vanish. The residual on each line has degree at most five and vanishes at $m=4,\ldots,9$ by direct counts. Both minima follow.\fin
+
+\head{12}{Checking the proofs and their limits}
+\sub{What the programs certify}
+The source archive contains the inputs, reference outputs and a replay script. The following details describe the finite parts of the proof. All counts use integers.
+
+\lead{Residual states, pages 4--5}In \texttt{potential/verify\_potential.cpp} a pair is feasible exactly when the four numbers $(n+ix+jy+ijz)/2$ are nonnegative integers for $i,j=\pm1$. For triples, subtract the two endpoint signs and products from their respective sums before halving. The two sides of (5) are scaled by $(300n^5)(300(n-1)^5)$. The code in \texttt{src/cones.cpp} computes the cleared polynomial of degree at most six of page 5, using the four listed representatives followed by their negatives. The sign order differs between these two programs. Both use signed 128-bit arithmetic.
+
+\lead{Block tests, pages 8 and 12}For every label reserve two slots, one positive and one negative. Start with count one for the empty mask. Process colors one at a time. Either skip the color or fill exactly one vacant slot of matching sign. Processing masks in decreasing order prevents reuse of that color. The mask with both slots filled for the labels in $J$ and all other slots empty counts $F_J$ exactly.
+
+In \texttt{src/blocks.cpp}, take one sorted multiset per orbit of signed coordinate permutations. Compute its mixed difference by subtracting all proper labeled sublist differences from the value. Store the result on the entire orbit. At $m<t$, (6) vanishes and so does (1) for the orders tested. The recorded orbit sizes add up to $\binom{47+r}{r}$ at each order $r$. In \texttt{profile/anchor.cpp}, the same slot rule evaluates the shifted differences directly. Both programs use signed 64-bit integers.
+
+\lead{Linear range, pages 9--11}The short file \texttt{src/linear.py} evaluates the finite two-type tables, (12) and the geometric tail bounds with rational arithmetic. The fraction $1/256$ is a sufficient ratio, with no optimality claim.
+
+\sub{Two failed extensions}
+The correction on page 4 fails a local test when the initial half-size bound is increased to 22, at $n=14$ and $x=(8,0,0)$. The page 5 schedule with 19 initial labels and $m\ge22$ fails at $n=20$, $k=17$, $x=(2,0,0)$. The archive reproduces both failures. Neither decides the balanced inequality there.
+
+The region left by Theorem 1 has $s\ge19$, $m\ge22$, $s\le m<256s$ and at least three types. The next question is whether a correction sensitive to the current imbalances can close (5) there. All results here concern finite counting. They carry no claim about cryptographic security or formal verification.
+
+
+\head{13}{What two deletions recover}
+The failures on page 13 might disappear when averaged over all triples. They persist in some reachable residual states. Let $\mathcal B$ send a family of bounds $L$ to the average of the right side of (2) with $Q'$ replaced by $L'$. A negative $L-\mathcal BL$ obstructs the one-step induction.
+
+Use three columns $A,B,C$. The two rows below give their eight sign counts in the order \mbox{\texttt{+++,-++,+-+,--+,++-,-+-,+--,---}}. The final column gives the multiplicities of the labels in a residual state.
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Initial $(m,s)$ & Remaining $(n,k)$ & Counts & Multiplicities\\\midrule
+$(22,19)$ & $(20,17)$ & $(0,18,2,0,2,0,18,0)$ & $(1,8,8)$\\
+$(22,22)$ & $(14,14)$ & $(1,0,7,6,13,0,1,0)$ & $(1,6,7)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the first row use the page 5 schedule and for the second the page 4 correction. To see reachability, add $m-n$ pairs of colors of signs $(-++)$ and $(---)$, and $m-n$ copies of $B$. This restores balance and the added pairs can be removed at those copies of $B$.
+
+\sub{An exact diagnostic}
+For each row, vary the three positive multiplicities at the indicated $k$. In the first row, 15 of 120 compositions have negative one-step slack. In the second, 12 of 78 do. All 27 become positive at two steps. For the displayed witnesses the values are
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+$(n,k)$&$L-\mathcal BL$&$L-\mathcal B^2 L$&$L-Q$\\\midrule
+$(20,17)$&$-32/3835625$&$3784/11506875$&$3184/45125$\\
+$(14,14)$&$-4668861/17569584760$&$434701069/127559577600$&$15/52$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\texttt{src/obstruction.py} evaluates the first two columns by averaging label choices and weighting edges by class sizes. It computes $Q$ separately by counting completions in one fixed label order. This is a diagnostic for two families of states.
+
+\sub{A four-label test for future work}
+Let $\delta_R$ denote the left side of (5) minus its right side and $c_{n,k}=1/[kn^2(n-1)^2(n-2)]$. Equation (4) gives $L-\mathcal BL=c_{n,k}\sum_R\delta_R$. For $k\ge4$, expand a second time. Then $L-\mathcal B^2 L$ is the sum over four-sets $U$ of
+\[
+ \frac{c_{n,k}}{k-3}\sum_{\substack{R\subset U\\|R|=3}}\delta_R
+ +\frac{c_{n-1,k-1}}{kn^2}
+    \sum_{i\in U}\sum_{e\ {\rm crossing}\ i}\delta'_{U-i\mid e}.
+\]
+Each triple belongs to $k-3$ four-sets, and the deleted label supplies the fourth label for the child term. Nonnegativity for all such four-sets would suffice with base cases through $k=3$. Its sign in general is open.
+\end{document}

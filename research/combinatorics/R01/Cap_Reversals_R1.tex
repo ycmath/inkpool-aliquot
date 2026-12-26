@@ -1,0 +1,341 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=26mm,headheight=15pt,headsep=10mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,hyperref}
+\definecolor{deep}{RGB}{19,53,79}
+\definecolor{teal}{RGB}{0,98,98}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+ pdftitle={Cap reversals in colored binary trees},pdfauthor={Won Chul Yang}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\renewcommand{\arraystretch}{1.2}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cov}{\operatorname{cov}}
+\newcommand{\phead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\sect}[2]{\par\pdfbookmark[1]{#2}{sec#1}{\Large\sffamily\bfseries\color{deep}#1\quad #2\par}\vspace{4pt}}
+\newcommand{\subh}[1]{\par\smallskip{\large\sffamily\bfseries\color{deep}#1\par}}
+\newcommand{\topline}{\textcolor{teal}{\rule{\linewidth}{0.8pt}}}
+\makeatletter
+\def\ps@note{\def\@oddhead{\small\sffamily\color{deep}W. C. Yang\hfil Cap reversals in colored binary trees}
+\let\@evenhead\@oddhead
+\def\@oddfoot{\small\sffamily\color{deep}InkPool/Aliquot\hfil\thepage}
+\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{note}
+\linespread{1.045}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+{\sffamily\small\color{teal}INKPOOL / ALIQUOT \hfill RESEARCH NOTE 1 \quad DECEMBER 2026}\par
+\topline\par
+{\fontsize{23}{26}\selectfont\sffamily\bfseries\color{deep}Cap reversals in colored binary trees\par}
+{\large\color{deep}How the same layout goes from best to worst at fixed mean\par}
+\medskip
+\textbf{Won Chul Yang}\quad Independent Researcher \hfill \textit{Working draft}
+
+\phead{Abstract.}Choose one leaf of each color and pay one unit for each maximal subtree avoiding the chosen leaves. A layout can minimize the mean cost and still be the worst of the mean minimizers at a particular cost cap. We prove this for eight colors at every height $k+3$ with $k\ge17$. More generally, for any power-of-two palette of at least four colors with at least as many cells, we locate the first cap requiring each interaction order from two through half the palette size as the cap decreases. We reduce the relevant counts to interactions between pairs of cells, then use dyadic contrasts to certify the sign of a weighted sum even when individual weights have conflicting signs. For the $2^{20}$-leaf instance, any balanced layout that reaches $2^{111}$ selections at cap 95 must differ in at least 528 leaf labels from every mean minimizer.
+
+\sect{1}{The question changes with the cap}
+Let a rooted binary tree have two children at every internal vertex. A \emph{layout} assigns $r$ colors to its leaves, $n$ leaves per color. A transversal $S$ chooses one leaf of each color. The cost $C(S)$ is the number of maximal subtrees disjoint from $S$. There are $n^r$ equally likely transversals. Write $A_T$ for the number with $C(S)\le T$. A larger $A_T$ is better at that cap.
+
+In a perfect tree with $r=8$ and $n=2^k$, call each bottom subtree of eight leaves a cell. Repeat the order $01234567$ in every cell to obtain the \emph{aligned} layout. Put $b=6(k-17)$. The following comparison holds among all layouts of minimum mean cost. A perfect tree has all its leaves at the same depth.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Cap $T-b$ & Position of the aligned layout\\ \midrule
+$91$--$100$ & Maximizes $A_T$\\
+$101$, $102$ & Some layouts do better and others do worse\\
+$103$--$105$ & Minimizes $A_T$\\
+$\ge106$ & All layouts tie\\
+\bottomrule
+\end{tabular}
+\end{center}
+\phead{Theorem 1.}The table holds for every $k\ge17$. In the first row and at 103, equality requires identical pairwise tree distances inside all cells, with colors identifying the leaves. At 104 and 105 only the split into two groups of four must be common.
+
+The table makes no assertion below its first row. Sections 9 and 10 show why the pair model itself must fail there at height 20. The proof starts with a characterization of the comparison class. It then turns the cost cap into a signed quadratic form on the upper tree. Four colors then give a closed formula that explains why a few observed caps can mislead.
+
+\newpage
+\sect{2}{What the mean fixes}
+For each internal vertex $v$, let $n_{vi}$ be the number of leaves of color $i$ below $v$. A vertex is touched if it lies on a path from the root to a selected leaf. Let $D(S)$ be the number of touched internal vertices. Each has one or two touched children. Counting edges in the union of the paths shows that exactly $r-1$ vertices have two. Each vertex with one touched child contributes one cover root. Consequently $C(S)=D(S)-r+1$.
+
+\phead{Proposition 2.}On any fixed full binary tree with $rn$ leaves,
+\begin{equation}
+ \E C=1-r+\sum_{v\ {\rm internal}}\left[1-\prod_{i=1}^r
+              \left(1-\frac{n_{vi}}{n}\right)\right].
+\end{equation}
+Repeating the colors in cyclic order from left to right minimizes this mean. On a perfect tree with $r=2^q$, $n=2^k$ and $q,k\ge1$, the minimizers are exactly the layouts having one of each color in every bottom cell of $r$ leaves.
+
+\phead{Proof.}A vertex is missed precisely when every color chooses outside it. Independence across colors gives (1). At a vertex of fixed size, the nonnegative integers $n-n_{vi}$ have fixed sum. Their product is maximized when they differ by at most one. Indeed moving one unit from $a$ to $b$ with $a\ge b+2$ increases the two-factor product by $a-b-1$. Repeated moves give a balanced vector, even if other zero factors delay strict improvement.
+
+Every subtree is a consecutive interval in leaf order. A cyclic layout achieves all these local maxima simultaneously. In the perfect case, at an $r$-leaf cell the balanced product is $(n-1)^r>0$, so equality forces each count to be one. Conversely every larger subtree is a union of cells and every smaller one contains distinct colors. Thus the cell condition suffices.\hfill$\square$
+
+\subh{A conservation law for changes of layout}
+For any common upper bound $M$ on the cost, summing the number of failures at each cap gives
+\[
+ n^r\E C = \sum_{T=0}^{M-1}(n^r-A_T).
+\]
+If $A^0_T$ comes from a mean minimizer, every balanced competitor satisfies
+\begin{equation}
+ \sum_{T=0}^{M-1}(A_T-A^0_T)=n^r(\E C_0-\E C)\le0 .
+\end{equation}
+A strict gain at one cap must be paid for elsewhere. Two mean minimizers exchange exactly as many successes as they gain. In particular, no layout can weakly improve on a cyclic layout at every cap and strictly improve at one. This holds without any height restriction.
+
+\newpage
+\sect{3}{Four colors and the missing cap}
+Take $2^k$ cells of four leaves each, $k\ge1$, in a perfect tree. Restrict attention to mean minimizers. Each cell $x$ defines a matching $M_x$ of the four colors by sibling pairs. In the upper tree the cells are leaves. Let $h(x,y)$ be the height of their least common ancestor above these leaves. Define
+\[
+ D_h=\#\{\{x,y\}:h(x,y)=h,\ M_x\ne M_y\},
+ \qquad D_h=0\quad(h\notin[1,k]).
+\]
+Use $A^0$ for the layout with one common matching. The subscript in $D_h$ distinguishes this pair count from $D(S)$.
+
+\phead{Proposition 3.}For every integer cap,
+\begin{equation}
+ \boxed{ A_T-A^0_T=2(D_{T-k-1}-D_{T-k}).}
+\end{equation}
+Thus the aligned layout maximizes the count up to $2k$, minimizes it at $2k+1$, and ties all layouts thereafter. The largest possible gain at $2k+1$ is $2^{2k-1}$.
+
+\phead{Proof.}Use $z$ to record cost. Only a selection split as two pairs in two different cells depends on relative matchings. With at most one nonsingleton cell, summing over the colors assigned there gives the same histogram for every permutation. For two occupied cells at height $h$, the upper cover costs $k+h-2$. A local pair costs one for siblings and two otherwise. Of the six ways to assign two colors to the first cell, equal matchings contribute $2z^2+4z^4$, and distinct matchings give $4z^3+2z^4$. The difference is $-2z^2(1-z)^2$. Multiply by $z^{k+h-2}$ and divide by $1-z$ to obtain the cumulative difference (3).
+
+For $2\le h\le k$, in a height-$h$ block let $p,q$ be the matching-frequency vectors in the left and right halves of size $m=2^{h-1}$. The cross count is $m^2(1-p\cdot q)$. Within the left half the previous-scale count is at most $m^2(1-\|p\|^2)/2$, the number of all unequal pairs there. Apply the same bound on the right. The difference is at least $m^2\|p-q\|^2/2$. Summing gives $D_h\ge D_{h-1}$. Different constant matchings in the two root halves attain $D_k=2^{2k-2}$.\hfill$\square$
+
+\subh{Reading the 16-leaf comparison in [1, \S3.2]}
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Leaf order & $A_2$ & $A_3$ & $A_4$ & $A_5$ & $A_6$\\ \midrule
+\texttt{0123012301230123} & 4 & 8 & 32 & 72 & 136\\
+\texttt{3210312032103120} & 4 & 4 & 32 & 76 & 136\\
+\texttt{3210302132103120} & 4 & 4 & 30 & 78 & 136\\
+\texttt{3120312032103021} & 4 & 6 & 26 & 80 & 136\\
+\bottomrule
+\end{tabular}
+\end{center}
+The second row weakly improves the first on the reported coordinates $4,5,6$. Its four extra successes at cap 5 are exactly the four lost at cap 3.
+
+\phead{Convex order.}For any convex function $f$, the same generating polynomial gives
+\[
+ 2^{4k}(\E f(C_0)-\E f(C))=2\sum_{h=1}^k D_h\,\Delta^2 f(k+h)\ge0,
+\]
+where $\Delta^2 f(t)=f(t+2)-2f(t+1)+f(t)$. Alignment maximizes dispersion in convex order. A cap indicator need not be convex.
+
+\newpage
+\sect{4}{Eight colors reduce to pairs of cells}
+Fix $k\ge17$. By Proposition 2 each cell contains each color once. For a pair of colors $e$ let $p_x(e)\in\{2,3,4\}$ be its cover cost inside cell $x$. These values mean siblings, different sibling pairs in the same quartet, and different quartets. The three graphs on the eight colors are regular of degrees $1,2,4$.
+
+\phead{Counting the occupied cells.}If $m$ cells are occupied, the total cost is the cover of the occupied cells in the upper tree plus the covers internal to them. At depth $i$ the number of touched vertices is at most $\min(2^i,m)$. Thus the upper cost is at most
+\begin{equation}
+ U_k(m)=1-m+\sum_{i=0}^{k-1}\min(2^i,m).
+\end{equation}
+For $m\le5$ this is at most $5k-12$. A cell containing $j\ge1$ chosen leaves costs at most $3j-2(j-1)$ by (4) with height three. The sum of internal costs is at most $8+2m\le18$. Therefore every choice with $m\le5$ passes for $T\ge 6k-11$, since $5k+6\le6k-11$.
+
+With $m\ge7$ or a triple at $m=6$, at most one cell holds multiple colors. Its full subset histogram at fixed size is invariant under relabeling. The remaining singleton cells cost three each, independently of color. Only the pattern $(2,2,1,1,1,1)$ can affect the comparison.
+
+\phead{The local interaction.}Fix two double cells $x,y$ and four singleton cells. Fix a pair $e$ at $x$. For a class of cost $j$ at $y$ with degree $d_j$, the number of pairs in that class avoiding both ends of $e$ equals
+\[
+ 4d_j-2d_j+\mathrm{1}\{p_y(e)=j\}.
+\]
+The indicator restores the edge subtracted twice. Summing the $2d_j$ term over $e$ gives the same total for every layout, since the histogram of $p_x$ is fixed. The four remaining colors admit $4!$ assignments to the singleton cells.
+
+Let $W_h(c)$ count six-sets of upper leaves containing a fixed pair at height $h$ and having upper cost $c$. Symmetry makes this independent of the pair. Put $F_h(s)=\sum_{c\le T-12-s}W_h(c)$. Define
+\begin{equation}
+ Q_h(a,b)=F_h(2a)+F_h(2b)-2F_h(a+b).
+\end{equation}
+The aligned diagonal sum is identical using the local table at $x$ or at $y$. Averaging these two representations gives the exact identity
+\begin{equation}
+ \boxed{\displaystyle A^0_T-A_T=12\sum_{x<y}\ \sum_{|e|=2}
+             Q_{h(x,y)}\big(p_x(e),p_y(e)\big).}
+\end{equation}
+Here $12=4!/2$. The two occurrences of 12 have different origins. In $F_h$, twelve is the cost of the four singleton cells.
+
+\phead{Interpretation.}Equation (5) takes a second difference of a cumulative count. Its sign depends on how many six-sets fall immediately to either side of a moving cutoff. This is where a change in the cap can reverse a layout comparison.
+
+\newpage
+\sect{5}{Why mixed signs still certify an optimum}
+First let $k=17$. The signs of the individual terms in (6) can conflict. At $T=95$, for example, $Q_7(2,3)<0<Q_{17}(2,3)$. Replacing all negative terms by zero would give the wrong direction for a lower bound.
+
+For each height $h$, take the minimum $\ell_h$ and maximum $u_h$ of the three off-diagonal entries $Q_h(2,3),Q_h(2,4),Q_h(3,4)$. Fix one color pair $e$. Label each cell by the unit coordinate vector $v_x$ for the value $p_x(e)$. Then
+\[
+ \tfrac12\ell_h\|v_x-v_y\|^2
+ \ \le\ Q_h(p_x(e),p_y(e))\ \le\
+ \tfrac12 u_h\|v_x-v_y\|^2 .
+\]
+The diagonal is zero. In any scalar coordinate $f$, the quadratic form
+$\sum_{x<y}w_{h(x,y)}(f_x-f_y)^2$ has one constant eigenvector with eigenvalue zero. Its other eigenvectors can be taken to be the Haar contrasts, equal to $+1$ and $-1$ on the two halves of one height-$j$ block and zero outside. Their eigenvalues are
+\begin{equation}
+ \lambda_j(w)=2^j w_j+\sum_{h=j+1}^{17}2^{h-1}w_h.
+\end{equation}
+Indeed the opposite half contributes twice its size times $w_j$, and each higher sibling contributes its size times its weight. Outside the block the two halves cancel. The contrasts are mutually orthogonal and number $2^{17}-1$.
+
+\subh{Exact certificate at height 20}
+For the maximization range the table reports $\min_j\lambda_j(\ell)/2^{60}$. All entries are exact integers. Section 8 gives a short recurrence to reproduce them.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$T$ & 91 & 92 & 93 & 94 & 95\\
+Minimum & 2072 & 3417 & 5174 & 8336 & 11656\\
+\midrule
+$T$ & 96 & 97 & 98 & 99 & 100\\
+Minimum & 17288 & 19600 & 25568 & 2528 & 2752\\
+\bottomrule
+\end{tabular}
+\end{center}
+Strict positivity proves $A^0_T\ge A_T$. Equality forces each $p_x(e)$ to be constant across cells. At $T=103$, $\max_j\lambda_j(u)/2^{60}=-38912$ proves the reverse inequality, with the same equality condition.
+
+At $104$ and $105$, all three weights are nonpositive at every height. The $2,3$ weight is zero everywhere and both weights involving 4 are strictly negative at the root. Equality therefore requires the same set of pairs at cost 4 across both root halves. This is precisely a common partition into quartets, which also suffices.
+
+\newpage
+\sect{6}{The reversal persists at larger heights}
+\phead{The two middle caps.}Keep the left half aligned and use a second order in every cell of the right half. Changing $01234567$ to $02134567$ changes four pair costs between 2 and 3. Changing it instead to $01452367$ changes sixteen between 3 and 4. Only cell pairs separated at the root contribute. The exact root weights divided by $2^{46}$ are
+\begin{center}
+\begin{tabular}{@{}crr@{}}
+\toprule
+$T$ & $Q_{17}(2,3)/2^{46}$ & $Q_{17}(3,4)/2^{46}$\\ \midrule
+101 & $-4864$ & $1920$\\
+102 & $-10240$ & $2176$\\ \bottomrule
+\end{tabular}
+\end{center}
+The first change improves the count, the second reduces it. For $T\ge106$ the six occupied cells have upper cost at most 86, and their internal costs in the two-pair pattern total at most 20. All contributions from this pattern are then independent of the layout. The counts can tie even while some transversals still fail.
+
+\subh{An exact reduction to depth 17}
+Write $k=17+s$ and $T=t+6s$ with $s\ge0$ and $t\ge91$. A six-set $B$ of occupied cells contributes to (5) only when its upper cost $c$ satisfies $c+20>T$. Otherwise all three indicators in that difference equal one. Since $U_k(6)=6k-16$, its deficit from the upper bound on cost is at most
+\[
+ U_k(6)-c\le 6k-16-(6k-11-19)=14 .
+\]
+At each depth $i$ let $b_i$ be the number of distinct prefixes of $B$. The deficit is exactly $\sum_{i<k}(\min(2^i,6)-b_i)$. If $s>0$ and two cells share their depth-17 prefix, every depth from 3 through 17 contributes at least one. That would give a deficit of at least 15.
+
+Thus only six distinct depth-17 prefixes can matter. Their upper cost increases by exactly $6s$ under extension. With the marked pair fixed, the remaining four prefixes give $2^{4s}$ extensions. The shifted weights satisfy
+\[
+ Q^{(k,T)}_h =
+ \begin{cases}
+ 0 & h\le s,\\
+ 2^{4s}Q^{(17,t)}_{h-s} & h>s .
+ \end{cases}
+\]
+For $j>s$ the eigenvalues scale by $2^{5s}$. For $1\le j\le s$ they equal $2^{5s}\sum_{i=1}^{17}2^{i-1}w_i$ for the corresponding base weight vector $w$. This last sum is the diagonal entry of the base Laplacian. It has the required strict sign whenever the form is definite on contrasts. The root witnesses and the nonpositive cases also lift, since the root weights are multiplied by a positive factor and the added levels have zero weights. This proves Theorem 1.\hfill$\square$
+
+\newpage
+\sect{7}{How far must an improving layout move?}
+At $k=17$, consider the target $A_T\ge2^{111}$ used for eight colors in [1]. With the aligned layout, exact counting gives
+\[
+ \begin{aligned}
+ A^0_{95}&=2228498018480610764586109848518656<2^{111},\\
+ A^0_{96}&=4101971243653249915307568331227136>2^{111}.
+ \end{aligned}
+\]
+By monotonicity in $T$ and Theorem 1, the smallest feasible cap among mean minimizers is exactly 96. One can ask how many leaf labels must change to get below it.
+
+\phead{Theorem 4.}Put $n=2^{17}$. For any balanced layout let
+\[
+ d=\sum_{\text{cells }x}\left(8-\#\{\text{colors present in }x\}\right).
+\]
+This is the minimum number of changed leaf labels needed to reach a mean minimizer. If $A_{95}\ge2^{111}$ then
+\[
+ d\ge528,\qquad \E C-\E C_0\ge\frac{528(n-8)^6}{n^8}.
+\]
+
+\phead{Proof.}Keep one leaf of each present color in each cell and relabel duplicates with the missing colors. This uses exactly $d$ edits and each missing color requires one. Any transversal avoiding edited leaves remains a transversal of the repaired layout with unchanged cost. To bound the lost count it suffices to bound the number through a fixed leaf.
+
+Keep each internal vertex independently with probability $z=11/20$, conditional on keeping all 20 internal ancestors of that leaf. A qualifying transversal through it needs at most $95+7-20=82$ additional vertices. Let $Y$ count the other leaves whose paths survive. The product of the surviving counts in the other seven colors is at most $(Y/7)^7$. The expected product bounds the number through the fixed leaf times $z^{82}$. Thus an integer upper bound is
+\[
+ B=\left\lfloor\frac{\E Y^7}{7^7z^{82}}\right\rfloor
+   =696863222313770486625761441662 .
+\]
+The other leaves occupy independent sibling subtrees of heights $0,\ldots,19$. Section 8 computes their sum moment. A union bound gives $A_{95}\le A^0_{95}+dB$, and $527B<2^{111}-A^0_{95}\le528B$.
+
+Finally at each eight-leaf cell, transfer one duplicate to a missing color. In (1) the product of the eight integer factors $n-n_{xi}$ increases by at least $(n-8)^6$ per transfer. All other vertices already have nonnegative excess relative to a mean minimizer. Summing the cell terms proves the second claim.\hfill$\square$
+
+This is a necessary distance. It does not construct a layout at distance 528. The mean bound is small, about $3.07\cdot10^{-8}$ cover roots. No optimality over all balanced layouts follows.
+
+\newpage
+\sect{8}{Reproducing the finite comparisons}
+All comparisons use integers or rational numbers. The following recurrences specify the computations independently of the supplied programs.
+
+\phead{Six occupied cells.}For upper subtrees store counts indexed by $(a,c)$, the number of selected cells and their cover cost. Give the empty state cost zero. An optional leaf has states $(0,0)$ and $(1,0)$ of weight one. A forced leaf has only $(1,0)$. At a branch multiply the weights of each pair of states and accumulate at
+\[
+ (a_1+a_2,\ c_1+c_2+\mathrm{1}\{\text{exactly one of }a_1,a_2\text{ is zero}\}).
+\]
+Discard states with more than six cells. To obtain $W_h$ force one leaf in each child of a height-$h$ subtree, then attach optional sibling trees up to height 17. Read the row $a=6$. Pair transitivity gives the check $\sum_c W_h(c)=\binom{2^{17}-2}{4}$.
+
+\phead{Signed weights.}For each $T$ and $h$, compute (5) from this row. For the three unordered pairs from $\{2,3,4\}$ take the minimum and maximum. Substitute each vector into (7). The file \texttt{spectrum.csv} records all $16\cdot17$ rows for $91\le T\le106$.
+
+\phead{Counts with colors.}Replace the number $a$ by the subset of colors already chosen. Start a leaf with the empty state and its own singleton. Combine only disjoint masks by union, with the same cost increment. Read the full mask and sum through the requested cap. Repeated identical subtrees need be computed only once. A second implementation packs the cost coefficients into base $2^{180}$, safely above the $2^{136}$ choices for any fixed color subset in this instance.
+
+\phead{Conditional moment.}Write $m_h(j)$ for the $j$th moment of survivors in an unforced perfect tree of height $h$, with $m_0(j)=m_h(0)=1$. For $j>0$ use
+\[
+ m_{h+1}(j)=z\sum_{i=0}^j\binom ji m_h(i)m_h(j-i).
+\]
+For the first $h$ sibling subtrees let $y_h(j)$ be the moment of their sum. Start with $y_0(j)=\mathrm{1}\{j=0\}$. Then $y_{h+1}(j)=\sum_i\binom ji y_h(i)m_h(j-i)$. Use $y_{20}(7)$ in Theorem 4.
+
+\phead{Boundary check.}At cap 90, keep the left half aligned and use order \texttt{14570632} throughout the right half. Direct enumeration by color masks disagrees with an extrapolation of (6).
+\[
+\begin{aligned}
+ \text{Actual loss}&=23926304243175481482550444032,\\
+ \text{Pair prediction}&=23975265738869873964126044160.
+\end{aligned}
+\]
+Here five occupied cells can contribute through three double cells. Thus the lower endpoint 91 for (6) cannot be decreased at height 20.
+
+
+
+
+\newpage
+\sect{9}{When is a higher interaction unavoidable?}
+Take $r=2^q$ colors with $q\ge2$ and $2^k$ cells with $k\ge q$. As before we minimize the mean, so each cell can independently choose a permutation of all $r$ colors. Define the \emph{interaction order} of a function of these permutations to be the smallest $s$ allowing a sum of terms, each depending on at most $s$ cells. Constants have order zero.
+
+A test for order at least $s$ is to choose two states at each of $s$ cells and take the mixed difference
+\[
+ \Delta_1\cdots\Delta_s A_T
+ =\sum_{\epsilon\in\{0,1\}^s}(-1)^{s-|\epsilon|} A_T(\epsilon).
+\]
+Any term missing one of these cells cancels. Nonzero difference rules out \emph{every} representation of lower order, independently of how its terms are chosen.
+
+\phead{Theorem 5.}For every $2\le s\le r/2$ put
+\[
+ B_s=U_k(r-s)+qr-2s,
+\]
+with $U$ as in (4). At each cap $T\ge B_s$ the interaction order is at most $s-1$. At $T=B_s-1$ it is exactly $s$. Thus the largest cap that requires at least $s$ cells in one term is $B_s-1$.
+
+\phead{Proof.}Group selections by occupied cells and by the numbers chosen in each. With $m$ occupied cells, each singleton costs $q$ and introduces no dependence on its permutation. A cell holding $j$ colors costs at most $qj-2(j-1)$ by counting touched prefixes. Consequently the whole group has cost at most $U_k(m)+qr-2(r-m)$. This bound is increasing in $m$ since $U_k$ is nondecreasing for $m\le2^k$.
+
+If $m\le r-s$ all choices pass at $T\ge B_s$. For $m>r-s$ at most $r-m<s$ cells are nonsingletons. At $T=B_s-1$ only $m=r-s$ can give order $s$, and this requires $s$ double cells and $r-2s$ singletons. A failure then means that the upper cells attain $U_k(r-s)$ and every double pair straddles its cell's two halves.
+
+Choose $s$ double cells from a maximizing upper set. Such a set exists by filling all prefixes at depth $\lfloor\log_2 m\rfloor$ and separating the $m$ paths by the next level, then extending them. Let $N>0$ count maximizing completions with these double cells fixed. For a cell let $g_i(e)$ indicate that pair $e$ straddles its halves. Put $d_i(e)=g_i^{(1)}(e)-g_i^{(0)}(e)$. The mixed difference of successes is
+\begin{equation}
+ -N(r-2s)!\, Z_s,\qquad
+ Z_s=\sum_{e_1,\ldots,e_s\ {\rm disjoint}} \prod_{i=1}^s d_i(e_i).
+\end{equation}
+The pairs are unordered internally and assigned to labeled cells. There are $(r-2s)!$ assignments to the remaining singleton cells. Any term missing even one of the prescribed double cells vanishes upon differencing, since a singleton costs $q$ regardless of its position. It remains to make $Z_s$ nonzero.
+
+\newpage
+\sect{10}{A signed matching calculation}
+Write $r=4p$. In the initial split give each color a sign $\sigma_a\in\{+1,-1\}$ for its half. A new split flips a set of signs containing equally many plus and minus signs. The change in the straddling indicator of $\{a,b\}$ is $\sigma_a\sigma_b$ if exactly one endpoint flips, and zero otherwise.
+
+Partition the colors into sets $U,V$ each with $p$ plus and $p$ minus signs. The standard change flips all of $U$. For a set $S$ let $E_j(S)=[z^j]\prod_{a\in S}(1+\sigma_a z)$. In particular $E_{2l}(U)=E_{2l}(V)=(-1)^l\binom pl$.
+
+\phead{Even $s=2l$.}Use the standard change everywhere. Each contributing edge joins $U$ to $V$. Choose $s$ endpoints in each and order them independently for the $s$ cells. Their signs give
+\[
+ Z_s=(s!)^2 E_s(U)E_s(V)=(s!)^2\binom pl^2>0.
+\]
+
+\phead{Odd $s=2l+1$.}Use the standard change in the first $2l$ cells. In the last cell flip only two opposite signs $X\subset U$. Here $1\le l\le p-1$. The last edge connects $x\in X$ to $y\notin X$. After fixing this edge, sum over the remaining $2l$ edges as in the even case, deleting the used endpoints.
+
+For $y\in V$, the two choices of $x$ cancel since $E_{2l}(U\setminus\{x\})$ is the same for either sign. For $y\in U\setminus X$, the factor from $V$ is $(-1)^l\binom pl$. For each $x$ there are $p-1$ choices of each sign for $y$. Equal signs have weight $+1$ and opposite signs weight $-1$. Their difference in the remaining $U$ coefficient is
+\[
+ [z^{2l}]\big((1-z^2)^{p-2}(1-z)^2-(1-z^2)^{p-1}\big)
+ =-2(-1)^l\binom{p-2}{l-1}.
+\]
+Replacing $1-z$ by $1+z$ gives the same even coefficient. Hence
+\[
+ Z_s=-4(p-1)((2l)!)^2\binom{p-2}{l-1}\binom pl\ne0.
+\]
+Equation (8) now proves the required lower bound on order.\hfill$\square$
+
+\phead{The first failure of the pair model.}For eight colors and $k=17$, the last caps requiring orders $2,3,4$ are $105,90,75$. At 90 fix double cells with three-bit prefixes $000,010,100$. There are seven ways to supply two remaining prefixes and $2^{28}$ ways to extend them. With $Z_3=-32$, the mixed difference is $120259084288$. A correction using pairs alone cannot recover this term.
+
+\phead{Exact order between the two thresholds.}For $k=17$, (6) has order at most two for $91\le T\le105$. The strict comparisons and witnesses in Sections 5 and 6 show that the count is nonconstant at each such cap. An additive function of individual cells invariant under all simultaneous color permutations must be constant. Indeed, averaging each term over one common random relabeling makes each cell uniform over its permutations. Therefore the order is exactly two throughout this range.
+
+\par\medskip
+{\small [1] W. C. Yang. \href{https://github.com/ycmath/inkpool-aliquot/blob/dcaf12dfc8280d47ccddbbc2acd4a18b2ca87e14/phase7_breakthrough/publication_sig_floor/sig_floor_paper.pdf}{Universal Cover Floors, Layout Dominance, and Chunk-Streaming Seed-Tree Signatures}, December 2026, \S\S2--4. The present results are mathematical arguments and finite checks. They have no new Lean certification and make no security claim.\par}
+\end{document}

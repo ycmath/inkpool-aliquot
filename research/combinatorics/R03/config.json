@@ -1,0 +1,65 @@
+{
+  "edition": "R3",
+  "date_local": "2026-12-24",
+  "zone": "Asia/Seoul",
+  "seed": null,
+  "randomness": "none",
+  "platform": "x86_64 Linux",
+  "compiler": "GNU g++ 14.2.0",
+  "flags": [
+    "-O3",
+    "-std=c++17",
+    "-ftrapv"
+  ],
+  "python": "3.12.16",
+  "command": "bash replay.sh replay",
+  "output_path": "./replay/",
+  "optional_full": "FULL=1 bash replay.sh replay_full",
+  "references": [
+    "run/",
+    "analytic/analytic.json",
+    "potential/potential.tsv",
+    "profile/anchor.csv",
+    "profile/sweep16.csv",
+    "profile/sweep34.csv"
+  ],
+  "cones": {
+    "args": [
+      18,
+      22,
+      100,
+      4
+    ],
+    "max_total_degree": 6,
+    "depth_guard": 64,
+    "failed_extension": [
+      19,
+      22,
+      100,
+      4
+    ]
+  },
+  "bounded": {
+    "halfsize": 21,
+    "failed_extension": 22
+  },
+  "linear": {
+    "m_over_s": 256,
+    "m_floor_for_t_ge_5": 1280,
+    "first_general_M": 10
+  },
+  "two_step": {
+    "status": "diagnostic",
+    "orders": [
+      17,
+      14
+    ],
+    "depth": 3,
+    "all_negative_retested_at_depth": 2
+  },
+  "provenance": {
+    "previous": "Cap_Reversals_R2_KO.md, 2026-12-23, section 4",
+    "external_submission": false,
+    "repo_write": false
+  }
+}

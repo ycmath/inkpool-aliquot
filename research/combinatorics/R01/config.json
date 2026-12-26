@@ -1,0 +1,27 @@
+{
+  "date_kst": "2026-12-23",
+  "python": "3.12.16",
+  "cpp": "g++ (Debian 14.2.0-19) 14.2.0",
+  "seed": null,
+  "source_commit": "dcaf12dfc8280d47ccddbbc2acd4a18b2ca87e14",
+  "outputs": "results/",
+  "scripts": [
+    "run.py results/core",
+    "dyadic.py",
+    "third.py",
+    "signed.py",
+    "g++ -std=c++17 -O3 cap4_h8.cpp -o cap4 && ./cap4"
+  ],
+  "parameters": {
+    "k": 17,
+    "r": 8,
+    "spectral_caps": [
+      91,
+      106
+    ],
+    "proof": "paper plus exact finite checks",
+    "pruning_z": "11/20",
+    "sampled": false
+  },
+  "lean_rebuilt": false
+}

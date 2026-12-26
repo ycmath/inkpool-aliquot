@@ -1,0 +1,139 @@
+{
+  "colors": 8,
+  "seed": null,
+  "fixed_cut": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "cases": 1225,
+  "same_pairwise_data": [
+    {
+      "A": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "B": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "C": [
+        0,
+        1,
+        6,
+        7
+      ],
+      "count": 448,
+      "correction": 16
+    },
+    {
+      "A": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "B": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "C": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "count": 464,
+      "correction": 32
+    }
+  ],
+  "summary": [
+    {
+      "S": 0,
+      "rho_product": 64,
+      "rho_ABC_squared": 0,
+      "deficit": 0,
+      "crossing_matchings": 576,
+      "correction": 0,
+      "deficit_over_S": null,
+      "ordered_pairs": 1
+    },
+    {
+      "S": 12,
+      "rho_product": 16,
+      "rho_ABC_squared": 0,
+      "deficit": 72,
+      "crossing_matchings": 504,
+      "correction": 0,
+      "deficit_over_S": "6",
+      "ordered_pairs": 48
+    },
+    {
+      "S": 16,
+      "rho_product": 0,
+      "rho_ABC_squared": 0,
+      "deficit": 96,
+      "crossing_matchings": 480,
+      "correction": 0,
+      "deficit_over_S": "6",
+      "ordered_pairs": 54
+    },
+    {
+      "S": 18,
+      "rho_product": 8,
+      "rho_ABC_squared": 4,
+      "deficit": 96,
+      "crossing_matchings": 480,
+      "correction": 12,
+      "deficit_over_S": "16/3",
+      "ordered_pairs": 96
+    },
+    {
+      "S": 20,
+      "rho_product": 0,
+      "rho_ABC_squared": 0,
+      "deficit": 104,
+      "crossing_matchings": 472,
+      "correction": 16,
+      "deficit_over_S": "26/5",
+      "ordered_pairs": 432
+    },
+    {
+      "S": 22,
+      "rho_product": 0,
+      "rho_ABC_squared": 4,
+      "deficit": 112,
+      "crossing_matchings": 464,
+      "correction": 20,
+      "deficit_over_S": "56/11",
+      "ordered_pairs": 432
+    },
+    {
+      "S": 24,
+      "rho_product": 0,
+      "rho_ABC_squared": 0,
+      "deficit": 112,
+      "crossing_matchings": 464,
+      "correction": 32,
+      "deficit_over_S": "14/3",
+      "ordered_pairs": 144
+    },
+    {
+      "S": 24,
+      "rho_product": 0,
+      "rho_ABC_squared": 16,
+      "deficit": 128,
+      "crossing_matchings": 448,
+      "correction": 16,
+      "deficit_over_S": "16/3",
+      "ordered_pairs": 18
+    }
+  ]
+}

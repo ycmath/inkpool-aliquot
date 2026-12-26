@@ -1,0 +1,34 @@
+{
+  "m": 4,
+  "s": 4,
+  "seed": null,
+  "method": "Fix A, enumerate all unordered triples with replacement for B,C,D.",
+  "cases": 7770,
+  "aligned": 1,
+  "profiles": {
+    "1111": {
+      "cases": 5984,
+      "min": "19/3",
+      "max": "26/3",
+      "ratio_12": 0
+    },
+    "211": {
+      "cases": 1683,
+      "min": "38/5",
+      "max": "48/5",
+      "ratio_12": 0
+    },
+    "22": {
+      "cases": 34,
+      "min": "9",
+      "max": "12",
+      "ratio_12": 16
+    },
+    "31": {
+      "cases": 68,
+      "min": "12",
+      "max": "12",
+      "ratio_12": 68
+    }
+  }
+}

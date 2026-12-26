@@ -1,0 +1,13 @@
+scope,test,outcome,interpretation,next
+k17_T19_to_74,one scalar mismatch distance,negative minimum eigenvalue,insufficient lower bound,split M and H
+k17_T35,split lower bound,H component negative,aligned order loses exactly 2^33 at the optimum,split at root and solve children
+k17_T100,split lower bound,M component negative,insufficient lower bound,use exact six-cell pair bound
+k17_T101_102,universal ordering,opposite root signs,saddle,exact global maximization open
+k17_T103_105,global maximum,unresolved,aligned minimum established,exact maximum open
+k_above_33,middle band,unresolved,k+33<T<6k-27 left open,seek recurrence preserving the signs
+root_only,offsets 0 to 8,restricted,confined selections excluded,combine with children before inferring global claims
+cuts_three,only pair overlaps,464 versus 448 failures,same overlaps lose cubic information,use Gram correction
+cuts_four_local,prefix variance bound,192 exceeds 168,stronger step fails,analyze symmetrized total loss
+cuts_general,arbitrary s and at least three cut types,conjectural for unrestricted m and s>=4,finite checks do not settle arbitrary m,first target s=4
+formalization,Lean,new proofs not formalized,finite computational proof in local package,independent formal verification open
+security,cryptographic conclusion,out of scope,pure counting and optimization,none

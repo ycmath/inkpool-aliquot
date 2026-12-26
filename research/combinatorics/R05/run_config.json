@@ -1,0 +1,20 @@
+{
+  "revision": "R5",
+  "date": "2026-12-24",
+  "seed": null,
+  "random_sampling": false,
+  "environment": "Linux x86_64. Python 3.12.16. NumPy 2.3.5. GNU g++ 14.2.0 with assertions. Optional search using SciPy 1.17.0",
+  "parent": {"filename": "Balanced_Cuts_R4_Repro.zip", "sha256": "fa58cb6f80ab91585de37f4c26cf8d451de96382c54c88c425b7513abd76bc10", "baseline_replay": "QUICK=1 bash replay.sh ../../r4verify", "result": "matched"},
+  "cwd": "Balanced_Cuts_R5/",
+  "replay": "bash replay.sh replay",
+  "output_directory": "replay/",
+  "flags": ["-std=c++17", "-O3"],
+  "orbits": [2,4,6,8],
+  "slot_bound": 5,
+  "small_analytic_boundary": [10,12,14],
+  "characters": {"dimension":4,"exclude_zero":true,"multiplicity":1,"mass_all":"1/420","mass_line":"1/140"},
+  "one_block": {"finite_checks":[4,6],"independent_examples_m":[5,6,7,8,45],"s":"m-2"},
+  "search": "OPENBLAS_NUM_THREADS=1 python3 search/construct.py > candidate.json",
+  "fixed_certificates": "run/certificates.json",
+  "limits":"run/limits.csv"
+}

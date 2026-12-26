@@ -1,0 +1,11 @@
+{
+  "seed": null,
+  "structured_rows": 395,
+  "optimal_T35": 42034230460416,
+  "variance_counterexample": {
+    "prefix": 472,
+    "actual": 192,
+    "proposed": 168
+  },
+  "two_cut_checks_2_to_12": 1296
+}

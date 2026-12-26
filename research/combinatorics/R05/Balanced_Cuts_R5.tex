@@ -1,0 +1,273 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=14pt,headsep=10mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,hyperref}
+\definecolor{ink}{HTML}{173449}
+\definecolor{sea}{HTML}{145984}
+\definecolor{pale}{HTML}{EEF5FA}
+\hypersetup{pdftitle={A profile bound for balanced cuts},pdfauthor={Won Chul Yang, working draft},colorlinks=true,linkcolor=sea,urlcolor=sea}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.17}
+\setlength{\emergencystretch}{1.4em}
+\makeatletter
+\def\ps@note{\def\@oddhead{\small\sffamily\color{sea}COMBINATORICS\quad / \quad RESEARCH NOTE 05\hfil\color{ink}Balanced cuts}
+\def\@oddfoot{\small\sffamily\color{ink}Working draft\quad\textperiodcentered\quad 24 December 2026\hfil\color{sea}\thepage}
+\let\@evenfoot\@oddfoot\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{note}
+\newcommand{\head}[2]{\newpage\pdfbookmark[1]{#2}{p#1}{\color{sea}\sffamily\bfseries #1\par}\vspace{1mm}{\color{ink}\sffamily\LARGE\bfseries #2\par}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{1.5mm}{\sffamily\bfseries\large\color{sea}#1}\par\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par}
+\newcommand{\E}{\mathbb E}
+\newcommand{\fin}{\hfill\(\square\)}
+\linespread{1.10}\begin{document}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Id}{\mathrm{Id}}
+
+\newcommand{\abs}[1]{\left|#1\right|}
+\pdfbookmark[1]{Main result}{front}
+{\color{ink}\sffamily\bfseries\fontsize{24}{28}\selectfont\raggedright Balanced cuts with prescribed\\endpoint blocks\par}
+\vspace{2mm}
+{\sffamily Won Chul Yang\quad\textcolor{sea}{/}\quad Author review copy}\par
+\vspace{2mm}
+
+Split $2m$ colors into halves in each of $s\le m$ labeled rounds. Choose one color from each half at every round, using no color twice. If all cuts agree there are $(m)_s^2$ lists, where $(m)_s=m!/(m-s)!$. This is a maximum. After $j$ choices the two remaining sides of the next cut have sum $2(m-j)$, so their product is at most $(m-j)^2$.
+
+Now partition the colors into blocks of even sizes $n_v$. Prescribe for each round the unordered pair of blocks supplying the endpoints. This list of requirements is a \emph{profile} $t$. It is a multigraph with blocks as vertices and labeled rounds as edges. A loop supplies two slots. Assume $d_v=\deg(v)\le n_v$. A cut must split each block it uses into equal parts.
+
+Write $F_t$ for the number of lists with profile $t$. Let $N_t$ count lists with that profile when all cuts agree, using a fixed half of each block. The elementary maximum argument loses its force after conditioning on $t$.
+
+\boxnote{\lead{Theorem 1}We have $0\le F_t\le N_t$ for arbitrarily many blocks, provided each vertex satisfies at least one of the following conditions.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item The block contains at most eight colors.
+\item At most five endpoint slots use the block.
+\item Its colors can be paired across every incident cut.
+\item Its slots use distinct nonconstant binary characters on sixteen colors, up to sign, as on page 8.
+\end{itemize}
+The conditions may vary from vertex to vertex. Equality is characterized on page 9.}
+
+The bound holds separately for each pattern of endpoint blocks. For example, if the profile graph is a forest, all eligible families give exactly the same count. A cycle allows the count to fall. Which edges of a cycle see different local cuts will matter more than how many cuts occur overall.
+
+The proof for blocks of size two or four is elementary. Larger cases use exact finite certificates. The key observation is that a family of edge sets can obey local constraints quite different from even parity and still be no larger than the cycle space. A spanning forest gives the comparison.
+
+\head{01}{Why the choice of pairs can fail}
+Take two blocks $A,B$ with four colors each. All three labeled edges must join $A$ to $B$. Describe a color by its signs in the three cuts. The words of $A$ are
+\[
+ (+++),\quad (+--),\quad (-+-),\quad (--+),
+\]
+and those of $B$ are their negatives. Each cut is balanced on both blocks.
+
+\sub{What is being compared?}
+Pair the colors inside each block. Each label chooses a source pair and a target pair by two injections into the four pair positions. One or two of the arrows point from $A$ to $B$. There are six direction patterns and sixteen refinements each, so $N_t=96$. For the common cut the arrows simply join a positive endpoint at the source to a negative one at the target.
+
+For a given undirected labeled graph on the pair positions, divide the number of valid color lists realizing it by the number of orientations compatible with the injections. Call this ratio $W$. Its sum over the 96 refinements is $F_t$ for any fixed internal pairing. Each block has three pairings, each of which joins like signs at exactly one label, its \emph{mark}.
+
+\begin{center}\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Marks & $W=0$ & $1/2$ & $1$ & $2$ & $\sum W$ & $\sum(1-W)_+$\\\midrule
+Same & 48&0&16&32&80&48\\
+Different & 0&48&40&8&80&24\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The table follows by enumerating the $(4)_3^2=576$ ordered endpoint assignments in the blocks and grouping the successful ones by graph. The accompanying \texttt{obstruction.py} also checks the counts by binary states on each graph. All nine pairings have excess weights. Even the best sum of positive deficits, 24, exceeds the actual loss of 16.
+
+\sub{The useful scale}
+At the level of the whole profile the weight is $80/96=5/6$. Theorem 1 keeps this ratio in $[0,1]$ even for arbitrarily many interacting blocks. With a fixed block partition respected by all cuts, draw a profile with probability $N_t/(m)_s^2$. The expectation of $F_t/N_t$ is exactly the normalized total count. The result concerns the profile average. Individual refinements can still have weight two.
+
+\head{02}{Counting by subsets of the edges}
+At each vertex independently assign its slots to distinct colors, uniformly. For a slot $h$ let $X_h$ be the sign of its assigned color in the prescribed cut. For a subset $A$ of the slots at $v$ set
+\[
+ \mu_v(A)=\E\prod_{h\in A}X_h,\qquad a_v(A)=|\mu_v(A)|.
+\]
+For an edge set $S$, let $S_v$ contain its slots at $v$. Write $\ell$ for the number of loops. Expanding the crossing indicators $(1-X_hX_{h'})/2$ gives
+\[
+ F_t=C\sum_{S\subseteq E}\xi_S,\qquad
+ \xi_S=(-1)^{|S|}\prod_v\mu_v(S_v),\qquad
+ C=2^{-s-\ell}\prod_v(n_v)_{d_v}.
+\]
+The extra factor $2^{-\ell}$ forgets the ordering within each loop.
+
+\sub{The reference moments}
+With a common cut the moment for $j$ slots is the coefficient of $z^j$ in $(1-z^2)^{n/2}$ divided by $\binom nj$. Its magnitude is
+\[
+ r_n(j)=
+ \begin{cases}
+ \binom{n/2}{j/2}/\binom nj & j\text{ even},\\
+ 0 & j\text{ odd}.
+ \end{cases}
+\]
+The sign on an even subset is $(-1)^{j/2}$. The product of the signs cancels the edge sign. Consequently $N_t=C\sum_S\rho_S$, where $\rho_S=\prod_v r_{n_v}(|S_v|)$. Only even edge sets contribute, meaning those with even degree at every vertex. In particular $N_t\ge C>0$.
+
+\boxnote{\lead{Stronger comparison}We will prove
+\[
+ \sum_S\prod_v a_v(S_v)\ \le\ \sum_S\rho_S. \tag{1}
+\]
+Termwise comparison fails. In the example on page 2 the full three-edge subset has absolute weight $1/9$ and reference weight zero.}
+
+Indeed each block has zero mixed two-slot moments and three-slot moment $\pm1/3$. Here $C=72$, so the actual sum is $1+1/9$ and the reference sum is $1+3/9$. This recovers both counts without listing the assignments.
+
+\sub{Partial observations}
+For arbitrary $0\le z_e\le1$, inequality (1) remains true with each term multiplied by $\prod_{e\in S}z_e$. Independently retain each edge with probability $z_e$ and apply (1) on the resulting graph. Deleting slots leaves the other moments unchanged, and the certificates on page 5 restrict by pinning deleted slots to zero. Taking expectations gives the claim.
+
+\head{03}{Only the edges outside a forest matter}
+Let $G$ be any finite multigraph, $Z$ its family of even edge sets, and $K$ a family of edge sets containing the empty set. Assume that for distinct $A,B\in K$ their symmetric difference $A\triangle B$ has no vertex of degree one.
+
+\boxnote{\lead{Forest lemma}Then $|K|\le |Z|$. If the sizes agree, $K=Z$. The family $K$ need not be closed under symmetric difference.}
+
+\lead{Proof}Fix a spanning forest $T$. Restriction to $E\setminus T$ is injective on $K$. Two different sets with the same restriction would differ by a nonempty subforest, which has a leaf. On $Z$ restriction is bijective. Each edge outside $T$ completes a unique fundamental cycle, and symmetric differences of these cycles realize every choice of the outside edges.
+
+If $|K|=|Z|$, restriction is surjective for every spanning forest. Take any simple cycle $D$, allowing loops and parallel pairs. Extend $D$ minus one edge to a spanning forest. The element of $K$ with only that omitted edge outside the forest must be $D$ itself. Any attached nonempty tree would have a leaf. The same argument applies to $K\triangle A=\{B\triangle A:B\in K\}$ for every $A\in K$. Thus $K$ is closed under adding any simple cycle. Since it contains the empty set, it contains $Z$ and hence equals it.\fin
+
+\sub{A local rule for applying the lemma}
+At a vertex divide some of its slots into disjoint groups, pinning the rest to zero. In each group allow certain binary words, including zero, no two of which differ in just one place. An edge subset belongs to $K$ if it obeys every local rule, using one bit for the edge at both ends. For $Z$, replace each group rule by even parity, keeping pinned slots zero.
+
+To see the lemma here, delete edges incident to pinned slots and split each vertex into one vertex per group. Deleted slots at surviving vertices stay fixed to zero. Every difference between admissible local words still avoids weight one. The new graph therefore satisfies the hypothesis. This is why unrelated local choices can be combined on an arbitrary graph.
+
+\sub{Three parallel edges revisited}
+On two vertices joined by three edges, take $K=\{000,111\}$. The second word has odd degree at both ends, so it is outside $Z$. Taking the first edge as the spanning tree sends $K$ to $00,11$ on the remaining edges. The even sets $000,110,101,011$ give all four binary words there. This small example explains why the proof compares projections instead of trying to show $K\subseteq Z$.
+
+\head{04}{From local probabilities to a global bound}
+Randomize the local rules independently at different vertices. Write $\kappa_v(A)$ for the probability that the word with support $A$ is allowed, and $\zeta_v(A)$ for the probability that it obeys the corresponding parity rule. It suffices that
+\[
+             a_v(A)\le\kappa_v(A),\qquad
+             \zeta_v(A)\le r_{n_v}(|A|) .                 \tag{2}
+\]
+Indeed independence and the forest lemma give
+\[
+ \sum_S|\xi_S|\ \le\ \E|K|\ \le\ \E|Z|\ \le\ \sum_S\rho_S .
+\]
+This proves (1). We give a convenient sufficient test for (2).
+
+\sub{One group or a partial matching}
+Drop the vertex subscript. With probability $q$ keep all slots in a single group. Otherwise choose a partial matching $M$ with unconditional probability $p_M$, pin its unused slots to zero and require both bits of each pair to agree. Unspent probability pins everything. Require $q+\sum_Mp_M\le1$. For a nonempty even word $A$ the parity probability is
+\[
+ c(A)=q+\sum_{M:\ A\ \text{is a union of pairs of }M}p_M .
+\]
+The parity probability for any odd word is zero. Use the following tests.
+\begin{align*}
+ a(B)&\le q && (B\text{ odd}),\\
+ a(A)+\max_{B:\,|A\triangle B|=1}a(B)&\le c(A)\le r_n(|A|)
+       && (A\ne\varnothing\text{ even}).                 \tag{3}
+\end{align*}
+
+When the single group is used, take $u$ uniformly in $[0,q)$. Allow an odd word $B$ if $u<a(B)$. Allow each even word with no allowed odd neighbor. The empty word is allowed since all singleton moments vanish. Two allowed words cannot differ in one place. Unconditionally an odd word is accepted with probability $a(B)$. For a nonempty even word the probability is $c(A)$ minus the maximum in (3). This proves (2), including the case $q=0$ by omitting the single group.
+
+\lead{Common pairs}At any block with a separated pairing, pad the slots to $n$ and pair the slots uniformly, so $q=0$. A prescribed subset closes under this matching with probability $r_n(|A|)$. Sampling the colors by first assigning the pairs, then independently ordering their members, makes the mean zero unless the subset closes. This proves (3).
+
+\lead{A quantitative consequence}For any fixed edge set $D$,
+\[
+ (N_t-F_t)/C\ \ge\ \rho_D-|\xi_D|+2\sum_{\xi_S<0}|\xi_S|.
+\]
+In the comparison chain, the middle gap is at least $\Pr(D\in Z)-\Pr(D\in K)$, since whenever $D\in Z\setminus K$ the forest lemma forces a gap of at least one. Keep the $D$ term of each outer gap and add the cost of negative signs.
+
+\head{05}{Certificates for up to eight colors}
+Unused slots may be padded to the block size with arbitrary balanced cuts. We apply (3) on the padded set, then fix the added bits to zero. This preserves the two inequalities and the distance condition.
+
+\sub{The elementary four-color case}
+Up to sign, the three cuts are the nonconstant characters $x\mapsto(-1)^{a\cdot x}$ on the four binary pairs. If at most two types occur, one pairing separates both. Otherwise the types on the four slots are $a,a,b,c$. The nonempty supports with nonzero moments are the two $a$ slots together, or a triple containing one of each type. Each magnitude is $1/3$. Translation of all colors kills every other moment, as the character indices have nonzero sum. For the triple, inclusion--exclusion on distinct colors leaves twice the sum of their common product, giving $8/(4)_3=1/3$. The two-slot result is sampling without replacement. Thus $q=1/3$ with no matching mass suffices.
+
+\sub{A finite check independent of the graph}
+For each multiplicity pattern of the $n$ slots we use one rational certificate valid for every choice of the distinct cut types. For a nonempty subset $T$ and $i\in T$, maximize
+\[
+ n!\left(a(T)+a(T\setminus\{i\})\right)
+\]
+over all row multisets of its pattern and all removals of that multiplicity, for $|T|\ge2$. Separately maximize $n!a(T)$. The first maximum supplies the adjacent-word bound whichever word is even. The second checks the odd constraints. The rows are balanced sign vectors modulo complementation.
+
+\begin{center}\small
+\begin{tabular}{rrrr}
+\toprule
+Colors & Full row orbits & Multiplicity patterns & Adjacent tests\\\midrule
+2&1&1&2\\
+4&4&4&112\\
+6&27&11&2,046\\
+8&4,710&22&22,352\\\bottomrule
+\end{tabular}
+\end{center}
+The verifier adds a row to every preceding orbit and takes the least sorted representative over color permutations. Deleting the last row proves coverage by induction. To evaluate $n!a(T)$, take the absolute permanent of its rows padded with ones. Column inclusion--exclusion gives this permanent as $\sum_U(-1)^{n-|U|}\prod_i\sum_{j\in U}b_{ij}$. The scripts \texttt{orbits.cpp} and \texttt{check.py} reproduce the maxima and check (3) with exact fractions.
+
+\head{06}{Arbitrary block size with at most five slots}
+Let $n\ge10$ be even. Use $q=r_n(4)=3/[(n-1)(n-3)]$ and give each single-pair matching probability $1/(n-1)-q$. There are at most ten of them. Total mass is at most one, by substitution at ten and $10/(n-1)<1$ thereafter. Thus $c(A)=r_n(|A|)$ for every nonempty even word.
+
+Write $t_J$ for the average over a \emph{single} color of the product of the signs in $J$, $r_{ij}=t_{ij}$ and $D=(n-1)(n-2)(n-3)$. For distinct draws the moments are
+\[
+\begin{aligned}
+ \mu_2&=-r_{12}/(n-1),& \mu_3&=2t_{123}/[(n-1)(n-2)],\\
+ D\mu_4&=n\sum r_{ij}r_{kl}-6t_{1234},\\
+ D(n-4)\mu_5&=24t_{12345}-2n\sum_{i<j}r_{ij}t_{[5]\setminus\{i,j\}} .
+\end{aligned}
+\]
+The first sum runs over three pairings. These follow by summing over permutations of slots with the permutation sign, forcing equal colors along each cycle. A repeated color cancels by a transposition and singleton cycles vanish by balance.
+
+We have $|t_{123}|\le1-|r_{12}|$ by subtracting a constant sign from the first two signs' product. This settles sizes two and three. For $X,Y$ the two pair products, $x=|\E X|$,
+\[
+ |n\E X\,\E Y-2\E XY|\le\E|n\E X-2X|
+ \le 2+(n-4)x .
+\]
+The mean absolute value is $(n-2)x$ if $nx\ge2$ and $2-nx^2$ otherwise. Each pairing has a pair inside the triple. Hence $D|\mu_4|\le3(n-2)-3(n-4)|t_{123}|$, enough for sizes three and four.
+
+Put $L=\sum_{i<j\le4}(1-|r_{ij}|)$. Averaging the choice of $X$ gives
+$D|\mu_4|\le3(n-2)-(n-4)L/2$. Also $|t_{12345}|\le1-|t_{1234}|\le L/3$ by averaging the three pairings. The ten triple factors are bounded in total by $L+2L/3$, using the two or three indices among the first four. Thus $D(n-4)|\mu_5|\le(8+10n/3)L$. For $n\ge16$ this fits within $(n-4)^2L/2$.
+
+For $n=10,12,14$, \texttt{five.cpp} enumerates respectively 5,368, 17,308 and 49,832 four-row count tables. It maximizes the absolute linear form in the last balanced row by giving the largest half of its coefficients positive signs. All pass the four-to-five test. The odd bounds also follow, padding missing slots to five.
+
+For the last finite check, refine the color counts by each successive sign, retaining exactly $n/2$ positive colors. These refinements generate every four-row table. After multiplication by $nD(n-4)$, the four-to-five test has right side $3n(n-2)(n-4)$. The maxima with a nonzero optimized fifth moment are 1,008, 2,112 and 3,840, respectively, below the limits 1,440, 2,880 and 5,040.
+
+\head{07}{When a single group is too restrictive}
+Identify sixteen colors with the vectors in $\mathbb F_2^4$. Use each nonzero vector $a$ once to index a slot with sign $(-1)^{a\cdot x}$ at color $x$. Any subset of the slots and independent sign reversals are permitted. With all fifteen present there is no proper nonempty subblock balanced for every row. Its indicator would be orthogonal to all nonconstant characters and hence constant.
+
+\sub{A failure of (3)}
+A simultaneous translation of the sampled colors shows that a moment vanishes unless its indices sum to zero. A triple $\{a,b,a+b\}$ has magnitude $2/(15\cdot14)=1/105$. The test (3) on all fifteen slots would require
+\[
+               1/105\le q\le r_{16}(8)=7/1287,
+\]
+which is impossible. The choice of a single group is the source of the failure.
+
+\sub{Using the lines of the binary projective space}
+There are 35 such triples, and every pair of distinct indices belongs to exactly one of them. Apply the more general rule (2) as follows.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item With probability $1/420$ keep all fifteen slots together.
+\item For each of the 35 triples give probability $1/140$ to keeping just that triple as a group, pinning all other slots to zero.
+\item Otherwise pin everything. On any retained group allow exactly the subsets whose vector sum is zero.
+\end{itemize}
+
+No single-bit change preserves a zero vector sum. A triple is covered with probability $1/420+1/140=1/105$. Every other nonempty zero-sum word has size at least four. Over all these words the largest magnitude is
+\[
+                   \frac{45\,984\,153\,600}{16!}
+                   =\frac1{455}<\frac1{420}.
+\]
+The verifier \texttt{spectrum.cpp} enumerates the $2^{11}$ zero-sum words and computes the same padded permanent as on page 6. For the parity rule a pair has probability $1/105\le1/15$, while every larger even word has probability $1/420\le r_{16}(8)$, the minimum positive reference value. These are exactly (2).
+
+This example allows any number of such vertices. It identifies a useful refinement of the local test. One can give separate probabilities to smaller groups of slots with large moments and control the cost through their pair incidences.
+
+\head{08}{Equality and the scope of the result}
+Call a slot cyclic if its edge lies on a simple cycle. At each vertex compare local cuts up to exchanging their two halves.
+
+\boxnote{\lead{Equality criterion}For the profiles in Theorem 1, $F_t=N_t$ precisely when both conditions hold.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item All cyclic slots at a vertex have the same local cut type.
+\item Fix a representative of that type at each vertex. On every simple cycle the product of all relative signs of its slots is positive.
+\end{enumerate}}
+Reversing a representative has no effect. In particular, every forest has equality.
+
+\lead{Proof}Equality forces equality throughout the chain on page 5, including the passage from the signed sum to absolute values. The forest lemma implies $K=Z$ almost surely. Hence for each even edge set $S$,
+\[
+        \xi_S=|\xi_S|=\Pr(S\in K)=\Pr(S\in Z)=\rho_S .
+\]
+On a simple cycle a pair of different local types gives $|\mu_2|<1/(n-1)$, impossible. When the local types agree, the product of relative signs must be positive.
+
+If two cyclic slots at a vertex have different types, take cycles through them. Their two pairs at this vertex are disjoint since each cycle uses only its own type there. The symmetric difference is an even set using four slots there, of types $a,a,b,b$. For $r$ the single-color mean of the product of the two types, the absolute fourth moment is
+\[
+ \frac{|n(1+2r^2)-6|}{(n-1)(n-2)(n-3)}<r_n(4),
+\]
+since $|r|<1$. The formula on page 7 works for this moment from $n=4$. At other vertices the even-subset bound follows from (2) and the explicit rules, which have $a(A)\le r_n(|A|)$ for even $A$. This is again impossible.
+
+Conversely every even edge set decomposes into simple cycles. The conditions give $\xi_S=\rho_S$ there, and (1) forces all other terms to vanish.\fin
+
+\sub{A boundary for further work}
+The proof bounds counts after fixing the blocks used by the rounds. It does not imply the unrestricted lower bound on the number of lists from pair and triple data. The companion proof obtains that stronger retention statement when all but four colors admit a common separated pairing. Extending it to multiple exceptional blocks remains open.
+\end{document}

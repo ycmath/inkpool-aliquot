@@ -1,0 +1,9 @@
+attempt,condition,outcome,implication
+single fixed internal pairing,A and -A at three cuts,all 9 choices attain weight 2,retain undirected profile average
+choose by directions,same example and weight at most 1,72 rather than 80,rule loses exactness
+use only positive deficits,same example,minimum 24 for true loss 16,count cancellation or change scale
+global pairing as hidden explanation,add a forced loop and a fourth cut,no global pairing and identical gap,obstruction persists
+even-subset inclusion,three parallel edges at two four-color vertices,111 belongs to K outside Z,use projection instead
+one whole group and partial matchings,16 colors and 15 distinct nonconstant binary characters,1/105 exceeds 7/1287,use 35 separate three-slot groups
+automatic method for all larger blocks,arbitrary n over 8 with high slot count,no such theorem inferred,need new local certificates
+product of individual exceptional-block cycle rules,several exceptional blocks,interacting marks can share a path,one-block theorem only

@@ -1,0 +1,350 @@
+{
+  "multi_orbits": {
+    "2": [
+      1,
+      1,
+      1
+    ],
+    "4": [
+      1,
+      1,
+      2,
+      3,
+      4
+    ],
+    "6": [
+      1,
+      1,
+      2,
+      4,
+      8,
+      14,
+      27
+    ],
+    "8": [
+      1,
+      1,
+      3,
+      8,
+      26,
+      83,
+      310,
+      1175,
+      4710
+    ]
+  },
+  "envelopes": 180,
+  "patterns": 38,
+  "totals": {
+    "partial_matchings": 3916,
+    "even": 3164,
+    "odd": 3202,
+    "adjacent": 24512
+  },
+  "checked": {
+    "2": {
+      "q": "0",
+      "p_used": "1",
+      "partial_matchings": 1,
+      "even": 1,
+      "odd": 2,
+      "adjacent": 2
+    },
+    "4": {
+      "q": "0",
+      "p_used": "1",
+      "partial_matchings": 3,
+      "even": 7,
+      "odd": 8,
+      "adjacent": 28
+    },
+    "31": {
+      "q": "1/3",
+      "p_used": "1/3",
+      "partial_matchings": 0,
+      "even": 7,
+      "odd": 8,
+      "adjacent": 28
+    },
+    "22": {
+      "q": "0",
+      "p_used": "1/3",
+      "partial_matchings": 1,
+      "even": 7,
+      "odd": 8,
+      "adjacent": 28
+    },
+    "211": {
+      "q": "1/3",
+      "p_used": "1/3",
+      "partial_matchings": 0,
+      "even": 7,
+      "odd": 8,
+      "adjacent": 28
+    },
+    "6": {
+      "q": "0",
+      "p_used": "1",
+      "partial_matchings": 15,
+      "even": 31,
+      "odd": 32,
+      "adjacent": 186
+    },
+    "51": {
+      "q": "1/6",
+      "p_used": "1/3",
+      "partial_matchings": 15,
+      "even": 31,
+      "odd": 32,
+      "adjacent": 186
+    },
+    "42": {
+      "q": "1/5",
+      "p_used": "1/5",
+      "partial_matchings": 0,
+      "even": 31,
+      "odd": 32,
+      "adjacent": 186
+    },
+    "411": {
+      "q": "1/5",
+      "p_used": "1/5",
+      "partial_matchings": 0,
+      "even": 31,
+      "odd": 32,
+      "adjacent": 186
+    },
+    "33": {
+      "q": "1/5",
+      "p_used": "1/5",
+      "partial_matchings": 0,
+      "even": 31,
+      "odd": 32,
+      "adjacent": 186
+    },
+    "321": {
+      "q": "1/5",
+      "p_used": "1/5",
+      "partial_matchings": 0,
+      "even": 31,
+      "odd": 32,
+      "adjacent": 186
+    },
+    "3111": {
+      "q": "1/5",
+      "p_used": "1/5",
+      "partial_matchings": 0,
+      "even": 31,
+      "odd": 32,
+      "adjacent": 186
+    },
+    "222": {
+      "q": "1/5",
+      "p_used": "1/5",
+      "partial_matchings": 0,
+      "even": 31,
+      "odd": 32,
+      "adjacent": 186
+    },
+    "2211": {
+      "q": "1/5",
+      "p_used": "1/5",
+      "partial_matchings": 0,
+      "even": 31,
+      "odd": 32,
+      "adjacent": 186
+    },
+    "21111": {
+      "q": "2/15",
+      "p_used": "1/5",
+      "partial_matchings": 1,
+      "even": 31,
+      "odd": 32,
+      "adjacent": 186
+    },
+    "111111": {
+      "q": "2/15",
+      "p_used": "2/15",
+      "partial_matchings": 0,
+      "even": 31,
+      "odd": 32,
+      "adjacent": 186
+    },
+    "8": {
+      "q": "0",
+      "p_used": "1",
+      "partial_matchings": 105,
+      "even": 127,
+      "odd": 128,
+      "adjacent": 1016
+    },
+    "71": {
+      "q": "0",
+      "p_used": "1",
+      "partial_matchings": 210,
+      "even": 127,
+      "odd": 128,
+      "adjacent": 1016
+    },
+    "62": {
+      "q": "0",
+      "p_used": "1",
+      "partial_matchings": 150,
+      "even": 127,
+      "odd": 128,
+      "adjacent": 1016
+    },
+    "611": {
+      "q": "1/21",
+      "p_used": "1",
+      "partial_matchings": 240,
+      "even": 127,
+      "odd": 128,
+      "adjacent": 1016
+    },
+    "53": {
+      "q": "5/63",
+      "p_used": "43/63",
+      "partial_matchings": 145,
+      "even": 127,
+      "odd": 128,
+      "adjacent": 1016
+    },
+    "521": {
+      "q": "1/14",
+      "p_used": "5/7",
+      "partial_matchings": 265,
+      "even": 127,
+      "odd": 128,
+      "adjacent": 1016
+    },
+    "5111": {
+      "q": "1/14",
+      "p_used": "5/7",
+      "partial_matchings": 115,
+      "even": 127,
+      "odd": 128,
+      "adjacent": 1016
+    },
+    "44": {
+      "q": "1/14",
+      "p_used": "17/35",
+      "partial_matchings": 117,
+      "even": 127,
+      "odd": 128,
+      "adjacent": 1016
+    },
+    "431": {
+      "q": "1/15",
+      "p_used": "19/35",
+      "partial_matchings": 303,
+      "even": 127,
+      "odd": 128,
+      "adjacent": 1016
+    },
+    "422": {
+      "q": "1/15",
+      "p_used": "19/35",
+      "partial_matchings": 186,
+      "even": 127,
+      "odd": 128,
+      "adjacent": 1016
+    },
+    "4211": {
+      "q": "1/15",
+      "p_used": "19/35",
+      "partial_matchings": 204,
+      "even": 127,
+      "odd": 128,
+      "adjacent": 1016
+    },
+    "41111": {
+      "q": "8/105",
+      "p_used": "53/105",
+      "partial_matchings": 117,
+      "even": 127,
+      "odd": 128,
+      "adjacent": 1016
+    },
+    "332": {
+      "q": "2/35",
+      "p_used": "17/35",
+      "partial_matchings": 135,
+      "even": 127,
+      "odd": 128,
+      "adjacent": 1016
+    },
+    "3311": {
+      "q": "2/35",
+      "p_used": "17/35",
+      "partial_matchings": 153,
+      "even": 127,
+      "odd": 128,
+      "adjacent": 1016
+    },
+    "3221": {
+      "q": "31/420",
+      "p_used": "44/105",
+      "partial_matchings": 157,
+      "even": 127,
+      "odd": 128,
+      "adjacent": 1016
+    },
+    "32111": {
+      "q": "41/540",
+      "p_used": "388/945",
+      "partial_matchings": 162,
+      "even": 127,
+      "odd": 128,
+      "adjacent": 1016
+    },
+    "311111": {
+      "q": "239/3045",
+      "p_used": "1117/3045",
+      "partial_matchings": 207,
+      "even": 127,
+      "odd": 128,
+      "adjacent": 1016
+    },
+    "2222": {
+      "q": "493/7245",
+      "p_used": "57/161",
+      "partial_matchings": 200,
+      "even": 127,
+      "odd": 128,
+      "adjacent": 1016
+    },
+    "22211": {
+      "q": "1/15",
+      "p_used": "37/105",
+      "partial_matchings": 90,
+      "even": 127,
+      "odd": 128,
+      "adjacent": 1016
+    },
+    "221111": {
+      "q": "8/105",
+      "p_used": "11/35",
+      "partial_matchings": 69,
+      "even": 127,
+      "odd": 128,
+      "adjacent": 1016
+    },
+    "2111111": {
+      "q": "41/511",
+      "p_used": "20/73",
+      "partial_matchings": 130,
+      "even": 127,
+      "odd": 128,
+      "adjacent": 1016
+    },
+    "11111111": {
+      "q": "5/63",
+      "p_used": "43/189",
+      "partial_matchings": 420,
+      "even": 127,
+      "odd": 128,
+      "adjacent": 1016
+    }
+  }
+}
