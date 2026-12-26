@@ -1,0 +1,312 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=23mm,headheight=25pt,headsep=8mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xetexko,tikz,booktabs,array,tabularx,fancyhdr}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\setmainfont{Lato}
+\setmainhangulfont{Noto Sans CJK KR}[BoldFont={Noto Sans CJK KR Bold}]
+\definecolor{ink}{HTML}{142F46}\definecolor{muted}{HTML}{485E72}
+\definecolor{sea}{HTML}{006D67}\definecolor{blue}{HTML}{225E95}
+\definecolor{rust}{HTML}{AB4326}\definecolor{pale}{HTML}{EAF5F2}
+\definecolor{grid}{HTML}{CEDCDE}
+\hypersetup{urlcolor=sea,linkcolor=sea,pdftitle={동률 단면에서 방향을 복원하는 법},pdfsubject={가격의 역수와 고차 상호작용}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\small\bfseries 균형 분할 연구\quad / \quad R22A}
+\fancyhead[R]{\color{muted}\small 2026.12.27\qquad 저자 검토용}
+\fancyfoot[L]{\color{muted}\footnotesize 유한 조합론\qquad 동률 단면에서 방향을 복원하는 법}
+\fancyfoot[R]{\color{sea}\bfseries\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{grid}\leaders\hrule height 0.65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}\linespread{1.31}\renewcommand{\arraystretch}{1.22}
+\newcommand{\head}[3]{\newpage\pdfbookmark[1]{#3}{p#1}{\color{sea}\bfseries #1 \quad #2\par}\vspace{1mm}{\color{ink}\fontsize{19}{25}\selectfont\bfseries #3\par}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{1.5mm}{\bfseries\large\color{sea}#1}\par\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{blue}#1}\enspace}
+\newcommand{\note}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par}
+\newcommand{\E}{\mathbb E}\newcommand{\dd}{\triangle}
+\newcommand{\fin}{\hfill\(\square\)}\newcommand{\one}{\mathbf 1}
+\newcommand{\wh}{\widehat}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\cost}{\mathcal M}
+\begin{document}\XeTeXlinebreaklocale "" \color{ink}
+
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\bn}{\overline}
+\newcommand{\HG}{\mathcal H}
+
+\newcommand{\cc}{\mathcal C}
+\newcommand{\sq}{\mathcal S}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\loss}{\Delta}
+\newcommand{\st}{^{*}}
+\newcommand{\nn}{\mathcal N}
+\newcommand{\br}{\bar r}
+\newcommand{\xx}{\mathcal X}
+\newcommand{\Op}{\mathcal O}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\qq}{\frac{128}{137}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\K}{\mathcal K}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\mc}{\mathop{\rm min}}
+\newcommand{\aaP}{P^\circ}
+\newcommand{\kk}{\kappa}
+\newcommand{\lev}{\lambda_0}
+\newcommand{\pc}{P_\sigma}
+\head{01}{주정리}{동률 단면에서 방향을 복원하는 법}
+고차 상호작용을 일정량 이상 유지하면서 두 종류의 배정 사이를 건너려면, 서로 다른 두 분할이 점수에서 동률이 되는 순간을 지나야 한다. 그때 행별로 기록한 부호 방향 16개는 어떤 정보를 빠뜨릴까?
+
+\sub{단면 안에서는 빠뜨린 자유도를 연속적으로 지울 수 있다}
+R21에서는 이 방향을 읽고 다시 법칙으로 만드는 사상을 얻었다. 이번에는 각각의 원래 법칙에서 재구성한 법칙으로 가는 경로까지 만든다. 이 경로를 따라가도 방향은 바뀌지 않는다.
+
+\note{\textbf{정리 1}\quad 고정된 128행에 부호 여섯 개를 더하고, 네 자리 균등성, $\gamma=0$, $C\le3$을 유지한다. 고차 합의 하한이 $\lambda F_*$이고 $161/200\le\lambda\le1$이면, 전체 동률 단면은
+\[
+ N=4\,644\,864\,000\quad\text{개의 서로 분리된 부분으로 나뉜다.}
+\]
+각 부분은 이름이 지정된 한 분할쌍에 대응하며, 아래 공간을 실현하는 고정 배정의 법칙들로 강한 변형수축을 갖는다.
+\[
+ \K_\lambda=\{v\in[-1,1]^{16}:\nu(v)^2\ge\lambda\},\quad
+ \nu(v)^2=\tfrac1{16}\sum_i v_i^2-\tfrac79(\tfrac1{16}\sum_i v_i)^2.
+\]
+변형 중 부호 방향은 보존되고 고차 합은 감소하지 않는다.}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\fill[pale] (0,0) -- (5,0) -- (5,1.6) ..controls (3.1,.35)and(1.9,.35)..(0,1.6)--cycle;
+\draw[sea,thick] (0,1.6) ..controls (1.9,.35)and(3.1,.35)..(5,1.6);
+\draw[rust,thick,dashed] (0,1.6)--(5,1.6);
+\fill[ink](0,1.6)circle(2pt);\fill[ink](5,1.6)circle(2pt);
+\node[above] at(0,1.6){$P$};\node[above] at(5,1.6){$P_\sigma$};
+\node[rust,above] at(2.5,1.6){직선은 비용 초과};
+\node[sea] at(2.5,.29){허용 영역};
+\draw[->,thick,blue](5.8,1)--(7.2,1);
+\node[above,blue]at(6.5,1){정규화};
+\fill[pale] (8,0)--(12,0)--(12,1.6)--(8,1.6)--cycle;
+\draw[->,sea,thick] (8,1.6)--(12,1.6);
+\node[above]at(8,1.6){$D$};\node[above]at(12,1.6){$D_*$};
+\node[sea] at(10,.8){방향과 여유량 보간};
+\end{tikzpicture}\par
+{\footnotesize\color{muted}좌표 변경의 개념도다. 실제 반례는 3쪽, 수축 공식은 5쪽에 있다.}
+\end{center}
+\lead{적용 범위}부분 하나가 연결되어 있을 필요는 없다. 7--8쪽에서는 각 부분의 정수 호몰로지와 전체 공간에 더해지는 항을 분리한다. 동률이 생기지 않는 영역의 위상은 남는다. 동반 원고 R22B는 그곳에서 구면 성분을 찾는다.
+
+\head{02}{모형과 입력}{어떤 법칙을 움직이는가}
+$X=(X_1,\ldots,X_{15})$는 R20 2쪽의 고정 128행 위에서 균등하다. 묶음 $b=0,\ldots,7$마다 $X_0=1,X_1,\ldots,X_{15}$는 16행의 직교 정규 기저다. 각 행에서 $Y\in\{\pm1\}^6$의 조건부 확률을 실수로 둔다. 전체 21자리 중 어느 네 자리도 균등하고 $\gamma=\E\prod_iY_i=0$이다.
+
+다섯 자리의 곱 평균을 제곱해 더하되 새 부호를 $k$개 쓰는 합을 $T_k$라 한다. 부호 $y,-y$를 접고 여섯째가 양인 대표의 앞 다섯 자리에서 음수를 1로 읽는다. 첫째가 최하위 비트다. 점 $z$의 쌍 곱 벡터는 $w_z$이고 $x_{bz}$는 그 점의 묶음별 평균 확률의 네 배다. R20 2--3쪽으로
+\[
+ \sum_zx_{bz}=4,\quad\sum_bx_{bz}=1,\quad
+ g_b=\tfrac14\sum_z x_{bz}w_z,\quad C=48-\|g\|^2,\quad
+ \HG=T_3+T_4+T_5 .
+\]
+행별 쌍 평균도 $g_b$다. $O$는 R21 4쪽의 응답 벡터다. 법칙에 선형이고 $\|O\|^2=8\HG$다. $s=(5-3\sqrt2)/14$, $F_*=9s^2/4$이다.
+
+\sub{동률을 구분하는 방법}
+정수 배정 $M$은 32점을 넷씩 여덟 묶음에 할당한다. 점수는 $\langle g,g_M\rangle$이다. 두 좌표를 자유롭게 뒤집어 얻은 네 점을 정사각형이라 하자. $(0,1,6,7)$형 하나와 정사각형 일곱 개, 또 거기서 접은 거리 2인 두 점을 교환해 경로형 $(0,1,3,7)$ 둘과 정사각형 여섯 개를 얻는 경우가 안쪽이다. 좌표 순열, 부호 변경과 묶음 배치를 모두 허용한다.
+
+$\Phi$는 안쪽 최고점수에서 나머지 최고점수를 뺀 값이다. $\X_\lambda$는 위 법칙 중 $C\le3,\ \HG\ge\lambda F_*$인 공간이며, 이 글의 동률 단면은 $\Phi=0$이다. R20 4--6쪽 및 15쪽의 분류와 점수 차에 의해 $\HG>0$인 동률에는 최대 분할이 정확히 두 개다. 다음 표준형으로 쓴다.
+\[
+ L=((1,3,6,7),(0,2,10,11),R),\quad
+ T=((1,3,7,11),(0,2,6,10),R).
+\]
+$R$은 나머지 여섯 정사각형의 배치다. 가능한 84개 중 최적점이 있는 20개만 이 글의 범위에서 남음을 6쪽에서 증명한다.
+
+\head{03}{반례}{두 끝이 허용되어도 직선은 통과하지 못한다}
+$B$는 $L$의 6과 0을, $W'$는 $L$의 6과 2를 맞바꾼 분할이다. 최적 배치 중 2, 3번 좌표를 여섯 정사각형 어디에서도 자유롭게 뒤집지 않는 열 가지 중 하나를 택한다. 나머지 열 가지는 R20 11쪽의 반사로 옮긴다. 두 최대 분할의 기준점 및 고정 배정은
+\[
+ x^\circ=(5L+4T)/9,\quad G=g(x^\circ),\quad
+ x_*=(1-s-t)L+sB+tT,\qquad t=4(1-s)/9 .
+\]
+$x^\circ$에서 두 방향을 같은 확률로 뽑는 법칙 $\aaP$는 $O=0$이고 $L,T$를 함께 최대화한다. $x_*$의 모든 법칙은 R20 식 (7)에 따라 $\sigma\in[-1,1]^{16}$와 일대일이다. $\pc$라 쓰면 $\HG(\pc)=F_*\nu(\sigma)^2$이다.
+
+\sub{같은 방향, 같은 비용, 다른 배정}
+$\sigma=X_1$을 첫 묶음에서 읽는다. 다음 배정을 택한다.
+\[
+ \widehat x=\frac{9841L+1005B+6W'+7874T}{18726},\qquad
+ a=\frac{1005}{18726},\quad b=\frac6{18726}.
+\]
+$D$는 $L$에서 0과 3을 맞바꾼 분할이고 $h_{iz}=D_{iz}(\prod_k y_k)(y_2+y_3)/2$이다. 묶음 $i$의 조건부 확률을 $(\widehat x_{iz}\pm aX_1 h_{iz})/8$로 한다. \texttt{chord.py}가 비음수성, 모멘트, 동률과 최대점수를 직접 대조한다.
+
+$v=g_T-g_L$, $u=g_B-g_L-4v/9$, $w=g_{W'}-g_L-v/3$이면
+\[
+ g(\widehat x)=G+au+bw,\quad g(x_*)=G+su,\quad
+ {\rm Gram}(u,w)=\begin{pmatrix}28/9&4/3\\4/3&2\end{pmatrix}.
+\]
+두 비용 모두 3이고, 첫 법칙의 높이는 $(a/s)^2 F_*>(49/50)F_*$. 두 벡터가 독립이고 $b>0$이므로 $g$가 다르다. 직선 보간의 내부에서
+\[
+ C=3+t'(1-t')\|g(\widehat x)-g(x_*)\|^2>3\qquad (0<t'<1).
+\]
+\note{실패의 원인은 비용 곡면의 곡률이다. 곡률을 없애려고 원래 확률을 바꾸는 대신, 다음 두 쪽에서 이동 가격의 역수를 새 좌표로 사용한다.}
+
+\head{04}{두 개의 잔여 부등식}{같은 질량을 두 관측에서 동시에 떼어 낸다}
+$A=\langle G,G-g\rangle$는 이동 가격이다. $A_*=10s/9$, $\kk=729/50$, $K^2=63/25$로 둔다. R20 6쪽의 사영 비용식으로
+\[
+ 0\le A\le A_*,\quad \|g-G\|\le KA,\quad
+ C=26/9+2A-\|g-G\|^2,\qquad \kk A_*^2=8F_* .
+\]
+$A=0$이면 $\HG=0$이다. 양의 높이에서 단위 가격당 변화를
+\[
+ D=(g-G)/A,\quad Z=O/(\sqrt\kk A),\quad
+ D_*=(g(x_*)-G)/A_*,\quad Z_*=O(\pc)/(\sqrt\kk A_*)
+\]
+라 쓴다. 3쪽의 분할 $D$는 더 이상 쓰지 않는다. $\|D_*\|=K$, $\|Z_*\|=\nu(\sigma)$다.
+
+\sub{최소 질량이 지정하는 방향}
+묶음 0의 각 행 $i$에서 점 0의 두 방향 확률을 $p_i^\pm$라 하자. $d_i=p_i^++p_i^-$, $\delta=\min_i d_i$, $m=40\delta/9$이다. $\sigma_i=(p_i^+-p_i^-)/d_i$로 두되 분모가 0이면 잠시 0으로 둔다. $\theta=m/A$라 하면 $0\le\theta\le1$이다.
+
+\note{\textbf{보조정리}\quad $r=18574075/23147208<161/200$에 대하여
+\[
+ \|D-\theta D_*\|\le(1-\theta)K,\qquad
+ \|Z-\theta Z_*\|\le(1-\theta)\sqrt r .\tag{1}
+\]}
+
+첫째 식을 위해 $u=x-x^\circ-(m/A_*)(x_*-x^\circ)$를 보자. 행합과 열합은 0이고 동률을 유지한다. $x^\circ$의 지지 밖에서 빼는 양은 $(0,0)$에서만 양수이며 $4\delta\le x_{00}$이다. 따라서 충분히 작은 $\epsilon>0$에서 $x^\circ+\epsilon u$는 허용 수송 행렬이다. R20의 사영 추정은 수송 행렬과 동률만 사용한다. 가격 $\epsilon(A-m)$를 대입하고 나누면 된다.
+
+둘째 식은 R21의 공통 질량 제거에 6쪽의 새 부등식을 적용한 것이다. 예외 원자만의 출력은 $\sqrt\kk mZ_*$이다. 특히 $\theta=0$이면 $\HG/F_*\le r$이다. 따라서 여기서는 열여섯 분모가 모두 양수이며 $\sigma$는 연속이다.
+
+\head{05}{수축 공식}{역수 좌표에서는 여유량을 선형으로 줄인다}
+$b=1/A$라 두면 $C\le3$은 $b^2-18b+9\|D\|^2\ge0$이다. $b\ge1/A_*>9$이므로
+\[
+ b\ge f(D):=9+\sqrt{81-9\|D\|^2},\quad
+ f(D_*)=1/A_*=:b_*,\qquad \|D\|\le K .
+\]
+$f$는 이 공에서 오목하고 최솟값은 $b_*$이다. $t\in[0,1]$에서
+\[
+ D_t=(1-t)D+tD_*,\quad Z_t=(1-t)Z+tZ_*,
+ \quad b_t=f(D_t)+(1-t)(b-f(D)).
+\]
+\note{\textbf{실제 법칙으로 돌아가는 공식}
+\[
+ H_t(P)=\frac{(1-t)bP+t b_*\pc+
+        \big[b_t-(1-t)b-t b_*\big]\aaP}{b_t} .\tag{2}
+\]}
+오목성 때문에 세 가중치는 비음수다. 세 법칙이 같은 두 분할을 최대화하므로 동률과 확률 제약이 보존된다. $\aaP$에는 예외 원자가 없고 나머지 둘의 방향이 같아 $\sigma$는 그대로다. 가격이 $1/b_t$이고 정규화한 두 벡터가 $D_t,Z_t$이므로 비용도 허용된다.
+
+\sub{고차 합이 도중에도 증가하는 이유}
+$\theta<1$이면 식 (1)로 $(D,Z)=(1-\theta)(d,z)+\theta(D_*,Z_*)$이며 $\|d\|\le K$, $\|z\|\le\sqrt r$이다. $q=\|Z\|/b=\sqrt{8\HG(P)/\kk}$라 두자. 함수
+\[
+ L(v)=\|(1-v)z+vZ_*\|-q f((1-v)d+vD_*)
+\]
+는 볼록하다. $L(0)\le\sqrt r-\sqrt\lambda<0$, $L(\theta)=q(b-f(D))\ge0$이므로 $v=(1-t)\theta+t$에서 $L(v)\ge(1-t)L(\theta)$. 따라서 $\|Z_t\|/b_t\ge q$다. $\theta=1$이면 두 벡터는 고정되고 $b_t$만 감소한다.
+
+방향이 불변이어서 $H_uH_t=H_{t+u-tu}$이다. 그러므로 임의의 두 시각 사이에서도 높이가 감소하지 않는다. $H_0$은 항등, $H_1(P)=\pc$이며 $\pc$는 내내 고정된다. 각 방향의 역상도 한 점으로 수축한다.\fin
+
+\head{06}{유리수 증명서}{84개 배치 전체에서 잔여항을 제어한다}
+R21 4--5쪽의 원자 계산을 사용한다. 보정 전의 $D^0_{bz}$는 R21 식 (3)에서 마지막 $3/4$ 항을 뺀 벡터, $U_{bz}=(I-VJ)r_3$이다. 여기의 $D^0$는 5쪽의 가격당 쌍 벡터와 다른 원자별 160차원 벡터다. 모든 원자에 한 선형사상을 적용한다.
+\[
+ D'_{bz}=D^0_{bz}-\frac{(a e_0+b'e_1)\otimes U_{bz}}8
+ -\sum_{(i,j,k)\in I}\frac{k\langle U_{bz},U_{ij}\rangle}{2048}D^0_{ij}.
+\]
+최적 배치 10개에는 $(a,b')=(0,2),\ I=\{(1,1,5)\}$, 나머지 비최적 배치 64개에는 $(1,1)$과 $I=\{(0,0,5),(1,1,5),(0,5,12),(1,8,12)\}$를 쓴다. 다른 최적 배치 10개에는 반사를 쓴다. $U$의 부호 있는 계수를 모든 묶음에서 더하면 세 자리 제약으로 사라진다. 그래서 전체 출력은 그대로다.
+
+\sub{각 원자를 평균하기 전에 확인한 식}
+R21의 $E,Z_{bz}$는 유지하고 $D'$로 $N_b,\theta_b,F_{bz\pm}$를 다시 만든다. $K_0$는 특수 두 묶음의 여덟 점이다. 가격 $p$는 R21 3쪽 식 (1)에서 $\one_{z\in K_0}-\one_{b<2}$에 최적이면 1, 비최적이면 $9/8$을 곱한다. 행합과 열합 때문에 총가격은 같다. 쌍 다항식 $\ell,q'$의 계수는 \texttt{joint.py}에 정수로 고정했다.
+\[
+ \|F_{bz\pm}\|^2\le\kk r'\ell(2p-\ell-cq').
+\]
+\begin{center}\small
+\begin{tabular}{lrrr}\toprule
+배치&직접 검사 원자&지지 밖 비교&최대 비율 $r'$\\\midrule
+최적 10개&2,560&2,480&$18574075/23147208$\\
+비최적 64개&16,384&14,208&$46317325/59439744$\\\bottomrule
+\end{tabular}
+\end{center}
+최적일 때 최소량을 떼고 점 0이 사라진 행 하나에 $c=-15$, 나머지에 $c=1$을 준다. $q'$는 묶음 0에서만 쓴다. 쌍 평균이 같아 $cq'$ 항이 상쇄된다. 비최적일 때는 $q'=0$, $m=0$이다. R21 6쪽의 코시 부등식과 묶음별 축소로 잔여 출력 노름은 $\sqrt{\kk r'}(A-m)$ 이하다. 따라서 64개는 $\HG/F_*\le r'<\lev=161/200$이다. 남은 20개에 R21 12쪽의 $5760\cdot20\cdot8!$을 적용하면 정리 1을 얻는다.
+
+\head{07}{조합론적 계산}{부호의 개수만 세어 각 차수의 순환을 구한다}
+$\B_\lambda$는 $\K_\lambda$에 통째로 포함되는 정육면체의 닫힌 면들의 합이다. 고정한 $m$자리의 합이 $k$일 때 자유 좌표를 모두 $7k/(32+7m)$로 두면 최소 높이는
+\[
+ \mu(m,k)=\frac1{16}\left(m-\frac{7k^2}{32+7m}\right).
+\]
+R21 9쪽의 방사 변형수축으로 $\K_\lambda\simeq\B_\lambda$이다. 표의 각 줄은 왼쪽 수준에서 시작해 다음 수준 직전까지 적용한다. 마지막 줄은 $161/200$까지다. 한 분할쌍에 대한 축소 정수 호몰로지의 자유 계수다.
+
+\begin{center}\small
+\begin{tabular}{r l rrrr}\toprule
+$\lambda$&새 면의 차원&$\tilde b_0$&$b_1$&$b_2$&$b_3$\\\midrule
+$1$&0&12,869&0&0&0\\
+$569/576$&0&35,749&0&0&0\\
+$137/144$&0&51,765&0&0&0\\
+$128/137$&1&16,016&170,171&0&0\\
+$249/274$&1&0&314,315&0&0\\
+$57/64$&0&8,736&314,315&0&0\\
+$7/8$&2&8,736&144,144&241,669&0\\
+$56/65$&2&8,736&0&818,245&0\\
+$235/274$&1&0&87,360&818,245&0\\
+$427/520$&2&0&0&1,211,365&0\\
+$199/246$&3&0&0&393,120&1,103,675\\
+$29/36$&0&3,640&0&393,120&1,103,675\\\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{경계행렬을 직접 만들 필요가 없는 이유}
+꼭짓점을 양의 좌표 집합으로 본다. 크기 $a$부터 $16-a$까지의 꼭짓점만 쓰는 면 전체를 $I_a$라 하자. 면을 좌표가 바뀌는 순서로 삼각분할하면 허용된 부분집합들의 사슬 복합체가 된다. 폭 $w=16-2a$ 미만에서 그 축소 호몰로지는 0이다.
+
+실제로 크기 $a-1$인 집합부터 하나씩 아래로 덧붙인다. 처음 추가하는 꼭짓점의 링크는 빠진 원소 중 1개부터 $w+1$개까지 택한 집합들의 사슬이다. 단체의 $w$차 골격을 세분한 것이므로 $w$ 미만에서 축소 호몰로지가 0이다. 더 아래로 갈수록 링크의 골격 차수는 커진다. 원뿔 부착의 상대 호몰로지로 $w$ 미만의 군은 변하지 않는다. 마지막에는 공집합이 있어 전체가 수축된다.
+
+\head{08}{순환이 메워지는 자리}{기존 관계가 없어질 때 새 관계를 센다}
+$j$차원 면이 들어오는 조건은 고정한 양의 자리 수 $p$가 어떤 구간 $a_j\le p\le16-j-a_j$에 든다는 것이다. 따라서 그 면 전체는 $I_{a_j}$의 $j$차원 면 전체다. $j$차 골격도 $j$보다 낮은 차수에서는 7쪽과 같은 소멸식을 갖는다. $I_a$의 $d$차원 면 수는
+\[
+ c_d(a)=\binom{16}{d}\sum_{p=a}^{16-d-a}\binom{16-d}{p}.
+\]
+$j$차 경계의 계수는 $r_0=1$로 놓고 \textbf{그 $j$에 해당하는 $a_j$를 고정하여} $r_{d+1}=c_d(a_j)-r_d$를 $d=0,\ldots,j-1$까지 반복하면 얻는다. 그 차원의 면이 없으면 경계 계수는 0이다.
+
+이 경계의 상은 $I_{a_j}$ 안의 $(j-1)$차 순환 전체다. 전체 복합체의 순환을 그 바깥 면들의 좌표로 보내면 핵이 바로 이 상이다. 따라서 몫은 자유 아벨군의 부분군이어서 꼬임이 없다. 이 계산과 전체 면 수가 7쪽 표를 결정한다.
+
+\sub{세 번째 전환의 해석}
+$\lambda=199/246$에서는 고정한 13자리의 합이 $\pm1$인 정육면체 $1\,921\,920$개가 한꺼번에 들어온다. 크기 6부터 10까지의 이차원 순환 $818\,245$개를 전부 메운다. 그 밖의 이차원 순환 $393\,120$개는 남는다.
+\[
+ 1\,921\,920-818\,245=1\,103\,675 .
+\]
+이 차이가 새 삼차원 순환의 수다. 고차 합의 허용 손실을 늘리면 서로 독립으로 보이던 관계가 메워지고, 그 메우는 방법들 사이의 관계가 한 차원 위에 생긴다.
+
+\begin{center}
+\begin{tikzpicture}[x=1.68cm,y=.77cm,font=\small]
+\foreach \x in {5,6,7,8,9,10,11}{\node at (\x,0){$\x$};}
+\foreach \a/\b/\y/\c in {5/11/1/blue,6/10/2/sea,7/9/3/rust}{
+\draw[\c,line width=1.3pt](\a,\y)--(\b,\y);
+\foreach \x in {\a,...,\b}{\fill[\c](\x,\y)circle(2.1pt);}}
+\node[right,blue]at(11.15,1){$I_5$};
+\node[right,sea]at(11.15,2){$I_6$};
+\node[right,rust]at(11.15,3){$I_7$};
+\end{tikzpicture}\par
+{\small\color{muted}숫자는 양의 좌표 개수다. 삼차원 면은 $I_6$ 안에 놓인다.}
+\end{center}
+
+\head{09}{단면에서 전체 공간으로}{두 영역 안에 남는 자유도를 분리한다}
+$\X^\pm_\lambda=\{P\in\X_\lambda:\ \pm\Phi(P)\ge0\}$, $\Y_\lambda=\X^+_\lambda\cap\X^-_\lambda$라 하자. 각 분할쌍에 대응하는 $\Y_\lambda$의 조각은 양쪽 영역 각각에서 한 점으로 수축할 수 있다. 정리 1로 고정 배정까지 간 뒤 R21 경로의 해당 반쪽을 따라가면 된다. 아래에서 그 경로를 이번 수준까지 연장한다.
+
+\sub{연속으로 선택한 두 반쪽 경로}
+R20 10쪽 3--4번 선분을 쓰며 방향은 $v\in\K_\lambda$로 둔다. 양 끝에서 각각 $(1-2u)T+u(L+B)$와 $(1-u)L+uB$를 따라 $u=s$부터 $17/80$까지 움직인다. 이때 $v$를 유지한다. 도착한 곳에서 방향을 $v/\nu(v)$까지 키우고, $\eta=(X_2+X_3)/\sqrt2$를 거쳐 $X_1$까지 두 직선으로 이으며 각 순간 $\nu=1$로 정규화한다. 이 두 끝 법칙은 $v$와 무관하다.
+
+R20 식 (7)의 계수 이전을 그대로 쓴다. $b^2=200/161$로 놓으면 $|\langle\eta,v/\nu(v)\rangle_\nu|\le b/\sqrt2$이다. 정규화 도중 한 좌표의 제곱은 두 벡터의 그람행렬 역행렬로
+\[
+ \frac{2+3b^2}{1-b^2/2}=\frac{922}{61},\qquad
+ s\sqrt{922/61}<17/80
+\]
+이하로 제어된다. 다른 묶음은 $4s\cdot3/\sqrt2<1$이다. 비용은 각각 $9577/3200,\ 4271/1600$ 이하이고, 두 특수 묶음의 배정점과 외부점 사이의 점수 차는 끝에서 각각 $(7/8,81/40),(23/20,23/20)$이다. $u=0$에서의 차도 양수여서 선형인 각 점수 차는 내내 양수다. 가운데 선분의 $g$는 R20과 동일하므로 선택한 동률에서만 부호가 바뀐다.
+
+\sub{전체 공간의 분해}
+모든 공간은 콤팩트 반대수적 집합이고 닫힌 부분집합들과 함께 삼각분할할 수 있다 [1]. 두 영역의 합집합은 양쪽을 $\Y_\lambda\times[0,1]$로 잇는 이중 사상 원통과 호모토피 동치다 [2]. 각 끝의 부착 사상을 방금 얻은 조각별 상수사상으로 바꾸어도 호모토피 유형이 같다. 각 조각의 양 끝을 따로 한 점씩 모으므로 두 영역 사이에는 $\Sigma\K_\lambda$가 분할쌍마다 하나씩 들어간다.
+
+\head{10}{결론과 검증 범위}{방향 정보가 결정하는 몫과 결정하지 못하는 부분}
+모든 호몰로지는 정수 계수다. $j\ge2$이면 다음 분해를 얻는다.
+\note{\[
+ H_j(\X_\lambda)\ \cong\
+ H_j(\X^-_\lambda)\oplus H_j(\X^+_\lambda)
+ \oplus\bigoplus_{a=1}^{N}\widetilde H_{j-1}(\K_\lambda).
+\]}
+실제로 9쪽의 현수공간마다 두 극을 잇는 한 선분을 고른다. 양쪽 영역과 이 선분들이 만드는 공간에 나머지 현수를 붙이면, 교집합이 선분이므로 위 분해가 따른다. 선분들 자체가 만드는 그래프는 2차 이상의 호몰로지를 더하지 않는다. 1차에는 양쪽 영역의 각 연결 성분을 꼭짓점으로 하고 분할쌍마다 변 하나를 둔 그래프의 순환도 더해야 한다.
+
+\sub{수준을 바꾸어도 검출되는 부분}
+양쪽 영역의 포함사상이 만드는 부분군으로 나눈 몫은 $j\ge2$에서 위 마지막 합과 일치한다. 마이어--비에토리스 연결사상은 그 몫에서 동형이다. 단면 조각의 포함은 양쪽 모두에서 상수사상과 호모토픽이므로 양의 차수에서 0이기 때문이다. 이 연결사상과 정리 1의 방향 읽기는 수준을 낮추는 포함과 가환한다. 특히 $199/246$에서 한 분할쌍당 $1\,103\,675$개의 독립적인 4차원 류가 이 몫에 나타난다.
+
+\lead{남은 문제}두 영역 자체의 호몰로지는 이 식만으로 정해지지 않는다. R22B의 고립 성분은 그 이유를 보여 준다. 이 결과는 이름을 붙인 좌표와 묶음을 유지한다. $161/200$은 증명 범위의 끝이며 실제 최저 임계점이라는 주장은 없다.
+
+\sub{참고 자료와 재현}
+{\small
+{[1]} M. Coste, \href{https://perso.univ-rennes1.fr/michel.coste/polyens/SAG.pdf}{An Introduction to Semialgebraic Geometry}, 정리 3.12.\\
+{[2]} A. Hatcher, \href{https://pi.math.cornell.edu/~hatcher/AT/AT..pdf}{Algebraic Topology}, 명제 0.18 및 2.2절 이중 사상 원통 논증.
+
+동봉한 README에서 R20과 R21을 특정 커밋으로 연결했다. \texttt{chord.py}는 반례, \texttt{joint.py}는 원자별 유리수 부등식, \texttt{profile\_faces.py}는 표와 경로 상수를 확인한다. \texttt{sh replay.sh}는 세 결과를 기준 파일과 비교한다. 연속성과 정수 호몰로지의 증명은 지면에 있다. 새 형식 검증, 보안 분석, 문헌 최초성 판단은 하지 않았다.}
+\end{document}

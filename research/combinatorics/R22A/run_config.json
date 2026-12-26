@@ -1,0 +1,40 @@
+{
+  "release": "R22A",
+  "date_kst": "2026-12-27",
+  "input": {
+    "R20_commit": "cbe6c05a11a2f4cf86f30e88caa3af25387d6ac7",
+    "R21_commit": "ac378bc243d45503d82c25820cf35ac5a87af085",
+    "local_copy": "coordinates.py",
+    "sha256": "aeceb861d5b2689f9be89b6103cfe355ec0581b63ac3ccf6eaa3ac9dd3827a62"
+  },
+  "model": "128 labelled rows, four-wise uniformity on 21 signs, gamma=0",
+  "levels": "C<=3, retained fraction lambda in [161/200,1]",
+  "verified": {
+    "command": "sh replay.sh",
+    "runtime": "Python 3.10+ standard library, CPython 3.12.16 tested, POSIX sh, cmp, mktemp",
+    "seed": null,
+    "arithmetic": "integer and fractions.Fraction",
+    "assertions_required": true,
+    "PYTHONHASHSEED": 0,
+    "output_path": "./replay.XXXXXXXX/ or a supplied new directory",
+    "expected_path": "./checks/",
+    "comparison": "byte comparison with .out files",
+    "checks": [
+      "chord",
+      "joint",
+      "profile_faces"
+    ]
+  },
+  "exploratory": {
+    "methods": "NumPy and SciPy, operator search over grids, LP and rational rounding",
+    "seed": null,
+    "description": "No explicit seed. The numerical search is not replayed. Only the fixed rational certificate is evidence."
+  },
+  "prose_only": [
+    "analytic inequalities",
+    "semigroup and continuity proof",
+    "integral homology and gluing arguments"
+  ],
+  "scope": "Mathematical manuscript with finite checks. No Lean build or security claim."
+}
+
