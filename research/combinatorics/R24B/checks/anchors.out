@@ -1,0 +1,12 @@
+curvature, shared label, absolute inner product [((5, False), [4, 12]), ((5, True), [12]), ((8, False), [0, 8]), ((8, True), [16, 24]), ((9, False), [4, 12]), ((9, True), [20])]
+A total readings 12987 ambiguous rows resolved 0
+B total readings 12987 ambiguous rows resolved 0
+P4 total readings 12678 ambiguous rows resolved 0
+P5 total readings 12373 ambiguous rows resolved 0
+P6 total readings 12072 ambiguous rows resolved 0
+P7 total readings 11775 ambiguous rows resolved 0
+P8 total readings 11482 ambiguous rows resolved 0
+clean total readings 13617 ambiguous rows resolved 0
+interleaved total readings 13617 ambiguous rows resolved 0
+eight_ties total readings 11193 ambiguous rows resolved 8
+PASS

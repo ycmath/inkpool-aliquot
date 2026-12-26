@@ -1,0 +1,15 @@
+A readings 12987 prefixes 21463 inferred 4 peak 9/2 fraction 1/4
+  send to NEXT owner by button intersections [(0, 40), (223, 266), (65, 81), (27, 71)] audit labels [3, 10, 12, 5]
+B readings 12987 prefixes 21773 inferred 4 peak 9/2 fraction 1/4
+  send to NEXT owner by button intersections [(65, 85), (9, 17), (88, 173), (46, 60)] audit labels [3, 10, 15, 5]
+P4 readings 12678 prefixes 24815 inferred 4 peak 49/8 fraction 1/8
+  send to NEXT owner by button intersections [(44, 161), (6, 18), (26, 31), (2, 102)] audit labels [9, 0, 12, 5]
+P5 readings 12373 prefixes 28601 inferred 5 peak 81/10 fraction 1/10
+  send to NEXT owner by button intersections [(150, 210), (70, 77), (2, 3), (1, 114), (15, 44)] audit labels [9, 17, 0, 12, 5]
+P6 readings 12072 prefixes 27905 inferred 6 peak 121/12 fraction 1/12
+  send to NEXT owner by button intersections [(0, 9), (31, 73), (10, 53), (93, 199), (78, 164), (8, 158)] audit labels [12, 20, 5, 9, 17, 0]
+P7 readings 11775 prefixes 31592 inferred 7 peak 169/14 fraction 1/14
+  send to NEXT owner by button intersections [(62, 112), (96, 100), (60, 91), (17, 47), (69, 154), (2, 61), (8, 22)] audit labels [12, 20, 5, 9, 17, 29, 0]
+P8 readings 11482 prefixes 31964 inferred 8 peak 225/16 fraction 1/16
+  send to NEXT owner by button intersections [(0, 46), (37, 84), (116, 191), (11, 42), (36, 79), (38, 114), (44, 63), (55, 154)] audit labels [0, 12, 20, 24, 5, 9, 17, 29]
+PASS
