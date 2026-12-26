@@ -1,0 +1,39 @@
+{
+  "release": "R22B",
+  "date_kst": "2026-12-27",
+  "input": {
+    "R20_commit": "cbe6c05a11a2f4cf86f30e88caa3af25387d6ac7",
+    "X": "R20 p. 2, see WORDS in islands.py"
+  },
+  "model": "128 labelled rows, four-wise uniformity on 21 signs, gamma=0",
+  "levels": "start C=3 integral assignments with positive H, unrestricted real paths to C=0 vs complete swaps, also h in (0,9/1250] for early filling",
+  "verified": {
+    "command": "sh replay.sh",
+    "runtime": "Python 3.10+ standard library, CPython 3.12.16 tested, POSIX sh, cmp, mktemp",
+    "seed": null,
+    "arithmetic": "integer and fractions.Fraction",
+    "assertions_required": true,
+    "PYTHONHASHSEED": 0,
+    "output_path": "./replay.XXXXXXXX/ or a supplied new directory",
+    "expected_path": "./checks/",
+    "comparison": "byte comparison with .out files",
+    "checks": [
+      "islands",
+      "escape",
+      "fill",
+      "moments"
+    ]
+  },
+  "exploratory": {
+    "methods": "Unseeded exploratory discovery using small real matrix calculations, followed by algebraic classification and exact rational tests",
+    "seed": null,
+    "description": "The independent exact checks do not depend on exploration."
+  },
+  "prose_only": [
+    "analytic proof of continuous lower bound",
+    "spherical topology and cap argument",
+    "small-h tangent cone formula, vertices not enumerated"
+  ],
+  "scope": "Mathematical manuscript with finite checks. No Lean build or security claim."
+}
+
