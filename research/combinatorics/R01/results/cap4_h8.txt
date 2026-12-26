@@ -1,0 +1,9 @@
+h=2 orbits=55 maxA=1 maxF=4 eqF=9
+h=3 orbits=1540 maxA=4 maxF=32 eqF=15
+h=4 orbits=1186570 maxA=32 maxF=176 eqF=6
+maxE=496 eqE=3 eqE_rainbow_matching=3
+maxG=1328 eqG=3 eqG_rainbow_matching=3
+H6 cap8 upper=992 witness=992
+H7 cap10 upper=5312 witness=5312
+H8 max relaxation=7424 threshold=6848 unresolved population pairs=257 candidate pairs=1562 exact residual checks=1081
+H8 cap12 upper=27392 witness=27392

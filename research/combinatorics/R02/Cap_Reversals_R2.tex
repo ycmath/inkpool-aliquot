@@ -1,0 +1,276 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=26mm,headheight=15pt,headsep=10mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,hyperref}
+\definecolor{deep}{RGB}{19,53,79}
+\definecolor{teal}{RGB}{0,98,98}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+ pdftitle={Two distances for colored binary trees},pdfauthor={Won Chul Yang}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\renewcommand{\arraystretch}{1.2}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cov}{\operatorname{cov}}
+\newcommand{\phead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\sect}[2]{\par\pdfbookmark[1]{#2}{sec#1}{\Large\sffamily\bfseries\color{deep}#1\quad #2\par}\vspace{4pt}}
+\newcommand{\subh}[1]{\par\smallskip{\large\sffamily\bfseries\color{deep}#1\par}}
+\newcommand{\topline}{\textcolor{teal}{\rule{\linewidth}{0.8pt}}}
+\makeatletter
+\def\ps@note{\def\@oddhead{\small\sffamily\color{deep}W. C. Yang\hfil Two distances for colored binary trees}
+\let\@evenhead\@oddhead
+\def\@oddfoot{\small\sffamily\color{deep}InkPool/Aliquot\hfil\thepage}
+\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{note}
+\linespread{1.045}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+{\sffamily\small\color{teal}INKPOOL / ALIQUOT \hfill RESEARCH NOTE 2 \quad DECEMBER 2026}\par
+\topline\par
+{\fontsize{23}{27}\selectfont\sffamily\bfseries\color{deep}Two distances for colored binary trees\par}
+{\large\color{deep}When does repeating a single order maximize the passing count? \par}
+\medskip
+\textbf{Won Chul Yang}\quad Independent Researcher \hfill \textit{Working draft}
+
+\phead{Abstract.}Choose one leaf of each color. Pay one unit for each maximal subtree avoiding all the chosen leaves. Among colorings of minimum mean cost, we determine the position of the repeated order at every integer cost cap for eight colors and tree heights 20 through 36. At height 20 this order maximizes the number of passing choices through cap 100 with one exception. At cap 35 we give the exact optimum and characterize all maximizers. The proof bounds interactions among several cells using two distances, one for sibling pairs and one for the partition into quartets. A finite integer calculation verifies the local bounds and their signs after summation over the tree.
+
+\sect{1}{A single exception below the upper tail}
+A perfect binary tree has all leaves at the same depth and two children at every internal vertex. Give its $8\cdot 2^k$ leaves eight colors, each used $2^k$ times. A \emph{transversal} chooses one leaf of each color. Its cost $C$ counts the maximal subtrees containing none of those leaves. Write $A_T$ for the number of transversals with $C\le T$.
+
+The aligned layout repeats $01234567$ from left to right. Write $A_T^0$ for its count. Throughout we compare layouts minimizing the mean cost for a uniform random transversal.
+
+\phead{Theorem 1.}For $17\le k\le33$ the following table holds. In a saddle row there are layouts on both sides of the aligned count.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+General cap $T$ & Height 20 & Position of $A_T^0$\\ \midrule
+$T\le k$ & $\le17$ & All layouts tie\\
+$k+1$ to $2k$ & $18$--$34$ & Maximum\\
+$2k+1$ & $35$ & Maximum minus $2^{2k-1}$\\
+$2k+2$ to $6k-2$ & $36$--$100$ & Maximum\\
+$6k-1,\ 6k$ & $101,\ 102$ & Saddle\\
+$6k+1$ to $6k+3$ & $103$--$105$ & Minimum\\
+$T\ge6k+4$ & $\ge106$ & All layouts tie\\
+\bottomrule
+\end{tabular}
+\end{center}
+The new part of this comparison is the range below $6k-11$. The preceding note [1] treated the higher caps. We include their proof to make the boundary explicit. The theorem classifies the aligned layout. It leaves open the exact maximum at the saddle and minimum rows.
+
+\newpage
+\sect{2}{What can vary at fixed mean?}
+Call each bottom subtree of eight leaves a \emph{cell}. The tree above the cells has height $k$. We first explain why its leaves can be treated as independent choices of cell order.
+
+\phead{Mean cost.}Let $n=2^k$ and let $n_{vi}$ count leaves of color $i$ below an internal vertex $v$. A touched vertex has a chosen descendant. Among touched internal vertices, exactly seven have two touched children, by counting edges on the paths to the eight chosen leaves. Each remaining touched internal vertex supplies one empty child to the cover. Thus
+\[
+ C=\#\{\text{touched internal vertices}\}-7,\qquad
+ \E C=-7+\sum_v\left[1-\prod_i(1-n_{vi}/n)\right].
+\]
+The product at each vertex is largest when its color counts differ by at most one. This follows by balancing the integer factors $n-n_{vi}$ in pairs at fixed sum. The repeated order does this at every vertex. At a cell the maximizing product is positive, and equality forces one leaf of each color. Conversely that condition balances every vertex, including those below the cell roots. This proves the characterization.
+
+\subh{Two records for one cell}
+For cell $x$, let $M_x$ be the set of four sibling pairs of colors. Let $H_x$ be the 16 pairs crossing the partition into two quartets. The records determine the order up to swapping children at internal vertices. We also use $M_x,H_x$ for their binary indicator vectors. Put
+\[
+ D_M(x,y)=|M_x\mathbin\triangle M_y|,\qquad
+ D_H(x,y)=|H_x\mathbin\triangle H_y|.
+\]
+These are squared Euclidean distances. A pair $e$ selected inside $x$ costs $p_x(e)=2$ on $M_x$, $4$ on $H_x$ and $3$ elsewhere. A singleton costs three.
+
+\phead{A first calculation.}Place $01234567$ throughout the left half of the tree and $01452367$ throughout the right. Each sibling pair survives. The four sibling pairs have been regrouped into quartets. Selections contained in one half have unchanged counts by color symmetry. At height 20 the total counts are
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Cap & Aligned count & Count after regrouping\\ \midrule
+34 & $16\,360\,375\,582\,720$ & $16\,351\,785\,648\,128$\\
+35 & $42\,025\,640\,525\,824$ & $42\,034\,230\,460\,416$\\
+36 & $106\,944\,540\,966\,912$ & $106\,944\,540\,966\,912$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\phead{Why the sign changes.}Using just two cells on opposite sides costs 32 units above them. With two units left, both cells must supply a quartet. Regrouping destroys the two complementary choices. With three units left, either cell can supply its own quartet while the other supplies the complementary colors at cost two. The two old choices become four. The eight choices involving a sibling pair and six colors survive. There are $2^{32}$ opposite pairs of cells. Section 6 proves that the gain is optimal.
+
+\newpage
+\sect{3}{A lower bound for the loss on a set of cells}
+Let $B$ be the set of occupied cells, $m=|B|$. Its upper cover $c(B)$ is the cost of selecting those $m$ leaves in the upper tree. Write $c_x(S)$ for the cost of selecting the colors in $S$ inside cell $x$. For a partition of the eight colors into nonempty labeled parts $S_x$,
+\[
+ C=c(B)+\sum_{x\in B}c_x(S_x).
+\]
+Fix the residual budget $t=T-c(B)$. Let $L_B(t)$ count the passing partitions for the aligned layout minus those for the proposed layout. Summing $L_B(T-c(B))$ gives $A_T^0-A_T$. A pattern with at most one nonsingleton contributes zero loss. Its histogram is invariant under a relabeling of that cell, and every singleton has the same cost.
+
+\phead{Lemma 2 (finite local bound).}For $2\le m\le5$,
+\begin{equation}
+ 120 L_B(t)\ \ge\
+ \sum_{\{x,y\}\subseteq B}
+       \big[a_{mt}D_M(x,y)+b_{mt}D_H(x,y)\big].
+\end{equation}
+The following integers are sufficient. Unlisted entries are zero.
+\begin{center}
+\begin{tabular}{@{}rrrr@{\hspace{12mm}}rrrr@{}}
+\toprule
+$m$ & $t$ & $a$ & $b$ & $m$ & $t$ & $a$ & $b$\\ \midrule
+2&2&0&15 &4&8&40&0\\
+2&3&120&$-15$ &4&9&360&0\\
+2&4&$-60$&0 &4&10&1020&240\\
+2&5&0&0 &4&11&800&0\\
+2&6&$-420$&0 &4&12&$-1560$&528\\
+2&7&$-240$&0 &4&13&$-3400$&$-240$\\
+3&5&45&0 &4&14&$-1368$&$-576$\\
+3&6&60&60 &4&15&0&$-720$\\
+3&7&600&$-30$ &5&12&480&0\\
+3&8&$-120$&60 &5&13&720&0\\
+3&9&$-660$&90 &5&14&1440&720\\
+3&10&$-1840$&0 &5&15&$-3600$&0\\
+3&11&$-960$&$-240$ &5&16&$-5280$&960\\
+&&&&5&17&0&$-2160$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\phead{Why two distances?}At $m=2,t=3$ the two coefficients have opposite signs. Preserving the matching while changing the quartet partition can help. A single count of differing pair costs discards exactly this distinction. The entries were found by testing linear lower bounds on the two distances. Their discovery is separate from the integer verification below.
+
+\newpage
+\sect{4}{Verifying the local bound}
+\phead{Two to four cells.}A cell has $8!/2^7=315$ types up to child swaps. Encode each type by its costs on the 255 nonempty color subsets. Write $P_x(S)=z^{c_x(S)}$ for $S\ne\varnothing$, $P_x(\varnothing)=0$. For any two tables use the disjoint convolution
+\[
+ (P*Q)(S)=\sum_{U\subseteq S}P(U)Q(S\setminus U).
+\]
+The coefficient sum through degree $t$ of the product under $*$ evaluated on all eight colors is the passing count. Compute the aligned count by using the same type in each factor. In the four-cell case form two products of two factors before joining them.
+
+A common relabeling fixes the first cell. Its 128 symmetries reduce the second to 16 representatives, obtained by taking the least table index in each orbit. The third may be arbitrary. When $m=4$, exchange the last two cells to keep their indices in increasing order, allowing equality. This gives $16$, $16\cdot315$ and $16\cdot315\cdot316/2=796\,320$ tests for $m=2,3,4$. No choice of type is excluded by the first two reductions, since the later indices range over all types.
+
+\subh{Five occupied cells need only three variable cells}
+The varying size patterns are $(3,2,1,1,1)$ and $(2,2,2,1,1)$. For an ordered pair $x,y$ let $B_{xy}$ count disjoint choices of three colors at $x$ and two at $y$ costing at most $t-9$. For a triple $R$ of cells let $E_R$ count three disjoint pairs, one per cell, costing at most $t-6$. Write $\delta$ for the aligned value minus the actual value. For each triple compute
+\[
+ J_R=6\,\delta E_R+6\sum_{x,y\in R,\ x\ne y}\delta B_{xy}.
+\]
+Then $\sum_{R\subset B,\,|R|=3} J_R=3L_B(t)$. Indeed $E_R$ leaves $2!$ assignments of the remaining colors. Each ordered pair for $B_{xy}$ occurs in three triples and leaves $3!$ assignments. Every unordered pair also occurs in three triples. Hence it suffices to check (1) with $J_R$ on the left in place of $L_B$ and $R$ on the right in place of $B$. This takes another $16\cdot315$ tests.
+
+\phead{Integer check.}For each test record the numbers of transitions $2\leftrightarrow3$, $3\leftrightarrow4$, $2\leftrightarrow4$ across all cell pairs and color pairs. Call them $i,j,l$. The two distance sums are $i+l$ and $j+l$. Store the smallest loss at each $t$ for each profile. The four profile counts after removing zero distances are $11,113,802,113$. Checking $120\,\mathrm{loss}\ge a(i+l)+b(j+l)$ for $t=0,\ldots,20$ gives $21\,819$ comparisons. Outside that range the loss vanishes. The supplied \texttt{local.cpp} and \texttt{certify.py} implement these steps.\hfill$\square$
+
+\phead{A three-cell effect.}In the three-pair pattern at $t=17$, failure requires all three pairs to cross their own quartet cuts. Give one side of each cut as a list of colors. For $0123,0145,0246$ the disjoint convolution counts 464 failing edge triples. For $0123,0145,0167$ it counts 448. In both cases every two displayed sides intersect in two colors. Thus equal pairwise overlaps allow different counts. The inequality retains enough information to decide the sign after summation.
+
+\newpage
+\sect{5}{Adding the local bounds on the upper tree}
+Let $h(x,y)$ be the height of the least common ancestor of two cells in the upper tree. For a fixed pair at height $h$ let $W_{m,h}(c)$ count the $m$-sets containing it with upper cost $c$. The tree symmetries make the choice of the pair immaterial. Define
+\[
+ F_h(s)=\sum_{c\le T-12-s}W_{6,h}(c),\qquad
+ Q_h(a,b)=F_h(2a)+F_h(2b)-2F_h(a+b).
+\]
+\phead{Six cells.}Only two pairs and four singletons can affect the loss. Their exact contribution over all six-sets is
+\begin{equation}
+ 12\sum_{x<y}\sum_{|e|=2} Q_{h(x,y)}(p_x(e),p_y(e)).
+\end{equation}
+Indeed the pairs of each cost $j$ form a regular graph of degree $d_j$ in cell $y$. Exactly $2d_j+\mathrm{1}_{p_y(e)=j}$ avoid a given edge $e$ at $x$, by subtracting its two endpoint incidences from $4d_j$ and restoring the shared edge. The constant part cancels. The four singletons cost 12 and have $4!$ orders. Averaging the aligned term computed using $x$ and using $y$ gives the factor $4!/2=12$.
+
+Write $q_{ab}=Q_h(a,b)$ and $z_h=\min(0,q_{24}-q_{23}-q_{34})$. A transition between 2 and 4 changes both records. For that transition $q_{23}+q_{34}+2z_h\le q_{24}$. The other two transitions each change one record. Consequently the following weights give a lower bound after summing (1) and (2).
+\[
+ \binom{w^M_h}{w^H_h}=
+ \frac1{120}\sum_{m=2}^5\sum_c W_{m,h}(c)
+       \binom{a_{m,T-c}}{b_{m,T-c}}+
+ 12\binom{q_{23}+z_h}{q_{34}+z_h}.
+\]
+\begin{equation}
+ A_T^0-A_T\ \ge\ \sum_{x<y}\big[w^M_{h(x,y)}D_M(x,y)+w^H_{h(x,y)}D_H(x,y)\big].
+\end{equation}
+\phead{The sign test.}For any weights $w$ the quadratic form $\sum_{x<y} w_{h(x,y)}(f_x-f_y)^2$ vanishes on constants. A contrast equal to $+1$ and $-1$ on the two children of a height-$j$ block and zero elsewhere has eigenvalue
+\begin{equation}
+ \lambda_j(w)=2^j w_j+\sum_{h>j}2^{h-1}w_h .
+\end{equation}
+The opposite child contributes twice its size and each higher sibling contributes its size, with the respective weights. Outside the block, the two children cancel. These orthogonal contrasts span the complement of the constants. Apply (4) to every binary coordinate of $M$ and $H$ separately. A positive eigenvalue forces that contrast to vanish at equality whenever all the eigenvalues in the bound are nonnegative.
+
+
+\phead{A check on the choice of distance.}At height 20 and cap 74, assigning the best scalar lower bound to the number of differing pair costs separately at each local budget gives a negative eigenvalue. With the two records, the smallest eigenvalues of both forms in (3) are positive. The file \texttt{one\_distance.csv} records the comparison.
+
+\newpage
+\sect{6}{The lower caps and the exceptional maximum}
+The table lists the heights with strictly positive eigenvalues in (3). Every unlisted height in a displayed row has eigenvalue zero. Section 7 gives the exact verification. The second row also holds at $k=16$. An interval with upper end below one is empty.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Cap & Matching $M$ & Quartet cut $H$\\ \midrule
+$k+d,\quad1\le d\le k$ & $1,\ldots,d-1$ & $1,\ldots,d-2$ and $d$\\
+$2k+2$ & $1,\ldots,k$ & $1,\ldots,k-1$\\
+$2k+3$ to $6k-12$ & $1,\ldots,k$ & $1,\ldots,k$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular, alignment is optimal in all three rows. In the last row equality requires a common cell type. We now resolve the other equality cases and the missing cap.
+
+\phead{A path bound.}A pair at height $h$ touches $k+h-1$ upper internal vertices. Any transversal containing it has $c(B)\ge k+h-m$. Each occupied cell costs at least one if $m\ge2$. For $m\ge3$ at most one costs one, as that needs at least four selected colors. Thus $C\ge k+h$ for $m=2$ and $C\ge k+h+m-1$ for $m\ge3$. This also proves the tie through $k$ since a single occupied cell costs $k$.
+
+\phead{Cap $2k+2$.}The second row forces common $M$ and constant $H$ in each root child. These conditions suffice. The only crossing patterns use two cells with local budget four, or three with local budget at most five. Two cells with common $M$ admit 46 assignments through four, independent of $H$ (the two-cell convolution). Three cells at five require a half and two sibling pairs. Each choice of the half leaves exactly two matching edges, in either order. All other selections are confined to uniform children.
+
+\phead{Cap $2k+1$.}The path bound permits only two cells across the root. In the local budget of three, one cell must cost one. Its unselected colors form a block. A block of size one leaves a singleton in the other cell, costing three by itself. A block of size two must be a sibling pair in both cells. There are at most eight oriented choices, with equality precisely for common $M$. For size four there are at most four choices, obtained by specifying which cell supplies a half and which half it supplies. If the cuts agree, only two distinct assignments result. If $M$ agrees and the cuts differ, all four work because each half is a union of two sibling pairs.
+
+The aligned count per opposite pair is $8+2=10$. The maximum is $8+4=12$. Selections confined to one child pay one for the empty side and face cap $2(k-1)+2$ in that child, already settled. The root gain is therefore at most $2(2^{k-1})^2$. Equality holds exactly for common $M$, optimal children at their cap and disjoint sets of cuts used on the two sides. The two orders on page 2 attain it.
+
+
+\newpage
+\sect{7}{Equality in small blocks and the integer check}
+\phead{Cap $k+d$, $1\le d\le k$.}The path bound confines each passing selection to a height-$d$ block of the upper tree. For $d=1$ the two cells in each block must agree on $H$, and this suffices. For $d\ge2$ the complete equality rule is as follows, independently in every height-$d$ block.
+\begin{itemize}
+\item Each child has constant $M$. Each grandchild has constant $H$.
+\item The two cuts on the grandchildren of the left side form the same unordered multiset as the two cuts on the right side.
+\end{itemize}
+The positive contrasts in the first row of Section 6 force the stated constancies. Write $a,b$ for the two cut labels on the left and $c,f$ on the right. Put $N=2^{d-2}$ and denote the unit vector indexed by label $a$ by $u_a$. Given the constancies, the gain over alignment inside the block is exactly
+\[
+  -N^2\|u_a+u_b-u_c-u_f\|^2.
+\]
+Indeed the grandchildren are uniform. Pairs spanning the block have local budget two. Pairs spanning a child have budget three. In both cases the path bound excludes additional cells. Each distinct-cut pair within a child gains two because its matching agrees. Each distinct-cut pair across the block loses two. Summing gives $2N^2$ times the number of unequal within-side label pairs minus $2N^2$ times the number of unequal cross-side label pairs, exactly the displayed square. Its zero set proves the multiset rule.
+
+\subh{Reproducing the spectrum}
+In an upper subtree tabulate the number of choices with $i$ occupied leaves and cover $c$. Mark two specified leaves at height $h$ as required. At a leaf allow $(1,0)$ and, unless marked, $(0,0)$ with count one. Join two child states by
+\[
+ (i,c),(j,e)\longmapsto
+ (i+j,c+e+\mathrm{1}_{\text{exactly one of }i,j\text{ is zero}}).
+\]
+Multiply their counts and sum equal states. Discard $i+j>6$. At their first shared vertex the two marks lie in opposite children. Above that vertex one child contains both marks. The root entries are $W_{m,h}(c)$ and sum over $c$ to $\binom{2^k-2}{m-2}$.
+
+\phead{Check.}For $k=17,\ldots,33$, $T=k+1,\ldots,6k+5$ and the extra child case $(16,34)$, \texttt{certify.py} performs the recurrence and the tests on pages 6 and 8. It uses integer weights scaled by 120 in (3). At $(17,37)$ the two minimum scaled eigenvalues are $39\,321\,600$ and $15\,728\,640$. Files \texttt{certificate.csv} and \texttt{spectra17.csv} give the complete summaries and the height-20 details.
+
+\newpage
+\sect{8}{The upper tail and the range of the proof}
+The largest possible upper cost with $m$ occupied leaves is bounded by
+\[
+ U_k(m)=1-m+\sum_{i=0}^{k-1}\min(2^i,m),
+\]
+by counting touched vertices at each depth. The local cost of $j$ selected colors is at most $j+2$ by the same bound in height three. Thus for $m\le5$ the total cost is at most $5k+6\le6k-11$. Only (2) can vary once $T\ge6k-11$.
+
+\phead{Using the exact pair formula.}Write $\ell_h,u_h$ for the minimum and maximum of $q_{23},q_{34},q_{24}$. For a single color pair, encode each of its three possible costs as a distinct coordinate unit vector. Half the squared distance equals one exactly at a mismatch. Consequently (4) with $\ell$ and $u$ bounds the loss (2) from below and above, respectively, with the common positive factor from (2). The integer tests give
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Cap & Verified sign condition\\ \midrule
+$6k-11$ to $6k-2$ & $\min_j\lambda_j(\ell)>0$\\
+$6k-1,\ 6k$ & $Q_k(2,3)<0<Q_k(3,4)$\\
+$6k+1$ & $\max_j\lambda_j(u)<0$\\
+$6k+2,\ 6k+3$ & $q_{23}=0$, $q_{24},q_{34}\le0$, both strict at the root\\
+\bottomrule
+\end{tabular}
+\end{center}
+In either strict spectral case equality requires a common cell type. The last row requires exactly a common quartet cut. For the saddle row use right-half orders $02134567$ and $01452367$, keeping the left aligned. They change only $2,3$ and only $3,4$ pairs, respectively. The first improves and the second worsens the count. At $T\ge6k+4$, $U_k(6)+20=6k+4$ leaves no varying term. This completes Theorem 1.\hfill$\square$
+
+\subh{Two extensions to arbitrary larger heights}
+For $k>33$ ties persist through $k$. The block rule holds for $k<T\le k+33$, since deleting the empty levels above a height-$d$ block costs $k-d$ and reduces the comparison to cap $2d$ there. For $T\ge6k-27$ all $m\le5$ pass. A six-set contributing to (2) needs $c+20>T$, so $U_k(6)-c\le30$. Two occupied leaves sharing a depth-33 prefix would incur at least 31 missing vertices at depths 3 through 33. Hence all six prefixes are distinct. Relative to $k=33$, subtract $6(k-33)$ from $T$. Each old pair weight scales by $2^{4(k-33)}$, and pairs inside a prefix have zero weight. The old contrasts scale by $2^{5(k-33)}$. New within-prefix contrasts see the equally scaled old diagonal, which has the strict sign of a strict spectrum on nonconstants. This proves the upper classification there. We leave $k+33<T<6k-27$ open for $k>33$.
+
+
+\newpage
+\sect{9}{What a cap lets us see}
+The proof above keeps two distances even when the exact count involves more than two cells. A complementary reduction works for any power-of-two number of colors. It limits how far inside each cell an admissible selection can reach.
+
+\phead{Proposition 3.}Let a cell have $r=2^q$ leaves, one per color. Let $X_T(k,r)$ count only passing transversals meeting both children of the upper root. At $T=2k+s$, $s\ge0$, this count depends only on the color sets of the blocks at depth $\min(q,s+1)$ inside each cell. Moreover, put $h=\max(0,s-1)$. For $k\ge h+1$,
+\[
+ \max X_{2k+s}(k,r)=2^{2(k-h-1)}\max X_{2(h+1)+s}(h+1,r).
+\]
+Both maxima range over cell orders.
+
+\phead{Proof.}Choose two occupied cells on opposite sides. Let $e$ count the extra touched upper internal vertices beyond the $2k-1$ on the two paths. With $m$ occupied cells the upper cost is $2k-m+e$. Thus there are at most $m+s-e$ empty local cover blocks. Their sizes sum to $(m-1)r$, since each color is missed in exactly $m-1$ occupied cells.
+
+These sizes are powers of two. As long as the smallest size is less than $r$, it occurs an even number of times by divisibility. Merge two copies into twice their size. Reaching $m-1$ copies of $r$ takes at most $s+1-e$ merges. Even the smallest initial block therefore has size at least $r/2^{s+1-e}$. The selected sets must be unions of the indicated depth blocks. Their costs and the test that they partition the colors can both be read at that depth.
+
+For $m\ge3$ the local sum is at least $2m-1$, so $e\le s-m+1$. Two cells on one side separated at height $u$ force at least $u-1$ extra vertices, hence $u\le s-1$. Thus all occupied cells lie in one height-$h$ block on each side, also true for $m=2$. Removing the two paths above the blocks saves $2(k-h-1)$ units. Sum the smaller maximum over all pairs of blocks. Repeating one maximizing pair throughout the respective sides attains this bound.\hfill$\square$
+
+\phead{Scope.}This reduction concerns root crossings. Selections confined to a child contribute separately at cap $T-1$. For arbitrary $q$, the reduction limits the depth of the blocks, while their color sets may still overlap differently from cell to cell. None of these counting results implies a security property.
+
+\topline\par
+{\small [1] W. C. Yang, \emph{Cap reversals in colored binary trees}, Research Note 1, December 2026, working draft. The motivating pruning problem appears in \href{https://github.com/ycmath/inkpool-aliquot/blob/dcaf12dfc8280d47ccddbbc2acd4a18b2ca87e14/phase7_breakthrough/publication_sig_floor/sig_floor_paper.pdf}{the companion signature paper}, Section 2.3. The present proof uses the integer checks included with Research Note 2.}
+\end{document}

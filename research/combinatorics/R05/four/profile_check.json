@@ -1,0 +1,44 @@
+{
+  "v=1,s=1..2": {
+    "K_outside_Z": 0,
+    "cycle_rank_gap": 1,
+    "degree_four_gap": 0,
+    "equality": 3,
+    "graph_outcomes": 10,
+    "graphs": 3,
+    "non_eulerian_terms": 0,
+    "signed_cancellation": 1,
+    "signed_profiles": 4,
+    "strict": 1,
+    "type_profiles": 4,
+    "zero_F": 0
+  },
+  "v=2,s=1..4": {
+    "K_outside_Z": 31,
+    "cycle_rank_gap": 3518,
+    "degree_four_gap": 2168,
+    "equality": 51,
+    "graph_outcomes": 2634,
+    "graphs": 23,
+    "non_eulerian_terms": 488,
+    "signed_cancellation": 1364,
+    "signed_profiles": 3603,
+    "strict": 3552,
+    "type_profiles": 304,
+    "zero_F": 14
+  },
+  "v=3,s=1..4": {
+    "K_outside_Z": 74,
+    "cycle_rank_gap": 20162,
+    "degree_four_gap": 2168,
+    "equality": 1442,
+    "graph_outcomes": 45221,
+    "graphs": 184,
+    "non_eulerian_terms": 480,
+    "signed_cancellation": 4170,
+    "signed_profiles": 22328,
+    "strict": 20886,
+    "type_profiles": 2083,
+    "zero_F": 40
+  }
+}

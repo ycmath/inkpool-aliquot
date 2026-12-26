@@ -1,0 +1,13 @@
+test,scope,observed,status,consequence
+R3_local_recovery,two prior input groups,27 of 27 recovered after two steps,reproduced,limited to those inputs
+R3_A_extension,m=23 s=23,negative two-step slack,counterexample to the schedule,balanced bound intact
+R3_B_extension,m=26 s=26,negative two-step slack,counterexample to the schedule,balanced bound intact
+cycle_lemma_without_overlap,512 normalized sign matrices,6 deficits of 32 over 144,failed,include w over 3
+single_deletion,m at most 38,4 of 71707140 conservative triple slacks negative,failed,all 10194 extensions recover
+two_distinct_pairings,m=4 star s=4,256 versus 400 zeros for the same F of 264,zero count insufficient,use weighted sum
+adaptive_loss,m=4 star s=3,144 to 96,strict gain,one four-color block rule attains true loss
+adaptive_loss,m=4 star s=4,320 to 312,strict gain,enumerated profile minima only
+adaptive_loss,m=4 other s=3,112 to 112,no strict gain,retain fixed baseline
+adaptive_loss,m=4 other s=4,312 to 312,no strict gain,retain fixed baseline
+general_pair_bound,s>=29 and 39<=m<256s with s<=m outside proved families,unsettled,open,no extrapolation from certificates
+adaptive_multiple_blocks,two or more four-color blocks,uncontrolled interaction,open,test joint choices before bounding loss

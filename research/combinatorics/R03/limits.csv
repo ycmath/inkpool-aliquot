@@ -1,0 +1,9 @@
+test,status,evidence,scope,next
+R2_prefix,failed,"192 > 168 on 472 assignments from the R2 memo",previous result not rerun,average all possible next labels
+bounded_M22,failed,"run/limit22.txt n=14 x=(8 0 0)",local inequality for fixed potential only,test two steps
+cones_s19,failed,"run/limit19.txt n=20 k=17 scaled gap -6566400",local inequality for fixed schedule only,test two steps
+averaged_step_17,failed,15 of 120 positive compositions,one eight-class table,run/obstruction.json
+averaged_step_14,failed,12 of 78 positive compositions,one eight-class table,run/obstruction.json
+two_steps,diagnostic,27 of 27 negative compositions became positive,two fixed sign tables,study the four-label formula on page 14
+all_order_K,open,K4 and repeated K5 plus selected two-type orders,positivity was not assumed at all orders,use the aggregate bound
+unrestricted_range,open,"at least 3 types and s>=19 and max(s 22)<=m<256s",theorem gives sufficient regions only,seek a uniform bound on four-label contributions

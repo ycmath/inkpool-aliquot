@@ -1,0 +1,457 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=14pt,headsep=10mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,hyperref}
+\definecolor{ink}{HTML}{173449}
+\definecolor{sea}{HTML}{145984}
+\definecolor{pale}{HTML}{EEF5FA}
+\hypersetup{pdftitle={Cycles and triple corrections for balanced cuts},pdfauthor={Won Chul Yang, working draft},colorlinks=true,linkcolor=sea,urlcolor=sea}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.17}
+\setlength{\emergencystretch}{1.4em}
+\makeatletter
+\def\ps@note{\def\@oddhead{\small\sffamily\color{sea}COMBINATORICS\quad / \quad RESEARCH NOTE 04\hfil\color{ink}Balanced cuts}
+\def\@oddfoot{\small\sffamily\color{ink}Working draft\quad\textperiodcentered\quad 24 December 2026\hfil\color{sea}\thepage}
+\let\@evenfoot\@oddfoot\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{note}
+\newcommand{\head}[2]{\newpage\pdfbookmark[1]{#2}{p#1}{\color{sea}\sffamily\bfseries #1\par}\vspace{1mm}{\color{ink}\sffamily\LARGE\bfseries #2\par}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{1.5mm}{\sffamily\bfseries\large\color{sea}#1}\par\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par}
+\newcommand{\E}{\mathbb E}
+\newcommand{\fin}{\hfill\(\square\)}
+\linespread{1.10}\begin{document}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Id}{\mathrm{Id}}
+\pdfbookmark[1]{Main theorem}{p1}
+{\color{ink}\sffamily\bfseries\fontsize{24}{28}\selectfont\raggedright Cycles and triple corrections\\for balanced cuts\par}
+\vspace{2mm}
+{\sffamily Won Chul Yang\quad\textcolor{sea}{/}\quad Author review copy}\par
+\vspace{2mm}
+Divide $2m$ colors into equal halves in each of $s$ labeled rounds, $2\le s\le m$. Choose one color from each half in every round, never reusing a color. Let $F_I$ count the resulting lists for the label set $I$. Interchanging the halves preserves the cut. Write $(m)_s=m!/(m-s)!$.
+
+Identical cuts give $(m)_s^2$ lists. No list count is larger, since after $j$ edges the sizes of the next two available halves sum to $2(m-j)$ and their product is at most $(m-j)^2$. For two cuts define $h_{ij}$ to be the number of unordered edges crossing $i$ but missing $j$. It equals $2d_{ij}(m-d_{ij})$, where $d_{ij}$ is the minimum number of exchanges of one color on each side needed to match the cuts. Put
+\[
+ S_I=\sum_{i<j} h_{ij},\qquad
+ H_I=\frac{S_I}{m^2(m-1)}
+       -(m-s+1)\left(1-\frac{F_I}{(m)_s^2}\right).
+\]
+We ask when the pairwise estimate $H_I\ge0$ retains the full improvement already present in triples. Each $H_J$ below uses the same colors and only the labels in $J$.
+
+\boxnote{\lead{Theorem 1}Suppose either that the colors admit a common pairing separated by every cut, or that one can orient the cuts so that all positive halves contain a common set of $m-1$ colors. Then, with no restriction on the number of distinct types,
+\[
+ \boxed{\displaystyle H_I\ \ge\ \sum_{\substack{J\subseteq I\\ |J|=3}}H_J\ \ge\ 0 .}
+\]
+The coefficient of the triple sum is optimal already at three rounds. In both families, three distinct cut types force $H_I>0$.}
+
+\sub{How the proof works}
+With a common pairing, a partial assignment becomes a set of paths and cycles. Every path works. A cycle can fail a sign test. Counting the failures separately almost yields the theorem, but a four-cycle can violate the required estimate. The probability of two simultaneous failures pays for exactly this exception.
+
+Pages 2--8 give the proof and equality cases. Page 9 deals with a common set of $m-1$ colors. For arbitrary cuts, pages 10--13 prove the pairwise bound for $s\le28$ or $m\le38$ and exhibit two failed extensions of an earlier argument. Page 14 treats repeated cuts. Pages 15--16 allow the pairing to depend on partial information.
+
+\head{01}{Why paths are free and cycles cost}
+Assume the first hypothesis. Choose one representative of each of the $m$ pairs. Let $b_{ia}\in\{-1,1\}$ be the sign of representative $a$ at cut $i$. Its mate has sign $-b_{ia}$. Equivalently, each joint sign word occurs as often as its negative. Every sign matrix $B$ with $s$ rows and $m$ columns defines such a system.
+
+Choose independent uniform injections $\alpha,\beta:I\to[m]$. Draw the directed edge $\alpha(i)\to\beta(i)$ with label $i$. Every vertex has at most one incoming and one outgoing edge. Call a cycle $C$ bad when
+\[
+ \prod_{i\in C} b_{i,\alpha(i)}b_{i,\beta(i)}=-1.
+\]
+Loops always pass. A cycle of length two fails when its two rows and two columns form a rectangle with negative product.
+\[
+ \boxed{\displaystyle\frac{F_I}{(m)_s^2}=\Pr(\text{no bad cycle}).}\tag{1}
+\]
+
+\lead{Proof}Fix the undirected graph with its edge labels. On a path with at least one edge, choose which color of the first pair to use. The crossing rule forces the choice at the other end. At each interior vertex the next edge must use the unused mate. Thus there are two choices, equal to the number of path orientations.
+
+On a cycle of length at least two the same procedure has to return consistently to the starting vertex. An edge contributes a minus sign from crossing and each vertex contributes one from changing to the other mate. These cancel, leaving precisely the displayed product. A passing cycle has two realizations, a failing one has none. There are two orientations, including the case of two parallel edges with different labels. A loop has one realization and one orientation. Multiplying over components proves (1).\fin
+
+\sub{A convenient way to generate the graph}
+Extend $\alpha,\beta$ independently to uniform permutations of $[m]$, regarding $I$ as the first $s$ labels. Then $\pi=\alpha^{-1}\beta$ is uniform and independent of $\alpha$. Retain exactly the cycles of $\pi$ contained in $I$. For $k\ge2$ their expected number at length $k$ is
+\[
+ \binom sk\frac{(k-1)!}{(m)_k}=\frac{(s)_k}{k(m)_k}.
+ \tag{2}
+\]
+Given the support of one such cycle, its order is uniform and its columns form a uniform injection. This converts the counting problem into an inequality on a square sign matrix.
+
+\boxnote{\lead{A two-cycle}Use rows $(+,+)$ and $(+,-)$ on two columns. The first edge requires opposite choices of representative and mate. The next edge requires matching choices. There is no way to close the cycle. Changing the last minus to a plus makes both requirements agree and gives two realizations.}
+
+
+\head{02}{A local inequality and its one exception}
+For a $k$-by-$k$ sign matrix $B$ define $f(\sigma)=\prod_i b_{i,\sigma(i)}$ for a uniform permutation $\sigma$. For $2\le j\le k$, let $p_j$ be the probability that $f(\sigma)$ changes sign when $\sigma$ is composed with an independent uniform $j$-cycle. Define
+\[
+ a(B)=\frac{\displaystyle\sum_{|U|=|V|=3}\det(B_{U,V})^2}
+                  {36\binom{k}{3}^2},
+\]
+with $a=0$ at $k=2$. Rows $U$ and columns $V$ are chosen separately. At $k=4$, let $w(B)$ be the probability that both transpositions of a uniform partition into two pairs, applied individually to the same $\sigma$, change the sign. Set $w=0$ at other orders.
+
+\boxnote{\lead{Cycle lemma}For every $k\ge2$,
+\[
+ p_k\ \le\ \frac k2(p_2-a(B))+\frac13 w(B).\tag{3}
+\]
+At $k=2,3$ equality holds. The coefficient of $w$ cannot be decreased.}
+
+Pages 5--7 prove the lemma. First we show how the exceptional term disappears. In the whole graph let $N$ count bad cycles and $N_2$ bad two-cycles. Define $\overline p_2$ by averaging the transposition test over two rows and two columns of the original rectangular matrix. Define $\bar a$ by averaging the squared three-row, three-column determinant divided by 36. For $s=2$ take $\bar a=0$. Uniform restriction to square submatrices preserves both averages whenever there are enough rows.
+
+\sub{Counting duplicates}
+Write $J_2=\E\binom{N_2}{2}$. On a specified four-set, each prescribed permutation on it has probability $1/(m)_4$ of appearing there, leaving the other labels free. There are six four-cycles and three ways to place two disjoint transpositions. Multiplying the exception $w/3$ by the ratio $6/3$ shows that its total cost is $2J_2/3$. By (2) and (3),
+\[
+ \E N\le
+ \frac{\overline p_2}2\sum_{k=2}^s\frac{(s)_k}{(m)_k}
+ -\frac{\bar a}2\sum_{k=3}^s\frac{(s)_k}{(m)_k}
+ +\frac23 J_2.\tag{4}
+\]
+For $s<4$ there is no four-set and $J_2=0$. Empty sums are zero. The main estimate only needs the probability of at least one failure. That difference is enough to absorb the entire extra term.
+
+\head{03}{The exact scale of the triple correction}
+For $r$ bad two-cycles the excess number of failures is at least
+\[
+ (r-1)_+\ge\binom r2-\binom r3.
+\]
+Condition on two specified disjoint transpositions occurring and both failing. The remaining permutation is uniform. The expected number of further two-cycles is at most $1/2$, even before imposing failure and activity. Each triple of failures is counted three times when a pair is marked. Thus $\E\binom{N_2}{3}\le J_2/6$, and
+\[
+ \Pr(N\ge1)\le \E N-\tfrac56 J_2.
+\]
+Combining with (4) leaves a further saving of $J_2/6$.
+
+\sub{Translating the two averages}
+For two rows the pointwise ratio of their signs partitions the $m$ columns into sets of sizes $d$ and $m-d$. Exactly $2d(m-d)$ ordered pairs give a change of sign. Therefore $\overline p_2=S_I/[\binom s2 m(m-1)]$. For $r=2,3$ with $s\ge r$ one has
+\[
+ \sum_{k=r}^s\frac{(s)_k}{(m)_k}=
+ \frac{(s)_r}{(m)_{r-1}(m-s+1)}.
+\]
+This follows by writing each ratio as $\binom{m-k}{s-k}/\binom ms$ and summing. The first term of (4) is exactly the proposed bound on the loss.
+
+When $s=3$, no two nontrivial cycles can coexist and (3) is exact. Consequently for a triple $U$, writing $a_U$ for the column average at those rows,
+\[
+ H_U=\frac{3a_U}{m(m-1)}
+     =\frac{\det(B_U B_U^{\mathsf T})}{2m^2(m-1)^2(m-2)} .
+\]
+Here $B_U$ denotes the matrix of the three selected rows on all columns. The last equality expands the determinant by its three-column minors. When $s\ge3$, $\bar a$ is the row average of $a_U$. Substitution in (4) and use of (1) give the stronger conclusion
+\[
+ \boxed{\displaystyle H_I\ \ge\
+       \sum_{|U|=3}H_U +\frac{m-s+1}{6}\,J_2.}\tag{5}
+\]
+This proves Theorem 1 for paired colors subject only to the cycle lemma. Three distinct types have positive determinant. Indeed, for two nonproportional sign rows $u,v$, both $u=v$ and $u=-v$ occur among the columns. If $a u+b v$ is a sign row, then $|a+b|=|a-b|=1$, forcing one coefficient to vanish.
+
+\head{04}{A permutation proof of the cycle lemma}
+We use real functions on the permutations of $k$ objects, with inner product given by uniform average. Let $C_j$ average composition with a uniform $j$-cycle and put $T=C_2$. These operators are self-adjoint contractions. Left and right averaging agree, since conjugation preserves each cycle class. They commute by the same invariance.
+
+For three positions, average all six permutations of those positions weighted by their signs. The result is the orthogonal projection onto functions alternating on those positions. Let $P$ average these projections over triples. Counting the identity, transpositions and three-cycles gives
+\[
+ P=\tfrac16(\Id-3T+2C_3),\qquad 0\le P\le\Id .
+\]
+For the product function $f$ on page 3, $\langle f,P f\rangle=a(B)$. With the other positions fixed, the alternating average is the corresponding determinant divided by six, up to a sign. Also $p_j=\langle f,(\Id-C_j)f\rangle/2$. Hence for $k\ge3$,
+\[
+ \frac{k}{2}(p_2-a)-p_k
+ =\tfrac12\langle f,D_k f\rangle,\qquad
+ D_k=\frac{k}{3}(\Id-C_3)-(\Id-C_k).
+ \tag{6}
+\]
+At $k=3$ this is zero. At $k=2$ the lemma is immediate.
+
+\sub{Why four is exceptional}
+Row and column sign flips multiply $f$ by a constant sign. Set the first row and column positive. The nine remaining entries give 512 cases. For each, let $T_0,C_0$ count changes on all 24 assignments against the six swaps and six four-cycles respectively. Let $M$ sum the squares of the sixteen three-row minors. Let $W$ count simultaneous changes over all assignments and all three pairings.
+\[
+ 144[2(p_2-a)-p_4]=2T_0-C_0-M/2,\qquad w=W/72.
+\]
+The exact enumeration in \texttt{src/cycle\_four.py} gives 506 nonnegative values and six negative values, each $-32$. In those six cases $W=48$, exactly canceling the deficit in (3). One example is the matrix with rows
+\[
+ \texttt{++++},\qquad \texttt{++--},\qquad \texttt{+-+-},\qquad \texttt{+--+}.
+\]
+This proves (3) at four and the necessity of its coefficient. The remaining orders need no enumeration of sign matrices.
+
+
+\head{05}{Only two positions need explicit analysis}
+Here are elementary spectral estimates for (6). Let $U_j$ be the span of functions of at most $j$ positions, and set $V_j=U_j+\sgn\, U_j$, where $\sgn$ multiplies by the permutation sign. All these spaces are invariant. Multiplying a function by $\sgn$ multiplies its $C_r$ eigenvalue by $(-1)^{r-1}$.
+
+For $k\ge4$ the following table describes spanning eigenfunctions of $U_2$. In the last two rows the function is $h(\sigma(i),\sigma(j))$, where $h$ has zero diagonal and zero row and column sums. Such functions, together with $U_1$, span $U_2$ by orthogonal projection away from row and column effects on ordered distinct pairs.
+\begin{center}\small
+\begin{tabular}{llll}
+\toprule Function & $\Id-T$ & $\Id-C_3$ & $C_k$\\\midrule
+Constant & $0$ &$0$&$1$\\
+Centered one-position & $2/(k-1)$ & $3/(k-1)$ & $-1/(k-1)$\\
+Symmetric $h$ & $4/k$ & $6/k$ & $0$\\
+Skew $h$ & $4/(k-1)$ & $6(k-3)/[(k-1)(k-2)]$ & $2/[(k-1)(k-2)]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+To verify the table, act on values $a,b$. For a swap the sum of outputs is $[\binom{k-2}{2}-2]h(a,b)+h(b,a)$. For three-cycles it is
+\[
+ [2\binom{k-2}3-2(k-3)]h(a,b)-2h(b,a).
+\]
+These formulas group moves of neither, one or both values and use the zero sums. For a full cycle the images $c,d$ must satisfy $c\ne a$, $d\ne b$, $c\ne d$ and $(c,d)\ne(b,a)$. Each allowed pair has $(k-3)!$ completions by contracting the prescribed arrows. The sum over allowed pairs is $h(a,b)-h(b,a)$.
+
+\sub{Conditioning on one position}
+On $V_1^\perp$ we claim
+\[
+ \Id-C_3\ \ge\ b_k\Id,\qquad b_k=\frac{6(k-3)}{(k-1)(k-2)}.\tag{7}
+\]
+The table proves this within $V_2$. These self-adjoint operators admit orthogonal eigenspace decompositions, so repeated spanning vectors cause no issue. At $k=4$ a function orthogonal to $U_2$ changes sign under any swap of the two free positions. It is proportional to $\sgn$, so $V_2$ is the full space.
+
+If $g\perp V_2$, freeze any one position and its image. On the remaining $k-1$ positions the restriction is orthogonal to $V_1$, since a test there times the frozen indicator belongs to $V_2$ after extension. The two signs differ only by a fixed factor. Apply induction and average the frozen position and its image. Each three-cycle is equally likely, giving $b_{k-1}\ge b_k$. This also proves the stronger bound $b_{k-1}$ on $V_2^\perp$.
+
+\head{06}{Controlling the alternating component}
+Let $P_-$ project onto the permutation sign. For odd $k\ge5$, $D_k\ge0$. For even $k\ge6$ we use
+\[
+ D_k\ge \lambda_k(P-P_-)-2P_-,\qquad
+ \lambda_6=\tfrac23,\quad \lambda_k=\frac{2(k-6)}{(k-2)(k-3)}\ \ (k\ge8).
+ \tag{8}
+\]
+On $V_2$ substitute the table into (6) and $P=(\Id-3T+2C_3)/6$. Constants and centered one-position functions give zero for $D_k$ and $P$. The sign gives $D_k=-2$ at even orders and zero at odd orders. For sign times a centered one-position function the even-order values of $D_k,P$ are $2/(k-1),(k-3)/(k-1)$. Symmetric pair functions and their twists give $D_k=1$. For skew pairs and their twists $D_k\ge 1-6/[(k-1)(k-2)]$. These suffice using $P\le\Id$.
+
+On $V_2^\perp$ at $k\ge7$, (7) gives $D_k\ge kb_{k-1}/3-2=2(k-6)/[(k-2)(k-3)]$. At $k=5,6$, $C_k$ vanishes on $V_2^\perp$. Indeed if $a,b$ count fixed points and two-cycles, the full-cycle indicator on the correct parity class equals
+\[
+ 1-\tfrac35 a+\tfrac15\binom a2-\tfrac15 b\quad (k=5),\qquad
+ 1-\tfrac23 a+\tfrac13\binom a2-\tfrac13 b\quad (k=6).
+\]
+Check the possible cycle lengths directly. Multiplication by the parity indicator gives a function in $V_2$, as do its translates. Hence $C_k$ annihilates $V_2^\perp$ and the lower bound there is $kb_{k-1}/3-1$, as required.
+
+\sub{Why a product of signs suffices}
+For our $f$, $\langle f,P_-f\rangle=\det(B)^2/(k!)^2$. If the determinant is nonzero, expanding minors by Cauchy--Binet and taking the arithmetic mean of all triple products of the eigenvalues of $BB^{\mathsf T}$ gives
+\[
+ \frac{\langle f,P_- f\rangle}{a(B)}
+ \le \frac{36\binom k3}{(k!)^2}|\det B|^{2-6/k}.
+\]
+For $k\ge8$ the row norm bound $|\det B|\le k^{k/2}$ gives $6k^{k-3}/[k!(k-3)!]\le1/(2k)$. Check at 8, then the ratio is at most $3/(k-2)$. This is sufficient since $\lambda_k/(2+\lambda_k)\ge1/(2k)$.
+
+At six, choose three rows with the same parity of minus signs, then two of the remaining rows of the same parity. Within each group, absolute inner products are at least two. The triple Gram determinant is at most 160 by expansion when all have magnitude two, and at most 120 if one has magnitude at least four. The pair determinant is at most 32. Projecting away earlier groups gives $|\det B|\le\sqrt{160\cdot32\cdot6}<180$. The ratio is below $1/4$. Thus (8) proves (3), also when $\det B=0$.\fin
+
+
+\head{07}{Equality and an example with forty rounds}
+For paired colors the pairwise bound $H_I\ge0$ is an equality precisely in the following cases, allowing cuts to be complemented.
+\begin{itemize}\setlength{\itemsep}{1pt}
+ \item All cuts agree, or all but one agree.
+ \item There are two types differing by one exchange.
+\end{itemize}
+For $s\ge4$ these also give exactly the equality cases of $H_I=\sum_{|J|=3}H_J$. For $s=3$ this last identity holds by definition.
+
+\lead{Sufficiency}With $p$ copies of one type and $q$ of another, choose the first $p$ edges uniformly. The used colors are independent uniform $p$-subsets of the two halves. If $p+Z$ used colors are in the positive half of the second type, the two sampling variances give $\E Z^2=p(m-p)h/[m^2(m-1)]$. The relative fraction of completions is
+\[
+ f(Z^2)=\prod_{\ell=m-s+1}^{m-p}(1-Z^2/\ell^2)_+ .
+\]
+For $q=1$ the loss is $Z^2/(m-p)^2$. For one exchange $Z^2\in\{0,1\}$ and $1-f(Z^2)=qZ^2/[(m-p)(m-s+1)]$ by telescoping. Taking expectations gives equality in both cases.
+
+\lead{Necessity}A bad transposition for two rows uses a crossing edge of their sign-ratio cut on the $m$ columns. Two nonconstant ratio cuts on $m\ge4$ columns admit disjoint crossing edges unless they both isolate the same single column. Indeed, if the first cut isolates a point, the second must use it on every crossing edge to prevent disjointness. Otherwise each crossing edge of the second would have to contain a whole side of the first. At most two edges can do this, while the second has at least three.
+
+Two repeated types at distance at least two therefore give $J_2>0$. With three types and a repeat, pair the two copies separately with the other types. The ratio cuts differ. With four distinct types, pair the first row with each of the other three in turn. These three ratio cuts cannot all isolate single columns with the complementary pairs isolating the same columns in all three pairings. In fact, relative to the first row the three singletons must be distinct, and two of them differ on two columns. Apply (5).\fin
+
+\boxnote{\lead{An exact example}Take $m=45,s=40$, with $b_{ii}=-1$ and every other entry positive. The pair estimate gives a retained fraction of $0.749046$. Equation (5) raises it to $0.759069$. An independent inclusion--exclusion count gives $0.814066$ (rounded).}
+
+\head{08}{A second family without a pairing assumption}
+Suppose the positive halves are $G\cup\{z_i\}$ with $|G|=m-1$. Write $n_v$ for the multiplicity of $v$ among the $z_i$, $e_r$ for the elementary symmetric polynomials of these multiplicities, and $d=m-s$. Then $S_I=2(m-1)e_2$. We prove
+\[
+ H_I\ge \frac{6e_3}{m^2(m-1)^2}=\sum_{|U|=3}H_U. \tag{9}
+\]
+
+\sub{Counting the exceptional colors}
+Choose $t$ labels using $z_i$ on their positive side. Apply inclusion--exclusion at $j$ labels to forbid $z_i$ on their negative side. The two sets must be disjoint and the $r=t+j$ exceptional colors distinct. This gives $\binom rt e_r$ choices. The other positive endpoints use $G$ and the negative ones use the remaining pool. Their number is
+\[
+ (m-1)_{s-t}(m+1-r)_{s-j}
+ =\frac{(m-1)!(m+1-r)!}{(2d)!}\binom{2d}{d+1-t}.
+\]
+Invalid choices give zero. Thus with $w_r=(m+1-r)!\,e_r$,
+\[
+ F_I=\frac{(m-1)!}{(2d)!}\sum_{r=0}^s w_rc_r,\qquad
+ c_r=[x^{d+1}](x-1)^r(1+x)^{2d}.
+\]
+For $B=(2d)!/[d!(d+1)!]$, the first four $c_r$ are $dB,B,-2B,6B/(d+2)$. Through order two the normalized count is $1-2e_2/[m^2(d+1)]$. The next term contributes $6e_3/[m^2(m-1)(d+2)]$ to $H_I$, proving the triple formula at $s=3$.
+
+\sub{Keeping enough of the third term}
+On the circle $x=e^{2i\theta}$, coefficient extraction averages
+$(2\cos\theta)^{2d}\operatorname{Re}[(2i\sin\theta)^r e^{i(r-2)\theta}]$ over $[0,\pi]$. The real part at three is $8\sin^4\theta$. Thus $|c_r|\le2^{r-3}c_3$ for $r\ge4$. Each term of $e_r$ leaves at most $s-r$ labels of new types, so $(r+1)e_{r+1}\le(s-r)e_r$. For $s\ge4$ and $e_3>0$, the tail relative to $w_3 c_3$ is bounded by
+\[
+ \frac{s-3}{m-2}\left(\frac12+\frac15+\frac{1/15}{1-2/7}\right)
+ =\frac{s-3}{m-2}\frac{119}{150}<\frac{s-3}{m-1}\quad(m\ge6).
+\]
+Here the first weight ratio is at most $(s-3)/[4(m-2)]$ and subsequent majorant ratios at most $2/(r+1)$. At $m=4,5$ truncate the bracket to $1/2,7/10$. The surviving fraction exceeds $(d+2)/(m-1)$, giving (9). With at most two types all terms from degree three vanish.\fin
+
+
+\head{09}{General cuts and two deletion steps}
+\boxnote{\lead{Theorem 2}Without either structural hypothesis of Theorem 1, the bound $H_I\ge0$ holds whenever $m\le38$ or $s\le28$. The proof combines exact recursions and finite integer certificates. In this appendix we claim only the pairwise bound.}
+
+After any sequence of choices let $2n$ colors and $k$ labels remain. On these colors let $a_i$ be the sign column of cut $i$, $x_i=\sum a_i/2$, $z_{ij}=\sum a_i a_j/2$. Write $F$ for the number of completions. Put
+\[
+ Q=(n-k+1)\left(1-\frac{F}{(n)_k^2}\right),\qquad
+ \mathcal B L=\frac{1}{kn^2}\sum_i\left((n-k+1)x_i^2+
+       \sum_{e\ {\rm crossing}\ i} L'_{i,e}\right).
+\]
+Primes mean that the two endpoints of $e$ and label $i$ are removed. Since cut $i$ has $n^2-x_i^2$ possible edges, $Q=\mathcal B Q$. Our upper bound candidate is
+\[
+\begin{split}
+ E_n(x,y,z)&=(n^2-z^2)/2-(n-\tfrac12)(x^2+y^2)+2xyz-x^2y^2,\\
+ L&=\sum_i x_i^2/n+\sum_{i<j}
+ \frac{(E_n+D_{n,k})(x_i,x_j,z_{ij})}{n^2(n-1)} .
+\end{split}
+\]
+Omit pairs at $k=1$. Take $D\ge0$, with $D_{n,2}=0$ and $D(0,0,z)=0$. At the initial state $L-Q=H_I$.
+
+\sub{Exact averaging identity}
+For $k\ge3$ and a triple $R$ abbreviate pair arguments by their labels. Put
+\[
+\begin{split}
+ \delta_R={}&(n-1)(n-2)\sum_{\{i,j\}\subset R}
+       \left(E_n+\frac{k}{k-2}D_{n,k}\right)(i,j)\\
+ &-\sum_{i\in R}\sum_{e\ {\rm crossing}\ i}
+       (E_{n-1}+D_{n-1,k-1})(R-i\mid e).
+\end{split}
+\]
+Then $L-\mathcal BL=c_{n,k}\sum_R\delta_R$, where
+$c_{n,k}=1/[kn^2(n-1)^2(n-2)]$. To check, for an edge crossing $i$ write $x=x_i,y=x_j,z=z_{ij}$ and $b=(a_j(u)+a_j(v))/2$. The sides have sizes $n\pm x$ and sign sums $y\pm z$, so $\sum_e b=ny-xz$ and $2\sum_e b^2=n^2-x^2+y^2-z^2$. Expanding $(y-b)^2$ gives
+\[
+ \frac{\sum_e(y-b)^2}{n^2(n-1)}
+ =\frac{y^2}n+\frac{x^2}{n^2}+\frac{E_n(x,y,z)}{n^2(n-1)} .
+\]
+This gives $L=Q$ for $k=1,2$. In the sum for larger $k$, each pair occurs in $k-2$ triples, giving the identity.
+
+\head{10}{A second step only where needed}
+For $m\le38$, deletion preserves $k\le n\le38$ and $|x_i|\le38-n$. Use the rational correction table \texttt{residual/correction38.tsv} for $k\ge3$. Its entries are integers divided by $10^9$. Orient and sort each pair to have $x\ge y\ge0$, adjusting the product sum $z$ when one sign is flipped. The table vanishes if either imbalance is zero.
+
+\sub{Verification independent of the choice of coefficients}
+Bound $\delta_R$ below by $d_n(R)$, replacing $k/(k-2)$ by $n/(n-2)$ and using the table even for the child at $k-1=2$. For each $n$, orient and sort the triple so $38-n\ge x_1\ge x_2\ge x_3\ge0$. Enumerate its eight joint sign counts by the parameterization on page 12. Edge multiplicities between distinct words are products of their counts. Subtract both endpoint contributions before looking up each child.
+
+The verifier checks 30,795 pair records and 71,707,140 triple records. Only four lower bounds fail, at $n=33$. Up to signed permutations all four have counts
+\[
+ (0,28,5,0,5,0,28,0)
+\]
+in mask order, bit zero indicating the first column and a set bit a negative sign. When $k=3$, removing the unnecessary child correction resolves all four.
+
+\sub{The exceptional layer}
+For $k\ge4$ consider $L-\mathcal B^2 L$. It equals the one-step difference plus the averaged child difference, since the additive terms cancel. Assign each parent triple equally to the $k-3$ four-sets containing it. On a four-set $U$, after taking out the positive factor $c_{n,k}/(k-3)$, a lower bound is
+\[
+ p+\frac{k-3}{(k-1)(n-2)(n-3)}q,\qquad
+ p=\!\!\sum_{\substack{R\subset U\\|R|=3}}d_n(R),\qquad
+ q=\sum_{i\in U}\sum_{e\ {\rm crossing}\ i} d_{n-1}(U-i\mid e).
+\]
+The child layer is nonnegative. It suffices to test $3(n-2)(n-3)p+q\ge0$ on four-sets containing a failed triple. Split every count of the displayed triple into positive and negative fourth signs, keeping $|x_4|\le5$. All 10,194 extensions pass. The minimum after scaling by $10^9$ is $5\,634\,229\,026\,271\,440$.
+
+Thus induction uses two steps at $n=33$ with $k\ge4$ and one elsewhere. The certificate depends only on the fixed table and its verification. Its construction by two passes allocating shortfalls among pairs is documented in \texttt{residual/PROOF.md}.\fin
+
+\head{11}{Extending the count to infinitely many colors}
+For $m\ge39$, $s\le28$, take $n\ge k+11$ and $|x_i|\le28-k$, both preserved by deletion. For $k\ge3$ use
+\[
+ D_{n,k}(x,y,z)=\frac{1020+20(k-3)+5(k-17)_+}{1000}
+                 \left(x^2y^2-\frac{xyz}{n}\right).
+\]
+This is nonnegative because $xy$ is integral and $|z|\le n$. As before $D_{n,2}=0$. We verify the exact inequality $\delta_R\ge0$ on the entire domain.
+
+\sub{All triples in at most five variables}
+Fix sorted nonnegative imbalances $x=(x_1,x_2,x_3)$. Take $v_i$ to be the four sign vectors of product $+1$, in the order
+$\texttt{+++},\texttt{+--},\texttt{-+-},\texttt{--+}$.
+If $d_i$ is the count of $v_i$ minus that of $-v_i$, and $t$ is half the sum of triple products, then $2d_i=v_i\cdot x+t$. This follows by taking the three coordinate sums and the sum of the $d_i$. The counts in each pair are
+\[
+ r_i+(d_i)_+\quad\text{and}\quad r_i+(-d_i)_+,\qquad r_i\ge0.
+\]
+For the finite test on page 11 one can run through $|t|\le n$ and distribute the remaining opposite pairs. For unbounded $n$, run through $t$ from $-\max_i v_i\cdot x$ to $-\min_i v_i\cdot x$ in steps of two. At the lower endpoint also permit $t$ to decrease by $2u$, at the upper endpoint to increase by $2u$, $u\ge0$. Use both directions if they coincide. Counts are affine on each resulting family.
+
+\sub{Polynomial certificate}
+Multiply $\delta_R$ by $2000n(n-1)(k-2)$. The polynomial in the $r_i$ and optional $u$ has degree at most six. Indeed $E$ is at most quadratic for fixed imbalances, $nD$ is linear, and each edge multiplicity is quadratic. Evaluate the cleared expression on the integer simplex of total order at most six, even outside the required domain. Forward differences at the origin yield its exact coefficients $C_\alpha$ in the basis $\prod_i\binom{w_i}{\alpha_i}$.
+
+If all coefficients are nonnegative the whole family passes. Otherwise split the first free variable at zero. Drop terms containing it on the zero face. On the positive part translate by one using $C_\alpha\gets C_\alpha+C_{\alpha+e_i}$. Exclude a fixed point only when $n<k+11$.
+
+The 617,552 families give 807,884 nonnegative leaves and 125,284 excluded points, with no unresolved branches. Maximum depth is 33. This completes Theorem 2.\fin
+
+
+\head{12}{What failed, and what is still open}
+The previous note reported two residual sign tables where 27 negative one-step tests all recovered at the next step. This led to a natural question. Would two steps suffice wherever either of those two correction rules failed? Direct counting gives a negative answer for both rules when extended beyond their certified ranges.
+
+\sub{A reachable counterexample to the old induction}
+For the first correction of Note 3, take 15 copies of $A$ and one $B$ on 32 remaining colors. Use 17 words $(+,-)$, nine $(-,+)$ and six $(-,-)$. The 15 copies of $A$ require all 15 colors negative at $A$. The $B$ edge needs a color positive at $B$, necessarily negative at $A$, so $F=0$.
+
+Add fourteen colors all positive at $B$, six positive at $A$. A third cut $C$ is positive on sixteen original colors and alternates on the new colors. Add seven copies of $C$. This gives a balanced start at $m=s=23$. Removing the seven new pairs reaches exactly the indicated state. For that state the old correction gives
+\[
+ L-\mathcal B^2L=-\frac{2044957760833}{4934556712960000},
+ \qquad L-Q=\frac{1281972647}{1677721600}.
+\]
+Thus even the sum over all four-sets fails locally while the proposed bound on the actual count still holds there. The new table proves the original balanced inequality throughout this size.
+
+\sub{A second example with nonzero completions}
+Extend the old large-color rule $(1+(k-3)/25)(x^2y^2-xyz/n)$ to $m=s=26$. The residual state $n=k=22$ has masks of frequencies $(0,18,4,0,4,0,18,0)$ and multiplicities $(1,10,11)$. Four pairs with words $(-,+,+),(-,-,-)$ and four extra copies of the second cut restore balance. The two-step gap is $-27228/492848125$. In both examples the third step is positive. The exact checks and the previous correction formulas are in \texttt{residual/obstructions.py}.
+
+\boxnote{\lead{Open question}Does the full triple inequality of Theorem 1 hold for all balanced cuts? Even the weaker pairwise inequality remains unsettled here in general for $s\ge29$, $m\ge39$, $s\le m<256s$ outside the known structural families. Note 3 covers $m\ge256s$ with a factor $9/20$ on the triple sum.}
+
+\head{13}{An additional consequence for repeated cuts}
+Here is one more way to retain all the triple contributions. It uses two small-order results from Note 3, whose verification is included in the archive. Put
+\[
+ B_I=H_I-\sum_{|J|=3}H_J,\qquad
+ \Delta_C B_R=B_{R+C}-B_R .
+\]
+A triple with two copies of $C$ has zero $H$, by the two-type calculation on page 8. Consequently the subtracted sum is affine in the number of copies of $C$.
+
+\sub{A convexity identity}
+Suppose $R$ has $r$ labels and $M=m-r\ge2$. After choosing its edges let $x$ be half the sign sum at $C$ on the remaining colors. Write $\widetilde{\E}_R$ for summation over valid lists divided by $(m)_r^2$, with total mass at most one. The two consecutive normalized completion factors are $1-x^2/M^2$ and $1-x^2/(M-1)^2$, since a crossing edge leaves $x$ unchanged. Expanding the second difference gives
+\[
+ \Delta_C^2 B_R=\Delta_C^2H_R=
+ \widetilde{\E}_R\,\frac{x^2(x^2-1)}{M^2(M-1)}\ \ge\ 0.
+\]
+The integrality of $x$ is decisive. If the first factor vanishes, the product is zero even when the formal second factor is negative. For $p\ge1$ with $r+p\le m$,
+\[
+ B_{R+pC}\ge B_R+p\Delta_C B_R .
+\]
+
+\sub{A finite starting point for unbounded multiplicities}
+Let $A_t=(m)_t(m+1)_t$ and for a $t$-set of labels put
+\[
+ K_T=\sum_{J\subseteq T}(-1)^{t-|J|}(A_t/A_{|J|}) F_J,\qquad F_\varnothing=1.
+\]
+Subset inversion gives $B_I=(m+1)\sum_{T\subseteq I,\ |T|\ge4} K_T/A_{|T|}$. To see the normalization, $K_\varnothing=1$, $K_i=-m$, $K_{ij}=-h_{ij}$, and the terms of size three give the subtracted sum. Note 3 establishes $K_4\ge0$ and $K_5\ge0$ if a type repeats. For $r\le3$ we therefore have $B_R=0$ and $\Delta_C B_R\ge0$. For $r=4$ the same argument gives $B_R\ge0$ and $\Delta_C B_R\ge0$ whenever $R+C$ contains a repeat.
+
+Thus $H_I\ge\sum H_J$ also holds when one type has at most three other labels outside it, or four outside it with a repeated type among those four. Triple nonnegativity in general is recalled in the supplement. The order of the repeated type has no upper limit apart from $s\le m$.\fin
+
+\head{14}{What survives an arbitrary pairing?}
+Choose any pairing of the $2m$ colors. Denote the two members of pair $u$ by $u_0,u_1$. The signs of these two colors can now agree. On the graph of page 2, put a binary state at each vertex. State $a$ gives the outgoing edge member $u_a$ and the incoming edge the other member $u_{1-a}$. For the arrow $i:u\to v$ introduce
+\[
+ M_i(a,b)=\mathbf 1\{a_i(u_a)\ne a_i(v_{1-b})\},\qquad a,b\in\{0,1\}.
+\]
+Here $a_i$ is the sign column of the original cut. Multiply matrices along the arrows of each nonempty component $C$ to form $M_C$. Set $\mathbf e=(1,1)^{\mathsf T}$.
+
+\boxnote{\lead{Exact identity}For any pairing,
+\[
+ \frac{F_I}{(m)_s^2}=
+ \E_{\alpha,\beta}\!
+ \left[\prod_{\rm paths\ C}\frac{\mathbf e^{\mathsf T} M_C\mathbf e}{2}
+       \prod_{\rm cycles\ C}\frac{\tr M_C}{2}\right].
+\]}
+
+For a fixed directed path the open matrix product sums all legal choices of endpoint states. The trace closes the states on a cycle. Reversing a path or a nontrivial cycle gives the same count and each undirected component has two orientations. A loop has one orientation but two state descriptions of its single unordered edge when it crosses. These observations give the factor two in every denominator. Isolated vertices contribute one. Summation over injection pairs proves the formula.
+
+For a common separated pairing each matrix is a permutation matrix, so every path contributes one and every cycle contributes zero or one. In general the integrand can exceed one. The following small case shows why that distinction matters.
+
+\sub{Same count, different distributions}
+For $m=s=4$ take positive halves $\{0,1,2,j\}$ for $j=3,4,5,6$. The table counts the 576 ordered injection pairs by their weight in the expectation.
+\begin{center}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Pairing & $0$ & $1/4$ & $1/2$ & $1$ & $2$ & $4$ & Sum of weights\\\midrule
+04, 15, 26, 37 &256&24&112&166&18&0&264\\
+01, 23, 45, 67 &400&0&8&92&68&8&264\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two distributions have very different zero counts. Both yield the exact count from page 9. The calculation in \texttt{src/transfer.py} compares 32 multiplicity patterns under two pairings each with direct counting and the explicit formula. The next question is how to bound the weighted expectation when there is no separated pairing.
+\head{15}{A pairing chosen after partial information}
+Partition the colors into blocks of even sizes. A pairing must stay within blocks. Reserve fixed vertex indices for each block. For each label record just the two blocks of its endpoints, unordered and with repetitions. Call the resulting list the profile $t$. It can be read from the injection pair before choosing how to pair the colors inside the blocks.
+
+\boxnote{\lead{Local conservation}Write $W_P$ for the weight on page 15 with pairing $P$. For each profile $t$,
+\[
+ \sum_{(\alpha,\beta)\,:\,\mathrm{profile}=t} W_P(\alpha,\beta)=F_t,
+\]
+where $F_t$ counts actual lists with that profile. In particular, $P$ may be chosen separately for each $t$ while preserving the exact total.}
+
+Indeed the proof on page 15 groups terms by the undirected graph with its labels. Every graph in a group has a single profile, and every actual list has the same profile under all allowed pairings. Thus the count holds separately in every group of graphs with a given profile. Choosing a pairing after seeing a finer assignment is not justified by this argument.
+
+\sub{Four remaining colors}
+Suppose all but four colors are already paired across every cut. Keep these pairs as blocks and put the last four colors in one block. Each cut splits that block two against two. There is a choice depending only on $t$ for which
+\[
+                  W_{P(t)}\in\{0,\tfrac12,1\}
+                  \quad\text{on every assignment.}
+\]
+To see this, count the endpoint occurrences in the four-color block, twice for an internal edge. There are at most four by injectivity. Each occurrence rules out exactly one of the three pairings, the one joining equal signs. Choose a pairing ruled out least often. At most one endpoint then uses a pair of equal signs. Every matrix is a permutation except possibly one with a single full row or column and zeros elsewhere. Permutations on either side preserve that form. Its path weight is one and its cycle weight is one half.\fin
+
+\sub{A strict gain in the loss estimate}
+For the three cuts with positive halves $\{0,1,2,j\}$, $j=3,4,5$, on eight colors, take blocks $\{0,3,4,5\},\{1,6\},\{2,7\}$. Direct counting gives $F=480$ out of 576. Over all 105 fixed pairings the smallest sum of $(1-W)_+$ is 144. The rule above gives 56 zeros, 80 halves and 440 ones, so the sum drops to the exact loss of 96. The calculation is in \texttt{src/switch.py}.
+
+This removes excess weight for one four-color block. Bounding the resulting failure probability by the pair and triple statistics remains open in general.
+
+\end{document}

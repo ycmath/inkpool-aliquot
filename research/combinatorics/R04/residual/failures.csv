@@ -1,0 +1,9 @@
+approach,initial_half_size,initial_order,residual_half_size,residual_order,event,status,consequence
+R3_A_one_step,22,22,14,14,16_negative_triples,failed,second_deletion_certified_by_A22
+R3_A_two_steps,23,23,16,16,-2044957760833/4934556712960000,failed,third_step_positive_no_balanced_violation
+R3_B_two_steps,26,26,22,22,-27228/492848125,failed,third_step_positive_no_balanced_violation
+greedy_nf_minus_p,26,26,18,18,8_zero_weight_obstructions,exploratory,changed_allocation
+greedy_squared_nf_minus_p,42,42,22,22,4_zero_weight_obstructions,exploratory,changed_allocation
+greedy_unweighted_f,36,36,25,25,8_zero_weight_obstructions,exploratory,tilt_by_2n_plus_z
+tilted_greedy,38,38,33,33,4_negative_triples,failed,all_10194_quartets_recover
+tilted_greedy,42,42,33,33,8_zero_weight_obstructions,exploratory,not_an_upper_bound_on_other_schedules

@@ -1,0 +1,24 @@
+{
+  "seed": null,
+  "k": "17..33 plus k16,T34",
+  "scale": 120,
+  "profiles": {
+    "2": 11,
+    "3": 113,
+    "4": 802,
+    "5": 113,
+    "6": 11
+  },
+  "rows": {
+    "matching": 18,
+    "block": 425,
+    "split_by_child": 17,
+    "two_metrics": 1462,
+    "pair_min": 170,
+    "saddle": 34,
+    "pair_max": 17,
+    "cut_min": 34,
+    "tie": 34
+  },
+  "total": 2211
+}

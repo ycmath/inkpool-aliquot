@@ -1,0 +1,79 @@
+[
+  {
+    "r": 4,
+    "k": 2,
+    "order": 2,
+    "last_cap": 5,
+    "mixed_matching_sum": 4
+  },
+  {
+    "r": 8,
+    "k": 17,
+    "order": 2,
+    "last_cap": 105,
+    "mixed_matching_sum": 16
+  },
+  {
+    "r": 8,
+    "k": 17,
+    "order": 3,
+    "last_cap": 90,
+    "mixed_matching_sum": -32
+  },
+  {
+    "r": 8,
+    "k": 17,
+    "order": 4,
+    "last_cap": 75,
+    "mixed_matching_sum": 576
+  },
+  {
+    "r": 16,
+    "k": 5,
+    "order": 2,
+    "last_cap": 75,
+    "mixed_matching_sum": 64
+  },
+  {
+    "r": 16,
+    "k": 5,
+    "order": 3,
+    "last_cap": 73,
+    "mixed_matching_sum": -192
+  },
+  {
+    "r": 16,
+    "k": 5,
+    "order": 4,
+    "last_cap": 71,
+    "mixed_matching_sum": 20736
+  },
+  {
+    "r": 16,
+    "k": 5,
+    "order": 5,
+    "last_cap": 69,
+    "mixed_matching_sum": -82944
+  },
+  {
+    "r": 16,
+    "k": 5,
+    "order": 6,
+    "last_cap": 67,
+    "mixed_matching_sum": 8294400
+  },
+  {
+    "r": 16,
+    "k": 5,
+    "order": 7,
+    "last_cap": 65,
+    "mixed_matching_sum": -24883200
+  },
+  {
+    "r": 16,
+    "k": 5,
+    "order": 8,
+    "last_cap": 63,
+    "mixed_matching_sum": 1625702400
+  }
+]

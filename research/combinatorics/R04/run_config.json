@@ -1,0 +1,73 @@
+{
+  "edition": "R4",
+  "date": "2026-12-24",
+  "seed": null,
+  "randomness": "none",
+  "platform": "Linux x86_64",
+  "python": "3.12.16",
+  "compiler": "g++ 14.2.0",
+  "flags": [
+    "-O3",
+    "-std=c++17"
+  ],
+  "assertions": true,
+  "working_directory": "extracted Balanced_Cuts_R4/",
+  "commands": [
+    {
+      "cmd": "QUICK=1 bash replay.sh quick",
+      "output": "quick/"
+    },
+    {
+      "cmd": "JOBS=3 bash replay.sh replay",
+      "output": "replay/"
+    },
+    {
+      "cmd": "FULL=1 JOBS=3 bash replay.sh full",
+      "output": "full/"
+    }
+  ],
+  "reference_outputs": [
+    "run/",
+    "prior/",
+    "extensions/",
+    "residual/"
+  ],
+  "verification": "Final quick script plus separate runs of proof verifiers. The combined full mode is provided for replay.",
+  "cones": {
+    "s_max": 28,
+    "m_min": 39,
+    "residual_k": [
+      3,
+      28
+    ],
+    "interpolation_degree": 6,
+    "den": 1000,
+    "base": 1020,
+    "slope": 20,
+    "hinge": 17,
+    "extra": 5
+  },
+  "finite": {
+    "m_max": 38,
+    "scale": 1000000000,
+    "recovery_n": 33
+  },
+  "switch": {
+    "m": 4,
+    "labels": [
+      2,
+      3,
+      4
+    ],
+    "comparisons": [
+      3,
+      4
+    ],
+    "max_components": 4,
+    "weight_den": 16
+  },
+  "failure_tables": [
+    "run/limits.csv",
+    "residual/failures.csv"
+  ]
+}
