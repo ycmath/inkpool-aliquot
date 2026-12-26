@@ -1,0 +1,19 @@
+m=s=6, distinct cuts, exact threshold 28935/64
+root representatives 16 extensions 7312
+n  extensions
+4 331
+5 762
+6 1549
+7 1757
+8 1467
+9 372
+10 820
+11 141
+12 109
+15 4
+permanents evaluated 113
+n  E  sum_z^2  F  518400G  count
+12 488 32 221184 103680 1
+12 536 56 223776 102816 108
+15 800 80 222480 66960 4
+PASS

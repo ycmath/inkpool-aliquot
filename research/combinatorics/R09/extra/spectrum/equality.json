@@ -1,0 +1,13 @@
+{
+  "n": 5,
+  "seed": null,
+  "cases": 65536,
+  "counts": {
+    "double=False zero=True": 126,
+    "double=True zero=False": 65410
+  },
+  "witnesses": {
+    "double=False zero=True": 0,
+    "double=True zero=False": 18
+  }
+}

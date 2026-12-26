@@ -1,0 +1,197 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=14pt,headsep=10mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,hyperref}
+\definecolor{ink}{HTML}{173449}
+\definecolor{sea}{HTML}{145984}
+\definecolor{pale}{HTML}{EEF5FA}
+\hypersetup{pdftitle={The observation order of a prescribed matching count},pdfauthor={Won Chul Yang, working draft},colorlinks=true,linkcolor=sea,urlcolor=sea}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.17}
+\setlength{\emergencystretch}{1.4em}
+\makeatletter
+\def\ps@note{\def\@oddhead{\small\sffamily\color{sea}COMBINATORICS\quad / \quad RESEARCH NOTE 06B\hfil\color{ink}Balanced cuts}
+\def\@oddfoot{\small\sffamily\color{ink}Working draft\quad\textperiodcentered\quad 24 December 2026\hfil\color{sea}\thepage}
+\let\@evenfoot\@oddfoot\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{note}
+\newcommand{\head}[2]{\newpage\pdfbookmark[1]{#2}{p#1}{\color{sea}\sffamily\bfseries #1\par}\vspace{1mm}{\color{ink}\sffamily\LARGE\bfseries #2\par}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{1.5mm}{\sffamily\bfseries\large\color{sea}#1}\par\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par}
+\newcommand{\E}{\mathbb E}
+\newcommand{\fin}{\hfill\(\square\)}
+\linespread{1.10}\begin{document}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Id}{\mathrm{Id}}
+
+\newcommand{\abs}[1]{\left|#1\right|}
+\pdfbookmark[1]{Main result}{front}
+{\color{ink}\sffamily\bfseries\fontsize{24}{28}\selectfont\raggedright How many edges must be observed\\to count a matching?\par}
+\vspace{2mm}
+{\sffamily Won Chul Yang\quad\textcolor{sea}{/}\quad Companion note for author review}\par
+\vspace{2mm}
+Three labeled edges join two blocks of four colors. Each block uses the three balanced splits of its colors, one per edge. Each single edge has eight choices. Each pair of edges has 36 choices. Yet the triple has either 64 or 80 choices, depending on the relative signs of the cuts. What determines the first order at which a difference can be seen?
+
+\sub{The observations}
+Let $G=(V,E)$ be a loopless multigraph. Vertex $v$ supplies $n_v=2^{r_v}$ colors indexed by $\mathbb F_2^{r_v}$, at least as many as its degree. At every incidence choose a known nonzero vector $a_{ve}$. For $J\subseteq E$, assign distinct colors to the retained slots at each vertex. Count assignments satisfying
+\[
+           a_{ue}\cdot c_{ue}+a_{ve}\cdot c_{ve}=g_e
+                 \quad (e=uv\in J).
+\]
+Write this count as $F_J(g)$. The bits $g_e$ are fixed and unknown. They absorb the crossing requirement and the choices of which half of each cut is positive. The blocks, vectors and offsets are retained when edges are deleted.
+
+Stack $a_{ue},a_{ve}$ in their vertex blocks, zero elsewhere, to form column $A_e$. Define
+\[
+        K=\ker A,\qquad K_k=\operatorname{span}\{x\in K:|x|\le k\},
+\]
+where $|x|$ counts selected edges and all linear algebra is binary.
+
+\boxnote{\lead{Theorem}All $F_J(g)$ with $|J|\le k$ determine $F_E(g)$ for every offset exactly when $K_k=K$. The smallest such $k$ is the smallest possible largest size of a circuit in a circuit basis of $K$. It is zero if $K=0$.}
+
+The order can equal $|E|$ even with four colors per block and an ordinary cycle basis of length at most four. We first prove that every binary dependence really occurs in the counting formula.
+
+\head{01}{Why every dependence contributes}
+Let $B$ be a finite abelian group of order $n=p^r$ with $p$ prime. For characters $\chi_1,\ldots,\chi_k$ and $1\le k\le n$ define
+\[
+ R=\sum_{y_1,\ldots,y_k\ {\rm distinct}}\prod_i\chi_i(y_i),
+ \qquad \mu=R/(n)_k,\quad (n)_k=n!/(n-k)!.
+\]
+If the product character is nontrivial, translating every color shows $R=0$. The reverse implication needs a way to exclude cancellation.
+
+\boxnote{\lead{Lemma}If $\prod_i\chi_i=1$, the integer $R$ satisfies
+\[
+        v_p(R)=r+v_p((k-1)!),\qquad \mu\equiv1\pmod p .
+\]
+Here $v_p$ denotes the exponent of $p$. The reduced denominator of $\mu$ is prime to $p$. The empty moment is one.}
+
+\lead{Proof}Sum the signs of permutations preserving a color assignment. A repeated color makes the sum zero by a transposition. Distinct colors give one. Summing first over assignments constant on cycles and using character orthogonality gives
+\[
+ R=\sum_{\pi}\ \prod_{D\in\pi}(-1)^{|D|-1} n (|D|-1)!,
+\]
+over set partitions with trivial product character on every part. Indeed each part has $(|D|-1)!$ cyclic orders. In particular $R$ is an integer.
+
+The one-part term is $(-1)^{k-1}n(k-1)!$. Splitting a part of size $a+b$ raises the valuation of its numerical weight by at least one, because
+\[
+ v_p\left(\frac{(a+b-1)!}{(a-1)!(b-1)!}\right)\le r-1 .
+\]
+In the factorial valuation formula the difference of floors at $p^j$ is at most one, and zero for $j\ge r$ since $a+b-1<n$. The comparison of weights holds for every split even when intermediate parts are inadmissible. All other terms vanish modulo $p$ after division by the one-part term. Finally,
+\[
+ (n)_k=(-1)^{k-1}n(k-1)!\prod_{j=1}^{k-1}(1-n/j)
+\]
+has the same leading residue since $v_p(j)<r$. This proves the lemma.\fin
+
+\head{02}{Turning counts into linear observations}
+Sample independent uniform injections at the vertices and expand the indicator of each edge equation as half of one plus a sign. Define
+\[
+ C_J=2^{-|J|}\prod_v(n_v)_{d_v(J)},\qquad f_J=F_J/C_J .
+\]
+For $x\in K$ let $\gamma_x$ be the product of the local moments on the selected slots with characters $c\mapsto(-1)^{a_{ve}\cdot c}$. The marginal of a uniform injection is uniform on every subset. Thus $\gamma_x$ is independent of the other retained edges. By the lemma,
+\[
+ f_J(g)=\sum_{\substack{x\in K\\\operatorname{supp} x\subseteq J}}
+          \gamma_x (-1)^{g\cdot x},\qquad \gamma_x\ne0 .                \tag{1}
+\]
+The three-edge example uses all three nonzero vectors at each end. Its only nonempty dependence is the triple. Each local moment is $8/(4)_3=1/3$. Hence $C_E=72$ and $F_E=72(1\pm1/9)$. For pairs, $C_J=36$ and no dependence occurs.
+
+\sub{Proof of the theorem}
+More generally let $\mathcal D$ be any collection of observed edge sets closed under taking subsets. For $S\in\mathcal D$ form
+\[
+          \sum_{J\subseteq S}(-1)^{|S|-|J|} f_J(g).
+\]
+This vanishes if $1_S\notin K$. Otherwise it isolates $\gamma_{1_S}(-1)^{g\cdot1_S}$, since precisely one binary vector has support $S$. Division by the known coefficient recovers the bit $g\cdot1_S$. Thus all observations are equivalent to the functional $g$ on
+\[
+       W=\operatorname{span}\{x\in K:\operatorname{supp}x\in\mathcal D\}.
+\]
+If $W=K$, (1) suffices. Otherwise choose $h\in W^\perp\setminus K^\perp$. The observations agree for $g$ and $g+h$, but $f_E(g)-f_E(g+h)$ has a nonzero Fourier coefficient and cannot vanish for every $g$.
+
+A circuit is a minimal nonempty dependent support. Repeatedly removing a circuit decomposes any binary dependence into disjoint circuits. With all sets of size at most $k$, this gives the claimed basis criterion.\fin
+
+\head{03}{Two different losses of information}
+Let $T$ be a spanning forest and $\nu=|E|-|T|$. Projection of $K$ onto its $\nu$ outside coordinates is injective. A nonempty dependence inside a forest would have a leaf with one selected nonzero vector. It follows that $A_T$ has independent columns. Project each outside column modulo the span of $A_T$, forming a matrix $B$. An outside word extends precisely when it lies in $\ker B$, and then its extension is unique.
+
+\[
+ \delta=\operatorname{rank}B=\operatorname{rank}A-|T|
+       =\nu-\dim K,\qquad
+ \Pr(\text{uniform outside word extends})=2^{-\delta}.
+\]
+This number is independent of the forest. Ordinary cycle constraints alone would let every outside word extend.
+
+\sub{What remains unknown after observation?}
+A different quantity is $\dim K-\dim W$. Offset differences preserving the observed data form $W^\perp$. Differences preserving the entire count function for all shifts form exactly $K^\perp=\operatorname{im} A^{\mathsf T}$ by (1). They translate colors within vertices. The number of compatible linear functionals on $K$ is therefore
+\[
+                          2^{\dim K-\dim W}.
+\]
+Different functionals may happen to give the same numerical count at one input. It is the uniform guarantee of recovery that the theorem characterizes.
+
+\sub{Exact prediction under one probability model}
+For independent fair bits $g_e$, conditionally on the observed data, $g$ is uniform on a coset of $W^\perp$. Averaging (1) over this coset keeps exactly the terms in $W$. The least mean-square predictor and its average squared error are
+\[
+ \widehat F_E=C_E\sum_{x\in W}\gamma_x(-1)^{g\cdot x},
+ \qquad
+ \E(F_E-\widehat F_E)^2=C_E^2\sum_{x\in K\setminus W}\gamma_x^2 .
+\]
+The second identity uses orthogonality over all $g$. The error need not be the same on every observed class. The predictor can contain terms larger than any individual measurement. For example, four parallel edges using identical types at each vertex have the even subspace as kernel. The pairs already generate the four-edge word.
+
+\head{04}{Short cycles can hide a long dependence}
+Form a ladder with $t\ge2$ rungs. The two rails are paths on $t$ vertices. Double the first and last rungs with parallel edges, making every vertex cubic. This gives $2t$ vertices and $3t$ edges. Use four colors per vertex. Assign the three nonconstant binary characters in any order to its three incident slots.
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(228,48)
+\color{ink}
+\put(24,6){\line(1,0){180}}\put(24,42){\line(1,0){180}}
+\multiput(24,6)(60,0){4}{\line(0,1){36}}
+\color{sea}\linethickness{1.2pt}
+\qbezier(24,6)(-6,24)(24,42)
+\qbezier(204,6)(234,24)(204,42)
+\multiput(24,6)(60,0){4}{\circle*{6}}\multiput(24,42)(60,0){4}{\circle*{6}}
+\end{picture}\\[1mm]
+{\small $t=4$. The two curved edges complete the end pairs. All twelve edges are needed.}
+\end{center}
+\sub{Two notions of dependence}
+The ordinary cycle rank is $t+1$. The two doubled rungs give two cycles of length two, and the $t-1$ squares give the rest of a cycle basis. Each extra edge occurs only in its own digon, and each top rail edge in just one square.
+
+For the assigned characters, a vertex can select none or all three of its edges. Connectedness forces the same decision at every vertex. Hence
+\[
+ K=\{0,1_E\},\qquad \delta=t,\qquad k_*=3t.
+\]
+All proper subprofile counts are independent of the offsets. Each full local triple contributes $1/3$, giving
+\[
+             F_E/C_E=1+(-1)^{\sum_e g_e}3^{-2t}.
+\]
+The relative difference here is small. The observation order measures exact determination. In the supplementary path example, the difference can also be large.
+
+\sub{Only two blocks are needed if their sizes grow}
+Take $r+1$ parallel edges between two blocks of $2^r$ colors, $r\ge2$. At both ends use the $r$ standard basis vectors followed by their sum. Again only the full set gives a nonempty dependence. The local character list has no proper nonempty zero-sum sublist, so the proof on page 2 gives
+\[
+ \mu=(-1)^r\frac{2^r r!}{(2^r)_{r+1}},\qquad F_E/C_E=1\pm\mu^2.
+\]
+All ordinary cycles are generated by pairs. The observation order is $r+1$.
+
+\boxnote{\lead{Bound}A circuit has at most $\operatorname{rank}A+1$ edges since deleting any one leaves an independent set. Thus $k_*\le\min(|E|,|T|+\delta+1)$. Both constructions attain the bound.}
+
+\head{05}{The link with group determinants}
+Let $\widehat B$ be the character group of a finite abelian group $B$. The local sums on page 2 occur as coefficients in
+\[
+               \prod_{y\in B}\left(\sum_{\chi\in\widehat B}
+                                      X_\chi\,\chi(y)\right).
+\]
+This is the group determinant for $\widehat B$. Indeed the matrix with entry $X_{\alpha\beta^{-1}}$ has eigenvectors indexed by $y$, with components $\beta(y)^{-1}$ and eigenvalues given by these factors. Character orthogonality gives a basis. For a list of $k$ nontrivial characters with multiplicities $m_\chi$, the coefficient of $X_1^{n-k}\prod_{\chi\ne1} X_\chi^{m_\chi}$ equals $R/\prod_{\chi\ne1}m_\chi!$, since slots of equal type were labeled in $R$.
+
+For a cyclic group the prime-power support phenomenon for the generic circulant determinant has a literature. Thomas proved agreement of the numbers of terms in the determinant and permanent at prime powers [1]. Colarte and coauthors proved the converse [2]. Here the short valuation argument supplies the precise injection sum needed in (1). No priority claim is made.
+
+\sub{A boundary example}
+In the cyclic group of order six take the four character indices $1,2,4,5$. Their sum is zero modulo six. The 360 distinct draws give the six exponent counts
+\[
+                      (60,66,42,84,42,66).
+\]
+The corresponding sum of sixth roots of unity is zero. Thus a zero sum alone need not suffice outside the prime-power lemma. The binary observation theorem also uses a separate fact, uniqueness of a binary vector on its support.
+
+\sub{Checks and references}
+The integer tests cover 96,148 character lists on prime-power groups, with 3,834 direct checks by exponent counts. The graph tests cover 14 cases and 4,944 full offsets. Exact inputs and ranges are in \texttt{moments.py} and \texttt{binary.py}.
+
+{\small
+[1] H. Thomas, \emph{The number of terms in the permanent and the determinant of a generic circulant matrix}, 2003. \href{https://arxiv.org/abs/math/0301048}{arXiv:math/0301048}.\par
+[2] L. Colarte, E. Mezzetti, R. M. Mir\'o-Roig and M. Salat, \emph{On the coefficients of the permanent and the determinant of a circulant matrix. Applications}, 2018. \href{https://arxiv.org/abs/1806.05905}{arXiv:1806.05905}.\par}
+\end{document}

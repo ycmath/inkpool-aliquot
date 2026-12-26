@@ -1,0 +1,15 @@
+candidate,status,evidence,revision,reference
+Replace the table by independent pairs at no charge,refuted,Words 2 4 9 15 and 1 7 10 12 give J=32 against expectation 44,Sharp retained fraction 8/11 after counting repeated-block collisions,extra/four
+Fourth-order coefficients alone detect positivity,refuted,The same two blocks only have a second mixed coefficient as labeled blocks,Keep all lower-order terms per original block,extra/four
+All disagreement products have two distinct disagreement positions,refuted,A single exceptional opposite pair causing both row-pair disagreements,Use the other pairings or identify an equality table,extra/four
+Naive d_T/(1+P)^t factor works exactly without multilinearization,false,"4 rows with negative sign masks 1 and 14 twice each plus 5,7,10,8 give 9/64 instead of direct 1/12",Keep inclusion-exclusion for squared p_i as in (4),extra/joint
+Smallest feasible minority star always has negative curvature,false,s=4 m=6 gives G(0)=13/900 and G(1)=1/60,State the asymptotic theorem for fixed s and compare finite sizes separately,extra/joint
+A negative triple direction must have nonzero average,false,For s>=7 the first harmonic eigenvalue 6-s is negative,Use the pair-incidence norm in (2),extra/joint
+Negative curvature contradicts the corrected lower bound,false,s=4 m=7 the two positive gaps 17/2205 and 83/11025 give a negative second difference,Compare the leading gap at order five with curvature at order six,extra/joint
+Opposite pair sampling has nonnegative weights for every balanced table,refuted,Five-row example has 28 negative type weights.,Use the collision expansion and group the two leading terms before bounding.,checks/crosscheck.json
+The part with odd cycles never decreases the answer,refuted,Five-row example gives 34/5 minus 22/5.,Retain two odd moments and use balance in each.,Balanced_Cuts_R8.pdf p. 8
+The order operator is positive on all functions,refuted,The sign representation has eigenvalue -45 at six.,Use the determinant and the sum of squared third minors on products of signs.,checks/spectral.json
+Hadamard alone gives the required mass bound at six,insufficient,216 exceeds the permitted determinant cutoff 180 in this comparison.,Use parity classes of three rows and two rows.,Balanced_Cuts_R8.pdf p. 19
+A different added cut increases every individual curvature contribution,refuted,At b=j=3 the proposed termwise inequality is 108 >= 144.,Average across imbalances before comparison.,extra/multiplicity/MULTIPLICITY.md
+Dropping the nonnegative terms suffices for a mixed difference,refuted,At m=4 repeated coordinate background the two leading terms sum to -1/18.,Retain the residual overlap and imbalance terms.,extra/multiplicity/MIXED.md
+The same absolute tail covers s close to m,unresolved,The geometric majorant in (15) fails to decay at s=m.,Seek cancellations across signed multiple collisions.,Balanced_Cuts_R8.pdf p. 12

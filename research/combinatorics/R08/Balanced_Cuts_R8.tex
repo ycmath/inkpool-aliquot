@@ -1,0 +1,549 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=14pt,headsep=10mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,hyperref}
+\definecolor{ink}{HTML}{173449}
+\definecolor{sea}{HTML}{145984}
+\definecolor{pale}{HTML}{EEF5FA}
+\hypersetup{pdftitle={A lower bound for matchings across balanced cuts},pdfauthor={Won Chul Yang, working draft},colorlinks=true,linkcolor=sea,urlcolor=sea}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.17}
+\setlength{\emergencystretch}{1.4em}
+\makeatletter
+\def\ps@note{\def\@oddhead{\small\sffamily\color{sea}COMBINATORICS\quad / \quad RESEARCH NOTE 08\hfil\color{ink}Balanced cuts}
+\def\@oddfoot{\small\sffamily\color{ink}Working draft\quad\textperiodcentered\quad 24 December 2026\hfil\color{sea}\thepage}
+\let\@evenfoot\@oddfoot\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{note}
+\newcommand{\head}[2]{\newpage\pdfbookmark[1]{#2}{p#1}{\color{sea}\sffamily\bfseries #1\par}\vspace{1mm}{\color{ink}\sffamily\LARGE\bfseries #2\par}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{1.5mm}{\sffamily\bfseries\large\color{sea}#1}\par\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par}
+\newcommand{\E}{\mathbb E}
+\newcommand{\fin}{\hfill\(\square\)}
+\linespread{1.06}\begin{document}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Id}{\mathrm{Id}}
+
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\cur}{\Delta_U^2 F}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\fall}[2]{(#1)_{#2}}
+\newcommand{\rise}[2]{(#1)^{\overline{#2}}}
+\newcommand{\triple}{\binom{I}{3}}
+\newcommand{\one}{\mathbf{1}}
+\pdfbookmark[1]{The question}{front}
+{\color{ink}\sffamily\bfseries\fontsize{24}{28}\selectfont\raggedright A lower bound for matchings\\across balanced cuts\par}
+\vspace{2mm}
+{\sffamily Won Chul Yang\quad\textcolor{sea}{/}\quad Author review copy}\par
+\vspace{3mm}
+
+Divide the same $2m$ colors into two equal halves in $s$ different rounds. In each round choose one color from each half. A color cannot be chosen twice. How many ways are there to finish all the rounds?
+
+When every round repeats the same cut, the count is $(m)_s^2$, where $(m)_s=m(m-1)\cdots(m-s+1)$. Changing the cuts can reduce that count. One can measure the loss exactly for any two rounds, then use three rounds to measure how much the pair estimates overlap. We ask whether the resulting lower estimate survives all the remaining rounds.
+
+\boxnote{\lead{Result}The estimate holds for arbitrary balanced cuts when
+\[
+                      m\ge 10s,\qquad m^2\ge 1{,}440{,}000\,s .
+\]
+There is no restriction on the colors whose signs vary. We also prove the estimate for four rounds at every size and determine all equality cases in these ranges.}
+
+\sub{The obstacle}
+A tempting shortcut is to pair colors whose signs are always opposite. For instance, if the sign of the third row is the product of the first two, no two colors have opposite signs in all three rows. A second attempt replaces each group of colors by randomly sampled opposite pairs. With eight colors the quantity that should stay above its replacement can fall from $44$ to $32$.
+
+Our proof gives a pair of opposite words half their combined multiplicity, even if that number is fractional. The usual sampling formula still makes algebraic sense, but some weights become negative. The first negative term comes from drawing one column twice. It cancels against a specific positive term by counting the colors that split four rows two against two.
+
+\sub{Scope}
+The proof includes two finite certificates, for four rows and for permutation operators through order 21. The remaining orders are bounded together. The constants are sufficient. The general case with nearly as many rounds as colors in a half remains open.
+
+\head{01}{The estimate and the equality cases}
+Write $I=[s]$, $4\le s\le m$. Row $i$ assigns each color $c$ a sign $a_i(c)$, with $m$ of each sign. Rows are labeled and can repeat. Reversing an entire row has no effect. Write $F_J$ for the number of disjoint choices on the rows in $J$ and $f_J=F_J/(m)_{|J|}^2$. The empty count is one. At each step the product of the two remaining half-sizes is largest when equal, so $f_J\le1$.
+
+Let $\delta_{ij}$ count the colors positive at $i$ and negative at $j$. Define
+\[
+ d_{ij}=\min(\delta_{ij},m-\delta_{ij}),\qquad
+ h_{ij}=2\delta_{ij}(m-\delta_{ij}).
+\]
+The first is a distance on cuts up to reversal. The second counts edges crossing $i$ whose two ends have the same sign at $j$. Exactly these edges leave one fewer choice for row $j$, so $F_{ij}=(m)_2^2-h_{ij}$. Put
+\[
+ H_J=\sum_{\{i,j\}\subseteq J}\frac{h_{ij}}{m^2(m-1)}
+          -(m-|J|+1)(1-f_J),\qquad
+ G_I=H_I-\sum_{L\in\triple}H_L .
+\]
+Every term uses the original $m$. In particular $H_J=0$ when $|J|\le2$. The estimate $G_I\ge0$ is an explicit lower bound on $f_I$ using counts on at most three rows.
+
+\sub{Theorem}
+Call a list exceptional if all but at most one row agree, or if there are exactly two types at distance one. Compare rows up to reversal. For a four-set $Q$ let
+\[
+ D_Q=\sum_{ij\,|\,kl}d_{ij}d_{kl},\qquad
+ W_I=\sum_{\substack{|Q|=4\\ Q\text{ not exceptional}}}D_Q ,
+\]
+where the first sum uses the three unordered pairings of $Q$.
+\boxnote{If $m\ge10s$ and $m^2\ge1{,}440{,}000s$, then
+\[
+                     G_I\ge \frac{W_I}{100\,m^2(m)_3}.
+\]
+In this range, and also for $s=4$ at every $m\ge4$, $G_I$ is nonnegative and vanishes exactly for exceptional lists.}
+
+Three distinct types and any fourth row give a nonexceptional four-set. With two types occurring at least twice take two of each. In both cases $D_Q>0$ unless the whole list is exceptional. The last page explains the vanishing and a further extension using repeated rows.
+
+\sub{An example without any opposite pair}
+Take all $2^{16}$ binary strings as colors. Use 512 distinct nonzero binary linear forms as rows, including the sixteen coordinate forms and the sum of the first two, with signs $(-1)^{\rm value}$. Each row is balanced. Any two forms are independent, giving $d_{ij}=m/2$. No two colors have opposite words because of the sum relation. With $m=32768$ the theorem gives
+\[
+                    G_I\ge\frac{3\binom{512}{4}}{400(m)_3}
+                         > 6.03\cdot10^{-7}.
+\]
+
+\head{02}{Separate the orders of interaction}
+Let $g(J)=(m-|J|+1)(f_J-1)$. For $T$ of size $t\ge2$ define
+\[
+ K_T=(m)_{t-1}\sum_{J\subseteq T}(-1)^{t-|J|}g(J).
+\]
+The pair terms of the subset transform are $-h_{ij}/[m^2(m-1)]$ before scaling, and the triple terms are $H_L$. By inversion,
+\[
+                 G_I=\sum_{t=4}^s\frac{1}{(m)_{t-1}}
+                                  \sum_{|T|=t}K_T.                    \tag{1}
+\]
+In particular $K_Q=(m)_3G_Q$. The four-row result proved in Appendix A supplies a positive contribution. For $m\ge2000$ it gives
+\[
+                  \sum_{|Q|=4} K_Q\ \ge\ \frac{11}{100}\frac{W_I}{m^2}.       \tag{2}
+\]
+
+\sub{A signed count}
+For $U$ of size $u$, sum over injections assigning two ordered colors to every row of $U$. Write
+\[
+ R_U=(-1/4)^u\sum_\phi\prod_{i\in U}a_i(\phi(i,1))a_i(\phi(i,2)),
+ \quad C_U=R_U/(m)_u,\quad b_j=\rise{-3/2}{j}.
+\]
+Here a bar indicates a rising factorial, and empty products are one. Then
+\[
+                         K_T=\sum_{U\subseteq T} b_{t-u} C_U.           \tag{3}
+\]
+Indeed an ordered pair $x,y$ contributes $(1-a_i(x)a_i(y))/4$, the factor accounting for its two orders. Expanding gives
+\[
+ F_J=\sum_{U\subseteq J}(m-u)_{j-u}(m-u-1/2)_{j-u}R_U,\qquad j=|J|.
+\]
+The affine part of $g$ disappears. With $r=t-u$, $L=m-u$, the multiplier of $C_U$ in $K_T$ is
+\[
+ \sum_{k=0}^r\binom rk(-1)^{r-k}(L-k+1)_{r-k}(L-1/2)_k
+      =(r-5/2)_r=b_r .
+\]
+For the equality replace the signed factor by $(r-L-2)_{r-k}$ and use the binomial identity for falling factorials. This calculation holds at fixed $m$.
+
+\head{03}{A sampling formula with half a pair}
+A word consists of the signs of a color on $T$. Identify a word $w$ with its negative and let $\alpha_w$ be half their combined multiplicity. These numbers sum to $m$. Their normalized values $\alpha_w/m$ form an ordinary probability distribution.
+
+\sub{The two parts of the injection sum}
+In the signed sum defining $R_U$ one can impose distinctness by summing over all permutations of the $2u$ slots. Each permutation contributes its sign times the product, over cycles, of
+\[
+                        \sum_c\prod_{v\ \text{in the cycle}} a_{i(v)}(c),
+\]
+where $i(v)$ is the row of slot $v$. Indeed, for each assignment the signs of all permutations preserving it sum to zero if two slots use the same color, and to one otherwise. Singleton cycles vanish by balance.
+
+Split (3) into $K_T^{\rm ev}$ from permutations with only even cycles and $K_T^{\rm odd}$ from the rest. The latter have at least two odd cycles. Only $\alpha$ enters the even part. For $t$ words $Y=(y_1,\ldots,y_t)$ let $d_t(Y)$ be $K_T$ on the $2t$ colors consisting of these words and their opposites, using half-size $t$. This notation with one subscript denotes a function of columns.
+
+\boxnote{\lead{Sampling identity}For independent words of law $\alpha/m$, let $Y_\pi$ put one fresh word on each cycle of $\pi\in S_t$, copying it to all positions on that cycle. With $c(\pi)$ cycles,
+\[
+ \frac{(m)_t}{m^t}K_T^{\rm ev}
+    =\sum_{\pi\in S_t}(-1)^{t-c(\pi)}m^{c(\pi)-t}\E d_t(Y_\pi).       \tag{4}
+\]}
+
+\lead{Proof}First assume integral $\alpha$ and build the corresponding table of opposite pairs. Odd cycles give zero. An injection contributing to the signed sum cancels by swapping the two colors of any pair used only once. Survivors use $u$ full pairs. After dividing by $(m)_u$, this is the average over $u$ different pair positions of the same normalized count on just those positions.
+
+One may first sample $t$ different positions, then $u$ from them. By (3) this averages $d_t$. The permutation formula for distinctness, now on $t$ positions, gives (4). After multiplying by $m^t$ both sides are polynomials in the $\alpha_w$, since $(m)_u$ divides $(m)_t$. Agreement on all sufficiently large integer grids proves the identity for half-integers as well.\fin
+
+\head{04}{What the permutation operator contributes}
+We need two properties of $d_t$. For a sign matrix $X$ with the $t$ sampled columns, put $f(\sigma)=\prod_i X_{\sigma(i),i}$. Write $\pi f(\sigma)=f(\sigma\pi)$ and use uniform inner products. Then
+\[
+ d_t(X)=\langle f,Z_t f\rangle,\qquad
+ Z_t=\sum_{U\subseteq[t]}b_{t-|U|}\sum_{\pi\in S_U}2^{-c_U(\pi)}\pi .    \tag{5}
+\]
+Here $S_U$ fixes the complement and $c_U$ counts cycles on $U$ only.
+
+To see (5), pair the $2u$ labeled slots of the active rows as in the proof of (4). The two orders within each opposite pair and its minus sign leave weight $2^{-u}$ per pairing. Pairing the slots joins rows into cycles, including loops and double edges. Direct each cycle. A cycle of length at least three has two orientations. A double edge also has two choices of which edge points forward. A loop has two choices of outgoing slot. Thus for a directed permutation of the active rows there are $2^u$ choices of outgoing slots, with a divisor of two per cycle for forgetting the directions.
+
+Assign distinct columns uniformly to the directed edges, including a uniform completion on inactive rows. The product of endpoint signs is the product of the two assignment functions in (5). Averaging over the assignments identifies row and position permutations by conjugation. Summation over all active subsets and permutations of each given type is unchanged. This proves (5).
+
+\sub{Three consequences}
+First, $d_t=0$ if all but one row agree up to reversal, by the exceptional case. It is also zero if all but one column agree up to reversal, since transposing $X$ replaces $f(\sigma)$ by $f(\sigma^{-1})$ and $Z_t$ is central.
+
+Second, for every $t$,
+\[
+ |d_t|\le\sum_{u=0}^t\binom tu |b_{t-u}|\,\rise{1/2}u\le 3t!.         \tag{6}
+\]
+The cycle weights sum to the rising factorial by inserting each new letter. The last bound uses $\rise{1/2}u\le u!$ and $\sum_j |b_j|/j!=3$, from the binomial series for $(1-x)^{3/2}$.
+
+Third, Appendix B proves $0\le d_t\le M_t$ for $5\le t\le21$. The upper bound is spectral. At the listed even orders the operator has one negative eigenvalue. The determinant of the sign matrix controls the contribution of its eigenvector.
+\head{05}{Exactly two nonconstant columns}
+For a word $y$, let $I_{ij}(y)$ indicate a disagreement at rows $i,j$. For two words define
+\[
+ B(y,z)=\sum_{\substack{e,f\text{ disjoint row pairs}\\ \text{in this order}}}
+                                    I_e(y) I_f(z).
+\]
+Let $0$ denote a constant column. For $t\ge4$ we have
+\[
+ d_t(y,z,0,\ldots,0)=\frac{12(t-4)!}{t(t-1)}B(y,z).                \tag{7}
+\]
+
+\lead{Proof}For independent sign columns with second moments $\rho_{ij}=\E y_i y_j$ and $X=\operatorname{diag}(x_i)$, (5) gives
+\[
+ \E d_t=[x_1\cdots x_t]\frac{(1-\sum_i x_i)^{3/2}}
+                                  {\sqrt{\det(1-X\rho)}}.           \tag{8}
+\]
+Indeed each column independently gives the second moment of its two incident rows. The denominator expands as the exponential of $\sum_{j\ge1}\tr((X\rho)^j)/(2j)$. Each directed cycle on distinct indices has $j$ possible starting points, hence weight $1/2$. The exponential assembles disjoint cycles in a squarefree coefficient. The numerator gives $b_j$ on any $j$ indices left over.
+
+Use the distribution with masses $v,w,1-v-w$ at $y,z,0$. Set $r=\sum x_i$ and $E_j=\sum_{|S|=j}\det(\rho_{S,S})\prod_{i\in S}x_i$. Then $\det(1-X\rho)=1-r+E_2-E_3$, since $\rho$ has rank at most three. At $v=w=0$ its rank is one, so $E_3$ has degree at least two in $v,w$. The linear part of $E_2$ is
+\[
+                4\sum_{i<j}(v I_{ij}(y)+w I_{ij}(z))x_i x_j .
+\]
+Through degree two in $v,w$, the expression on the right of (8) before extraction is
+\[
+                    1-r-\tfrac12(E_2-E_3)+\tfrac38 E_2^2/(1-r).
+\]
+Only the last term can reach $t$ distinct variables. Its $vw$ coefficient after extraction is $12(t-4)!B(y,z)$. On the left, samples with at most one nonconstant column give zero. The coefficient is therefore $t(t-1)d_t(y,z,0,\ldots,0)$, proving (7).\fin
+
+\head{06}{The cancellation that permits half-integers}
+For the moment fix any orientation of the rows in $T$. For each four-set $Q$ put
+\[
+ P_Q=\sum_{ij\,|\,kl}\delta_{ij}\delta_{kl},\qquad
+ q_Q=\#\{\text{colors with exactly two positive signs on }Q\}.
+\]
+Here $P_Q$ uses directed distances. It can differ from $D_Q$.
+
+\sub{A four-row inequality}
+We claim $P_Q\ge q_Q$. Let $h_i$ count colors whose unique minority sign on $Q$ is at $i$, and $h=\sum h_i$. Let $x,y,z$ count the three unoriented two-against-two splits. Write $q=x+y+z$. If $x$ corresponds to $ij\,|\,kl$, then $2\delta_{ij}=h_i+h_j+q-x$. Multiplication gives
+\[
+ 2P_Q=\sum_{i<j}h_i h_j+hq+q^2-(xy+yz+zx).
+\]
+Balance makes $h$ even by counting positive entries. For $h\ge2$ the conclusion follows immediately. If $h=0$, the three split words and the constant word, each taken up to reversal, are orthogonal. Balance forces equal multiplicities within each opposite pair, so $x,y,z$ are even. For $q\ge4$ use $P_Q\ge q^2/3$ and for $q=2$ we have $P_Q=2$. The case $q=0$ is immediate.
+
+\sub{Use the negative term before estimating the error}
+Put $\theta=\Pr(Y\text{ is constant})$. Two independent columns give $\E B(Y,Z)=2\sum_Q P_Q/m^2$. A single column used twice gives $\E B(Y,Y)=2\sum_Q q_Q/m$, because an equal split contributes four ordered disjoint disagreements.
+
+In (4) keep the identity term with exactly two nonconstant draws. Combine it with all transpositions for which only the repeated draw is nonconstant. By (7) their sum is
+\[
+ \boxed{\frac{12(t-4)!}{m^2}\theta^{t-2}
+                        \sum_{Q\subseteq T,\ |Q|=4}(P_Q-q_Q)\ge0.}     \tag{9}
+\]
+This cancellation is exact. Bounding the transpositions separately could cost an entire order in $m$. Only the remaining terms need estimates.
+
+\head{07}{A distance that measures two changes}
+Write $p_T=\max d_{ij}d_{kl}$ over disjoint pairs in $T$. In this and the following estimates let $p=p_T$ and $D=\max_{i,j\in T} d_{ij}$. A nonexceptional $T$ has $p\ge1$. Moreover
+\[
+              p_T\le W_T\quad\text{if $T$ is nonexceptional}.        \tag{10}
+\]
+Indeed, if $p>1$ its maximizing four-set cannot be exceptional. If $p=1$, take any nonexceptional four-set. Such a set exists by the argument on page 2. Exceptional $T$ have $K_T=0$ for $t\ge4$, by inversion and the last page. We henceforth consider nonexceptional $T$.
+
+\sub{Choose the orientation}
+Choose $a,b$ attaining $D$ and two further rows $c,o$. Interchange $a,b$ if needed so $d_{ac}\ge D/2$, using the triangle inequality for half the Hamming distance modulo reversal. With $o$ as reference, orient each row to have $\delta_{io}=d_{io}$. Then
+\[
+ R=\max_{i\ne a}d_{io}\le D,\qquad R\le 2p/D .
+\]
+Indeed $d_{bo}d_{ac}\le p$. All other distances to $o$, apart from $a,b$, are bounded by $p/D$ using $ab$.
+
+In a fresh column let $N$ denote variation anywhere and $V$ variation outside row $a$. The union bound over differences from row $o$ gives
+\[
+             \Pr(N)\le(t-1)D/m,\qquad \Pr(V)\le(t-2)R/m .           \tag{11}
+\]
+A nonzero $d_t$ requires at least one occurrence of $V$ and two nonconstant column positions. The latter need not represent different draws. For example, a transposition in (4) puts one draw at two positions.
+
+\sub{An example of a signed contribution}
+At $t=m=5$ encode the negative signs of each word by its five-bit mask. Use words $0,21,14,27$ and three pairs $0,31$. This table is balanced. Direct counting gives
+\[
+              K_T^{\rm ev}=34/5,\qquad K_T^{\rm odd}=-22/5,
+                       \qquad K_T=12/5 .
+\]
+There are 28 negative weights in the expansion by sampled type multiplicities. The example illustrates why treating (4) as an ordinary probability law, or dropping odd cycles, would change the problem.
+
+\head{08}{Bound the remaining collisions}
+For $5\le t\le21$ write $c=\binom t2$, $M=2000$, and $\ell_t(x)=x^t/(x)_t$. Our hypotheses imply $m\ge M$. We show
+\[
+ K_T^{\rm ev}\ge -A_t p/m^3,\qquad
+ A_t=M_t\ell_t(M)\left[
+ 2(t-1)^2(t-2)^2 c+
+ \frac{2(t-2)(t-3)c^3}{6M(1-c/M)}\right].                           \tag{12}
+\]
+
+All terms of (4) with even $t-c(\pi)$ are nonnegative by Appendix B. Use (9) first. For a transposition still to contribute, at least two of the $t-1$ independent draws must be nonconstant. At least one must have variation outside row $a$. By (11) and $DR\le2p$, the probability is at most
+\[
+             (t-1)(t-2)\Pr(N)\Pr(V)\le 2(t-1)^2(t-2)^2p/m^2 .
+\]
+There are $c$ transpositions, each with multiplier $-1/m$.
+
+For $j=t-c(\pi)\ge3$ there are at most $t-3$ independent draws. The probability of any $V$ is at most $2(t-3)(t-2)p/m$ since $D\ge1$. The number of permutations of deficit $j$ is at most $c^j/j!$. Indeed their generating polynomial is $\prod_{i=0}^{t-1}(1+ix)$ by inserting letters. Thus the total absolute weight at these deficits is at most
+\[
+              \sum_{j\ge3}\frac{(c/m)^j}{j!}
+                   \le \frac{c^3}{6m^3(1-c/m)}.
+\]
+Using $d_t\le M_t$ and $\ell_t(m)\le\ell_t(M)$ proves (12).
+
+\boxnote{\lead{Role of the four-row inequality}The negative cost now carries $m^{-3}$. The positive contribution from four rows has order at least $W_I/m^2$ before the falling factorial in (1). The extra factor $1/m$ is what allows us to sum over many larger sets of rows.}
+
+\head{09}{What survives the odd cycles}
+The normalized sign moment of a cycle of odd length $j$ has magnitude at most $2(j-1)R/m$. Cancel repeated rows in the product. If row $a$ remains, keep it and replace all other signs by the reference sign. Otherwise keep any one remaining row and make the same replacement. The new product averages to zero by balance. Each replacement changes a sign with probability at most $R/m$.
+
+There are at least two odd cycles whenever any occur. For the two shortest, of lengths $a',b'$, the product of the two bounds is at most
+\[
+                     8(a'-1)(b'-1)p/m^2,
+\]
+using $R^2\le DR\le2p$. Every other normalized moment has magnitude at most one.
+
+\sub{An explicit finite sum}
+Let $\lambda$ run over partitions of $2u$ with parts at least two and at least two odd parts. Write $l$ for the number of parts, $n_i$ for the multiplicity of part $i$, and $a',b'$ for its two least odd parts. The number of permutations of that type is
+\[
+              N_\lambda=\frac{(2u)!}{\prod_i i^{n_i} n_i!}.
+\]
+The unrestricted sign sums contribute $(2m)^l$ times the normalized moments. Dividing by $4^u(m)_u$ gives $\ell_u(m)2^{-u}(2m)^{l-u}$. Since $u-l\ge1$, the odd part satisfies
+\[
+ \begin{split}
+ O_u&=\ell_u(M)\sum_\lambda
+ \frac{8N_\lambda(a'-1)(b'-1)}{2^u 2^{u-l}M^{u-l-1}},\\
+ |K_T^{\rm odd}|&\le\frac{p}{m^3}\sum_{u=3}^t\binom tu |b_{t-u}|O_u.
+ \end{split}                                                        \tag{13}
+\]
+Combining (12) and (13), write $B_t=A_t+\sum_{u=3}^t\binom tu |b_{t-u}|O_u$. Exact rational evaluation gives
+\[
+           K_T\ge-B_t p/m^3,\qquad
+           130991 <\sum_{t=5}^{21}\frac{B_t}{10^{t-5}(t-4)!}<131000. \tag{14}
+\]
+The code in \texttt{checks/bounds.py} enumerates the parts in nondecreasing order. Its only data input is the list of spectral upper bounds in Appendix B.
+\head{10}{A uniform estimate for all higher orders}
+For $t\ge22$ and $m\ge10t$ we claim
+\[
+                  |K_T|\le 12\,t!\,t^4(3/2)^t\,p/m^2 .               \tag{15}
+\]
+Here we can afford absolute values and need no spectral certificate.
+
+\sub{Even cycles}
+For the identity permutation in (4), (11) and a union bound over two draws give probability at most $2t^4p/m^2$ of a nonzero value. For all other permutations bound the probability of at least one $V$ by $2t^2p/m$. Their absolute weights sum to at most $(t^2/2m)\exp(t^2/2m)$ by the insertion polynomial. Also
+\[
+        \ell_t(m)\le \exp\left(\sum_{i=0}^{t-1}\frac{i}{m-i}\right)
+                    \le e^{t/18}.
+\]
+With (6) this gives $|K_T^{\rm ev}|\le9t!t^4 e^{t/18+t/20}p/m^2$.
+
+\sub{Odd cycles}
+For each $u$ let $L_u$ be the sum of $(2m)^{l-u}$ over permutations of $2u$ without fixed points, divided by $(2u-1)!!$. To bound $L_u$, fix the counts $n_j$ of cycles of lengths $j\ge3$, using $2h$ slots in all. The other slots must be paired. The ratio to the pure pairing count, before weighting, is
+\[
+                     2^h(u)_h\prod_{j\ge3}\frac1{j^{n_j}n_j!}.
+\]
+Replace $(u)_h$ by $u^h$, include the weight and drop both the parity and size constraints. Summing the resulting exponential series gives
+\[
+ L_u\le\exp\left(\sum_{j\ge3}\frac{2u}{j}(u/m)^{j/2-1}\right)
+       \le\exp\left(\frac{2u}{3}\frac{8}{17}\right).
+\]
+Here $\sqrt{u/m}\le1/\sqrt{10}<8/25$. Thus $\ell_u(m)L_u\le(3/2)^u$ since $1/18+16/51<2/5<\log(3/2)$. Two odd moments cost at most $32t^2p/m^2$ by page 10. The pure pairing factor after normalization is $(2u-1)!!/2^u=\rise{1/2}u$. Summing as in (6) bounds the odd part by $96t!t^2(3/2)^tp/m^2$. Adding the two estimates proves (15).
+
+\head{11}{Summing over all subfamilies}
+Let $W=W_I$. Every nonexceptional four-set occurs in exactly $\binom{s-4}{t-4}$ sets of size $t$. By (10),
+\[
+       \sum_{\substack{|T|=t\\ T\text{ not exceptional}}}p_T
+                 \le \binom{s-4}{t-4}W,\qquad
+       \frac{(m)_3}{(m)_{t-1}}\binom{s-4}{t-4}
+                 \le\frac{(s/m)^{t-4}}{(t-4)!}.                     \tag{16}
+\]
+The last inequality follows factor by factor. In (1) discard exceptional sets, whose terms vanish. Subtract the costs in (14) and (15) from (2). In units of $W/[m^2(m)_3]$ the total cost at orders 5 through 21 is at most
+\[
+          \frac{s}{m^2}\sum_{t=5}^{21}\frac{B_t}{10^{t-5}(t-4)!}
+                   < \frac{131000}{1440000}.
+\]
+For higher orders the cost in the same units is at most
+\[
+                   \sum_{t\ge22}12(t)_4\,t^4 (3/2)^t 10^{4-t}
+                         < \frac1{200}.
+\]
+Indeed the first term is less than $0.0037$ and successive ratios start at
+$(3/20)(23/19)(23/22)^4<1/4$ and decrease.
+\boxnote{The retained coefficient is at least
+\[
+           \frac{11}{100}-\frac{131000}{1440000}-\frac1{200}
+                              =\frac{101}{7200}>\frac1{100}.
+\]
+This proves the stated bound. The argument also works at $W=0$ by multiplying every estimate by $W$ before adding.}\fin
+
+\sub{Where the proof stops}
+The method uses a finite initial range where positive terms cover the leading negative collisions. It uses a geometric majorant at higher orders. If $s$ approaches $m$, this last estimate no longer produces a small tail. The calculation also leaves room to reduce the coefficient of $s/m^2$ by estimating fewer terms in absolute value. No claim about an optimal ratio or a counterexample outside the proved range is intended.
+
+\head{A1}{Four rows at every size}
+On four rows write $J=(m)_4 K_{[4]}=(m)_4^2G/(m-3)$ for $m\ge4$. Formula (3), after multiplying by $(m)_4$, shows $J$ is a polynomial of degree at most four in the word counts on balanced tables. Indeed the signed count $R_U$ has at most $u$ nonsingleton cycles. Its top term has only two-cycles. Thus degree four uses only second moments, including the total size.
+
+For calculation the following formula also covers $m<4$, where it is zero. Here $\sum h$ and $\sum F_3$ sum over pairs and triples of the four labels.
+\[
+ \begin{split}
+ J={}&F_{[4]}-(m)_4^2+(m-1)(m-2)^2(m-3)\sum h\\
+     &-(m-2)(m-3)\big[\sum F_3-4(m)_3^2+2(m-1)(m-2)\sum h\big].
+ \end{split}                                                        \tag{17}
+\]
+Substitute the definitions for $m\ge4$. The polynomial identity extends to any nonempty smaller table by scaling it by an integer and using equality for all large integers.
+
+\sub{Forty-eight balanced building blocks}
+Remove all possible opposite pairs, of which there are eight types. Represent each pair of possible words by $(1,x_1,x_2,x_3)$. The remaining multiplicity difference $f(x)$ is orthogonal to $1,x_1,x_2,x_3$ by balance. Hence
+\[
+       f(x)=\tfrac12 x_1x_2x_3(a_0+a_1x_1+a_2x_2+a_3x_3).
+\]
+All $a_i$ are integers of even total sum, by taking differences and evaluating at all positive signs. We decompose $a$ into vectors with either two or four nonzero entries, each $\pm1$. We require no cancellation at any $x$. These give 24 blocks of four colors and 16 of six colors by using the sign of $f(x)$ to choose the representative or its opposite.
+
+To check the decomposition, test dot products against all four-sign vectors, allowing either sign of the first coordinate. This permits sorting absolute values as $u\ge v\ge w\ge z\ge0$. By overall reversal it suffices to test a positive first coordinate. Write $e_{ij}$ for the sum of unit vectors $i,j$, numbering them from 1.
+
+\head{A2}{From blocks to a finite certificate}
+If $u\ge v+w+z$, take $v e_{12}+w e_{13}+z e_{14}$ and use $(1,1,0,0)+(1,-1,0,0)$ repeatedly for the remaining even excess in the first coordinate. Every test is nonnegative.
+
+If $v+w-z\le u\le v+w+z$, put $p=(u-v-w+z)/2$ and $q=(v+w+z-u)/2$. Take
+\[
+             p(3,1,1,1)+q(1,1,1,1)+(v-z)e_{12}+(w-z)e_{13}.
+\]
+Expand the first term by the preceding case. Only the all-ones vector can test negatively, at $(1,-1,-1,-1)$ where every other summand tests zero.
+
+If $u+z\le v+w$, take $z$ all-ones vectors. The remaining three entries satisfy triangle inequalities and have even sum. Write them as sums of $e_{12},e_{13},e_{23}$ with multiplicities such as $(u+v-w-z)/2$ for $e_{12}$. If signs two and three differ, $e_{23}$ tests zero and every term is nonnegative. If both are negative, only nonpositive tests occur. If both are positive, all tests are nonnegative. This proves the required decomposition.
+
+\sub{Mixed differences}
+For block occurrences indexed by $S$, write $L(S)=\sum_{T\subseteq S}(-1)^{|S|-|T|}J(\bigsqcup_{i\in T}B_i)$. By inversion $J=\sum_S L(S)$ over subsets of block indices. Terms above size four vanish. At size four only the top degree survives and is multilinear in the blocks' second moments. A block of $2w$ colors has the same second moments as $w$ times the average of a uniformly chosen color and its opposite, counted as one pair. Thus the fourth difference reduces to four opposite pairs.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Inputs to the certificate & Orbits & Minimum $L$\\\midrule
+One block & 3 & 0\\
+Two blocks & 22 & 0\\
+Three blocks & 143 & 0\\
+Four opposite pairs & 12 & 0\\\bottomrule
+\end{tabular}
+\end{center}
+The checker takes multisets of block types in lexicographic order up to the $4!\,2^4$ row permutations and reversals. In (17) the counts start with one empty slot mask. Process each color once, either skipping it or filling one permitted unfilled slot. This specifies the complete finite nonnegativity test.
+
+\head{A3}{A numerical lower bound on the four-row term}
+For $m\ge4$, the same test gives strict positivity for any block of six with another block, any two blocks of four, or any block of four with two pairs. For four opposite pairs it tests the equality classification directly. If three row types occur in a table made of pairs, orient the rows equally on a reference pair. Two more positions suffice to distinguish three distinct binary strings. Pad these three positions to four to obtain a strict witness. For two types occurring twice each at distance at least two, take two positions where they agree and two where they differ. This proves strictness in every nonexceptional case.
+
+\sub{Retain a quantitative bound}
+Replace each block of size $2w$ by $w$ independent opposite pairs sampled from it as on page 14. Call their locations positions. For a four-pair sample count assignments of its positions to distinct roles $i,j,k,l$. For a row pairing $P|Q$, require $P$ to disagree at $i$ and agree at $j$, and $Q$ to disagree at $k$ and agree at $l$. Sum over row pairings, ordering the two pairs by putting row 1 first. Call the count $U$.
+
+For each original block set $S$ let $V(S)$ be the expected sum of four-pair differences over position four-sets using precisely $S$. Define $U(S)$ using the assignment count instead. The same 180 orbits, enumerating the independent draws within blocks, give
+\[
+                 11L(S)\ge8V(S),\qquad 3L(S)\ge4U(S).
+\]
+At four blocks the first follows by $L=V$ and the second needs only the twelve four-pair cases by multilinearity. Larger sets give zero. The first constant is sharp. Blocks of negative-sign masks $(2,4,9,15)$ and $(1,7,10,12)$ give $J=32$ and expected replacement $44$.
+
+For the second bound orient each row pair to its smaller distance. Let $p_i,q_i$ be their respective disagreement probabilities at position $i$. Then $\sum p_i=d_P$ and $\sum q_i=d_Q$. For fixed distinct $i,k$ the sums for $j,l$ contribute at least $(m/2-2)(m/2-3)$ for $m\ge7$. The weight left for $i,k$ is $d_Pd_Q-\sum_i p_i q_i$. At least half remains if the larger distance is at least two. At unit distances each disagreement is uniform on one block, by integrality within balanced blocks. Half survives unless both use the same single opposite pair.
+
+\head{A4}{When the two disagreements coincide}
+In the exceptional collision of page 15, remove the one pair temporarily. The rows now agree in two groups $A,A,B,B$ and each group has opposite signs on the removed pair. If $A=\pm B$, the original table is exceptional. Otherwise orient the two groups to have distance $1\le e\le(m-1)/2$ on the remainder. The other pairing products are $e^2$ and $\min(e+1,m-1-e)^2$, the latter at least four for $m\ge7$.
+
+Thus at most two unit products can be lost, and their sum is at most one third of $D_Q$. At least half of all remaining products survives. Summing the assignment bound over the original blocks proves for every nonexceptional four-set
+\[
+            J\ge \frac49(m/2-2)(m/2-3)D_Q\qquad(m\ge7).
+\]
+Division by $(m)_4\le m^4$ yields (2) at $m\ge2000$.\fin
+
+\sub{How to reproduce the finite argument}
+For each input multiset $S$ of up to three blocks, perform these operations.
+\begin{enumerate}
+\item Compute $J$ on all submultisets by (17), using labeled occurrences when taking differences. Calculate $L(S)$.
+\item For each set of four replacement positions meeting exactly those blocks, draw one color independently at each position. Enumerate the Cartesian product of the color lists with uniform weights. Attach the opposite color at each position.
+\item Look up the four-pair difference and assignment count under row permutations and reversals. Sum their rational averages to obtain $V(S)$ and $U(S)$ and check the two inequalities.
+\end{enumerate}
+For four pairs the possible values are
+\[
+                (U,L)\in\{(0,0),(4,48),(6,40),(8,96),(12,16)\}.
+\]
+The archive contains the full integer and rational records in \texttt{extra/four/}. The certificate makes no restriction on how many original blocks may be present.
+
+\boxnote{The failed replacement by random pairs identifies where a loss occurs. Four different blocks contribute exactly their expected replacement. Any loss must come from sampling at least two positions in one original block. The factor $8/11$ accounts for that loss.}
+\head{B1}{Checking the permutation operators}
+This appendix explains the finite spectral computation used on pages 5 and 9. A partition $\lambda$ of $t$ has a left-justified diagram with row lengths given by its parts. A standard tableau fills it with $1,\ldots,t$ increasing along rows and columns. A cell has content equal to column index minus row index.
+
+\sub{An orthogonal basis}
+For each shape take one orthonormal vector $e_T$ per standard tableau. With $c_i$ the content of entry $i$, put $u=c_{i+1}-c_i$. The adjacent swap acts by Young's orthogonal formula
+\[
+              s_i e_T=u^{-1}e_T+\sqrt{1-u^{-2}}\,e_{s_iT}.
+\]
+Omit the second term for an illegal swap. In that case $|u|=1$, and otherwise $|u|\ge2$. These matrices square to one and disjoint swaps commute. For the braid relation take the two consecutive content differences $u,v$ and $w=u+v$. The first and third cells cannot lie on the same diagonal, as two intermediate entries would be required. Put $a_j=1/j$, $b'_j=\sqrt{1-a_j^2}$. In cell orders $123,213,132,312,231,321$, expansion of $s_i s_{i+1}s_i$ gives
+\[
+ a_u^2a_v+(b'_u)^2a_w,\quad
+ a_ub'_u(a_v-a_w),\quad a_ub'_v a_w,\quad
+ a_ub'_v b'_w,\quad b'_u b'_w a_v,\quad b'_u b'_w b'_v.
+\]
+The other order swaps $u,v$ and interchanges entries two and three, four and five. The expressions agree by $a_ua_v=(a_u+a_v)a_w$. Forbidden paths have zero coefficient.
+
+The operators $J_i=\sum_{h<i}(h\,i)$ are diagonal with entries $c_i$, by $J_1=0$ and $J_{i+1}=s_iJ_i s_i+s_i$. The joint contents identify the tableau since addable cells have distinct contents. Hence an intertwiner between shapes is zero, and within a shape a commuting map is diagonal. It is scalar because legal swaps connect all tableaux. To connect two linear extensions, move the next desired element left across incomparable elements, successively.
+
+Averaging $R_\lambda(\sigma)B R_\mu(\sigma)^{-1}$ over $\sigma$ thus gives zero between shapes and $\tr(B)I/d_\lambda$ within one shape of dimension $d_\lambda$. Matrix units for $B$ give orthogonality of the matrix entries as functions. The checker verifies $\sum d_\lambda^2=t!$, so they span the permutation space.
+
+\head{B2}{The finite spectral certificate}
+Write $\nu\nearrow\lambda$ for removal of a corner from $\lambda$ to obtain $\nu$. Dimensions satisfy $d_\emptyset=1$ and $d_\lambda=\sum_{\nu\nearrow\lambda}d_\nu$. In (5) the inner sum on the first $u$ letters equals $\prod_{i=1}^u(1/2+J_i)$ by insertion of each new letter into a cycle or as a singleton.
+
+The trace $T_\lambda(u)$ at $|\lambda|=u$ is $d_\lambda\prod_{c\in\lambda}(1/2+\operatorname{content}(c))$. For larger shapes it is $\sum_{\nu\nearrow\lambda}T_\nu(u)$ by fixing the position of the largest entry. Centrality now gives the eigenvalue
+\[
+       z_\lambda=d_\lambda^{-1}\sum_{u=0}^t\binom tu b_{t-u}T_\lambda(u).
+\]
+The 3,494 partitions of sizes 5 through 21 give the maxima below. The computation enumerates nonincreasing lists of positive parts with the specified sum.
+
+\begin{center}\small
+\begin{tabular}{rrrr}
+\toprule
+$t$ & $M_t$ & $t$ & $M_t$\\\midrule
+5 & 15 & 14 & 424,569,600\\
+6 & 30 & 15 & 21,070,924,875\\
+7 & 315 & 16 & 75,442,752,000\\
+8 & 756 & 17 & 4,656,674,397,375\\
+9 & 14,175 & 18 & 17,784,371,404,800\\
+10 & 38,880 & 19 & 1,327,152,203,251,875\\
+11 & 1,091,475 & 20 & 5,366,695,606,272,000\\
+12 & 3,326,400 & 21 & 473,793,336,560,919,375\\
+13 & 127,702,575 &&\\\bottomrule
+\end{tabular}
+\end{center}
+
+Among the listed odd orders all eigenvalues are nonnegative. Among the listed even orders only the sign shape has negative eigenvalue $-L$. Let $P_-$ project onto the sign function and let $P$ average the projectors alternating on a triple of positions. On shape $\lambda$, $P$ is scalar $r_\lambda/d_\lambda$, with $r_\lambda$ the number of removal paths to $(1,1,1)$. Restrict to three letters and average the conjugate projectors to see this. For the least $\gamma=z_\lambda d_\lambda/r_\lambda$ over nonsign shapes with $r_\lambda>0$ we obtain
+\[
+                   Z_t\ge\gamma P-(\gamma+L)P_- .
+\]
+The computation verifies $\gamma>0$ and the comparison on the next page.
+
+\head{B3}{The negative eigenvalue and the determinant}
+The alternating projection of the product function in (5) is determined by $\det X$. Alternating over a fixed triple leaves a three-row minor divided by six, up to sign. Averaging over the assigned rows and positions gives
+\[
+ \langle f,P_- f\rangle=\frac{(\det X)^2}{(t!)^2},\qquad
+ \langle f,P f\rangle=\frac{\sum_{|A|=|B|=3}(\det X_{A,B})^2}{36\binom t3^2}.
+\]
+If $X$ is singular the negative component vanishes. Otherwise Cauchy--Binet identifies the sum of squared minors with the third elementary symmetric sum of the eigenvalues of $XX^{\mathsf T}$. The arithmetic--geometric mean inequality bounds it below by $\binom t3|\det X|^{6/t}$. Therefore
+\[
+ \frac{\langle f,P_- f\rangle}{\langle f,P f\rangle}
+       \le\frac{36\binom t3}{(t!)^2}|\det X|^{2-6/t}
+       \le\frac{36\binom t3}{(t!)^2}
+             \begin{cases}180&t=6,\\ t^{t-3}&t\ge8.\end{cases}
+\]
+For $t\ge8$ use the product of row lengths. At six choose three rows of the same parity of the number of minus signs, then two of the remaining rows of the same parity. Inner products within each group have absolute value at least two, since their Hamming distances are even. If the three magnitudes in the triple are two, expansion gives Gram determinant at most $160$. If one is at least four, projection gives at most $(36-16)6=120$. The pair has Gram determinant at most $32$. Projection away from preceding groups cannot increase volume. Thus $|\det X|\le\sqrt{160\cdot32\cdot6}<180$.
+
+For each even $t=6,8,\ldots,20$, the rational upper bound in this display is at most $\gamma/(\gamma+L)$ by the trace recurrence on page 18. For example, at six, $L=45$ and $\gamma=15$, giving $1/4$. Substitution into the operator inequality proves $\langle f,Z_t f\rangle\ge0$. The upper bound $M_t$ follows since $\|f\|=1$.\fin
+
+\sub{Independent checks}
+The script \texttt{checks/spectral.py} verifies the two spectral bounds. \par The script \texttt{checks/crosscheck.py} compares direct slot counts with the permutation sum, the even-cycle continuation and the two-column identity on small inputs. The proof rests on the finite inequalities. The examples check the formulas.
+
+\head{C}{Repeated rows and equality}
+Fix a list $J$ of $q$ rows and a cut $A$. Write $b=m-q\ge2$. In a matching $M$ on $J$ let $j$ be the absolute difference between the number of used positive colors in $A$ and $q$. The residual half-sizes are $b+j,b-j$.
+
+\lead{One outlier}For a single initial row $i$ we have $j=0,1$. At $j=1$ the normalized extension factor for $p$ copies of $A$ is $1-p/[(m-1)(m-p)]$, by canceling falling factorials. The probability of $j=1$ is $h_{Ai}/m^2$. Thus $H_{iA^p}=0$, including on all triples. In particular the pair and triple terms of $G_{JA^p}$ are affine in $p$.
+
+\sub{Convexity in a multiplicity}
+Count extensions of $M$ by $p$ copies using $(b+j)_p(b-j)_p$. In $(b-p+1)f_{JA^p}$ its contribution at $p=0,1,2$, omitting the common $(m)_q^{-2}$, is respectively
+\[
+ b+1,\qquad (b^2-j^2)/b,\qquad
+ \frac{(b^2-j^2)((b-1)^2-j^2)}{b^2(b-1)}.
+\]
+Subtracting gives an exact identity
+\[
+       \boxed{G_{JAA}-2G_{JA}+G_J
+         =\frac{\sum_M j^2(j^2-1)}{(m)_q^2 b^2(b-1)}\ge0.}
+\]
+The last step uses integrality. Replace $J$ by $JA^h$ to obtain convexity on the whole feasible interval.
+
+If there are two types at distance one, orient them to differ on two exceptional colors. Every edge within a half of $A$ must use that half's one exceptional color. Hence $j\le1$ for any matching. For $J$ consisting of copies of the other type, $G_J=G_{JA}=0$. Convexity with zero curvature gives equality for all $p$. This completes the exceptional cases used throughout the proof.
+
+\sub{Three arbitrary outliers}
+Since $G_{BCD}=0$, convexity and Appendix A give $G_{A^pBCD}\ge pG_{ABCD}\ge0$ for $p\ge1$. Equality on four rows persists for exceptional lists. The only way to leave that class by increasing $p$ is $B=C=D$ distinct from $A$ at distance at least two. Both $G_{AB^3}$ and $G_{A^2 B}$ vanish. Applying convexity twice for $p\ge2$ gives
+\[
+               G_{A^pB^3}\ge(p-1)G_{A^2 B^3}
+                     \ge2(p-1)G_{A^2B^2}>0.
+\]\fin
+\end{document}

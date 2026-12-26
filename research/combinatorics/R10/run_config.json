@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-24",
+  "timezone": "Asia/Seoul",
+  "name": "Balanced Cuts R10",
+  "seed": null,
+  "prng": null,
+  "python": "3.12.16",
+  "sympy": "1.14.0",
+  "g++": "14.2.0",
+  "entry": "bash replay.sh",
+  "working_directory": "unpacked archive root",
+  "output_directory": "fresh mktemp -d reported on stdout, including second path for extra/five",
+  "record": "REPLAY.txt",
+  "reference_outputs": [
+    "REPLAY.txt",
+    "checks/examples.json",
+    "checks/four.txt",
+    "checks/identity.json",
+    "extra/endpoint/columns.log",
+    "extra/endpoint/exact.log",
+    "extra/fifth_opt/classify.out",
+    "extra/five/atoms.txt",
+    "extra/five/basis.txt",
+    "extra/five/certificate.txt",
+    "extra/five/check.json",
+    "extra/five/degree.txt",
+    "extra/five/run_config.json",
+    "extra/five/terms.txt",
+    "extra/full/full_check.json",
+    "extra/six/check6.out",
+    "extra/small/eleven.log",
+    "extra/small/finite.log",
+    "extra/switch/switch3.json"
+  ],
+  "scope": {
+    "quartet_exhaustive_m": [
+      4,
+      64
+    ],
+    "higher_m_by_hand": 64,
+    "examples": 17,
+    "full_occupancy_m": "4..10 incidence matrices, 11..27 integer bounds, >=28 polynomial certificate",
+    "tests_full_incidence_pairs": 290997178,
+    "full_direct_crosschecks": 1714,
+    "full_grouped_degree_tests": 13619,
+    "full_bernstein_coefficients": 450
+  },
+  "previous": "Balanced_Cuts_R9_Repro.zip",
+  "previous_sha256": "e73e76a85a18d8264726de41076f3fdb7e6837ee84b027c8941c522731454e0a",
+  "status": "author-review draft, no formal verification"
+}

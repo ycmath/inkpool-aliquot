@@ -1,0 +1,15 @@
+{
+  "release": "Balanced_Cuts_R6_20261224",
+  "mode": "deterministic exact arithmetic",
+  "sampling": false,
+  "seed": null,
+  "tested": {"python": "3.12.16", "g++": "14.2.0", "Tectonic": "0.17.0"},
+  "commands": ["bash replay.sh", "bash check_faces.sh"],
+  "output_directories": ["mktemp -d or a new positional path printed by replay.sh", "mktemp -d printed by check_faces.sh"],
+  "outputs": ["margins/results.json","margins/curvature.json","margins/descent.json","margins/faces.json","characters/moments.json","characters/binary.json","graph/reconstruction.json","graph/rank_loss.json","analytic/analytical_check.json","analytic/six.csv","analytic/small/run/envelopes.csv","analytic/small/run/certified.json","core/audit.json","core/top_checks.json","core/core2.csv","core/core3.csv","core/core4.csv"],
+  "margins": {"s_residual_cap": {"2":10,"3":8,"4":6,"5":4}, "minimum_witnesses":[2,3,4,5,6],"curvature":[4,5,6],"descent_n":[32,34,38],"face_dimensions":[3,4,5]},
+  "six_slots": {"finite_n":[10,12,14,16,18,20,22,24],"sanitizer":"undefined"},
+  "exceptional_colors": {"config":"core/run_config.json","sanitizer":"signed-integer-overflow"},
+  "parent": {"filename":"Balanced_Cuts_R5_Repro.zip","sha256":"1664f60dd528ce52b3c68b8152a7cdab4c252466a0c5a114e6c807eb69582bea","copied_subset":"analytic/small"},
+  "pdf_comparison": "layout inspection and bounding checks, PDF builds can vary by timestamp"
+}

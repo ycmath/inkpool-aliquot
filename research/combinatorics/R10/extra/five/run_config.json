@@ -1,0 +1,29 @@
+{
+  "result": "Computer-assisted proof for K5 on balanced sign tables and all m>=5",
+  "seed": null,
+  "prng": null,
+  "command": "bash replay.sh",
+  "outputs_relative": [
+    "basis.txt",
+    "atoms.txt",
+    "degree.txt",
+    "terms.txt",
+    "certificate.txt",
+    "check.json"
+  ],
+  "fresh_output": "new mktemp -d directory printed by the launcher",
+  "recorded_build": [
+    "Python 3.12.16",
+    "g++ 14.2.0 -std=c++17 -O3"
+  ],
+  "proof_inputs": [
+    "basis.py",
+    "terms.py",
+    "verify.cpp"
+  ],
+  "diagnostic": "check.py (76 direct evaluations, 11 fourth-difference identities)",
+  "roles": {
+    "certificate": "exact finite arithmetic",
+    "checks": "exploratory only"
+  }
+}

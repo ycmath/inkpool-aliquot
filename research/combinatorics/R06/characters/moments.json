@@ -1,0 +1,116 @@
+[
+  {
+    "n": 2,
+    "group": "elementary",
+    "multisets": 3,
+    "zero_sum": 2,
+    "direct_bin_checks": 2,
+    "vanishing_example": null,
+    "distinct_only": false
+  },
+  {
+    "n": 3,
+    "group": "elementary",
+    "multisets": 10,
+    "zero_sum": 4,
+    "direct_bin_checks": 4,
+    "vanishing_example": null,
+    "distinct_only": false
+  },
+  {
+    "n": 4,
+    "group": "elementary",
+    "multisets": 35,
+    "zero_sum": 11,
+    "direct_bin_checks": 11,
+    "vanishing_example": null,
+    "distinct_only": false
+  },
+  {
+    "n": 5,
+    "group": "elementary",
+    "multisets": 126,
+    "zero_sum": 26,
+    "direct_bin_checks": 26,
+    "vanishing_example": null,
+    "distinct_only": false
+  },
+  {
+    "n": 7,
+    "group": "elementary",
+    "multisets": 1716,
+    "zero_sum": 246,
+    "direct_bin_checks": 246,
+    "vanishing_example": null,
+    "distinct_only": false
+  },
+  {
+    "n": 8,
+    "group": "elementary",
+    "multisets": 6435,
+    "zero_sum": 835,
+    "direct_bin_checks": 835,
+    "vanishing_example": null,
+    "distinct_only": false
+  },
+  {
+    "n": 9,
+    "group": "elementary",
+    "multisets": 24310,
+    "zero_sum": 2710,
+    "direct_bin_checks": 2710,
+    "vanishing_example": null,
+    "distinct_only": false
+  },
+  {
+    "n": 8,
+    "group": "cyclic",
+    "multisets": 6435,
+    "zero_sum": 810,
+    "direct_bin_checks": 0,
+    "vanishing_example": null,
+    "distinct_only": false
+  },
+  {
+    "n": 9,
+    "group": "cyclic",
+    "multisets": 24310,
+    "zero_sum": 2704,
+    "direct_bin_checks": 0,
+    "vanishing_example": null,
+    "distinct_only": false
+  },
+  {
+    "n": 16,
+    "group": "elementary",
+    "multisets": 32768,
+    "zero_sum": 2048,
+    "direct_bin_checks": 0,
+    "vanishing_example": null,
+    "distinct_only": true
+  },
+  {
+    "n": 6,
+    "group": "cyclic",
+    "multisets": 462,
+    "zero_sum": 80,
+    "direct_bin_checks": 0,
+    "vanishing_example": {
+      "T": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "bins": [
+        60,
+        66,
+        42,
+        84,
+        42,
+        66
+      ]
+    },
+    "distinct_only": false
+  }
+]

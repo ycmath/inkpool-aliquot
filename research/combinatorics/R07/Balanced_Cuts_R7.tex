@@ -1,0 +1,328 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=14pt,headsep=10mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,hyperref}
+\definecolor{ink}{HTML}{173449}
+\definecolor{sea}{HTML}{145984}
+\definecolor{pale}{HTML}{EEF5FA}
+\hypersetup{pdftitle={Opposite curvature for the smallest changes preserving margins},pdfauthor={Won Chul Yang, working draft},colorlinks=true,linkcolor=sea,urlcolor=sea}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.17}
+\setlength{\emergencystretch}{1.4em}
+\makeatletter
+\def\ps@note{\def\@oddhead{\small\sffamily\color{sea}COMBINATORICS\quad / \quad RESEARCH NOTE 07\hfil\color{ink}Balanced cuts}
+\def\@oddfoot{\small\sffamily\color{ink}Working draft\quad\textperiodcentered\quad 24 December 2026\hfil\color{sea}\thepage}
+\let\@evenfoot\@oddfoot\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{note}
+\newcommand{\head}[2]{\newpage\pdfbookmark[1]{#2}{p#1}{\color{sea}\sffamily\bfseries #1\par}\vspace{1mm}{\color{ink}\sffamily\LARGE\bfseries #2\par}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{1.5mm}{\sffamily\bfseries\large\color{sea}#1}\par\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par}
+\newcommand{\E}{\mathbb E}
+\newcommand{\fin}{\hfill\(\square\)}
+\linespread{1.10}\begin{document}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Id}{\mathrm{Id}}
+
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\cur}{\Delta_U^2 F}
+\newcommand{\supp}{\operatorname{supp}}
+\pdfbookmark[1]{Main result}{front}
+{\color{ink}\sffamily\bfseries\fontsize{24}{28}\selectfont\raggedright Opposite curvature for the smallest\\changes preserving margins\par}
+\vspace{2mm}
+{\sffamily Won Chul Yang\quad\textcolor{sea}{/}\quad Author review copy}\par
+\vspace{2mm}
+
+A set of 94 colors is cut into equal halves in 47 different ways. For every cut we choose one color on each side, with no color used twice. We change just sixteen entries of the word histogram while keeping every three-cut histogram fixed. Either direction of the change gives \emph{fewer} matchings. Keeping the same 47 rows and sixteen changed cells, a different background gives \emph{more} matchings in both directions.
+
+\sub{The question}
+Let $s$ labeled rows record cuts of the same $2m$ colors, with $s\le m$. Each color has a word in $\{+1,-1\}^s$. A table $N$ gives the number of colors with each word. Each possible word indexes one cell. Colors with identical words are still distinct. A table is balanced if each row has $m$ signs of each kind. Let $F(N)$ count the choices above.
+
+A margin on a set of rows is the histogram after forgetting the other rows. An integral change $U$ is feasible in both directions if $N+U$ and $N-U$ are nonnegative. Define the curvature along this change by
+\[
+             \cur(N)=F(N+U)+F(N-U)-2F(N).
+\]
+
+\boxnote{\lead{Main theorem}Fix $k\ge2$. Any nonzero change preserving all margins through order $k$ must affect at least $2^{k+1}$ cells. At that minimum size both signs of the curvature occur, even with all cuts distinct up to complement.
+
+More precisely, for every sufficiently large $m$ of the same parity as $k$, there are two balanced tables on the same $s=m$ rows with the very same change $U$. For one, both neighbors have fewer matchings. For the other, both have more. In each case the two neighbors have equal counts.}
+
+The minimum trade size is classical. The focus here is how the matching count responds. The key calculation turns the curvature into a difference of three smaller matching counts. We obtain an exact sign test with repeated rows, then separate the rows by giving each row a private color.
+
+\head{01}{What a smallest change looks like}
+For $S$ a set of rows let $\chi_S(w)=\prod_{i\in S}w_i$. We call a nonzero signed table with all margins through order $k$ equal to zero a trade of strength $k$. Its support is the set of cells with nonzero entries.
+
+\sub{A projection argument}
+Take a smallest set of rows on which the trade has a nonzero projection. Write $l$ for its size. We have $l\ge k+1$. On these rows summing over either sign of any one coordinate gives zero, so the projection is $c\prod_{i=1}^l w_i$ for a nonzero constant $c$. In particular every one of its $2^l$ cells requires an original support point.
+
+Suppose the support has size $2^{k+1}$. Then $l=k+1$, and each projected word has exactly one extension. Write $y(w)$ for any additional sign of that extension. For $|S|\le k-1$, the vanishing margin involving $S$ and this additional row gives
+\[
+           \sum_{w\in\{\pm1\}^l} y(w)\chi_{[l]\setminus S}(w)=0 .
+\]
+Thus every coefficient of $y$ of order at least two vanishes in the orthogonal sign-product basis. Write $y=b_0+\sum_i b_i w_i$. The identity $y^2=1$ forces $b_i b_j=0$ for $0\le i<j\le l$, by comparing linear and quadratic coefficients.
+
+\boxnote{On a minimum support, every row is constant or reads a single one of the $k+1$ free signs, possibly reversed. The trade is a multiple of their product. These restrictions apply only to the moving colors.}
+
+Conversely, any choice of at most $k$ rows sees at most $k$ free signs. Summing over an unseen sign cancels the two contributions. This proves the characterization, including the lower bound for real signed changes.
+
+\sub{An example of a smallest change}
+With $k=3$, write the first three signs as $w$ and the remaining signs as a word. In the following table each entry is the change to the number of colors in that cell. The words $y,z$ outside the first three rows are distinct.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+First three signs & Outside $y$ & Outside $z$\\\midrule
+$+++, +--, -+-, --+$ & $+1$ each & $-1$ each\\
+$---, -++, +-+, ++-$ & $-1$ each & $+1$ each\\
+\bottomrule
+\end{tabular}
+\end{center}
+The change on either column alone would alter the first three-row margin. Taken together the two columns cancel there.
+
+\head{02}{A difference of three smaller counts}
+Use $k$ free signs $w_1,\ldots,w_k$ in the first $k$ rows and one more sign $e$. On the other rows $R$ use word $y$ for $e=+1$ and word $z$ for $e=-1$, where $y\ne z$. Take every moving word once. Split them into $E,O$ according to the sign of $e\prod_i w_i$. For an arbitrary common background $X$, put $N=X+E+O$, $U=E-O$. The exterior table $P$ is $N$ projected onto $R$. Write $[y]$ for a single color of word $y$.
+
+For $h=-k,0,k$, let
+\[
+ W(h)=F_R\big(P-(k-h)[y]-(k+h)[z]\big).
+\]
+All three deletions are feasible since $2^k\ge2k$. The remaining rows need not be balanced. The result is
+\[
+ \boxed{\cur(N)=(-2)^k((k-1)!)^2\big(W(-k)+W(k)-2W(0)\big).}       \tag{1}
+\]
+
+\lead{Proof}Give each slot a commuting variable $x_{i,\pm}$ whose square is zero. Let $L(B)$ be the product over colors of $B$ of one plus the sum of the compatible slot variables. The coefficient of all variables counts injections. Put $H_y=1+\sum_{i\in R}x_{i,y_i}$ and similarly for $z$. Define $D=\prod_{i\le k}(x_{i,+}-x_{i,-})$ and $q=2^{k-1}$.
+
+For fixed outside word $y$, the difference between the products for the two parity halves of $w$ changes sign under every slot swap. It must be a multiple of $D$. Factoring out $H_y$ from each color gives that multiple as $(-1)^{k-1}(k-1)! H_y^{q-k}$. Indeed the log difference starts at degree $k$ in the first rows. In $\log(1+u)$ the all-positive term comes only from the all-positive word and contributes $(-1)^{k-1}k!/k$ before rescaling. Exponentiating preserves this leading term.
+
+For $E$ versus $O$ the roles reverse at $z$. The entire difference still alternates under every first-row swap. Its minimum-degree part in these rows is therefore the whole difference. Use the two half-differences above and the constant terms $H_y^q,H_z^q$ of the other factors. Hence
+\[
+ L(E)-L(O)=(-1)^{k-1}(k-1)!\,D H_y^qH_z^q(H_y^{-k}-H_z^{-k}).
+\]
+Take the full coefficient of $L(X)(L(E)-L(O))^2$. Since $D^2$ fills the first slots with coefficient $(-2)^k$, we obtain (1).\fin
+
+\head{03}{An exact sign test from two row types}
+First allow repeated cuts. Take $s=m$ with $a=k+2$ copies of row $A$ and $b=m-2k-2$ copies of row $C$ after the first $k$ rows. On the moving colors $A$ reads $e$ and $C$ is positive. Choose the exterior counts of the center, in the order $(++,+-,-+,--)$ on $(A,C)$, to be
+\[
+                         (r,m-r,m-r,r).
+\]
+Here $2^k\le r\le m-2^k$. Supply the remaining colors on the first $k$ rows in any balanced way, which is possible since their number is even.
+
+After (1) the four exterior counts are $(r-k+h,m-r,m-r-k-h,r)$. Every color must be used. Let $j$ be the number of $++$ colors taken by the positive $A$ slots. The $A$ slots together consume exactly $a-k=2$ colors positive in $C$. It follows that
+\[
+ \frac{W(h)}{(a!b!)^2}=\sum_{j=0}^2
+ \binom{r-k+h}{j}\binom{m-r}{a-j}
+ \binom{m-r-k-h}{2-j}\binom{r}{k+j}.                         \tag{2}
+\]
+The factorials order the chosen colors in each class of slots.
+
+\boxnote{Set $L=m-2k$ and $D=m-2r$. The sign of $\cur$ is the sign of
+\[
+                  (-1)^k\big((2k+3)D^2-L^2-2(k+1)L\big).
+\]}
+Indeed the centered difference of (2) is $k^2$ times
+\[
+ \binom{r}{k}\binom{m-r}{k}\,
+ \frac{(2k+3)D^2-L^2-2(k+1)L}{2(k+1)^2(k+2)},
+\]
+by expanding its three quadratic terms. At $m=4\cdot2^k$ the bracket is negative at $r=m/2$ and positive at $r=2^k$.
+
+\sub{Two examples with the same sixteen changed cells}
+Take $k=3$, $m=24$. Arrange the background in each exterior cell in pairs with first three signs $+++$ and $---$. Reversing these three rows interchanges the endpoints. Dividing the change from center to either endpoint by $(5!\,16!)^2$ gives $-3{,}048{,}192$ at $r=8$ and $+20{,}386{,}080$ at $r=12$.
+
+
+\sub{A distinction between two means}
+In the first example the three values in (2) at $h=-3,0,3$ are $33{,}461{,}120$, $27{,}674{,}024$ and $22{,}077{,}440$. The middle value lies above the geometric mean of the endpoints but below their arithmetic mean $27{,}769{,}280$. A log-concavity argument alone cannot decide (1). The appendix gives the exact comparison using real roots.
+
+\head{04}{Making every cut distinct}
+Fix $k\ge2$. Let $m$ tend to infinity with the same parity as $k$. Use the first $k$ rows as before. The exterior has $a=6$ rows in group $A$ and $b=m-k-a$ rows in group $C$. Both group sizes are even. Define
+\[
+   \tau=1\ \text{if $k$ is odd},\quad
+   \tau=2\ \text{if $k$ is even},\qquad H=2(\tau-1).
+\]
+Start with two provisional signs $A,C$, with the following even counts. Take $r=2^k$ or an even integer nearest $m/2$.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+$(A,C)$&$++$&$+-$&$-+$&$--$\\\midrule
+Total&$r$&$m-\tau-r$&$m-\tau-r$&$r+2\tau$\\
+Moving&$2^k$&0&$2^k$&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+On the moving words the signs are $A=e$, $C=+1$. Each provisional row has $m-\tau$ positives. Make the following changes only on the background.
+
+\lead{Shared colors}When $H=2$, reserve two pairs from $--$, one pair per group. In each group split the rows into equal halves. The rows of each half turn a different member of their group's pair positive. This adds one positive per row. When $H=0$, omit this step.
+
+\lead{Private colors}Give each $A$ row its own background color in $-+$ and turn it positive in that row alone. Give each $C$ row its own color from $+-$, using unreserved $--$ colors for the shortfall. The supplies suffice for large $m$ because $m-\tau-r-2^k\ge a$ and the total number of unreserved negative $C$ colors is $m+\tau-2H\ge b$. This restores balance.
+
+\lead{Pairing}Within each provisional class, pair private colors of the same kind and pair the remaining ordinary background colors. Class sizes are even. Pair the shared colors as reserved. When $H=2$, give the two private colors in each pair to rows from different halves of their group.
+
+Every two rows in a group differ on their private colors. Rows in different groups, and the first $k$ rows, are distinguished already on the moving words. These pair distinctions persist at either endpoint since the trade preserves the two-row margins.
+
+\head{05}{Symmetry and the exterior count}
+When $k$ is odd, give the two members of each background pair opposite constant words on the first $k$ rows. When $k$ is even, give each pair opposite signs on the first row. On the other $k-1$ rows give both members the same sign, positive on half of the pairs and negative on the rest. This is possible since the number of pairs is $m-2^k$, even in this case.
+
+Flip all first $k$ rows in the odd case and just the first row in the even case. Swap the exterior rows corresponding to paired private colors. This also exchanges the two halves of each group when shared colors occur. On the background the operation merely interchanges paired colors. On the moving words it reverses the trade. Therefore
+\[
+                         F(N+U)=F(N-U).                         \tag{3}
+\]
+In (1) it remains to determine the sign of the bracket.
+
+\sub{First fill the six rows of group A}
+Write $W(h)$ as in (1). Its provisional class sizes are
+\[
+      (r-k+h,\ m-\tau-r,\ m-\tau-r-k-h,\ r+2\tau).
+\]
+All switches remain present. For an assignment of the $2a$ labeled slots of group $A$, let $j$ count its colors provisionally positive in $C$. First consider assignments leaving both shared $C$ colors unused when they exist. The remaining number of ordinary positive $C$ colors is $m-\tau-2k-j$. Suppose $t$ shared colors go to positive $C$ slots. The number of private colors that must go to their own positive slots is
+\[
+                 p=b-(m-\tau-2k-j)-t=j+k+\tau-a-t .             \tag{4}
+\]
+A negative $p$ makes this choice impossible.
+
+\boxnote{\lead{Counting principle}After the special positive assignments, each remaining private color has at most one forbidden negative slot. These forbidden positions occupy distinct rows and columns of the assignment matrix. The number of their avoiders is consequently a partial derangement count.}
+
+This reduces a problem with $b$ different cuts to a permutation calculation. Only $a$ and $k$ are kept fixed. The growing number $b$ supplies the limit on the next page.
+
+\head{06}{Why the same factor appears in every term}
+Put $1/p!=0$ for negative $p$ and define
+\[
+ T_j=2^{-H}\sum_{t=0}^H\binom Ht\frac{1}{(j+k+\tau-a-t)!}.
+\]
+For any fixed assignment of group $A$ that leaves the shared $C$ colors available, the number of completions divided by $(b!)^2$ is
+\[
+                        \exp(-1)\,T_j+o(1).                   \tag{5}
+\]
+The error is uniform over these assignments.
+
+\lead{Proof}Choose the $t$ shared colors to go to positive slots. Each of the $H$ shared colors has $b/2$ choices on its specified side, with no collision between them. If $H=0$ the factor is one. For $p\ge0$ the number of choices of feasible private positive slots is $\binom{b-O(1)}p$, as at most $2a$ private colors are gone and at most two positive slots are occupied. Fill the remaining positive slots in $(b-p-t)!$ ways.
+
+There remain $B=b-H+t$ negative slots and $B$ colors. There are $q=B-O(1)$ disjoint forbidden positions. By inclusion--exclusion the fraction of valid permutations is
+\[
+           \sum_{i=0}^q\frac{(-1)^i}{i!}\frac{(q)_i}{(B)_i}
+                    \ \longrightarrow\ \exp(-1).
+\]
+Here $(B)_i=B!/(B-i)!$. Each fixed ratio tends to one and $1/i!$ bounds the absolute terms. The bounds on missing positions are uniform because only finitely many slots or colors are exceptional. Multiplying by $B!$ and combining all factors proves (5). If an $A$ slot consumed a shared $C$ color, the same count with fewer shared colors is still $O((b!)^2)$.\fin
+
+\sub{Keeping track of the variable $h$}
+One must control a second difference, so a leading approximation at three points alone is insufficient. In every provisional class separate the private colors by group and half, separate the shared colors, and keep the ordinary colors together. There are a bounded number of classes, for fixed $k$. Only the two ordinary $C$-positive classes change size with $h$. Within these classes all colors have identical exterior behavior.
+
+\head{07}{The sign of the limiting coefficient}
+Fix the pattern of classes assigned to the $2a$ labeled slots, including the identities of any exceptional $A$ colors. Private $C$ colors in a given class are interchangeable by permuting the corresponding $C$ rows within a half. The number of choices is a product of falling factorials of the class sizes. The completion count for this pattern is independent of $h$. Thus $W(h)$ has a polynomial expression of degree at most $2a$.
+
+Set $h=mx$, let $r/m\to\lambda$, and divide $W(mx)$ by $(b!)^2m^{2a}$. Patterns using a class of uniformly bounded size independent of $h$ in group $A$ vanish coefficientwise by (5) and its uniform bound. In the other patterns all $A$ slots use the provisional signs. For a positive $A$ slot the two class weights, according to the sign of $C$, tend to $\lambda+x$ and $1-\lambda$. For a negative $A$ slot they tend to $1-\lambda-x$ and $\lambda$. Distinctness only replaces powers by falling factorials with the same leading coefficients.
+
+With $\mathcal T(u^j)=T_j$ extended linearly, the coefficientwise limit is therefore
+\[
+ e^{-1}\mathcal T\left(
+       \big[(1-\lambda)+(\lambda+x)u\big]^a
+       \big[\lambda+(1-\lambda-x)u\big]^a\right).               \tag{6}
+\]
+Here $u$ marks the number $j$ of provisional positive $C$ colors. The expression also holds at $\lambda=0$ by polynomial continuation in $x$. A class bounded at $h=0$ but varying with $h$ is retained in this calculation.
+
+At $\lambda=0$ the $x^2$ coefficient, omitting $e^{-1}$, is
+\[
+ \binom a2 T_a-a^2T_{a+1}+\binom a2 T_{a+2}>0 .
+\]
+Indeed $T_{a+1}\le T_a/3$ since $k+\tau-t\ge2$, and $15-36/3>0$. At $\lambda=1/2$ the corresponding coefficient is
+\[
+             -a\,\mathcal T\big(u^2((1+u)/2)^{2a-2}\big)<0
+\]
+since $T_a>0$. The centered difference of $W$ divided by $2k^2(b!)^2m^{2a-2}$ tends to the $x^2$ coefficient of (6). Higher even powers vanish after scaling. Equations (1) and (3) now give opposite strict changes at the same minimum support.\fin
+
+\head{08}{Checking the 94-color example}
+Set $k=3$, $m=47$, $r=8$. Use the construction on pages 5--6 with $a=6$, $b=38$, $\tau=1$. The four provisional cell counts are $(8,38,38,10)$. All eight $++$ colors and eight of the $-+$ colors are on the moving cube. The $38$ colors in $+-$ are the private $C$ colors. Choose six of the remaining $-+$ colors as private $A$ colors. Pair as on page 5.
+
+There are 62 occupied words in the full table. Each neighbor has 55. Only the sixteen moving words change multiplicity. Every one of the $\binom{47}3=16{,}215$ three-row histograms is preserved. No ordinary four-dimensional coordinate face is full in this example.
+
+\sub{Two integer calculations}
+The first computation places the first six slots directly. Process one color at a time. It can be unused in these slots or fill one compatible unfilled slot. Track the occupied slots and numbers used from the four cells, splitting $-+$ by private status. For each full six-slot state complete the remaining rows by expanding the $A$ switches and counting forbidden positions in $C$.
+
+The second computation uses just $W(-3),W(0),W(3)$ on exterior rows. For an independent check on each $W$, expand every private change as the positive slot variable minus the negative one, added to the original color factor. After fixing the correction terms, only two ordinary row types remain. Count by choosing which colors supply the remaining $A$ slots and ordering both sets of slots. The three resulting integers agree with the first exterior procedure.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Rows & $r$ & $\operatorname{sgn}\cur$ & $(F(N+U)-F(N))/F(N)$\\\midrule
+23&8&$+$&$+1.0121\cdot10^{-8}$\\
+45&8&$+$&$+1.2644\cdot10^{-12}$\\
+47&8&$-$&$-5.1040\cdot10^{-14}$\\
+47&24&$+$&$+1.7109\cdot10^{-11}$\\
+49&8&$-$&$-6.2134\cdot10^{-13}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At $m=47,r=24$ the provisional sizes are $(24,22,22,26)$. Use 22 private $C$ colors in $+-$ and 16 in $--$. This changes the background and leaves the trade fixed. The two backgrounds need not have the same margins as each other. Within each background all three tables agree on the triple margins. Ratios alone are rounded. The 119-digit counts are recorded as integers in \texttt{same\_size.json}.
+
+\head{09}{What this reduces}
+Let $B$ be a proposed lower bound for $F$ using only margins through order $k$. It is fixed on each trade considered here. For the two-word construction on page 3, the exterior table is fixed along the entire feasible line. Thus (1) is a constant second difference there.
+
+\sub{A test for excluding a candidate minimum}
+Look for two full parallel $k$-dimensional faces at exterior words $y,z$. Take the ordinary alternating change on one and its negative on the other. Compute the three exterior counts in (1). If the resulting second difference is negative, at least one neighbor has a smaller count. Continuing to a better endpoint of the integer interval removes at least one occupied word without restoring a missing one. A counterexample to $F\ge B$ stays a counterexample.
+
+This applies to $k=3$ and the pair and triple bound discussed in the accompanying notes. A single five-dimensional coordinate face would require 32 occupied words. The present test uses only sixteen. It asks for a numerical sign check, and page 4 explains why this condition matters.
+
+\boxnote{\lead{What is sharp}Sixteen is the least possible number of changed cells for a nonzero exchange preserving all triple margins. The lower bound does not apply to moves that preserve only selected statistics, or to moves that directly decrease the difference between the two sides of an inequality.}
+
+\sub{Limits and reproduction}
+A positive second difference does not imply that both neighbors are larger without an additional condition such as (3). For example, in (2) with $k=2,m=16,r=4$ and opposite constant background pairs, the two changes divided by $(4!\,10!)^2$ are $-554{,}264$ and $574{,}680$. The second difference is positive.
+
+The unrestricted pair and triple lower bound remains open. The asymptotic theorem asserts existence for sufficiently large $m$ and gives no optimal threshold. The scripts in \texttt{exact/} contain the integer checks. The proofs on pages 2--8 are independent of these calculations.
+
+\sub{Relation to earlier work}
+For integer entries of unit magnitude each side of this trade has $2^k$ elements. The minimum-volume description for binary trades is given in [1, Lemma 4]. We have supplied the support argument because the distinction between a repeated row on the moving colors and a repeated cut on the whole table is essential here.
+
+{\small [1] E. Ghorbani, S. Kamali, G. B. Khosrovshahi and D. S. Krotov, \emph{On the volumes and affine types of trades}, Electronic Journal of Combinatorics 27 (2020), P1.29. See \href{https://arxiv.org/abs/1810.02296}{arXiv:1810.02296}, Lemma 4.\par}
+\head{A}{The three counts as coefficients of one polynomial}
+The sign test in (1) has an interpretation in terms of real roots. This appendix is independent of the construction on pages 5--8.
+
+\lead{From injections to permutations}Allow every integer $-k\le h\le k$ in $W(h)$. Remove $2k$ colors of each type $y,z$ from $P$, leaving a table $B$. To recover $W(j-k)$ add back $j$ colors of type $y$ and $2k-j$ of type $z$. The exterior has $2(s-k)$ slots. Append $d=2(m-s)$ labeled slots accepting every color, so that there are $D=2(m-k)$ slots altogether. Each injection extends to exactly $d!$ permutations.
+
+For each color $c$ let $a_c$ indicate its compatible slots, including the appended slots. With ordinary variables and directional derivatives, form
+\[
+ Q(u,v)=\left.\left(\prod_{c\in B}\partial_{a_c}\right)
+                 \prod_{i=1}^{D}x_i\right|_{x=u a_y+v a_z}.
+\]
+Each derivative assigns one distinct slot to a fixed color. Each remaining factor specifies the type of a color to be added. Ordering the added colors within each type gives
+\[
+              [u^j v^{2k-j}]Q=\frac{d!\, W(j-k)}{j!\,(2k-j)!}.       \tag{7}
+\]
+Thus the same coefficient rule applies even when some colors can go unused.
+
+\sub{Why the roots are real}
+A product of variables is nonzero if they all have positive imaginary parts. Nonnegative directional derivatives preserve this property or give the zero polynomial. To see this for the homogeneous polynomials with nonnegative coefficients here, first take a strictly positive direction $a$. At such a point $x$, the polynomial $f(x+ta)$ has full degree and all its roots strictly below the real axis. For positive degree its logarithmic derivative at zero is a sum of numbers with strictly negative imaginary parts. Hence the derivative is nonzero.
+
+Pass to nonnegative directions by a limit. A coefficientwise limit of bounded degree preserves nonvanishing or is identically zero. Otherwise restrict to a complex line from an interior zero to a nonzero point. On a small disk about the zero, continuity of roots gives a contradiction. The same limit permits zero coordinates in the substitution and the specialization $v=1$.
+
+Consequently $Q(u,1)$ is zero or has only real, nonpositive roots, by conjugation and positivity of its coefficients. If $W(-k)W(k)>0$ it has degree $2k$, and
+\[
+                Q(u,v)=Q(0,1)\prod_{i=1}^{2k}(v+e^{\ell_i}u)
+             \quad\text{for real }\ell_i .
+\]
+
+\head{B}{Which way does the arithmetic mean move?}
+Write $A=W(-k)$, $B_0=W(0)$ and $C=W(k)$. Suppose $AC>0$. Let $\mu$ be the mean of the $2k$ logarithms $\ell_i$ on page 11. Draw a uniform $k$-subset $S$ of their indices and set $Z=\sum_{i\in S}(\ell_i-\mu)$. Complementation changes $Z$ to $-Z$. Equation (7) gives
+\[
+ \frac{A+C}{2\sqrt{AC}}=\cosh(k\mu),\qquad
+ \frac{B_0}{\sqrt{AC}}=\E\cosh Z .
+\]
+The right-hand identity follows by averaging the products of $k$ factors and dividing by $\exp(k\mu)$. In particular $B_0\ge\sqrt{AC}$, also true when an endpoint vanishes.
+
+\boxnote{A common shift of the logarithms changes only the first expression. Their centered spread controls the second. The bracket in (1) is negative exactly when $\cosh(k\mu)<\E\cosh Z$. A shift here is a polynomial operation. Its realization by a balanced table is a separate question.}
+
+\sub{A sharp bound for the spread}
+Put $\sigma^2=\E Z^2$. Using the probabilities of including one and two fixed indices gives
+\[
+ \sigma^2=\frac{k}{2(2k-1)}\sum_i(\ell_i-\mu)^2,\qquad
+                      \E\cosh Z\ge\cosh\sigma .
+\]
+Indeed $x\mapsto\cosh\sqrt{x}$ is strictly convex on $[0,\infty)$ by its power series. Thus $|k\mu|<\sigma$ suffices for a negative bracket.
+
+Equality in the spread bound holds exactly when all but at most one logarithm coincide. Such a list has constant $|Z|$. Conversely, suppose $|Z|$ is constant and $\ell_i\ne\ell_j$. For every $(k-1)$-subset avoiding $i,j$, adjoining $i$ or $j$ gives two distinct opposite sums with a fixed difference. Thus all those $(k-1)$-subsets have the same sum. A one-index exchange shows all entries outside $i,j$ coincide. If both exceptional entries differed from this common value, repeating the argument with $i$ and an ordinary index would contradict it, since $k\ge2$.\fin
+
+\sub{An integer test without root finding}
+The sign of the bracket equals the sign of $(A-C)^2-4(B_0^2-AC)$, by factoring the difference of squares. This also covers zero endpoints. At 94 colors, $(A-C)^2/[4(B_0^2-AC)]$ is about $1.00430$ for $r=8$ and $0.02155$ for $r=24$. The negative prefactor for $k=3$ gives the two directions on page 9.
+
+\end{document}

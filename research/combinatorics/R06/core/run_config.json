@@ -1,0 +1,14 @@
+{
+  "scope": "eight exceptional colors, exact fixed-slack support certificate",
+  "mode": "exhaustive integer and rational verification",
+  "seed": null,
+  "compile": "g++ -O3 -std=c++17 -DPOSITIVES={b} check_core.cpp -o {out}/check{b}",
+  "positive_count": [2,3,4],
+  "support_sizes": [4,5,6,7,8],
+  "sample_slack": "0 through 13-b inclusive",
+  "sample_half_size": "d+r, 0<=r<=t, including formal polynomial continuation",
+  "outputs": ["core2.csv", "core3.csv", "core4.csv", "audit.json"],
+  "audit": "python3 audit.py",
+  "direct_matching": [[4,4],[5,4],[5,5]],
+  "replay_output": "new mktemp -d directory as in CORE.md"
+}

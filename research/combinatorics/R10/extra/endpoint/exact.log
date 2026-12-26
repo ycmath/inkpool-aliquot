@@ -1,0 +1,29 @@
+Config m=4..10, exhaustive grouped incidence masks with DP cross-check, seed=None, outputs groups4.dat..groups10.dat and exact.log
+m 10 Qmax numerator 887 Rmax 11
+rows 143 columns 2763 pairs 1879
+m 10 pairs 2534103
+m 9 Qmax numerator 653 Rmax 11
+rows 113 columns 2256 pairs 1329
+m 9 pairs 1121442
+m 8 Qmax numerator 469 Rmax 11
+rows 109 columns 2005 pairs 1472
+m 8 pairs 1073683
+m 7 Qmax numerator 332 Rmax 13
+rows 85 columns 2001 pairs 2567
+m 7 pairs 193841714
+m 6 Qmax numerator 232 Rmax 12
+rows 64 columns 978 pairs 1929
+m 6 pairs 92373748
+m 5 Qmax numerator 129 Rmax 10
+rows 18 columns 139 pairs 172
+m 5 pairs 51950
+m 4 Qmax numerator 62 Rmax 7
+rows 11 columns 47 pairs 42
+m 4 pairs 538
+m 10 qstar 887 all 2534103 Q 592340 reference 592329 nonexceptional 592329 afterVDW 55396 permanent 46 failures 0
+m 9 qstar 653 all 1121442 Q 282536 reference 282526 nonexceptional 282526 afterVDW 12339 permanent 3 failures 0
+m 8 qstar 469 all 1073683 Q 163413 reference 163221 nonexceptional 163221 afterVDW 3663 permanent 35 failures 0
+m 7 qstar 332 all 193841714 Q 176626 reference 175197 nonexceptional 175197 afterVDW 1103 permanent 11 failures 0
+m 6 qstar 232 all 92373748 Q 4911377 reference 782704 nonexceptional 782704 afterVDW 599 permanent 599 failures 0
+m 5 qstar 129 all 51950 Q 51950 reference 9747 nonexceptional 9747 afterVDW 874 permanent 874 failures 0
+m 4 qstar 62 all 538 Q 538 reference 146 nonexceptional 146 afterVDW 146 permanent 146 failures 0

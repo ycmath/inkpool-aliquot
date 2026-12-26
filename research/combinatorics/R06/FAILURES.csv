@@ -1,0 +1,12 @@
+hypothesis,status,witness,consequence
+"Every proper sign histogram suffices for full F","false","4 rows and 12 colors, 110880 versus 111024","Retain absolute signed single-choice sum"
+"Any changed full parity must change F","false","4 rows, 16 colors, two copies of E and two copies of O give 2614336 each","Square H before comparing"
+"At fixed pair margins all hidden directions have one curvature sign","false","4 rows 16 colors, +288 versus -1312","Separate the top moment and the Gram block"
+"An odd face always gives strictly negative curvature with arbitrary background","false","margins/faces.json, empty background and nonempty exterior","Use existence of a reduced minimizer when outside completions vanish"
+"Short ordinary cycles force small observation order","false","ladder t=4, cycles of length at most 4 generate ordinary cycle space but threshold 12","Use local character columns"
+"All zero-sum character lists give nonzero moments for every finite abelian group","false","cyclic order 6, indices 1 2 4 5","Require prime power for the valuation proof"
+"Rank loss equals number of incompatible cycles","false","oriented path at all active special vertices, rank loss 1 for arbitrary length","Count independent constraints"
+"Pair interactions can always be discarded","false","graph/RANK_LOSS.md, interacting pair example","Retain the polar correction"
+"Penultimate support correction never has a negative cubic term","false","core/TOP.md, n=5 and b=2, correction -1/10","Keep the signed term"
+"Eight varying colors cover independently reversible outside pairs","scope gap","Outside reversals may change many signs","General triple lower bound remains open"
+"Replay launcher stayed immutable during first assembled run","operational issue","Edit while bash was reading the script caused a trailing parse error after comparisons","Recheck all outputs using a separate fixed input directory and run face examples separately"

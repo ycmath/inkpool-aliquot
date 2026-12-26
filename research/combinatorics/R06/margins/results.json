@@ -1,0 +1,493 @@
+{
+  "additional_checks": [
+    {
+      "F_minus": 32,
+      "F_plus": 36,
+      "H_X": -4,
+      "H_minus": -2,
+      "H_plus": -6,
+      "common": [
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "gap": 4,
+      "n": 7,
+      "q": 1,
+      "s": 2
+    },
+    {
+      "F_minus": 240,
+      "F_plus": 232,
+      "H_X": 4,
+      "H_minus": 8,
+      "H_plus": 0,
+      "common": [
+        2,
+        1,
+        2,
+        1,
+        2
+      ],
+      "gap": -8,
+      "n": 9,
+      "q": 2,
+      "s": 2
+    },
+    {
+      "F_minus": 480,
+      "F_plus": 468,
+      "H_X": 4,
+      "H_minus": 10,
+      "H_plus": -2,
+      "common": [
+        3,
+        2,
+        3,
+        2,
+        3
+      ],
+      "gap": -12,
+      "n": 11,
+      "q": 3,
+      "s": 2
+    },
+    {
+      "F_minus": 1986,
+      "F_plus": 1954,
+      "H_X": 16,
+      "H_minus": 8,
+      "H_plus": 24,
+      "common": [
+        1,
+        4,
+        1,
+        0,
+        1,
+        4
+      ],
+      "gap": -32,
+      "n": 10,
+      "q": 1,
+      "s": 3
+    },
+    {
+      "F_minus": 41416,
+      "F_plus": 41384,
+      "H_X": 8,
+      "H_minus": -8,
+      "H_plus": 24,
+      "common": [
+        2,
+        5,
+        2,
+        1,
+        2,
+        5
+      ],
+      "gap": -32,
+      "n": 14,
+      "q": 2,
+      "s": 3
+    },
+    {
+      "F_minus": 217194,
+      "F_plus": 217290,
+      "H_X": -16,
+      "H_minus": -40,
+      "H_plus": 8,
+      "common": [
+        3,
+        6,
+        3,
+        2,
+        3,
+        6
+      ],
+      "gap": 96,
+      "n": 18,
+      "q": 3,
+      "s": 3
+    },
+    {
+      "F_minus": 949520,
+      "F_plus": 949664,
+      "H_X": -24,
+      "H_minus": 24,
+      "H_plus": -72,
+      "common": [
+        1,
+        4,
+        9,
+        0,
+        9,
+        4,
+        1
+      ],
+      "gap": 144,
+      "n": 15,
+      "q": 1,
+      "s": 4
+    },
+    {
+      "F_minus": 88783104,
+      "F_plus": 88782432,
+      "H_X": 56,
+      "H_minus": 152,
+      "H_plus": -40,
+      "common": [
+        2,
+        5,
+        10,
+        1,
+        10,
+        5,
+        2
+      ],
+      "gap": -672,
+      "n": 23,
+      "q": 2,
+      "s": 4
+    },
+    {
+      "F_minus": 1316837952,
+      "F_plus": 1316837520,
+      "H_X": 24,
+      "H_minus": 168,
+      "H_plus": -120,
+      "common": [
+        3,
+        6,
+        11,
+        2,
+        11,
+        6,
+        3
+      ],
+      "gap": -432,
+      "n": 31,
+      "q": 3,
+      "s": 4
+    },
+    {
+      "F_minus": 7145597744,
+      "F_plus": 7145601200,
+      "H_X": -144,
+      "H_minus": -528,
+      "H_plus": 240,
+      "common": [
+        1,
+        4,
+        9,
+        16,
+        25,
+        4,
+        17,
+        0
+      ],
+      "gap": 3456,
+      "n": 24,
+      "q": 1,
+      "s": 5
+    },
+    {
+      "F_minus": 3332388647008,
+      "F_plus": 3332388643168,
+      "H_X": 80,
+      "H_minus": -688,
+      "H_plus": 848,
+      "common": [
+        2,
+        5,
+        10,
+        17,
+        26,
+        5,
+        18,
+        1
+      ],
+      "gap": -3840,
+      "n": 40,
+      "q": 2,
+      "s": 5
+    },
+    {
+      "F_minus": 133684443242064,
+      "F_plus": 133684443231696,
+      "H_X": 144,
+      "H_minus": -1008,
+      "H_plus": 1296,
+      "common": [
+        3,
+        6,
+        11,
+        18,
+        27,
+        6,
+        19,
+        2
+      ],
+      "gap": -10368,
+      "n": 56,
+      "q": 3,
+      "s": 5
+    }
+  ],
+  "curvature_s_2even_mixed_2odd_delta": [
+    [
+      2,
+      4,
+      2,
+      4,
+      2
+    ],
+    [
+      3,
+      448,
+      464,
+      448,
+      -16
+    ],
+    [
+      4,
+      2614336,
+      2614048,
+      2614336,
+      288
+    ],
+    [
+      5,
+      267757125632,
+      267757134848,
+      267757125632,
+      -9216
+    ],
+    [
+      6,
+      422076914253205504,
+      422076914252744704,
+      422076914253205504,
+      460800
+    ]
+  ],
+  "histogram_checks": [
+    {
+      "balanced_histograms": 1,
+      "common_size": 0,
+      "different": 0,
+      "max_abs_gap": 0,
+      "s": 2
+    },
+    {
+      "balanced_histograms": 2,
+      "common_size": 2,
+      "different": 2,
+      "max_abs_gap": 2,
+      "s": 2
+    },
+    {
+      "balanced_histograms": 3,
+      "common_size": 4,
+      "different": 2,
+      "max_abs_gap": 4,
+      "s": 2
+    },
+    {
+      "balanced_histograms": 4,
+      "common_size": 6,
+      "different": 4,
+      "max_abs_gap": 6,
+      "s": 2
+    },
+    {
+      "balanced_histograms": 5,
+      "common_size": 8,
+      "different": 4,
+      "max_abs_gap": 8,
+      "s": 2
+    },
+    {
+      "balanced_histograms": 6,
+      "common_size": 10,
+      "different": 6,
+      "max_abs_gap": 10,
+      "s": 2
+    },
+    {
+      "balanced_histograms": 1,
+      "common_size": 0,
+      "different": 0,
+      "max_abs_gap": 0,
+      "s": 3
+    },
+    {
+      "balanced_histograms": 4,
+      "common_size": 2,
+      "different": 0,
+      "max_abs_gap": 0,
+      "s": 3
+    },
+    {
+      "balanced_histograms": 12,
+      "common_size": 4,
+      "different": 2,
+      "max_abs_gap": 16,
+      "s": 3
+    },
+    {
+      "balanced_histograms": 28,
+      "common_size": 6,
+      "different": 8,
+      "max_abs_gap": 16,
+      "s": 3
+    },
+    {
+      "balanced_histograms": 57,
+      "common_size": 8,
+      "different": 22,
+      "max_abs_gap": 32,
+      "s": 3
+    },
+    {
+      "balanced_histograms": 1,
+      "common_size": 0,
+      "different": 0,
+      "max_abs_gap": 0,
+      "s": 4
+    },
+    {
+      "balanced_histograms": 8,
+      "common_size": 2,
+      "different": 0,
+      "max_abs_gap": 0,
+      "s": 4
+    },
+    {
+      "balanced_histograms": 60,
+      "common_size": 4,
+      "different": 20,
+      "max_abs_gap": 144,
+      "s": 4
+    },
+    {
+      "balanced_histograms": 328,
+      "common_size": 6,
+      "different": 328,
+      "max_abs_gap": 432,
+      "s": 4
+    },
+    {
+      "balanced_histograms": 1,
+      "common_size": 0,
+      "different": 0,
+      "max_abs_gap": 0,
+      "s": 5
+    },
+    {
+      "balanced_histograms": 16,
+      "common_size": 2,
+      "different": 0,
+      "max_abs_gap": 0,
+      "s": 5
+    },
+    {
+      "balanced_histograms": 336,
+      "common_size": 4,
+      "different": 0,
+      "max_abs_gap": 0,
+      "s": 5
+    }
+  ],
+  "minimum_witnesses": [
+    {
+      "F_minus": 2,
+      "F_plus": 4,
+      "H_X": -2,
+      "H_minus": 0,
+      "H_plus": -4,
+      "common": [
+        0,
+        3
+      ],
+      "gap": 2,
+      "n": 4,
+      "q": 1,
+      "s": 2
+    },
+    {
+      "F_minus": 464,
+      "F_plus": 448,
+      "H_X": 8,
+      "H_minus": 0,
+      "H_plus": 16,
+      "common": [
+        0,
+        3,
+        5,
+        6
+      ],
+      "gap": -16,
+      "n": 8,
+      "q": 1,
+      "s": 3
+    },
+    {
+      "F_minus": 111024,
+      "F_plus": 110880,
+      "H_X": 24,
+      "H_minus": 72,
+      "H_plus": -24,
+      "common": [
+        0,
+        15,
+        0,
+        15
+      ],
+      "gap": -144,
+      "n": 12,
+      "q": 1,
+      "s": 4
+    },
+    {
+      "F_minus": 2889096976,
+      "F_plus": 2889098128,
+      "H_X": -48,
+      "H_minus": -432,
+      "H_plus": 336,
+      "common": [
+        0,
+        15,
+        23,
+        24,
+        0,
+        31
+      ],
+      "gap": 1152,
+      "n": 22,
+      "q": 1,
+      "s": 5
+    },
+    {
+      "F_minus": 371552276503168,
+      "F_plus": 371552276589568,
+      "H_X": -720,
+      "H_minus": 3120,
+      "H_plus": -4560,
+      "common": [
+        0,
+        63,
+        0,
+        63,
+        0,
+        63
+      ],
+      "gap": 86400,
+      "n": 38,
+      "q": 1,
+      "s": 6
+    }
+  ],
+  "total": 873
+}

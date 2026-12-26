@@ -1,0 +1,521 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=14pt,headsep=10mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,hyperref}
+\definecolor{ink}{HTML}{173449}
+\definecolor{sea}{HTML}{145984}
+\definecolor{pale}{HTML}{EEF5FA}
+\hypersetup{pdftitle={Four uniform margins and a fifth parity constraint},pdfauthor={Won Chul Yang, working draft},colorlinks=true,linkcolor=sea,urlcolor=sea}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.17}
+\setlength{\emergencystretch}{1.4em}
+\makeatletter
+\def\ps@note{\def\@oddhead{\small\sffamily\color{sea}COMBINATORICS\quad / \quad RESEARCH NOTE 10\hfil\color{ink}Balanced cuts}
+\def\@oddfoot{\small\sffamily\color{ink}Working draft\quad\textperiodcentered\quad 24 December 2026\hfil\color{sea}\thepage}
+\let\@evenfoot\@oddfoot\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{note}
+\newcommand{\head}[2]{\newpage\pdfbookmark[1]{#2}{p#1}{\color{sea}\sffamily\bfseries #1\par}\vspace{1mm}{\color{ink}\sffamily\LARGE\bfseries #2\par}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{1.5mm}{\sffamily\bfseries\large\color{sea}#1}\par\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par}
+\newcommand{\E}{\mathbb E}
+\newcommand{\fin}{\hfill\(\square\)}
+\linespread{1.11}\begin{document}
+
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\bin}[1]{\binom{s}{#1}}
+\newcommand{\parity}{\chi_{[s]}}
+\newcommand{\unif}{\mathbb U}
+\newcommand{\PR}{\mathbb P}
+\pdfbookmark[1]{The question}{front}
+{\color{sea}\sffamily\bfseries MATCHINGS ACROSS BALANCED CUTS\par}
+\vspace{3mm}
+{\color{ink}\sffamily\fontsize{25}{29}\selectfont\bfseries
+Four uniform margins and\\a fifth parity constraint\par}
+\vspace{2mm}
+{\color{sea}\sffamily Research draft for Won Chul Yang \quad / \quad 24 December 2026\par}
+\vspace{4mm}
+
+Split the same $2m$ colors into two equal halves in each of $s$ rows. Pick one color from each half in each row, using no color twice. How close can the number of choices come to its lower estimate from pairs and triples of rows?
+
+Consider five rows and $16\mid m$. Each color carries a word of five signs recording its sides. Compare two tables with equal column counts.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Table & Words used & Copies of each word\\
+\midrule
+Independent & All 32 words & $m/16$\\
+Even parity & The 16 words with product $+1$ & $m/8$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Any four rows give exactly the same histogram in both tables. Nevertheless the second table has \emph{fewer} matchings. The difference in raw counts is precisely $36m^2$. Section 02 gives a direct calculation.
+
+
+\boxnote{\textbf{Main result.} Fix $s\ge5$ and let $m$ be sufficiently large in terms of $s$. Every minimizer of the normalized remainder has every four-row restriction individually optimal. Among these tables the next choice maximizes, up to $O_s(1/m)$, the sum of squares of the five-row correlations.}
+
+When $8\mid m$, the first condition makes any four signs independent and fair. The second condition favors exact dependencies among five signs. For $s=5,6,7$ and $2^{s-2}\mid m$, we classify all minimizers for sufficiently large $m$. At seven rows a second family ties a single parity constraint. It selects one of two signs according to whether two other signs agree. At eight rows two distance counts show that the largest attainable sum of squares doubles from one to two (Appendices C and D).
+
+\sub{How to read the proof}
+Sections 01--03 introduce the count and state the sharp four-row formula. Sections 04--06 prove that formula, with an integer certificate at small sizes. Sections 07--11 prove the fixed-$s$ theorem and classify the first three cases. Section 12 separates related finite-size results and a consequence using the earlier density theorem. All minimizations exclude the zero-remainder families defined on the next page.
+
+\head{01}{The count and its normalization}
+Let $4\le s\le m$. The signs $a_i(c)\in\{-1,1\}$ satisfy $\sum_{c=1}^{2m}a_i(c)=0$. Reversing a row changes no count. Rows have labels and repetitions are allowed. Put $I=[s]$. On $J\subseteq I$ let $F_J$ count injections of the slots $(i,+),(i,-)$ into colors of the required signs. With falling factorials write
+\[
+ f_J=\frac{F_J}{(m)_{|J|}^2},\qquad
+ \mu_S=\frac12\sum_c\prod_{i\in S}a_i(c),\qquad p_{ij}=\mu_{\{i,j\}}.
+\]
+The empty moment is $m$ and the singleton moments vanish. The product of the remaining half-sizes is maximal when equal, so $f_J\le1$. Equality holds for identical rows. With reversal allowed, the exchange distance is $d_{ij}=(m-|p_{ij}|)/2$. Put $h_{ij}=(m^2-p_{ij}^2)/2$. Of the $m^2$ choices at $i$, exactly $h_{ij}$ leave just $(m-1)^2-1$ choices at $j$. The others leave $(m-1)^2$.
+\[
+ Q_J=\sum_{i<j\text{ in }J}\frac{h_{ij}}{m^2(m-1)},\quad
+ H_J=Q_J+(m-|J|+1)(f_J-1),\quad
+ G_I=H_I-\sum_{\substack{L\subset I\\|L|=3}} H_L .
+\]
+Thus $H_J=0$ through size two. The question $G_I\ge0$ asks whether
+\[
+ f_I\ge 1-\frac{Q_I-\sum_{|L|=3}H_L}{m-s+1}.
+\]
+\lead{Zero cases}Call a list exceptional if all but at most one row agree up to reversal, or if there are just two row types at distance one. Then $H$ vanishes on every sublist. Indeed after $q$ copies of one cut, the numbers used in the halves of a cut at distance one differ from $q$ by at most one. Imbalance occurs with probability $2q(m-q)/m^2$ by the two exchanged colors. In that event $p$ copies of the new cut incur normalized loss $p/[(m-q)(m-q-p+1)]$ by cancellation of factorials. For a single outlier used first, the same argument uses $q=1$ and probability $h_{ij}/m^2$.
+
+\lead{Scale}For a quartet $L$, sum over its three partitions into two pairs. Define
+\[
+ D_L=\sum_{ij\mid kl}d_{ij}d_{kl},\qquad
+ W_I=\sum_{\substack{|L|=4\\ L\text{ nonexceptional}}}D_L,\qquad
+ R_I=\frac{m^2(m)_3}{W_I}G_I .
+\]
+Each nonexceptional list contains a nonexceptional quartet. Use three types or two copies each of two types at distance at least two. Two disjoint positive distances then exist, so $W_I>0$. We minimize $R_I$ over these lists. The normalization keeps the problem meaningful even as many rows approach one another.
+
+
+\head{02}{Why the fifth moment has a negative sign}
+Set $g(U)=(m-|U|+1)(f_U-1)$. On $T$ of size $t\ge2$ let
+\[
+ K_T=(m)_{t-1}\sum_{U\subseteq T}(-1)^{t-|U|}g(U),\qquad J_T=(m)_t K_T .
+\]
+The pair and triple corrections remove the terms of sizes two and three in subset inversion. Consequently
+\[
+ G_I=\sum_{t=4}^s\frac{\sum_{|T|=t}K_T}{(m)_{t-1}} .                    \tag{1}
+\]
+To evaluate $J_T$, give an ordered pair of colors $c,d$ in row $i$ weight $(1-a_i(c)a_i(d))/4$. Its two orders count a crossing once. Let
+\[
+ B_U=(-1/4)^u\sum_{\phi\ {\rm injective}}
+      \prod_{i\in U} a_i(\phi(i,1))a_i(\phi(i,2)),\qquad u=|U|,
+\]
+where the slots are now unrestricted. Expanding the weights on $V$ gives $F_V=\sum_{U\subseteq V}(m-u)_{v-u}(m-u-1/2)_{v-u}B_U$, with $v=|V|$. Thus
+\[
+ J_T=\sum_{U\subseteq T}\beta_{t-u}(m-u)_{t-u}B_U,\qquad
+ \beta_j=\prod_{k=0}^{j-1}(k-3/2).                                   \tag{2}
+\]
+Indeed with $r=t-u$, $b=m-u$ the remaining factor is
+$\sum_{k=0}^r\binom rk(-1)^{r-k}(b-k+1)_{r-k}(b-1/2)_k
+=(r-5/2)_r=\beta_r$ by the falling factorial binomial formula.
+
+\lead{Cycle rule}Expand distinctness by summing signed permutations of the slots, requiring equal colors on each cycle. For any repeated color the signs cancel by a transposition. A cycle on a given block $C$ has combined weight
+\[
+ (-1)^{|C|-1}(|C|-1)!\,2\mu_{S(C)},
+\]
+where $S(C)$ contains the rows occurring oddly in $C$. Singletons vanish. This rule also gives a recursion by forming the block of the first unused slot.
+
+\lead{Five rows}When moments of sizes one to four vanish, the only nonconstant moment term uses two blocks each meeting every row once. There are $2^4$ partitions, each with two factors $2\cdot4!\,\mu_I$. Thus the term is
+\[
+ (-1/4)^5\,2^4(2\cdot4!)^2\mu_I^2=-36\mu_I^2 .
+\]
+The coefficient of $F_I$ in $J_I$ is one. All proper subcounts agree in the opening example, proving the exact difference there.
+
+
+\head{03}{The exact four-row minimum}
+On four rows let $z_i=\mu_{[4]\setminus\{i\}}$, $w=\mu_{[4]}$, $J=J_{[4]}$ and $D=4D_{[4]}$. Put $\epsilon=m\bmod2$ and, for odd $m$, $\sigma=(-1)^{(m-1)/2}$. Define
+\[
+ B_0=7m^4-36m^3+18m^2,\qquad t_m=\frac{B_m}{3(m-\epsilon)^2},
+\]
+\[
+ B_m=B_0+
+ \begin{cases}
+ 16(4m+6)\one_{m\equiv2\pmod4}+18\,\dist(m,8\mathbb Z)^2,&m\text{ even},\\
+ -6m^2+(72-16\sigma)m-39+18k_m,&m\text{ odd},
+ \end{cases}
+\]
+where $k_m=0,4,16,4$ for residues $1,3,5,7$ modulo eight, respectively.
+
+\boxnote{\textbf{Theorem 1.} For every $m\ge4$ the minimum over nonexceptional four-row tables is
+\[
+ r_4(m)=\min R_{[4]}=\frac{m^2}{(m)_4}\min\frac{4J}{D}
+                    =\frac{m^2}{(m)_4}t_m>0 .
+\]
+The following conditions characterize equality up to reversing rows.}
+\begin{center}
+\begin{tabular}{@{}clll@{}}
+\toprule
+$m\bmod 8$ & All $p_{ij}$ & All $|z_i|$ & Fourth moment $w$\\
+\midrule
+0 & 0 & 0 & 0\\
+2, 6 & 0 & 2 & closest to zero in $-m-\sum_i z_i+8\mathbb Z$\\
+4 & 0 & 0 & $-4$ or $4$\\
+1 & $1$ & 0 & 1\\
+3 & $-1$ & 0 & 3\\
+5 & $1$ & 0 & $-3$ or $5$\\
+7 & $-1$ & 0 & $-1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For a word $x\in\{\pm1\}^4$ write $\chi_S(x)=\prod_{i\in S}x_i$. Orthogonality of these functions gives its exact multiplicity
+\[
+ n(x)=\frac18\left(m+\sum_{i<j}p_{ij}x_ix_j+
+                 \sum_i z_i\chi_{[4]\setminus\{i\}}(x)+w\chi_{[4]}(x)\right). \tag{3}
+\]
+Integrality is already encoded in the table. Indeed every all-positive marginal on a subset $S$ has count $2^{1-|S|}\sum_{U\subseteq S}\mu_U$. These are integers by the indicated congruences, and inclusion-exclusion gives the remaining cells. Nonnegativity is immediate for $m\ge 12$ and is checked below for smaller $m$. Thus all the stated choices occur.
+
+
+\head{04}{A bound before choosing any signs}
+Let $C$ be the matrix with diagonal $m$ and off-diagonal $p_{ij}$. For each pairing $P=ij\mid kl$ put $c=|p_{ij}|$, $d=|p_{kl}|$, ordering so $c\ge d$. Define
+\[
+ a=(m-c)/2,\quad b=(m-d)/2,\quad n=c+d,\quad
+ A=4ab,\quad B=A(m+c)(m+d).
+\]
+Thus $\sum_P A=D$. Applying the block recursion in Section 02 to sets of at most eight slots gives the identity below. An exact symbolic verification is in \texttt{checks/identity.py}.
+\[
+\begin{aligned}
+ 4J={}&3\sum_P B-2\det C-12\sum_P\left[m^3-m(c^2+d^2)+p_{ij}p_{kl}w\right]\\
+ &+6\sum_P(m^2-c^2-d^2+w^2)+Z,\\
+ Z={}&(4m+6)\sum_i z_i^2-8\sum_{i<j}p_{ij}z_i z_j .                   
+\end{aligned}\tag{4}
+\]
+Orient the two pairs separately to have nonnegative pair moments. The fourth moment in that orientation is $w'=m-2(a+b)+2j$, where $j$ counts colors disagreeing in both pairs. Hence $0\le j\le 2a$. The cubic bracket is $A(m+n)+2cdj$. The next bracket is nonnegative since $|w'|\ge\max(0,n-m)$ and $c,d\le m$. Gram projection gives $\det C\le\min_P B$.
+
+\sub{Controlling the triple terms}
+For any pairing the diagonal of $Z$ covers its two edge terms by $2|xy|\le x^2+y^2$. A triple containing a pair of distance $a$ has moment of absolute value at most $2a$. Indeed, orient the pair to agree except on $2a$ colors and use balance of the third row. Each of the four cross edges therefore has $|z_i z_j|\le4ab$. With $X=\sum_P n$ we obtain
+\[
+ Z\ge-32\min_P ab(X-n)\ge-\frac{64}{3}\sum_P abn .
+\]
+For the second step multiply the minimum by $\sum_P n/(X-n)\ge3/2$ by convexity. A zero denominator gives a zero minimum directly.
+
+\boxnote{Consequently, writing $B_*=\min_P B$, we have
+\[
+ 4J\ge\sum_P\left[A\left(\tfrac73(m+c)(m+d)-12m-\tfrac{52}3n\right)
+         -24cdj\right]+\tfrac23\sum_P(B-B_*).                         \tag{5}
+\]
+The input to this bound consists of three unordered pairs of distances and three overlap counts. Replacing $j$ by $2a$ gives a screen using distances alone.}
+
+
+\head{05}{Why every pair must be nearly orthogonal}
+Assume $m\ge64$. We show that $4J\le t_mD$ on a nonexceptional table forces $|p_{ij}|=\epsilon$ everywhere. Direct division gives
+\[
+ t_m\le \tfrac73m^2-12m+
+ \begin{cases}7& (m\text{ even}),\\14m/3-12&(m\text{ odd}).\end{cases}
+\]
+First exclude the special pattern $a=b=1,j=2$, treated below. Terms with $A=0$ vanish. For $A>0$, $j/(ab)\le\min(1,2/b)$. The summand in (5) divided by $A$, less $t_m$, is at least
+\[
+ \tfrac{7m-52}3 n+\left(\tfrac73-\min(6,12/b)\right)cd
+       -14m\epsilon/3+\begin{cases}-7& (m\text{ even}),\\12&(m\text{ odd}).\end{cases}
+\]
+At $n=2\epsilon$ this is at least $-23$. Otherwise it exceeds 200, and for $n\ge8$ it is at least $11m-7$. Indeed for $b\ge6$ the $cd$ coefficient is nonnegative and $(7m-52)/3\ge2m$. For $b<6$ use $cd\le mn/2$ and $n\ge2m-20$, giving at least $(m/2-52/3)(2m-20)-14m/3-7\ge11m-7$.
+
+If no pairing has $n=2\epsilon$, summing suffices. If one does and $B_*\le m^4/2$, the final term of (5) is at least $\frac23(1/2-2/m^2)m^4>69m^2$. Otherwise all $A>m^2/8$, so any $n\ge8$ pays more than $46m^2$. If all $n<8$ then every $A\ge(1-8/m)m^2$, and a single off-minimum pairing suffices.
+
+\sub{The coincident disagreements}
+If $a=b=1,j=2$ for one pairing then $|w|=m$, $z_i=0$ by balance and every pairing has $a=b$. A zero distance would give the exceptional two types at distance one. Three unit distances are impossible. Orient to agree with row one as often as possible. All pair moments then equal $m-2$ by the triangle inequality, contradicting integrality of $(4m-6)/4$ on a triple.
+
+In (4) keep $3B$ and use $\det C\le16(m-1)^2$. Then $(4J-t_mD)/4$ is at least
+\[
+ \sum_P a^2[3(m+c)^2-12(m+2c)-12c^2/a-t_m]-8(m-1)^2.
+\]
+At $a=1$ the summand is $12-12m-t_m>-2.41m^2$. At $a=2$ it is $4(6m^2-36m+48-t_m)>12.85m^2$. For $a\ge3$ the bracket is at least $2m^2/3-14m/3-7+(5m-24)c$, which suffices for $a\ge5$ and for $a=3,4$ using $c\ge m-8$. One nonunit term therefore pays for all losses.
+
+\head{06}{Where the residue classes enter}
+For every triple omitting $i$, let $x,y,q$ be the three pair moments on the triple. Its all-positive and all-negative cells give $z_i\equiv m+x+y+q\pmod4$. The all-positive four-cell gives
+\[
+                    w\equiv-m-\sum p_{ij}-\sum z_i\pmod8 .           \tag{6}
+\]
+When the pair moments vanish, (4) becomes
+$4J=B_0+(4m+6)\sum z_i^2+18w^2$.
+An increase above the least possible sum of squares costs at least $16(4m+6)$, exceeding even $18\cdot16$ at $m\ge64$. This gives the even rows of the table.
+
+When all $|p_{ij}|=1$, call a triangle bad if its sign product differs from $\sigma$. Each bad triangle forces $|z_i|\ge2$ by the triple congruence. Moreover $Z\ge(4m-6)\sum z_i^2$. To compare orientations in (4), write $P_1,P_2,P_3$ for the signed pair products $p_{ij}p_{kl}$. The varying terms besides $Z$ are
+\[
+ -4m\sum_{\triangle}p_{ij}p_{ik}p_{jk}
+     +4\sum_{a<b}P_aP_b+18w^2-12w\sum_aP_a .
+\]
+Each bad triangle saves at most $8m$ in the first term and costs at least $16m-24$ in $Z$. The second term saves at most 16. The last two together are at least $-18$, saving at most $18\cdot16$ against the table. Thus no triangle is bad. Orienting the edges from row one to have sign $\sigma$ makes every edge equal to $\sigma$. Now each nonzero $z_i$ costs at least $16(4m-6)$, so all vanish. Choose $w$ closest to one in (6). Substitution gives $B_m$.
+
+\sub{Finite certificate for the remaining sizes}
+For $4\le m\le64$, \texttt{checks/four.cpp} enumerates triples of distance pairs, removing $D=0$ and those ruled out by (5) with $j=2a$. Row permutations realize every permutation of the three pairings. Their kernel swaps the two edges in any two pairings, so the first two can be ordered while both orders of the third are kept. Orient row one's three edges nonnegatively. Test all other signs. The distance-one exception with two rows of each type has $D=8$ and a zero-zero pairing.
+
+For each triple the four numbers $m\pm x\pm y\pm q$ with positive sign product must be nonnegative. Their minimum bounds $|z_i|$ and has the residue in (6) modulo four. The code loops over $w$, using
+$Z\ge\sum_i(4m+6-4\sum_{j\ne i}|p_{ij}|)z_i^2$
+and the triple bounds to discard losses. It checks both signs of every cell in (3) for each remaining tuple. The least cross-multiplied difference is zero at all 61 sizes. All ties satisfy the table and all its choices occur. This proves Theorem 1.\fin
+
+
+\head{07}{From one quartet to a fixed number of rows}
+For a probability law $\nu$ on $\{\pm1\}^s$ put $v_S=\E_\nu\chi_S$ and $V(\nu)=\sum_{|S|=5}v_S^2$. Let $M_s$ be the maximum of $V$ over laws whose marginals on at most four coordinates are uniform. Use $\nu_I$ for the empirical law of a table, so $v_S=\mu_S/m$.
+
+\boxnote{\textbf{Theorem 2.} Fix $s\ge5$. For all sufficiently large $m$ every minimizer of $R_I$ makes each quartet optimal in Theorem 1. Moreover
+\[
+ V(\nu_I)=M_s+O_s(m^{-1}),\qquad
+ \min R_I=\frac73+\frac{2+14\epsilon/3+17(s-4)/15}{m}+O_s(m^{-2}).
+\]
+The threshold for unrestricted minimization is not made effective.}
+
+\sub{Uniform control even near repeated rows}
+For each fixed $t\ge4$, (2) gives $K_T$ as a polynomial in the normalized moments, with coefficients analytic in $1/m$ near zero. Its leading part uses only pairings of slots. If $\rho=(p_{ij}/m)$ with unit diagonal, it is the coefficient of $\prod_{i\in T}x_i$ in
+\[
+             (1-\textstyle\sum x_i)^{3/2}\det(1-X\rho)^{-1/2},
+             \qquad X=\operatorname{diag}(x_i).                       \tag{7}
+\]
+Indeed on an active set, direct each paired-slot cycle on the rows. A permutation with $k$ cycles arises with weight $2^{-k}$ times its product of entries of $\rho$. There are two choices of outgoing slot per row, canceled by the factor $1/2$ per pair, and two directions per cycle including loops and double edges. Exponentiating $\sum_{j\ge1}\operatorname{tr}((X\rho)^j)/(2j)$ gives the determinant factor. The inactive rows give $\beta$ in (2).
+
+At the all-ones matrix, a zero-diagonal perturbation $E$ changes (7) to $1-\sum x_i+x^\mathsf{T}Ex/2+O(E^2)$ by the rank-one inverse formula. Thus its degree-$t$ coefficient has zero derivative there.
+
+Write $p^*=\max d_{ij}d_{kl}$ on disjoint pairs of $T$, $D^*=\max d_{ij}$. For nonexceptional $T$, $1\le p^*\le W_T$ since any product above one belongs to a nonexceptional quartet. Take $a,b$ attaining $D^*$ and other rows $c,o$, naming $a,b$ so that $d_{ac}\ge D^*/2$. Then $d_{bo}\le 2p^*/D^*$ and all $d_{io}$ with $i\ne a,b$ are at most $p^*/D^*$.
+
+
+\head{08}{Forcing the pair moments}
+Orient towards $o$. Replacing all rows except $a$ by $o$ sets $K_T$ to zero by (1) and the zero cases. Each normalized moment moves by $O_t(p^*/(mD^*))$ by a union bound. Throughout that segment the pair matrix differs from all ones by $O_t(D^*/m)$. By (7) and the derivative estimate,
+\[
+ |K_T|=O_t\left(\frac{p^*}{mD^*}\left(\frac{D^*}{m}+\frac1m\right)\right)
+       =O_t(W_T/m^2).
+\]
+For exceptional $T$ it vanishes directly. Thus for fixed $s$ the part of $R_I$ above order four is $O_s(1/m)$, using $\sum_{|T|=t}W_T=\binom{s-4}{t-4}W_I$. The fourth-order part is the $D_L$-weighted average of the nonexceptional quartet ratios.
+
+\sub{A sequence close to the minimum}
+Uniform copies of all words plus a bounded number of opposite pairs have $R_I=7/3+O_s(1/m)$ by (4). Hence a minimizing sequence has fourth-order average tending to $7/3$. For a single nonexceptional quartet,
+\[
+           R_L\longrightarrow7/3\quad\Longrightarrow\quad
+                      \max_{i<j\text{ in }L}|p_{ij}|/m\longrightarrow0 . \tag{8}
+\]
+Here are details to rule out vanishing denominators. In the ordinary case of Section 05 each excess per $A$ is at least $mn/4-O(m)$, by $cd\le mn/2$ and the displayed bound there. Therefore $\sum A n/(mD)\to0$. Some pairing has $A\ge D/3$ and $n=o(m)$, so its $B\sim m^4$. The determinant slack in (5) now forces $B_*\sim m^4$, proving (8). In the special case the last bound of Section 05 is at least $0.001m^2\sum a^2$ for $m\ge64$. To see this, reserve $0.001m^2a^2$ from each summand. A nonunit summand at $a=2$ still exceeds $12.84m^2$, and for $a\ge3$ the bracket bound there gives even more. The losses total at most $(8+2\cdot2.411)m^2$.
+
+Take a quartet of largest nonexceptional weight. It has a fixed positive weight fraction, hence all six distances are asymptotic to $m/2$. Any further row and three of these four again have weight of order $m^2$ by the triangle inequality and are nonexceptional. Finally take two further rows and two original rows. Their cross distances already suffice. Applying (8) each time gives $P=\max_{i<j}|p_{ij}|=o(m)$.
+
+In (4), $Z\ge0$ now. Completing the square in $w$ bounds its possible saving by $O(P^4)$. The other changes from $B_0$ are $O(m^2P^2)$. Since $D=3m^2-m\sum |p_{ij}|+O(P^2)$, the positive linear denominator cost forces $P=O_s(1)$ by the preceding upper estimate.
+
+
+\head{09}{The hierarchy of costs}
+\lead{Realizing the target margins}Choose all $p$ equal to $0$ or $\sigma$ as appropriate, choose allowed triple moments independently, and complete each quartet by Section 03. These choices can coexist for large $m$. Start with a nearly uniform integer histogram of $2m$ words. For $|S|\le4$ prescribe the all-positive counts $2^{1-|S|}\sum_{U\subseteq S}\mu_U$. They are integral and differ from the starting counts by $O_s(1)$. In decreasing order of $|S|$, correct a count by adding or subtracting copies of the word with positive support exactly $S$. This changes only counts on subsets of $S$. Include $S=\varnothing$ to fix the total. The corrections stay bounded, so no final cell is negative.
+
+\lead{First order}For bounded $p$, the fourth-order average is at least
+\[
+ \frac73+\frac1m\left(2+\frac79\av_{|L|=4}
+             \sum_{i<j\text{ in }L}|p_{ij}|\right)-O_s(m^{-2}) .
+\]
+This follows by expanding the denominator in Section 08. It is sharp to this order on the constructed table. The fifth order contributes $17(s-4)/(15m)+O_s(m^{-2})$ by (7) at identity, where $K_5=17/4+O_s(1/m)$. Indeed $\sum K_5$ is multiplied by $m^2/[W_I(m-3)]$, with $W_I\sim3m^2\bin{4}/4$. Higher orders cost $O_s(m^{-2})$. The discrete gap in the linear coefficient forces $|p_{ij}|=\epsilon$ everywhere, proving the expansion in Theorem 2.
+
+\sub{Which higher terms can still compete?}
+Put $Z_3=\sum_{|S|=3}\mu_S^2$, $Z_4=\sum_{|S|=4}\mu_S^2$. For bounded pairs, the part of any fixed $K_T$ that contains a moment of order at least three is
+\[
+           O_s\big((1+Z_3)/m^3+(1+Z_4)/m^4\big).                    \tag{9}
+\]
+Indeed in (2) a monomial of nonempty moments is bounded by a constant times $\prod_S|\mu_S|m^{-|S|/2}$, counting multiplicities, since other slots yield at most one $m$ per pair. Its index sets have empty symmetric difference. Two triples or two quartets give the indicated squares. A single triple needs another odd factor. With a fifth moment it also needs at least one more factor, and with a seventh or higher the bound follows directly. A single quartet alone needs two pairs. Two factors of order at least five cost $O(m^{-3})$. These cases exhaust the possibilities since a sixth or larger moment alone also needs its indices canceled.
+
+
+\head{10}{An optimization on distributions}
+From now on all quartet weights are identical. In the pair-only part of $K_T$, the first terms depending on the signs of the pairs cost $O_s(m^{-3})$ because only squared pairs can occur below degree three. Thus the difference in orders $t\ge5$ from the constructed table is bounded in magnitude by
+\[
+               O_s\big((1+Z_3)/m^4+(1+Z_4)/m^5\big) .                 \tag{10}
+\]
+In (4) the excess in the fourth-order average is at least $c_s(Z_3/m^3+Z_4/m^4)-O_s(m^{-3})$ for some $c_s>0$, by completing the square. Comparison gives $Z_3=O_s(1)$ and $Z_4=O_s(m)$. Now (10) is $O_s(m^{-4})$.
+
+A bad triangle costs at least $8m-O_s(1)$ in $4J$ on each containing quartet by Section 06. Any excess triple square also costs order $m$ once the triangle signs are correct. The maximum saving in the fourth moment is bounded. Both deviations are excluded, since $4J$ is scaled by order $m^{-4}$ and (10) is smaller than the resulting order $m^{-3}$ cost. We can orient all pairs as in Section 03 using one reference row. Comparing again now gives $Z_4=O_s(1)$.
+
+\lead{The surviving terms}Set $b=0$ for even $m$ and $b=1$ for odd $m$. Up to a constant depending only on $s,m$, the ratio is
+\[
+ \frac{4}{3\bin{4}m^4}
+ \left(\frac92\sum_{|L|=4}(\mu_L-b)^2-36V(\nu_I)\right)+O_s(m^{-5}). \tag{11}
+\]
+Indeed the cross term in $Z$ is zero. In (9) the only terms of order $m^{-3}$ in $K_5$ beyond pairs are squared triples and squared fifth moments. Their equal-index requirement follows from cancellation of indices. The summed triple contribution is fixed, and Section 02 gives the remaining coefficient. Terms with $t\ge6$ have the extra factor $O_s(m^{-2})$.
+
+\lead{Returning to integer counts}For bounded lower moments, $V(\nu_I)\le M_s+O_s(1/m)$. Mix in an $O_s(1/m)$ fraction of the uniform law, enough to subtract all Fourier terms of degrees one through four from its density without losing nonnegativity. Conversely, round $2m$ times a maximizing law after adding that same order of uniform mass. The bounded corrections of Section 09 impose any target margins. Choose the uniform reserve large enough to cover rounding and correction in every cell. The resulting $V$ differs from $M_s$ by $O_s(1/m)$. In (11) a nonminimal square sum loses at least one unit. Thus every quartet must be optimal, and the asserted estimate for $V$ follows.\fin
+
+
+\head{11}{Two ways to attain the same minimum}
+\boxnote{\textbf{Theorem 3.} Let $5\le s\le7$ and $2^{s-2}\mid m$. Among tables with all four-row marginals uniform, the exact minimizers at every such size are uniform on the words satisfying one of the following rules, up to permutations and reversals of rows.
+\[
+ \prod_{i=1}^5 x_i=1,\qquad\text{or, only at }s=7,\qquad
+ \prod_{i=1}^7 x_i=x_1\frac{x_2+x_4}{2}+x_3\frac{x_2-x_4}{2}.
+\]
+For sufficiently large $m$ these are exactly the unrestricted minimizers by Theorem 2.}
+The second rule uses $x_1x_2$ when $x_2=x_4$ and $x_3x_2$ otherwise. It spreads one unit of squared correlation over four sets, each with absolute correlation $1/2$.
+
+\sub{A sharp bound on the fifth correlations}
+Put $C=\parity$ and $P=\sum_{|S|=5}v_S\chi_{[s]\setminus S}$. Distinct five-sets have nonempty symmetric difference of size at most four. Thus their characters are orthonormal under the column law, and
+\[
+             \E_\nu(C-P)^2=1-V,\qquad v_T^2\le1-V\quad (|T|\ge6).
+\]
+For the second inequality multiply $C-P$ by $\chi_{[s]\setminus T}$ and apply Cauchy--Schwarz. The term involving $P$ has mean zero by the uniform margins.
+
+At $V=1$ every higher moment vanishes. Fourier inversion now gives density $1+CP$ relative to the uniform law. Since $CP$ changes sign at $-x$, nonnegativity implies $|P|\le1$ everywhere. Its mean square under the uniform law is one, so $P^2=1$ everywhere. The distribution is uniform on $CP=1$. Conversely every such homogeneous Boolean $P$ of degree $s-5$ gives an admissible law with $V=1$ and $2^{s-1}$ equally likely words.
+
+\sub{Classification}
+A constant or linear $P$ is a signed monomial by comparing coefficients of $P^2$. In the quadratic case the derivative in coordinate $i$, half the difference of its two evaluations, is a linear form with values in $\{-1,0,1\}$. Each nonzero coefficient has magnitude $1/2$ or 1 by flipping one neighbor, and their absolute sum is at most one. A lone half is impossible. Thus either there is a unit edge or there are four edges of magnitude $1/2$ by Parseval, forming a simple four-cycle of degree two at every active vertex. Its sign product must be negative since otherwise all four terms could be made positive. This gives exactly the displayed possibilities. Appendix A proves that maximizing $V$ minimizes the actual count.\fin
+
+
+\head{12}{What is now known at finite size}
+\sub{When the number of rows can also vary}
+The earlier density theorem in \emph{Counting matchings across balanced cuts at every density} (R9, Sections 08--09 and Appendices E--K) yields a stronger consequence of Theorem 1. For all sufficiently large $m$, the minimum over $4\le s\le m$ is exactly $r_4(m)$ and requires $s=4$. This paragraph alone uses the earlier asymptotic theorem.
+
+Indeed, if $s\ge5$ and $R_I\le r_4(m)$ along a sequence with $m\to\infty$, R9 implies $s/m\to0$ and mean absolute pair correlation tending to zero. The fourth-order contribution is at least $r_4(m)$. The mean $K_5$ tends to $17/4$ by (7), and $W_I\sim 3m^2\bin{4}/4$. Thus the fifth term adds
+\[
+                   (17/15+o(1))(s-4)/(m-3).
+\]
+The remaining negative terms cost at most a constant times $m^{-1}\sum_{t\ge6}t^{15}(s/m)^{t-4}=O(s^2/m^3)$ by R9 equation (12) and its summation. This is smaller than the increment, a contradiction.
+
+\sub{The sign of the unnormalized remainder}
+The supplements in the archive use separate arguments. None is needed for Theorems 1--4. The sign statements below include equality exactly for the exceptions of Section 01.
+\begin{center}
+\begin{tabular}{@{}p{.48\linewidth}p{.46\linewidth}@{}}
+\toprule
+Range for $G_I\ge0$ & Method and proof file\\
+\midrule
+$s=4,5$ at every size & Theorem 1 and a finite positivity certificate for $K_5$ in \texttt{FIVE.md}\\[2mm]
+After removing up to three rows, at most two types remain & Repeated-row convexity and a transfer between imbalance levels in \texttt{SWITCH3.md}\\[2mm]
+$s=m=6$ & Repetitions as above, then a graph on six distinct cuts in \texttt{SIX.md}\\[2mm]
+$s=m$ at every size $m\ge4$ & A reference cut and integer counts in the full-occupancy supplement\\
+\bottomrule
+\end{tabular}
+\end{center}
+The positive fifth difference also gives $R_I>r_4(m)$ at $s=5$ for every $m\ge5$. Positivity of $K_5$ is compatible with the negative coefficient of $\mu_{[5]}^2$. One is a statement about a whole polynomial, the other about its variation at fixed lower moments.
+
+\boxnote{The fixed-row threshold, general finite sizes and the maximum $M_s$ beyond eight rows remain separate questions. None of the counting results makes a security claim.}
+
+\head{A}{A finite comparison with uniform margins}
+For $5\le s\le7$, suppose all moments of orders one through four vanish. The pair, triple and normalization terms are then fixed. In the expansion of $F_I$ in Section 02 every nonconstant moment needs at least five slots. At most fourteen slots are available, and indices must cancel, so only squares occur. Put $V_t=\sum_{|S|=t}v_S^2$. Omitting terms with $t>s$, the varying part of $F_I/m^2$ is exactly
+\[
+ -36B_{5,s-5}V_5+450B_{6,s-6}V_6-8100B_{7,s-7}V_7 .               \tag{12}
+\]
+Here $B_{t,0}=1$, $B_{t,1}=(m-t)^2-t^2/2$ and
+\[
+ B_{5,2}=m^4-22m^3+\tfrac{311}2m^2-355m+225 .
+\]
+These two-index coefficients are distinct from the subset sums $B_U$ of Section 02.
+
+\sub{Counting the two marked cycles}
+For a fixed $t$-set the two cycles that supply its moment use one slot from each of its rows in each cycle. There are $2^{t-1}$ ways to split the slots into two unlabeled sets and $(t-1)!$ cyclic orders on each. With $k$ additional active rows, put $a=t(t+1)$. Relative to the two starting cycles the signed factors before the row weights are
+\[
+ H_0=1,\quad H_1=2a-2m,\quad
+ H_2=2a(t+2)(t+3)+2a^2-8ma+4m^2-12m .
+\]
+Each extra row sends its two slots together into one cycle. In $H_2$ they go into the same marked cycle, separate marked cycles, one marked and one new cycle, two new cycles, or a single new four-cycle. Including the inactive rows gives
+\[
+ B_{t,r}=\sum_{k=0}^r\binom rk(-1/4)^k H_k
+                  (m-t-k)_{r-k}(m-t-k-1/2)_{r-k}.
+\]
+The starting coefficients $(-1/4)^t2^{t-1}4(t-1)!^2$ give (12).
+
+\sub{Strictness away from $V_5=1$}
+At $s=5$ the sign is immediate. At $s=6$, $B_{5,1}>0$ for $m\ge9$. At $s=7$, $B_{6,1}>0$ and $B_{5,2}-225=m(m-10)(2m^2-24m+71)/2>0$ for $m\ge11$. Since $V_7\le1-V_5$ here, the unfavorable seventh-order term is strictly dominated. These ranges cover all multiples in Theorem 3. Each maximizing law there is realized with $m/2^{s-2}$ copies per supported word. This completes the finite comparison.\fin
+
+
+\head{B}{What divisibility changes}
+\sub{Five rows in every residue class}
+Suppose first that every quartet is optimal. The supplement \texttt{FIVE\_OPT.md} proves that for $m\ge18$ the optimum within this restricted class has one histogram up to row reversals. Theorem 2 removes the restriction for sufficiently large $m$. In a suitable orientation the moments of orders two, three, four and five are respectively $p,z,w,m-d$ throughout.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+$m\bmod8$ &0&1&2&3&4&5&6&7\\
+\midrule
+$p$ &0&1&0&$-1$&0&1&0&$-1$\\
+$z$ &0&0&$-2$&0&0&0&$-2$&0\\
+$w$ &0&1&$-2$&3&4&$-3$&2&$-1$\\
+$d$ &0&1&6&11&12&5&2&15\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $d$ is exactly the number of colors breaking the parity rule. The interval for the fifth moment is set by nonnegativity of the 32 word counts. Its endpoints already give integers, because adjacent cells sum to a four-row marginal. In residue two the maximum fifth moment alone leaves two inequivalent candidates. A term coupling two triples and a quartet breaks the tie.
+
+\sub{Six rows when the parity law does not fit}
+Assume uniform four-row margins, so $m=8k$. For odd $k$ write $a_i=k v_{[6]\setminus\{i\}}$ and $d=k v_{[6]}$. Reverse and permute rows to have $a_1\ge\cdots\ge a_6\ge0$. Any desired signs are attainable since reversing an even set changes exactly that set of signs, and reversing an odd set changes its complement. With $C=\chi_{[6]}$, the cell counts are
+\[
+                 n(x)=(k+C(x)(\textstyle\sum a_i x_i+d))/4 .
+\]
+Summing with a single-coordinate flip, then separately with $-x$, shows that all $a_i,d$ are odd integers. The all-negative word and the word with only the last sign negative imply $\sum a_i\le k+d$ and $\sum a_i-2a_6\le k-d$. Thus $a_1+\cdots+a_5\le k$, excluding $k=1,3$.
+
+For odd $k\ge5$ the unique optimum up to symmetry is $(a_1,\ldots,a_6)=(k-4,1,1,1,1,1)$, $d=1$. The two bounds check nonnegativity in each parity, and integrality propagates from the all-positive cell. For $t=a_6$, convexity gives $\sum a_i^2\le(k-4t)^2+5t^2$, $1\le t\le k/5$. The maximum is at one for these odd $k$, forcing the stated pattern and $d$. It also minimizes $d^2$, so (12) proves the claim. Again the unrestricted conclusion holds for sufficiently large $m$.
+
+\head{C}{At eight rows the maximum doubles}
+On eight signs two five-sets can differ in six coordinates. The orthogonality argument breaks down. We can instead use the frequencies of two particular distances in the cube.
+
+\boxnote{\textbf{Theorem 4.} $M_8=2$. Among four-wise uniform tables with $32\mid m$, the exact minimizers are uniform on 64 words. Their supports contain no two words at distance one or eight and all moments of orders seven and eight vanish. Conversely these conditions with four-wise uniformity suffice. For sufficiently large such $m$, Theorem 2 again removes the initial restriction.}
+
+\sub{Two local inequalities}
+For a four-wise uniform law write $F_t(x)=\sum_{|S|=t}v_S\chi_S(x)$ on this page and the next. These denote Fourier sums, distinct from the matching count $F_I$. The density relative to the uniform law is $D=1+F_5+F_6+F_7+F_8$. Put
+\[
+ A(x)=D(-x),\qquad B(x)=\sum_{y:\ d_H(x,y)=1}D(y)
+\]
+with $d_H$ Hamming distance. Every character of degree $t$ has neighbor sum $(8-2t)\chi_S$. Consequently
+\[
+                    4A+B=12-6F_5-10F_7-4F_8\ge0 .                    \tag{13}
+\]
+Taking expectation under the law gives $6\delta\ge10V_7+4V_8$ for $\delta=2-V_5$. In particular $\delta\ge0$. At equality $F_7,F_8$ vanish everywhere, and $A=B=0$ on the support. There $F_5=2$, $F_6=1$, and $D=4$. These implications reverse by (13). 
+
+\lead{A witness}Impose both $\chi_{\{1,2,3,4,5\}}=1$ and $\chi_{\{1,2,6,7,8\}}=1$ and use equal weights. The density is the product of the two factors $1+\chi_S$. Its three nonconstant characters have degrees five, five and six. This achieves $V_5=2$, and $32\mid m$ gives an integral number of copies per supported word.
+
+\sub{A limitation of the same test}
+On $s=9,10$ signs the analogous combination $(12-s)A+B$ gives $V_5\le6/(11-s)$. All coefficients of degrees seven and above are strictly negative. Equality would again force $A=B=0$ on the support, giving density $2V_5$, respectively 6 and 12 there. Neither divides $2^s$. Compactness therefore makes both bounds strict. The two-distance test leaves a genuine gap at the next sizes.
+
+
+\head{D}{The first term coupling three large moments}
+With eight rows, sixteen slots permit three nonconstant moment factors. Their orders must be $5,5,6$ since the total is even. Put
+\[
+ U=\sum_{\{S,T\}:\ |S|=|T|=5,\ |S\triangle T|=6}v_Sv_Tv_{S\triangle T}
+     =\tfrac12\big(\E_\nu F_5^2-V_5\big).
+\]
+The equality follows by expanding the square and using uniformity through order four. Up to a constant the matching count divided by $m^2$ is
+\[
+ -36B_{5,3}V_5+450B_{6,2}V_6-8100B_{7,1}V_7+198450V_8-2160mU .       \tag{14}
+\]
+Indeed each contributing triple of sets specifies its cycles uniquely up to slot choices and cyclic order. There are $2^8$ choices splitting the slots, and the three cycles have combined negative sign. The absolute factor is $2^8\,2^3(4!)^2 5!/4^8=2160$.
+
+To extend Appendix A to three extra rows, the weight $Q_l$ of cycles consisting of whole extra rows satisfies $Q_0=1$ and
+\[
+ Q_l=-2m\sum_{j=1}^l\binom{l-1}{j-1}(2j-1)!\,Q_{l-j}.
+\]
+Insert $i,j$ further pairs of slots in the two marked cycles. With rising factorials the multiplier in Appendix A becomes
+\[
+ H_k=\sum_{i+j+l=k}\frac{k!}{i!j!l!}
+       t^{\overline{2i}} t^{\overline{2j}} Q_l .
+\]
+\lead{Bounding the possible savings}At $\delta=0$ we have $V_6=1$ and $U=1$. In general $\E_\nu A\ge0$ gives $V_6-1\ge-5\delta/2$. Put $L=(4A+B)/6$. Then $\E_\nu L\le\delta$ and $0\le L\le20$ by (13) and $|F_t|\le\sqrt{\binom8t V_t}$, using $V_5\le2$, $V_7\le6/5$, $V_8\le1$. Hence
+\[
+ \E_\nu(F_5-2)^2\le3(20\delta+200V_7/9+4V_8/9)\le102\delta ,
+ \qquad U-1\le51\delta .
+\]
+The excess in (14) is at least $\delta$ times
+\[
+            36B_{5,3}-1125B_{6,2}-4860B_{7,1}-110160m.
+\]
+At $m=32+y$ its coefficients in descending order are
+\[
+ \left(36,\ 5616,\ 362439,\ 12389130,\ \tfrac{473321745}{2},\
+                     2396379690,\ 10052159319\right).
+\] The factors $B_{6,2},B_{7,1}$ also have positive coefficients there. This proves Theorem 4.\fin
+
+\head{E}{A quantitative obstruction at nine and ten}
+The divisibility failure at the end of Appendix C gives a numerical gap even for arbitrary real probability laws. In this appendix $s$ is nine or ten. Put $\gamma=22-2s$, $L=12/\gamma$, $\eta=L-V_5$ and $Z=(12-s)A+B$. Keep the same definitions of the density, antipode and neighbor sum, now on $s$ signs. We have
+\[
+ Z=12-\gamma F_5-\sum_{t=7}^s c_t F_t,\qquad
+ c_t=2t-s-(12-s)(-1)^t .
+\]
+All $c_t$ are positive. Thus $\E_\nu Z+\sum_{t\ge7}c_t V_t=\gamma\eta$. Subtract $A$ from $D$ to keep only odd terms, then eliminate $F_5$ to obtain
+\[
+ D-2L=A-\frac2\gamma Z-\sum_{t=7}^s b_t F_t,\qquad
+ b_t=2c_t/\gamma-2\one_{t\ {\rm odd}} .
+\]
+The first two terms on the right sum to a nonpositive number because $2(12-s)>\gamma$. The expectation of their absolute sum in the sense $|A-2Z/\gamma|$ is at most $2\eta$. Cauchy--Schwarz and $|F_t|\le\sqrt{\binom st V_t}$ yield
+\[
+ \E_\nu |D-2L|\le2\eta+H\sqrt\eta,\qquad
+ H^2=\gamma\sum_{t=7}^s\binom st b_t^2/c_t .
+\]
+
+\sub{Rounding the density rather than the moments}
+For $y\ge0$, the nearer of $0,2L$ lies at distance at most $y|y-2L|/L$, since the farther point is at least $L$ away. Round each density value to the nearer point and sum the errors. Using $\sum_x D(x)=2^s$ gives
+\[
+ \dist(2^s,2L\mathbb Z)\le\frac{2^s}{L}\E_\nu|D-2L| .
+\]
+The values of $H^2$ are $340/3$ and $1144$, respectively. Using $H<11$ or $H<34$ and $\eta\le\sqrt\eta$ when $\eta\le1$ gives the following estimates. For $\eta>1$ they hold automatically.
+\[
+ \boxed{\displaystyle
+ M_9\le3-\left(\frac{6}{512\cdot13}\right)^2,\qquad
+ M_{10}\le6-\left(\frac{24}{1024\cdot36}\right)^2 .}
+\]
+The gaps are small. They show that near saturation of the two-distance bound would force the number of supported words after rounding to be too close to a noninteger. The exact optima at both sizes remain open.
+\end{document}

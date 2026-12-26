@@ -1,0 +1,26 @@
+R6 final exact replay, 24 December 2026
+bash replay.sh
+Matched margins/results.json
+Matched margins/curvature.json
+Matched margins/descent.json
+Matched characters/moments.json
+Matched characters/binary.json
+Matched graph/reconstruction.json
+Matched graph/rank_loss.json
+Matched analytic/analytical_check.json
+Matched core/audit.json
+Matched core/top_checks.json
+Matched analytic/small/run/certified.json
+Matched six.csv
+Matched core2.csv
+Matched core3.csv
+Matched core4.csv
+ALL OUTPUTS MATCHED
+
+bash check_faces.sh
+Matched margins/faces.json
+
+Regenerated primary CSV and JSON output files matched the archived bytes.
+The temporary directory names are omitted. The two scripts print fresh paths.
+The face check ran separately. The other script and its computational inputs were compared byte for byte to the final run directory.
+The delivered manifest was rechecked after assembly.

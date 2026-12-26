@@ -1,0 +1,940 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=14pt,headsep=10mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,hyperref}
+\definecolor{ink}{HTML}{173449}
+\definecolor{sea}{HTML}{145984}
+\definecolor{pale}{HTML}{EEF5FA}
+\hypersetup{pdftitle={Counting matchings across balanced cuts at every density},pdfauthor={Won Chul Yang, working draft},colorlinks=true,linkcolor=sea,urlcolor=sea}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.17}
+\setlength{\emergencystretch}{1.4em}
+\makeatletter
+\def\ps@note{\def\@oddhead{\small\sffamily\color{sea}COMBINATORICS\quad / \quad RESEARCH NOTE 09\hfil\color{ink}Balanced cuts}
+\def\@oddfoot{\small\sffamily\color{ink}Working draft\quad\textperiodcentered\quad 24 December 2026\hfil\color{sea}\thepage}
+\let\@evenfoot\@oddfoot\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{note}
+\newcommand{\head}[2]{\newpage\pdfbookmark[1]{#2}{p#1}{\color{sea}\sffamily\bfseries #1\par}\vspace{1mm}{\color{ink}\sffamily\LARGE\bfseries #2\par}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{1.5mm}{\sffamily\bfseries\large\color{sea}#1}\par\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par}
+\newcommand{\E}{\mathbb E}
+\newcommand{\fin}{\hfill\(\square\)}
+\linespread{1.035}\begin{document}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Id}{\mathrm{Id}}
+
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\cur}{\Delta_U^2 F}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\fall}[2]{(#1)_{#2}}
+\newcommand{\rise}[2]{(#1)^{\overline{#2}}}
+\newcommand{\triple}{\binom{I}{3}}
+\newcommand{\one}{\mathbf{1}}
+
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\curly}{\mathcal C}
+\newcommand{\diag}{\operatorname{diag}}
+\pdfbookmark[1]{Main result}{front}
+{\color{ink}\sffamily\bfseries\fontsize{24}{28}\selectfont\raggedright Counting matchings across\\balanced cuts at every density\par}
+\vspace{2mm}
+{\sffamily Won Chul Yang\quad\textcolor{sea}{/}\quad Author review copy}\par
+\vspace{3mm}
+
+Divide $2m$ colors into two equal halves. Pick one color from each half. Repeat with a possibly different division each round, never reusing a color. If the division stays the same, the number of ways to finish $s$ rounds is $(m)_s^2$, where $(m)_s=m(m-1)\cdots(m-s+1)$.
+
+Changing the division can reduce the count. Each pair of rounds gives a loss, and each triple gives a correction for overlap. Does this estimate remain a lower bound when there are many more rounds?
+
+\boxnote{\lead{Theorem}There is an absolute $m_0$ such that for every $m\ge m_0$, every $4\le s\le m$ and every list of balanced cuts, the pair and triple estimate in Section 01 is a lower bound. Equality holds exactly for the two stated families. We determine the asymptotically sharp margin at every density, from $7/3$ at zero density to $16/3$ at full occupancy, in the normalization of Section 02.}
+
+\sub{Why the last few rounds matter}
+When $s/m$ stays below one by a fixed amount, an expansion over sets of rows converges fast enough. We prove positivity of its independent sampling term in every degree by projecting a tensor onto words with distinct letters.
+
+At $s=m$ there are no unused colors. A different quantity becomes useful. Relative to a single reference division, count the changes on each side. A hypothetical violation must have few changes on average. These changes give rise to an integer imbalance $S$. With many unused places, the first surviving correction in a critical regime is proportional to
+\[
+                             \E[S^2(S^2-1)] .
+\]
+The integrality of $S$ fixes its sign. The zeros of this expression tell us which rows and colors to inspect again.
+
+\sub{What the two constants have in common}
+At any limiting density, the normalized margin approaches its minimum exactly when the mean absolute correlation between distinct row labels tends to zero. The resulting curve is
+\[
+ \Phi(x)=\frac{32}{x^4}\left((1-x)^{3/2}e^{x/2}-1+x+\frac{x^2}4-\frac{x^3}{12}\right)
+\]
+for $x=s/m>0$, with its continuous value at zero. The key comparison samples the eigenvalues of a Gram matrix as probabilities and counts repeated draws.
+
+\sub{Status}
+This is a proposed asymptotic proof. It gives no numerical value of $m_0$. The unrestricted statement for every finite $m$ remains open here. The main theorem needs no finite enumeration. It concerns counts only and makes no security claim.
+
+\head{01}{The estimate and the equality cases}
+Write $I=[s]$, $4\le s\le m$. Row $i$ assigns each color $c$ a sign $a_i(c)$, with $m$ of each sign. Rows are labeled and can repeat. Reversing an entire row has no effect. Write $F_J$ for the number of disjoint choices on the rows in $J$ and $f_J=F_J/(m)_{|J|}^2$. The empty count is one. At each step the product of the two remaining half-sizes is largest when equal, so $f_J\le1$.
+
+Let $\delta_{ij}$ count the colors positive at $i$ and negative at $j$. Define
+\[
+ d_{ij}=\min(\delta_{ij},m-\delta_{ij}),\qquad
+ h_{ij}=2\delta_{ij}(m-\delta_{ij}).
+\]
+The first is a distance on cuts up to reversal. The second counts edges crossing $i$ whose two ends have the same sign at $j$. Exactly these edges leave one fewer choice for row $j$, so $F_{ij}=(m)_2^2-h_{ij}$. Put
+\[
+ H_J=\sum_{\{i,j\}\subseteq J}\frac{h_{ij}}{m^2(m-1)}
+          -(m-|J|+1)(1-f_J),\qquad
+ G_I=H_I-\sum_{L\in\triple}H_L .
+\]
+Every term uses the original $m$. In particular $H_J=0$ when $|J|\le2$. The estimate $G_I\ge0$ is an explicit lower bound on $f_I$ using counts on at most three rows.
+
+\boxnote{Write $Q_J$ for the pair sum in $H_J$ and $T=\sum_{|L|=3}H_L$. For all sufficiently large $m$ the theorem states
+\[
+                    f_I\ge 1-\frac{Q_I-T}{m-s+1}.
+\]
+Call a list exceptional if all but at most one row agree up to reversal, or if there are exactly two types at distance one. These are precisely the equality cases.}
+
+\sub{Why these lists give equality}
+With a single initial row $i$ and $p$ copies of $A$, the first edge leaves half-sizes $m-1,m-1$ or $m,m-2$ for $A$. The latter case has probability $h_{iA}/m^2$. Its normalized extension factor is $1-p/[(m-1)(m-p)]$, giving $H_{iA^p}=0$.
+
+For two types at distance one, call the types $A,B$. After $q$ copies of $B$ the used count in one half of $A$ differs from $q$ by at most one, since just one color was exchanged on either side. Each of the two exchanged colors has independent probability $q/m$ of being used. Thus the probability of imbalance is $2q(m-q)/m^2$. The normalized loss on appending $p$ copies of $A$ is then $2pq/[m^2(m-q-p+1)]$ after averaging. Again $H$ vanishes, including on every triple.
+
+\sub{Proof plan}
+Sections 02--09 give a quantitative estimate when $s/m$ stays away from one. Sections 10--19 use a contradiction argument for $s/m\to1$, including bounded and growing $b=m-s$. Appendices C and D prove sharpness. Sections E--K prove the full profile and characterize asymptotic equality. All limits below may be taken along subsequences.
+
+\head{02}{Separate the orders of interaction}
+Let $g(J)=(m-|J|+1)(f_J-1)$. For $T$ of size $t\ge2$ define
+\[
+ K_T=(m)_{t-1}\sum_{J\subseteq T}(-1)^{t-|J|}g(J).
+\]
+The pair terms of the subset transform are $-h_{ij}/[m^2(m-1)]$ before scaling, and the triple terms are $H_L$. By inversion,
+\[
+                 G_I=\sum_{t=4}^s\frac{1}{(m)_{t-1}}
+                                  \sum_{|T|=t}K_T.                    \tag{1}
+\]
+In particular $K_Q=(m)_3G_Q$.
+
+For any list $I$ put
+\[
+ D_Q=\sum_{ij\,|\,kl}d_{ij}d_{kl},\qquad
+ W_I=\sum_{\substack{|Q|=4\\ Q\text{ nonexceptional}}}D_Q . \tag{2}
+\]
+The first sum runs over the three pairings. A nonexceptional list has $W_I>0$. Take three distinct types and any fourth row, or two copies of each of two types at distance at least two.
+Write $\Lambda_I=W_I/[m^2(m)_3]$. Along any sequence with $s/m\to x$, the minimum of $G_I/\Lambda_I$ over nonexceptional lists tends to $\Phi(x)$ on the first page. Across all $s$,
+\[
+        \min_{\substack{4\le s\le m,\ I\ {\rm nonexceptional}}}
+                  \frac{G_I}{\Lambda_I}=\frac73+O(1/m).
+\]
+\sub{A signed count}
+For $U$ of size $u$, sum over injections assigning two ordered colors to every row of $U$. Write
+\[
+ R_U=(-1/4)^u\sum_\phi\prod_{i\in U}a_i(\phi(i,1))a_i(\phi(i,2)),
+ \quad C_U=R_U/(m)_u,\quad b_j=\rise{-3/2}{j}.
+\]
+Here a bar indicates a rising factorial, and empty products are one. Then
+\[
+                         K_T=\sum_{U\subseteq T} b_{t-u} C_U.           \tag{3}
+\]
+Indeed an ordered pair $x,y$ contributes $(1-a_i(x)a_i(y))/4$, the factor accounting for its two orders. Expanding gives
+\[
+ F_J=\sum_{U\subseteq J}(m-u)_{j-u}(m-u-1/2)_{j-u}R_U,\qquad j=|J|.
+\]
+The affine part of $g$ disappears. With $r=t-u$, $L=m-u$, the multiplier of $C_U$ in $K_T$ is
+\[
+ \sum_{k=0}^r\binom rk(-1)^{r-k}(L-k+1)_{r-k}(L-1/2)_k
+      =(r-5/2)_r=b_r .
+\]
+For the equality replace the signed factor by $(r-L-2)_{r-k}$ and use the binomial identity for falling factorials. This calculation holds at fixed $m$.
+
+\head{03}{A sampling formula with half a pair}
+A word consists of the signs of a color on $T$. Identify a word $w$ with its negative and let $\alpha_w$ be half their combined multiplicity. These numbers sum to $m$. Their normalized values $\alpha_w/m$ form an ordinary probability distribution.
+
+\sub{The two parts of the injection sum}
+In the signed sum defining $R_U$ one can impose distinctness by summing over all permutations of the $2u$ slots. Each permutation contributes its sign times the product, over cycles, of
+\[
+                        \sum_c\prod_{v\ \text{in the cycle}} a_{i(v)}(c),
+\]
+where $i(v)$ is the row of slot $v$. Indeed, for each assignment the signs of all permutations preserving it sum to zero if two slots use the same color, and to one otherwise. Singleton cycles vanish by balance.
+
+Split (3) into $K_T^{\rm ev}$ from permutations with only even cycles and $K_T^{\rm odd}$ from the rest. The latter have at least two odd cycles. Only $\alpha$ enters the even part. For $t$ words $Y=(y_1,\ldots,y_t)$ let $d_t(Y)$ be $K_T$ on the $2t$ colors consisting of these words and their opposites, using half-size $t$. This notation with one subscript denotes a function of columns.
+
+\boxnote{\lead{Sampling identity}For independent words of law $\alpha/m$, let $Y_\pi$ put one fresh word on each cycle of $\pi\in S_t$, copying it to all positions on that cycle. With $c(\pi)$ cycles,
+\[
+ \frac{(m)_t}{m^t}K_T^{\rm ev}
+    =\sum_{\pi\in S_t}(-1)^{t-c(\pi)}m^{c(\pi)-t}\E d_t(Y_\pi).       \tag{4}
+\]}
+
+\lead{Proof}First assume integral $\alpha$ and build the corresponding table of opposite pairs. Odd cycles give zero. An injection contributing to the signed sum cancels by swapping the two colors of any pair used only once. Survivors use $u$ full pairs. After dividing by $(m)_u$, this is the average over $u$ different pair positions of the same normalized count on just those positions.
+
+One may first sample $t$ different positions, then $u$ from them. By (3) this averages $d_t$. The permutation formula for distinctness, now on $t$ positions, gives (4). After multiplying by $m^t$ both sides are polynomials in the $\alpha_w$, since $(m)_u$ divides $(m)_t$. Agreement on all sufficiently large integer grids proves the identity for half-integers as well.\fin
+
+\sub{Why a signed formula is useful}
+The identity permutation samples independently. The terms with one fewer cycle are precisely the transpositions. We will keep part of their contribution with the independent term. Dropping the other signs immediately would lose the order needed when very few colors vary.
+
+\head{04}{What the permutation operator contributes}
+We need two properties of $d_t$. For a sign matrix $X$ with the $t$ sampled columns, put $f(\sigma)=\prod_i X_{\sigma(i),i}$. Write $\pi f(\sigma)=f(\sigma\pi)$ and use uniform inner products. Then
+\[
+ d_t(X)=\langle f,Z_t f\rangle,\qquad
+ Z_t=\sum_{U\subseteq[t]}b_{t-|U|}\sum_{\pi\in S_U}2^{-c_U(\pi)}\pi .    \tag{5}
+\]
+Here $S_U$ fixes the complement and $c_U$ counts cycles on $U$ only.
+
+To see (5), pair the $2u$ labeled slots of the active rows as in the proof of (4). The two orders within each opposite pair and its minus sign leave weight $2^{-u}$ per pairing. Pairing the slots joins rows into cycles, including loops and double edges. Direct each cycle. A cycle of length at least three has two orientations. A double edge also has two choices of which edge points forward. A loop has two choices of outgoing slot. Thus for a directed permutation of the active rows there are $2^u$ choices of outgoing slots, with a divisor of two per cycle for forgetting the directions.
+
+Assign distinct columns uniformly to the directed edges, including a uniform completion on inactive rows. The product of endpoint signs is the product of the two assignment functions in (5). Averaging over the assignments identifies row and position permutations by conjugation. Summation over all active subsets and permutations of each given type is unchanged. This proves (5).
+
+\sub{Three consequences}
+First, $d_t=0$ if all but one row agree up to reversal, by the exceptional case. It is also zero if all but one column agree up to reversal, since transposing $X$ replaces $f(\sigma)$ by $f(\sigma^{-1})$ and $Z_t$ is central.
+
+Second, for every $t$,
+\[
+ |d_t|\le\sum_{u=0}^t\binom tu |b_{t-u}|\,\rise{1/2}u\le 3t!.         \tag{6}
+\]
+The cycle weights sum to the rising factorial by inserting each new letter. The last bound uses $\rise{1/2}u\le u!$ and $\sum_j |b_j|/j!=3$, from the binomial series for $(1-x)^{3/2}$.
+
+For the independent term the columns enter through a single matrix of second moments. This avoids a degree cutoff in the sign analysis.
+
+\sub{Why averaging matters}
+For even $t$ the sign of a permutation is a negative direction of the operator. On that function the eigenvalue divided by $t!$ is $[z^t](1-z)^{3/2}(1+z)^{1/2}$, by summing the cycles in (5) with their signs. This is $[z^t](1-z)\sqrt{1-z^2}<0$. Section 06 uses the special tensor structure of the independent average.
+\head{05}{Exactly two nonconstant columns}
+For a word $y$, let $I_{ij}(y)$ indicate a disagreement at rows $i,j$. For two words define
+\[
+ B(y,z)=\sum_{\substack{e,f\text{ disjoint row pairs}\\ \text{in this order}}}
+                                    I_e(y) I_f(z).
+\]
+Let $0$ denote a constant column. For $t\ge4$ we have
+\[
+ d_t(y,z,0,\ldots,0)=\frac{12(t-4)!}{t(t-1)}B(y,z).                \tag{7}
+\]
+
+\lead{Proof}For independent sign columns with second moments $\rho_{ij}=\E y_i y_j$ and $X=\operatorname{diag}(x_i)$, (5) gives
+\[
+ \E d_t=[x_1\cdots x_t]\frac{(1-\sum_i x_i)^{3/2}}
+                                  {\sqrt{\det(1-X\rho)}}.           \tag{8}
+\]
+Indeed each column independently gives the second moment of its two incident rows. The denominator expands as the exponential of $\sum_{j\ge1}\tr((X\rho)^j)/(2j)$. Each directed cycle on distinct indices has $j$ possible starting points, hence weight $1/2$. The exponential assembles disjoint cycles in a squarefree coefficient. The numerator gives $b_j$ on any $j$ indices left over.
+
+Use the distribution with masses $v,w,1-v-w$ at $y,z,0$. Set $r=\sum x_i$ and $E_j=\sum_{|S|=j}\det(\rho_{S,S})\prod_{i\in S}x_i$. Then $\det(1-X\rho)=1-r+E_2-E_3$, since $\rho$ has rank at most three. At $v=w=0$ its rank is one, so $E_3$ has degree at least two in $v,w$. The linear part of $E_2$ is
+\[
+                4\sum_{i<j}(v I_{ij}(y)+w I_{ij}(z))x_i x_j .
+\]
+Through degree two in $v,w$, the expression on the right of (8) before extraction is
+\[
+                    1-r-\tfrac12(E_2-E_3)+\tfrac38 E_2^2/(1-r).
+\]
+Only the last term can reach $t$ distinct variables. Its $vw$ coefficient after extraction is $12(t-4)!B(y,z)$. On the left, samples with at most one nonconstant column give zero. The coefficient is therefore $t(t-1)d_t(y,z,0,\ldots,0)$, proving (7).\fin
+
+\head{06}{A positive coefficient in every degree}
+\lead{Lemma}For a real positive semidefinite matrix $\rho$ with diagonal one, every squarefree coefficient of degree $n\ge4$ in (8) is nonnegative. Write $\calD=\det(1-X\rho)$, $r=\sum x_i$ and $E=\calD-(1-r)$. Expand formally
+\[
+ \frac{(1-r)^{3/2}}{\sqrt{\calD}}
+ =\calD-\tfrac32 E+
+ \sum_{j\ge2} c_j\,\frac{E^2}{\calD}\left(\frac{E}{\calD}\right)^{j-2},
+ \qquad c_j=[z^j](1-z)^{3/2}>0,\quad c_2=\tfrac38 .
+\]
+Squarefree coefficients of $1/\calD$ are principal permanents by the cycle argument of (8) with weight one. Those of $E/\calD=1-(1-r)/\calD$ are nonnegative. Indeed, on a nonempty set of $n$ indices the required inequality is $\per\rho\le\sum_i\per\rho_{\hat i}$. For unit Gram vectors with tensor product $u$, $\per\rho=n!\langle u,S u\rangle$ where $S$ averages all permutations of positions. Averaging over permutations fixing $i$ projects onto a larger space.
+
+\sub{A second difference of projections}
+In $E^2/\calD=\calD-2(1-r)+(1-r)^2/\calD$ there are no terms below degree four. On a principal set of size $n\ge4$ the last summand gives
+\[
+ Z=\per\rho-2\sum_i\per\rho_{\hat i}+2\sum_{i<j}\per\rho_{\hat i\hat j}
+ =n!\langle u,(S-2S_1+S_2)u\rangle ,
+\]
+where $S_a$ averages the projections fixing $a$ specified positions over all such sets. The operator in parentheses vanishes on tensors symmetric off a position $i$. Under $S_a$, position $i$ stays put with probability $(a+1)/n$ and otherwise goes uniformly elsewhere. Its image is affine in $a$. On the orthogonal complement of the span of these spaces only the positive operator $S_2$ contributes.
+
+Choose an orthonormal basis making the vectors triangular in order. Projection onto basis words with all letters distinct commutes with permutations. At most one word can survive in $u$, with squared coefficient $\det\rho$. Hence $Z\ge(1-2n+n(n-1))\det\rho$ by the diagonal test $\rho=I_n$. The coefficient of $E^2/\calD$ is $Z+(-1)^n\det\rho$. It is nonnegative and its $3/8$ share covers any negative contribution from $\calD-\tfrac32 E$. Products preserve squarefree positivity.\fin
+
+\head{07}{Where the first collision goes}
+For the moment fix any orientation of the rows in $T$. For each four-set $Q$ put
+\[
+ P_Q=\sum_{ij\,|\,kl}\delta_{ij}\delta_{kl},\qquad
+ q_Q=\#\{\text{colors with exactly two positive signs on }Q\}.
+\]
+Here $P_Q$ uses directed distances. It can differ from $D_Q$.
+
+\sub{A four-row inequality}
+We claim $P_Q\ge q_Q$. Let $h_i$ count colors whose unique minority sign on $Q$ is at $i$, and $h=\sum h_i$. Let $x,y,z$ count the three unoriented two-against-two splits. Write $q=x+y+z$. If $x$ corresponds to $ij\,|\,kl$, then $2\delta_{ij}=h_i+h_j+q-x$. Multiplication gives
+\[
+ 2P_Q=\sum_{i<j}h_i h_j+hq+q^2-(xy+yz+zx).
+\]
+Balance makes $h$ even by counting positive entries. For $h\ge2$ the conclusion follows immediately. If $h=0$, the three split words and the constant word, each taken up to reversal, are orthogonal. Balance forces equal multiplicities within each opposite pair, so $x,y,z$ are even. For $q\ge4$ use $P_Q\ge q^2/3$ and for $q=2$ we have $P_Q=2$. The case $q=0$ is immediate.
+
+In fact $q_Q\le 2P_Q/3$ for a nonexceptional four-set. For $h\ge2$ use $P_Q\ge q+q^2/3$ and integrality of $P_Q$ at $q=1$. For $h=0$ use $P_Q\ge q^2/3$ and integrality at $q=4$. The only obstacle is $q=2$ with $h=0$, giving two types at distance one.
+\sub{The identity and the transpositions}
+Put $\theta=\Pr(Y\text{ is constant})$. Two independent columns give $\E B(Y,Z)=2\sum_Q P_Q/m^2$. A single column used twice gives $\E B(Y,Y)=2\sum_Q q_Q/m$, because an equal split contributes four ordered disjoint disagreements.
+
+In (4) keep the identity term with exactly two nonconstant draws. Combine it with all transpositions for which only the repeated draw is nonconstant. By (7) their sum is
+\[
+ \boxed{\frac{12(t-4)!}{m^2}\theta^{t-2}
+                        \sum_{Q\subseteq T,\ |Q|=4}(P_Q-q_Q)\ge0.}     \tag{9}
+\]
+
+Denote the independent term (8) by $J$, its part with exactly two varying draws by $J_2$, and the magnitude of the displayed transposition cost by $L$. Thus $L=\xi J_2$ with $\xi=\sum q_Q/\sum P_Q$ when the denominator is positive, and zero otherwise. By Section 06,
+\[
+                  J-L=(1-\xi)J+\xi(J-J_2),\qquad J\ge0.            \tag{10}
+\]
+This lets us use positivity only after averaging the independent draws. No sign of $d_t$ for individual samples is assumed.
+
+\head{08}{Estimating the error at each order}
+Write $p_T=\max d_{ij}d_{kl}$ over disjoint pairs in $T$. In this and the following estimates let $p=p_T$ and $D=\max_{i,j\in T} d_{ij}$. A nonexceptional $T$ has $p\ge1$. Moreover
+\[
+              p_T\le W_T\quad\text{if $T$ is nonexceptional}.        
+\]
+Indeed, if $p>1$ its maximizing four-set cannot be exceptional. If $p=1$, take any nonexceptional four-set. Such a set exists by Section 01. Exceptional $T$ have $K_T=0$ for $t\ge4$, by inversion and Section 01. We henceforth consider nonexceptional $T$.
+
+\sub{Choose the orientation}
+Choose $a,b$ attaining $D$ and two further rows $c,o$. Interchange $a,b$ if needed so $d_{ac}\ge D/2$, using the triangle inequality for half the Hamming distance modulo reversal. With $o$ as reference, orient each row to have $\delta_{io}=d_{io}$. Then
+\[
+ R=\max_{i\ne a}d_{io}\le D,\qquad R\le 2p/D .
+\]
+Indeed $d_{bo}d_{ac}\le p$. All other distances to $o$, apart from $a,b$, are bounded by $p/D$ using $ab$.
+
+In a fresh column let $N$ denote variation anywhere and $V$ variation outside row $a$. The union bound over differences from row $o$ gives
+\[
+             \Pr(N)\le(t-1)D/m,\qquad \Pr(V)\le(t-2)R/m .           \tag{11}
+\]
+A nonzero $d_t$ requires at least one occurrence of $V$ and two nonconstant column positions. The latter need not represent different draws. For example, a transposition in (4) puts one draw at two positions.
+
+\sub{The even part when $t^3\le m$}
+In (10), $\sum P_Q\ge p$ and $q_Q\le2m\Pr(V)$ since an equal split must vary outside $a$. Hence $\xi\le4t^5/D$. Samples in $J-J_2$ with nonzero value require at least three varying draws including one $V$. Consequently
+\[
+       \xi |J-J_2|\le \xi\,3t!\,t^3\Pr(V)\Pr(N)^2
+                                      \le 24\,t!\,t^{11}p/m^3 .
+\]
+Each remaining transposition needs two distinct varying draws including one $V$. Their combined cost is at most $3t!\binom t2 t^2\Pr(V)\Pr(N)/m$. Permutations with cycle deficit at least two have total absolute weight at most $t^4/m^2$, by expanding $\prod_{j=0}^{t-1}(1+j/m)$ and bounding the tail by the exponential series. Their cost is at most this weight times $3t!\,t\Pr(V)$. Both bounds are $O(t!t^6p/m^3)$. The factor $m^t/(m)_t$ is between one and two in this range.
+
+For $t=4$, put $e_{ij}=1-\rho_{ij}^2\ge2d_{ij}/m$. Expanding (8) gives
+\[
+ J=\tfrac34\sum_{ij\,|\,kl}e_{ij}e_{kl}-\tfrac12\det\rho
+    \ \ge\ \tfrac7{12}\sum_{ij\,|\,kl}e_{ij}e_{kl}.
+\]
+Indeed the determinant is bounded by each product by orthogonal projection. If $D\le m/10$ then $e_{ij}\ge3.6d_{ij}/m$ and $1-\xi\ge1/3$. Otherwise $\xi=O(1/m)$. Thus $(1-\xi)J\ge(7/3-O(1/m))D_T/m^2$ in either case.
+
+\head{09}{A bound that can be summed}
+\lead{Odd cycles}Continue to assume $t^3\le m$. The absolute mean of an odd product of $j$ signs is at most $2(j-1)R/m$. Keep the outlier sign if its multiplicity is odd, and replace other factors by the reference, first canceling repeated indices in pairs. With no outlier keep any one sign. The resulting mean is zero by balance. Two odd cycles therefore cost at most $32t^2p/m^2$ since $R^2\le2p$.
+
+For $u$ active rows normalize the count of permutations on $2u$ slots by $(2u-1)!!$, giving a permutation with $l$ cycles weight $(2m)^{l-u}$. If $n_j$ cycles of lengths $j\ge3$ occupy $2h$ slots and the others are pairs, their unweighted count divided by $(2u-1)!!$ is $2^h(u)_h/\prod_{j\ge3}j^{n_j}n_j!$. Bound $(u)_h\le u^h$ and sum with at least two long cycles. The normalized weight is at most $e^A-1-A=O(t^3/m)$, where
+\[
+ A=\sum_{j\ge3}\frac{2u}j(u/m)^{j/2-1}\le\frac{2\sqrt{u^3/m}}{3(1-\sqrt{u/m})}.
+\]
+The pairing factor in $C_U$ is $m^u(1/2)^{\overline u}/(m)_u$. Summing as in (6) gives $|K_T^{\rm odd}|=O(t!t^5p/m^3)$.
+
+\lead{Large orders}For $t^3>m$, the uniform bound $|C_U|\le8u!$ proved in Appendix A gives $|K_T|\le24t!\le24t!\,t^9p/m^3$. Thus at every order on nonexceptional sets
+\[
+ K_T\ \ge\ \one_{t=4}\frac{7D_T}{3m^2}
+                 -C_0 t!\,t^{11}p_T/m^3 ,                            \tag{12}
+\]
+with the first term interpreted as zero for $t>4$ and an absolute constant $C_0$. At $t=4$ use $D_T\le3p_T$, increasing $C_0$ for $m<64$ if necessary.
+
+\lead{Sum}Each four-set occurs $\binom{s-4}{t-4}$ times. Also
+$(m)_3\binom{s-4}{t-4}/(m)_{t-1}\le(s/m)^{t-4}/(t-4)!$ factor by factor. By (1) and $p_T\le W_T$,
+\[
+ G_I\ge\frac{W_I}{m^2(m)_3}
+ \left(\frac73-\frac{C_0}{m}\sum_{t=4}^{s}t^{15}(s/m)^{t-4}\right).
+\]
+For $s/m$ bounded away from one the sum is bounded. This gives the required lower bound uniformly on every such interval.\fin
+
+\head{10}{Near full occupancy, change the variables}
+Assume $b=m-s=o(m)$ along nonexceptional lists with $m\to\infty$. Fix any $0<\gamma<16/3$. Through Section 19 set $G=G_I-\gamma\Lambda_I$ and suppose $G\le0$. Write $Q=Q_I$, $f=f_I$ and $T=\sum_{|J|=3}H_J$. Let $\rho_{ij}=(2m)^{-1}\sum_c a_i(c)a_j(c)$ and $z_{ijk}=\tfrac12\sum_c a_i(c)a_j(c)a_k(c)$. On three rows Appendix B gives
+\[
+ H_{ijk}=\frac{m^3\det\rho_{\{i,j,k\}}/2-z_{ijk}^2}{m^2(m-1)^2(m-2)}\ge0.
+\]
+Projection gives $\det\rho_{\{i,j,k\}}\le1-\rho_{ij}^2=2h_{ij}/m^2$. Average over the three pairs and sum. Then $T\le m(s-2)Q/[3(m-1)(m-2)]$. Also $d_{ij}d_{kl}\le m(d_{ij}+d_{kl})/4$. Using $h_{ij}\ge m d_{ij}$,
+\[
+ \Lambda_I\le\frac{\binom{s-2}{2}}{4m(m-2)} Q\le Q/8 .
+\]
+Thus $0\ge G\ge(2/3-\gamma/8-o(1))Q-(b+1)$, giving $Q=O_\gamma(b+1)$.
+
+\sub{Choose a reference cut}
+Choose two reference halves $A,B$ and row orientations minimizing $R=\sum_i r_i$, with $r_i$ changed colors on each side of row $i$. Call such incidences defects. Let $v_i$ be their indicator vector, $d_c$ the degree of color $c$, $c_{ij}=v_i\cdot v_j$. In this part write
+\[
+ \alpha_i=r_i/m,\qquad\beta_c=d_c/m,\qquad \tau=R/m .
+\]
+Each $\alpha_i\le1/2$. The maxima of $\beta_c$ on the two sides sum to at most $s/m$, by exchanging the two maximizing colors in the reference. Averaging the choice of a row as reference gives, since $d_{ij}\le h_{ij}/m$,
+\[
+ R\le 2m(m-1)Q/s,\quad \tau=O(b+1),\quad
+ C=\sum_{i<j}(2r_i r_j-c_{ij}),\quad P=\sum_{i<j}r_i r_j .
+\]
+Here $C$ counts pairs of defects on the same side in distinct rows and distinct colors. It is positive, since $C=0$ forces at most one active row or the same two defects on every active row.
+
+\sub{The triple correction is small}
+Subtract the first row from the others after multiplying each column by its reference sign. The squared volume divided by eight gives
+\[
+ m^3\det\rho_{\{i,j,k\}}\le4m\|v_i\wedge v_j+v_j\wedge v_k+v_k\wedge v_i\|^2 .
+\]
+Summing the squared norm costs at most $s\sum_{i<j}\|v_i\wedge v_j\|^2$, by exterior multiplication with the all-ones vector in row space on each coordinate. This map has norm $\sqrt{s}$, as is seen in a basis beginning with the normalized all-ones vector. Since $4r_i r_j-c_{ij}^2\le3(2r_i r_j-c_{ij})$ by integrality, we have $0\le T\le6sC/[m(m-1)^2(m-2)]$.
+
+\head{11}{An exact expansion in changed incidences}
+Let $\cE_b$ take the constant term after multiplying by $(1+z)^b(1+z^{-1})^b/\binom{2b}b$. For $z=e^{i\theta}$ this is a probability average on $[-\pi,\pi]$ with density proportional to $\cos^{2b}(\theta/2)$. Write $u=2-z-z^{-1}$ and $w_\pm=z^{\pm1}-1$.
+
+Sum over defect subsets $D$ using each color at most once and each row at most twice. With $p$ selected incidences on $A$ and $q$ on $B$, set
+\[
+ f(x)=\sum_D\frac{x^{p+q}\cE_b\prod_i w_i(D)}{(m)_p(m)_q},\qquad f_k=[x^k]f(x).
+\]
+\begin{center}
+\begin{tabular}{lcccccc}\toprule
+Selected sides& empty &$A$ &$B$ &$AA$ &$BB$ &$AB$\\\midrule
+Row weight $w_i$&1&$w_+$&$w_-$&$-2z$&$-2/z$&$2$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Why $f(1)=f$}Add $2b$ labeled dummy slots accepting every color. Let $X,Y$ sum the positive and negative slot variables respectively, each including all dummies. Put $D_c=\sum_{i:v_i(c)=1}(x_{i+}-x_{i-})$. The coefficient of the product of all slot variables in $\prod_{c\in A}(X-D_c)\prod_{c\in B}(Y+D_c)$ is $(2b)!F_I$. Choose the perturbations in $D$ and let them fill $h$ positive slots. The remaining coefficient is $(m-p)!(m-q)!\binom{2b}{b-p+h}$. The ratio of binomials is $\cE_b z^{p-h}$. Summing the signed choices gives the table.
+
+\sub{The first cancellation}
+Since $\cE_b z^j=\binom{2b}{b+j}/\binom{2b}b$, the first two nonconstant terms are
+\[
+\begin{split}
+ f_1&=-2R/[m(b+1)],\\
+ f_2&=\sum_i\left(\frac{2r_i^2}{m^2}-\frac{2b\,r_i(r_i-1)}{(b+1)(m)_2}\right)
+ +\frac{2(1-b)C}{(b+1)(b+2)(m)_2}+\frac{4P}{(b+1)m^2}.
+\end{split}
+\]
+Insert $\delta_{ij}=r_i+r_j-c_{ij}$. The difference $Q+(b+1)(f_1+f_2)-6C/[(b+2)(m)_2]$ equals
+\[
+ \frac{2\sum_{i<j}c_{ij}(2r_i+2r_j-c_{ij})-8P}{m^2(m-1)}
+ \ \in\ \frac{[-4C,0]}{m^2(m-1)}
+\]
+by $c_{ij}\le2\min(r_i,r_j)$ and $2r_i+2r_j-c_{ij}\ge2$ on overlaps. Including $T$ and $\gamma\Lambda_I$, both $O(C/m^3)$ by Section 10 and Appendix C, gives
+\[
+ \boxed{G=\frac{6C}{(b+2)(m)_2}+(b+1)\sum_{k\ge3}f_k+O(C/m^3).}        \tag{13}
+\]
+
+\head{12}{What survives at bounded mass}
+For $j=2,3,4$ write
+\[
+ M_j=\sum_i\alpha_i^j+\tfrac12\sum_c\beta_c^j,\qquad
+ V=2(\tau-M_2),\qquad C/m^2=\tau^2-M_2+\tau/m .
+\]
+Summing $\delta_{ij}$ gives $(s-1)R-\sum_c\binom{d_c}2$, and $\sum\delta_{ij}^2=(s-1)\sum_i r_i^2+O(R^2)$ by Section 11. Hence
+\[
+ Q=V+O\big((b+1+\tau)\tau/m\big),\qquad V\ge(1/2-o(1))\tau ,         \tag{14}
+\]
+using the reference bound of Section 10. We will need a more precise description for $\tau\to t\in(0,\infty)$.
+
+Sort rows and columns (separately on each side) by decreasing degree. Pass to coordinatewise limits $a_i$ of $\alpha_i$ and $d_j^\pm$ of $\beta_c$ on each side. The limits of $M_j$ are the corresponding sums of powers, by the uniform square tail $O_t(1/L)$ after $L$ positions. Since the first $L$ rows and first $L$ columns intersect in at most $L^2$ incidences per side,
+\[
+ t_\pm=t-\sum_i a_i-\sum_j d_j^\pm\ge0 .
+\]
+Take independent variables throughout, including independent copies on the two sides. Put
+\[
+ S_\pm=\sum_i\mathrm{Bern}(a_i)+\sum_j\mathrm{Bern}(d_j^\pm)+
+           \mathrm{Pois}(t_\pm),\qquad S=S_+-S_-.
+\]
+These sums are finite almost surely, with means $t$ on each side. Then $\lim Q=\E S^2$ and
+\[
+ \E[S^2(S^2-1)]=12\lim\big((\tau-M_2)^2-M_2+2M_3-M_4\big).          \tag{15}
+\]
+Indeed the fourth cumulant of a Bernoulli variable of variance $v$ is $v-6v^2$ and that of a Poisson variable equals its variance, by expanding the logarithm of the moment generating function. Add them and use $\E S^4=3(\E S^2)^2+\kappa_4(S)$.
+
+\sub{When the fourth moment loses information}
+If $|S|\le1$ almost surely, neither side has a Poisson part. A column parameter one would force all opposite column parameters to be zero by Section 10, violating equal means. Each side has positive probability of zero since its parameters are summable and below one. Thus each side has exactly one positive parameter. Either $a_1=t$ or $d_1^+=d_1^-=t$. In both cases $t\le1/2$.
+
+\head{13}{A fixed number of unused places}
+First suppose $b$ is fixed. The terms of Section 11 have the absolute majorant $(4e\tau)^k/k!$, since $(m)_p\ge(m/e)^p$. In particular $\tau$ is bounded by Section 10.
+
+\lead{Vanishing mass}If $\tau\to0$, terms of degree $k\ge3$ cost at most
+\[
+                    5C(2R)^{k-2}(2e/m)^k/(k-2)! .
+\]
+If all selected rows have $r_i=1$, some selected pair lies on one side and is counted by $C$. Otherwise choose one incidence from a row with $r_i\ge2$ and one from another row. These choices cost at most $4r_i r_j\le4(2r_i r_j-c_{ij})$ per pair of rows. Summation and (13) give $G>0$.
+
+\lead{Positive limiting mass}Use Section 12 with $\tau\to t>0$. We claim
+\[
+             f\ \longrightarrow\ \E K_{|S|},\qquad
+             K_j=\binom{2b}{b+j}\big/\binom{2b}b .
+\]
+At any fixed degree replace the denominators by $m^k$ with error $o(1)$. Mark the first $L$ rows and first $L$ columns per side. Delete incidences marked at both ends at cost $O_{k,t}(L^2/m)$. At unmarked vertices permit repeated choices, treating each use of an unmarked row as a singleton. Use ordered choices divided by $k!$, retaining the double weights on marked rows. This costs $O_{k,t}(1/L)$, since two choices meeting at an unmarked vertex have at most $O_t(m^2/L)$ possibilities.
+
+The polynomial now factors before $\cE_b$. With $x$ marking degree, its limiting factors at fixed $L$ are
+\[
+\begin{array}{ll}
+\text{marked row}&1-xa_i u+x^2 a_i^2u=(1+xa_i w_+)(1+xa_i w_-),\\
+\text{marked column}&1+xd_j^\pm w_\pm,\\
+\text{unmarked on both ends}&
+ \exp\big(x(t-\sum_{i\le L}a_i-\sum_{j\le L}d_j^\pm)w_\pm\big)
+ \ \text{per side}.
+\end{array}
+\]
+Let $L\to\infty$ and use the summable majorant to set $x=1$. This gives $\E z^S$ before averaging and proves the claim.
+
+Since $T+\gamma\Lambda_I=o(1)$ we have $0\ge\lim G=\E[S^2-(b+1)(1-K_{|S|})]$. But $K_j-K_{j+1}=(2j+1)K_j/(b+j+1)\le(2j+1)/(b+1)$, strictly for $j\ge1$. Summing forces $|S|\le1$ almost surely. Section 19 resolves the two remaining cases.
+
+\head{14}{Growing slack and a centered expansion}
+Suppose now $b\to\infty$ and $b=o(m)$. For a row group $J$ write $\tau_J=\sum_{i\in J}\alpha_i$. Split the rows into one or two groups of positive mass, giving all defects in group $J$ a common variable $x_J$ in Section 11. Define
+\[
+                 \lambda_J=\sqrt{\min(\tau_J,\tau_J^2)/b}+
+                                     \sqrt{\tau_J/m}.
+\]
+\boxnote{\lead{Analytic estimate}For $\tau\le K b$ and a sufficiently small constant $\eta>0$ depending only on $K$, the marked polynomial is uniformly bounded for $|x_J|\le\eta/\lambda_J$. At all $x_J=1$ one has
+\[
+                   f=(1+2V/b)^{-1/2}+o(1).                         \tag{16}
+\]
+We prove both statements over the next three sections.}
+
+\sub{A differential representation}
+Let $U_+,U_-$ be independent gamma variables of shape $m+1$ and rate one, independent of $\theta$ under $\cE_b$. Their inverse moments satisfy $\E U_\pm^{-p}=1/(m)_p$ for $p\le m$. Put $v=2i\sin(\theta/2)$, so $v^2=-u$. Define a matrix $A$ supported on defect incidences. At $(i,c)$ with $i\in J$ put
+\[
+ A_{ic}=x_J e^{i\theta/2}/U_+\quad(c\text{ in the first half}),
+ \qquad A_{ic}=-x_J e^{-i\theta/2}/U_-\quad(c\text{ in the second half}).
+\]
+Here $i$ in a complex exponential denotes the imaginary unit. For variables $p_i,q_c$ let $\curly_A$ apply $\exp(\partial_p^T A\partial_q)$ and evaluate at zero. The marked count is the average of
+\[
+       \curly_A\Big[\prod_i F(p_i)\prod_c L(q_c)\Big],\qquad
+       F(p)=1+vp-p^2,\qquad L(q)=1+q.
+\]
+Indeed each column derivative is used at most once. A row contributes $v$ or $-2$ at orders one and two. Multiplying by the edge factors gives the five nonempty weights in Section 11.
+
+\sub{Remove the linear terms at zero field}
+Write $h=A\one$, $k=A^T(v\one)$, $N=\sum_{ic}A_{ic}$. The same expression equals
+\[
+ e^{-vN}\curly_A\Big[\prod_i e^{-vp_i}F(p_i+h_i)
+                             \prod_c e^{-q_c} L(q_c+k_c)\Big].        \tag{17}
+\]
+Test this translation identity on exponentials $e^{P^Tp+Q^Tq}$ in place of the product of $F,L$. Both sides equal $e^{P^TAQ}$. Differentiate in $P,Q$ for polynomials. The shifted series converges absolutely for every fixed finite input by its factorial denominators.
+
+\head{15}{Bounding the terms left after translation}
+Work first on $m/2\le U_\pm\le2m$. Put $\Delta=\sum_\pm|m/U_\pm-1|$, $H=|\theta|+\Delta$, and let $\|\cdot\|_F$ denote Frobenius norm. Balance on each row gives $|h_i|\le C_1 |x_J|\alpha_i H$. Also $|k_c|\le C_1|\theta|\sum_J|x_J|\beta_{c,J}$ with $\beta_{c,J}$ the degree restricted to $J$, divided by $m$. For constants independent of the dimensions,
+\[
+ \begin{split}
+ \epsilon^2=\|A\|_F^2 &\lesssim\sum_J|x_J|^2\tau_J/m,\quad
+ |vN|+\sum_i|vh_i|\lesssim H^2\sum_J |x_J|\tau_J ,\\
+ \|h\|^2+\|k\|^2&\lesssim H^2\sum_J|x_J|^2\min(\tau_J,\tau_J^2).
+ \end{split}                                                        \tag{18}
+\]
+Here and below $\lesssim$ allows a fixed numerical multiplier. Bound the constant terms $|F(h_i)|$ by $\exp(|vh_i|+|h_i|^2)$ and $|L(k_c)|$ by $\exp(\Re k_c+|k_c|^2/2)$, using $1+y\le e^y$ for the squared modulus. The column exponents linear in $k_c$ cancel $\Re(-vN)$.
+
+\sub{Absolute control without dividing by a zero}
+Divide each shifted local factor by its positive exponential bound. The constant now has modulus at most one, the first derivative is bounded by $C_2|h_i|$ or $C_2|k_c|$, and a derivative of order $d\ge2$ by $C_2^d$. Indeed the first row derivative before division is $-(2+v^2)h_i+v h_i^2$ and the column derivative is $-k_c$. For higher derivatives the polynomial growth is absorbed by the quadratic envelopes.
+
+Take independent vectors $X,Y$ of centered variables taking values $2,-1$ with probabilities $1/3,2/3$. Their moments of orders $d\ge2$ are at least one. Set $a_i=|h_i|$, $c_j=|k_j|$ and $B=C_2^2|A|$ entrywise, increasing $C_2$ if needed. The absolute sum of the nonconstant contraction terms after division is at most
+\[
+ \E e^{(X+a)^TB(Y+c)}-1
+ \le \exp\big\{C_3(\epsilon^2+\epsilon(\|a\|^2+\|c\|^2))\big\}-1       \tag{19}
+\]
+for small $\epsilon$. The first bound follows term by term by matching derivative orders to moments at every row and column.
+
+For the second, separate the constant, linear and bilinear terms by Cauchy--Schwarz. Bounded centered variables have $\E e^{t X_i}\le e^{C t^2}$ by convexity. Conditioning gives a bilinear bound $\E e^{C\|BY\|^2}$. Insert a standard normal vector $Z$ by writing the inner exponential as $\E_Z e^{\sqrt{2C} Z^T BY}$. Averaging $Y$ then $Z$ costs at most $\det(I-C'BB^T)^{-1/2}\le e^{C''\epsilon^2}$ by diagonalization. This proves (19).
+
+\head{16}{The integral and its two scales}
+\lead{Tails of the gamma variables}The absolute bound for degree $j$ before centering, integrated over both gammas, is $(4e\sum_J|x_J|\tau_J)^j/j!$ by Section 11. In the stated disks and at $x_J=1$ the sum inside is $O_K(\sqrt b+b)=o(m)$. Degrees $j\ge m/4$ therefore cost $e^{-\Omega(m)}$. At lower degrees the powers of $U_\pm^{-1}$ tilt their laws to shapes between $3m/4$ and $m+1$. The probability outside $[m/2,2m]$ is exponentially small uniformly, by the gamma moment generating function $(1-t)^{-\mathrm{shape}}$. This absorbs the entire lower-degree majorant $e^{o(m)}$.
+
+\lead{On the disks}In (18) we have $\epsilon=O(\eta)$, $\sum |x_J|\tau_J=O_K(\eta b)$ and $\|h\|^2+\|k\|^2=O(\eta^2 b H^2)$. Equations (17)--(19) bound the absolute integrand by $C\exp(C_K\eta b H^2)$. The angle density is bounded by $C\sqrt b e^{-b\theta^2/4}$, and on the gamma interval each $m/U_\pm-1$ has density bounded by $C\sqrt m e^{-cm y^2}$ at $y$, by the gamma density and Stirling's formula. Thus the integral is bounded for small $\eta$.
+
+\lead{At $x_J=1$}Here $\epsilon=O(\sqrt{\tau/m})=o(1)$. At $\Delta=0$ the local constant terms are $1-\alpha_i(1-\alpha_i)u$ and $1+\beta_c w_\pm$. Their moduli are bounded respectively by $e^{-\alpha_i(1-\alpha_i)u}$ and $e^{-\beta_c(1-\beta_c)u/2}$. For general $\Delta$ the two bounds can be multiplied by
+\[
+ e^{C\alpha_i(\Delta|\theta|+\Delta^2)},\qquad
+ e^{C\beta_c(\Delta|\theta|+\Delta^2)}
+\]
+respectively, by direct subtraction, since the original bounds are at least $e^{-1}$. Derivative bounds still hold after division. Including $e^{-vN}$ and (19) gives an envelope
+\[
+ \exp\big\{-Vu/2+C\tau(\Delta|\theta|+\Delta^2)+O(\epsilon^2+\epsilon\tau H^2)\big\}.
+\]
+Since $\tau=O(b)$ and $b=o(m)$, the errors are $o(1)(1+b\theta^2+m\Delta^2)$. On bounded scaled arguments $\sqrt b\theta,\sqrt m\Delta$, (19) tends to zero and the product of constants including $e^{-vN}$ equals $\exp(-V\theta^2/2+o(1))$. Indeed the linear column terms cancel $vN$, and at $\Delta=0$ the quadratic terms are $-(\tau-\sum\alpha_i^2)\theta^2+\tfrac12\sum\beta_c^2\theta^2$, with error $O(\tau|\theta|^3)$. Now $\sqrt b\theta$ tends to a normal variable of variance two by the cosine density. Dominated integration gives (16), taking a subsequence of $V/b$ if necessary.\fin
+
+\head{17}{Extracting the cubic and quartic terms}
+If $\tau/b$ has a positive limit, then (14) gives a subsequential limit $y>0$ of $V/b$. By Section 10 and Appendix C, $T+\gamma\Lambda_I=O(\tau^2/m)=o(b)$. Thus
+\[
+               G/b\longrightarrow y-1+(1+2y)^{-1/2}>0
+\]
+by differentiation. We may henceforth assume $\tau=o(b)$. Use one variable $x$ and define
+\[
+ P_*(x)=e^{x\tau u}
+ \prod_i(1-x\alpha_i u+x^2\alpha_i^2u)\prod_c(1+x\beta_c w_{\pm(c)}) .
+\]
+This is the product of the local constants in (17) at $U_\pm=m$, including $e^{-vN}$.
+
+\sub{Why degree three needs its own argument}
+Cauchy's bound alone at the scale $|x|\asymp\sqrt{b/\tau}$ loses a factor $\sqrt{b/\tau}$ at degree three. Direct counting gives
+\[
+ f_3=\cE_b[x^3]P_*(x)+O\big(\tau^2/(mb)+\tau^3/(mb^2)\big).       \tag{20}
+\]
+Indeed the average of a product of three singleton weights is $O(b^{-2})$ since its real part is $O(\theta^4)$. A double and a singleton cost $O(1/b)$ by the same argument with $\theta^2$. Replacing denominators by $m^3$ costs the stated error, since there are $O(R^3)$ triples and $O(R\sum r_i^2)\le O(mR^2)$ with a repeated row.
+
+Use ordered triples of incidences with replacement divided by $3!$. Enforce the row rule alone (including doubles on a repeated incidence), plus the column rule alone with singleton weights, minus the unrestricted singleton sum. This is exact unless both a row and a column repeat. The number of exceptions is $O(R^2)$, from a repeated incidence or a common pivot with at most $\sum_{(i,c)\ {\rm defect}}2r_i d_c\le4R^2$ choices. The three generating functions are the row product $P_r$, the column product $P_c$, and $E_0=e^{-x\tau u}$. They agree through degree one. Hence their signed sum agrees with $P_rP_c/E_0=P_*$ through degree three, proving (20).
+
+\sub{The fourth coefficient}
+If $\tau$ is bounded below, use $|x|=\eta'\sqrt{b/\tau}$ with small fixed $\eta'$. On this circle $\epsilon=O(\sqrt{b/m})=o(1)$ and the proof in Section 16 gives $f(x)-\cE_b P_*(x)=o(1)$ uniformly. In detail, on bounded scaled arguments the nonconstant terms vanish by (19). Replacing $h,k$ by their values at $\Delta=0$ changes their Euclidean norms of differences by $O(\sqrt b\Delta)$ and costs $O(|x|\tau|\theta|\Delta)$ in linear row terms. Both are $o(1)$. For columns use $e^{-k}(1+k)$, whose derivative is $O(|k|)$ on bounded disks. Telescoping the products and (18) give $o(1)$, and the same integrable envelope controls the tails.
+
+\head{18}{The fourth moment decides the sign}
+For $\inf\tau>0$, $\tau=o(b)$, Cauchy's formula in Section 17 gives $f_4=\cE_b[x^4]P_*+o(\tau^2/b^2)$ and the sum at $k\ge5$ is $O((\tau/b)^{5/2})$. To evaluate the coefficients, set $L_j=[x^j]\log P_*$. Then $L_1=-\tau u$, and
+\[
+\begin{array}{ll}
+ \Re L_2=M_2 u+O(M_2 u^2), & \Im L_2=O(M_2 u^{3/2}),\\
+ \Re L_3=M_3 u^2+O(M_3 u^3), & \Re L_4=-M_4 u^2/2+O(M_4 u^3).
+\end{array}
+\]
+These follow by expanding the local logarithms, using $w_++w_-=-u$ and $w_+w_-=u$. Only real parts survive averaging. Since $\cE_b u^2=12/[(b+1)(b+2)]$, $\cE_b u^j=O_j(b^{-j})$ and $M_j\le2\tau$, exponentiation and (20) yield
+\[
+ f_3=\frac{12}{b^2}(M_3-\tau M_2)+o(\tau^2/b^2),\qquad
+ f_4=\frac6{b^2}(M_2^2-M_4)+o(\tau^2/b^2).
+\]
+For example the terms omitted in degree four cost $O((\tau+\tau^2+\tau^3)/b^3+\tau^4/b^4)$. Substituting in (13) gives
+\[
+ \boxed{\frac{bG}6=(\tau-M_2)^2-M_2+2M_3-M_4+o(\tau^2).}           \tag{21}
+\]
+For $\tau\to\infty$ the square dominates by (14). For a positive finite limit of $\tau$, equation (15) makes the limiting right side nonnegative, with zero only if $|S|\le1$ almost surely.
+
+\sub{Vanishing mass}
+When $\tau\to0$, Section 14 gives $\sum_{k\ge4}|f_k|=O((\tau/\sqrt b+\sqrt{\tau/m})^4)=o(\tau^2/b^2)$. Also $f_3=O(\tau^3/b^2+\tau^2/(mb))$ by (20) since $M_j=O(\tau^j)$. Thus (13) gives $G>0$ unless, after passing to a subsequence, $C=o(R^2)$.
+
+\sub{What remains}
+For both fixed and growing $b$, the only positive limiting masses still possible are the two cases of Section 12. In these cases $M_2\to t^2$, hence $C=o(R^2)$ as well. The overall behavior is now decided by the small proportion of defects away from one row or two colors.
+
+\head{19}{A last change outside the main group}
+Group all rows with the same two defects together when $r_i=1$. Each row with $r_i\ge2$ is its own group. Ignore inactive rows. Distinct groups contribute at least $r_i r_j$ per cross pair to $C$. If the largest group has mass $L$ (sum of $r_i$), then $2C\ge R(R-L)$. Thus $L\sim R$, $W=R-L=o(R)$ and $W\ge1$. In particular $R\to\infty$. We have $\limsup L/m\le1/2$ by Section 10.
+
+When the group is one large row put $X=2W$. For a group sharing two columns put $X$ equal to the number of incidences outside these columns in the remaining rows. Here $W\le X\le2W$. In both cases
+\[
+                  C=LX+O(W^2+W)\sim LX .
+\]
+Indeed on the large row each external incidence excludes at most one partner. In the column case each incidence outside the two columns has exactly $L$ partners in the group.
+
+\sub{Resolve the next term}
+At most two incidences can be selected in the group. At degree three with two inside, the sum of their weights for a fixed external incidence is $L^2u+O(L)$, uniformly in $z$. On the large row it starts at $2L^2-L(L-1)(z+z^{-1})$ before excluding its color. For two columns it is $L(L-1)u+2L$ and the external incidence must be outside them. Since $\cE_b u w_\pm=-6/[(b+1)(b+2)]$, we obtain
+\[
+ f_3=-\frac{6L^2X}{m^3(b+1)(b+2)}
+ +O\left(\frac{RW^2}{m^3(b+1)^2}+\frac{RW}{m^3(b+1)}\right).        \tag{22}
+\]
+For clarity, the $O(L)$ adjustments multiply a singleton and each bounded Laurent monomial averages against it to $O(1/(b+1))$. Other triples use at least two external incidences. Three singletons cost $O((b+1)^{-2})$. For a double on an external row, sum its choices first with replacement to get $r_i^2 u$, at the same averaging cost with a singleton. Excluding repeated colors affects only $O(RW)$ triples, since repeated incidences cost $O(RW)$ and external pivots cost at most $\sum_{i\ {\rm external},\,c:v_i(c)=1} 2r_i d_c\le4WR$. Denominator replacement costs $O(R^2 W/[m^4(b+1)])$, within (22).
+
+\sub{The higher terms}
+For bounded $b$ the factorial majorant after reserving two external incidences gives $O((W/m)^2)$. For growing $b$ use Section 14 on the two groups of masses $l=L/m$ and $w=W/m$. The degree in the first is at most two. Hence the sum from degree four is $O(\lambda_w^2(\lambda_l+\lambda_w)^2)=o(lw/b^2)$, since $\lambda_w^2=o(w/b)$ and $\lambda_l^2=O(l/b)$.
+
+Together (13) and (22) give $G=\frac{6LX}{(b+2)m^2}(1-L/m+o(1))>0$. The relative error from (22) is $O((W+b+1)/m)$. This excludes $G_I\le\gamma\Lambda_I$ along every sequence with $s/m\to1$.\fin
+
+\head{A}{A uniform estimate for large orders}
+The factorial size of the uniform estimate matters. An extra exponential factor would restrict the argument of Section 09 to densities below a fixed constant.
+
+\sub{A diagonal reduction}
+Let $B$ be a real symmetric multilinear form of degree $d\ge2$ on a finite-dimensional real inner product space. Its largest absolute value on unit vectors occurs with all arguments equal. To see this, among maximizing tuples choose one maximizing the length of the sum of its vectors. Flipping any one vector cannot improve that length. Hence its inner product with the sum of the other vectors is nonnegative, and no pair is opposite.
+
+Suppose two distinct entries $x,y$ occur. Freeze the remaining arguments and write $B_2$ for the resulting bilinear form. By symmetry
+\[
+  4B_2(x,y)=B_2(x+y,x+y)-B_2(x-y,x-y).
+\]
+Since $\|x+y\|^2+\|x-y\|^2=4$, equality in the maximum bound forces the normalized sum to attain the same absolute value on the diagonal. Replace both entries by that normalized sum. This stretches $x+y$ by a factor greater than one. Its inner product with the original total is positive by the sign choices, contradicting maximality of the length.
+
+\sub{The coefficient estimate}
+Apply this to the distinct-color sum in $C_U$ on the real zero-mean subspace of functions on the $2m$ colors, with uniform quadratic mean norm. Each sign vector has norm one. For a unit vector $w$ in this subspace the sum on the diagonal is
+\[
+                  (2u)!\,[z^{2u}]\prod_c(1+z w_c).
+\]
+The product has modulus at most $(1+|z|^2)^m$ by the arithmetic-geometric mean inequality on squared moduli. Use Cauchy's bound at $|z|^2=u/(m-u)$ for $1\le u<m$. The result for the coefficient is $\binom mu$ divided by the probability of $u$ successes in a binomial law with $m$ trials and mean $u$. This probability is at least $1/(8\sqrt u)$, since $u$ is a mode and Chebyshev puts at least $3/4$ of the mass within $2\sqrt u$ of it. For $u=m$ let the radius tend to infinity.
+
+Including the normalizing factors gives
+\[
+ |C_U|\le\frac{8\sqrt u(2u)!}{4^u(m)_u}\binom mu
+       =8\sqrt u\,(1/2)^{\overline u}\le 8u!.
+\]
+The last bound follows by induction from $\binom{2u}{u}/4^u\le1/\sqrt{u+1}$. The empty term is one. Summing with $\sum |b_j|/j!=3$ gives the claim of Section 09.\fin
+
+\head{B}{Verifying the three-row correction}
+Here is a short way to reproduce the polynomial identity in Section 10. Use the six signed slots of rows $i,j,k$. For a subset $B$ of slots let $u_B$ count the colors acceptable to all of them. A repeated row forces $u_B=0$. Otherwise expand the product of $(1+\sigma_r a_r)/2$ over the slots with signs $\sigma_r$. This gives
+\[
+ u_B=2^{-|B|}\left(2m+2m\sum_{r<t\in B}\sigma_r\sigma_t\rho_{rt}
+              +\one_{|B|=3}\,2z_{ijk}\prod_{r\in B}\sigma_r\right),
+\]
+where $r,t$ denote the rows of the slots. Put $U(\varnothing)=1$. To count injections on a nonempty set $D$, fix any $e\in D$ and sum over its cycle as in Section 03:
+\[
+ U(D)=\sum_{e\in B\subseteq D}(-1)^{|B|-1}(|B|-1)!\,u_B\,U(D\setminus B).
+\]
+Substitution on the six slots yields
+\[
+\begin{split}
+ F_{ijk}={}&(m)_3^2-(m-1)(m-2)(h_{ij}+h_{ik}+h_{jk})\\
+ &+\tfrac12m^3(1-\rho_{ij}^2-\rho_{ik}^2-\rho_{jk}^2+
+           2\rho_{ij}\rho_{ik}\rho_{jk})-z_{ijk}^2 .
+\end{split}
+\]
+The parenthesis is $\det\rho_{\{i,j,k\}}$. Inserting the definition of $H$ gives Section 10. For its sign, under the uniform measure on colors $a_i a_j-\rho_{ij}$ is orthogonal to both $a_i$ and $a_j$. Its squared norm is $1-\rho_{ij}^2$. Pairing it with the component of $a_k$ orthogonal to these two rows gives $z_{ijk}/m$. Cauchy--Schwarz implies $z_{ijk}^2/m^2\le\det\rho_{\{i,j,k\}}$, also true for a dependent pair. Thus $H_{ijk}\ge0$.\fin
+
+\sub{How to check the argument}
+The accompanying archive provides exact checks of the short identities and independently calculated examples. A separate note analyzes repeated rows at finite size. Another studies the operator in Section 04 on individual sign matrices. Neither auxiliary result is used in the theorem.
+
+For the asymptotic argument the two estimates most sensitive to changes are (19), where division by a vanishing local factor is avoided, and (22), where one extra incidence can decide strictness. The calculations supplement the analytic estimates. They do not provide a finite threshold for the theorem.
+\head{C}{Why the best asymptotic constant is seven thirds}
+\sub{Charging the extra margin}
+We first supply the bound used in (13). For any reference cut, group the active rows as in Section 19, even when there is no dominant group. On a nonexceptional four-set $Q$ put
+\[
+ C_Q=\sum_{i<j\ {\rm in}\ Q}(2r_i r_j-c_{ij}).
+\]
+Since $d_{ij}\le r_i+r_j$, expanding the three pairings gives $D_Q\le2\sum_{i<j\ {\rm in}\ Q}r_i r_j$. For rows in different groups, $r_i r_j\le2r_i r_j-c_{ij}$. Positive products within a group equal one, since they come from duplicate rows with $r_i=1$. There are at most six of them, and $C_Q\ge1$ since a single active group would make the four-set exceptional. Thus
+\[
+ D_Q\le14 C_Q,\qquad W_I\le14\binom{s-2}2 C,\qquad
+            \Lambda_I=O(C/m^3).
+\]
+In particular the same leading estimates (13), (21) and Section 19 hold for the original $G_I$, since the shift is absorbed in the error.
+
+\sub{Uniformity}
+Apply Section 19 with $\gamma=3$. Some absolute $\delta>0$ and $m_*$ work for all nonexceptional lists with $m\ge m_*$ and $s/m>1-\delta$, giving $G_I>3\Lambda_I$. Otherwise take $m\ge j$ and $s/m>1-1/j$ with $G_I\le3\Lambda_I$ for each $j$ and obtain the excluded sequence. Section 09 on the remaining interval gives a single absolute constant $C_*$ such that
+\[
+                        G_I/\Lambda_I\ge7/3-C_*/m.
+\]
+This proves the lower estimate and the equality classification for sufficiently large $m$.
+
+\sub{Four rows attain the limit}
+Use four columns of signs with entries $(-1)^{x\cdot y}$, indexed by $x,y\in\{0,1\}^2$, where the dot product is modulo two. Repeat the four columns $\lfloor m/4\rfloor$ times, fill any remaining positions with the constant column and add the opposite of every column. The resulting four balanced rows have $\rho=I_4+O(1/m)$ entrywise, so $D_I/m^2=3/4+O(1/m)$.
+
+Odd cycles vanish and the nonidentity permutations in (4) cost $O(1/m)$ since $t=4$. By Section 08 the independent coefficient tends to $3\cdot(3/4)-1/2=7/4$ with error $O(1/m)$. Thus $K_I=7/4+O(1/m)$ and $G_I/\Lambda_I=m^2 K_I/D_I=7/3+O(1/m)$. This proves sharpness.\fin
+\head{D}{The best constant near full occupancy}
+For every sequence $s=s(m)$ with $s/m\to1$, we have
+\[
+ \boxed{\lim_{m\to\infty}\ \min_{I\ {\rm nonexceptional},\ |I|=s}
+                    \frac{G_I}{\Lambda_I}=\frac{16}3.}
+\]
+Section 19 excludes a subsequence at or below any fixed $\gamma<16/3$ with $\gamma>0$. To see that this suffices for the lower limit, choose a minimizing list at each size. For the upper limit we give a construction at every large $m$.
+
+\sub{Many nearly orthogonal rows}
+Let $k$ be the largest power of two at most $\sqrt m$. Index both sides of a $k$ by $k$ matrix by binary strings of length $\log_2 k$ and use entries $(-1)^{x\cdot y}$. The rows are pairwise orthogonal, by pairing indices differing in a coordinate on which the two row labels differ.
+
+Repeat the columns $\lfloor m/k\rfloor$ times, add all-positive columns to reach $m$, and append the opposite of each column. Finally use the $k$ row types as equally often as possible in $s$ rounds. All rows are balanced. The fraction of sets of two, three or four indices with a repeated type is $O(1/k)$. Distinct types have correlation $(m\bmod k)/m=o(1)$ and distance $(1+o(1))m/2$. All odd column moments vanish.
+
+\sub{Three leading counts}
+The pair sum and the triple expression from Section 10 therefore give
+\[
+ Q_I=(1+o(1))\binom s2\frac1{2m}\sim m/4,\qquad
+ T=(1+o(1))\binom s3\frac1{2m^2}\sim m/12.
+\]
+A four-set with distinct types is nonexceptional and contributes $(3/4+o(1))m^2$ to $W_I$. Others contribute at most $3m^2/4$ each. Hence
+\[
+            \Lambda_I\sim\binom s4\frac{3m^2/4}{m^2(m)_3}\sim m/32.
+\]
+Finally $0\le f_I\le1$ makes $(b+1)(f_I-1)=o(m)$. Thus $G_I/\Lambda_I\to(1/4-1/12)/(1/32)=16/3$.\fin
+
+\boxnote{The same orthogonality principle gives two different constants. Four rows see the fourth-order coefficient, whereas near full occupancy the leading pair and triple counts alone determine the ratio on this construction.}
+\head{E}{The sharp margin as a function of density}
+Let $a_I=\binom{s}{2}^{-1}\sum_{i<j}|\rho_{ij}|$. Call a sequence orthogonal on average if $a_I\to0$. In particular $2d_{ij}/m=1-|\rho_{ij}|$. For nonexceptional lists put $R_I=G_I/\Lambda_I$.
+\boxnote{For $s/m\to x\in[0,1]$, the minimum of $R_I$ over nonexceptional lists of size $s$ tends to $\Phi(x)$. A sequence attains this limit if and only if $a_I\to0$, where
+\[
+ \Phi(x)=
+ \frac{32}{x^4}\left((1-x)^{3/2}e^{x/2}-1+x+\frac{x^2}4-\frac{x^3}{12}\right)
+\]
+with $\Phi(0)=7/3$ by continuity. This function is strictly increasing and $\Phi(1)=16/3$. The proof occupies Sections E--K.}
+
+\lead{Attainment}Assume $a_I\to0$. For a uniformly sampled set of $t$ different row labels, with $t$ fixed and $s\ge t$, the expected sum of absolute correlations is $\binom t2 a_I$. Thus its Gram matrix converges in probability to $I_t$. In particular $W_I\sim(3/4)m^2\binom s4$ since four rows with small correlations are nonexceptional.
+
+For fixed $t\ge4$, (4), (6) and the odd-cycle estimate of Section 09 give $K_T=J+O_t(1/m)$ uniformly. The mean of $K_T$ therefore tends to the value at $I_t$ in (8), namely
+\[
+ J_t^*=t!\,[z^t](1-z)^{3/2}e^{z/2}.
+\]
+Only singleton cycles contribute in the denominator expansion. For $x<1$, sum (1) using Appendix A. The absolute contribution at order $t$ to $R_I$ is bounded by a constant times $t^4(s/m)^{t-4}$ by Section 09 and $|K_T|\le24t!$. The limiting ratio is consequently
+\[
+                     32\sum_{t\ge4}\frac{J_t^*}{t!} x^{t-4}.
+\]
+At $x=0$ the fourth term alone survives, even for bounded $s$. The initial coefficients through degree three are $1,-1,-1/4,1/12$. This gives the displayed curve. Its coefficients are nonnegative by Section 06, and $J_4^*=7/4$, $J_5^*=17/4$, proving strict increase.
+
+At $x=1$, Section D applies by the same averaging of pairs, triples and four-sets. The $z_{ijk}^2$ terms contribute $O(1)$ in total since $|z_{ijk}|\le m$. This proves the endpoint.\fin
+
+Taking the rows of Section D with multiplicities differing by at most one (allowing zero) realizes the curve at every density. For bounded $s$, use distinct rows. For unbounded $s$ the probability of a repeated type is $O(1/k)$ under this choice.
+
+\begin{center}\setlength{\unitlength}{1pt}\begin{picture}(399,105)\small\sffamily
+\color{ink}\put(28,16){\line(1,0){328}}\put(28,16){\line(0,1){79}}
+\put(6,21){\makebox(18,10)[r]{$7/3$}}\put(2,87){\makebox(22,10)[r]{$16/3$}}
+\put(28,1){\makebox(0,9){0}}\put(192,1){\makebox(0,9){0.5}}\put(356,1){\makebox(0,9){1}}\put(370,12){\makebox(25,10){$s/m$}}
+\color{sea!30}\put(28,92){\line(1,0){328}}\put(192,16){\line(0,1){27}}\color{sea}\linethickness{1.1pt}
+\qbezier(28.000,26.000)(31.280,26.249)(34.560,26.504)
+\qbezier(34.560,26.504)(37.840,26.758)(41.120,27.018)
+\qbezier(41.120,27.018)(44.400,27.277)(47.680,27.542)
+\qbezier(47.680,27.542)(50.960,27.807)(54.240,28.077)
+\qbezier(54.240,28.077)(57.520,28.348)(60.800,28.624)
+\qbezier(60.800,28.624)(64.080,28.901)(67.360,29.183)
+\qbezier(67.360,29.183)(70.640,29.465)(73.920,29.754)
+\qbezier(73.920,29.754)(77.200,30.042)(80.480,30.337)
+\qbezier(80.480,30.337)(83.760,30.633)(87.040,30.934)
+\qbezier(87.040,30.934)(90.320,31.236)(93.600,31.545)
+\qbezier(93.600,31.545)(96.880,31.854)(100.160,32.170)
+\qbezier(100.160,32.170)(103.440,32.486)(106.720,32.810)
+\qbezier(106.720,32.810)(110.000,33.134)(113.280,33.466)
+\qbezier(113.280,33.466)(116.560,33.798)(119.840,34.138)
+\qbezier(119.840,34.138)(123.120,34.478)(126.400,34.827)
+\qbezier(126.400,34.827)(129.680,35.176)(132.960,35.534)
+\qbezier(132.960,35.534)(136.240,35.892)(139.520,36.260)
+\qbezier(139.520,36.260)(142.800,36.628)(146.080,37.005)
+\qbezier(146.080,37.005)(149.360,37.383)(152.640,37.772)
+\qbezier(152.640,37.772)(155.920,38.160)(159.200,38.559)
+\qbezier(159.200,38.559)(162.480,38.959)(165.760,39.370)
+\qbezier(165.760,39.370)(169.040,39.781)(172.320,40.205)
+\qbezier(172.320,40.205)(175.600,40.629)(178.880,41.065)
+\qbezier(178.880,41.065)(182.160,41.502)(185.440,41.953)
+\qbezier(185.440,41.953)(188.720,42.403)(192.000,42.869)
+\qbezier(192.000,42.869)(195.280,43.334)(198.560,43.815)
+\qbezier(198.560,43.815)(201.840,44.296)(205.120,44.794)
+\qbezier(205.120,44.794)(208.400,45.292)(211.680,45.807)
+\qbezier(211.680,45.807)(214.960,46.323)(218.240,46.857)
+\qbezier(218.240,46.857)(221.520,47.392)(224.800,47.947)
+\qbezier(224.800,47.947)(228.080,48.502)(231.360,49.079)
+\qbezier(231.360,49.079)(234.640,49.657)(237.920,50.258)
+\qbezier(237.920,50.258)(241.200,50.858)(244.480,51.485)
+\qbezier(244.480,51.485)(247.760,52.112)(251.040,52.767)
+\qbezier(251.040,52.767)(254.320,53.422)(257.600,54.107)
+\qbezier(257.600,54.107)(260.880,54.793)(264.160,55.512)
+\qbezier(264.160,55.512)(267.440,56.231)(270.720,56.987)
+\qbezier(270.720,56.987)(274.000,57.743)(277.280,58.541)
+\qbezier(277.280,58.541)(280.560,59.338)(283.840,60.182)
+\qbezier(283.840,60.182)(287.120,61.025)(290.400,61.921)
+\qbezier(290.400,61.921)(293.680,62.817)(296.960,63.771)
+\qbezier(296.960,63.771)(300.240,64.726)(303.520,65.749)
+\qbezier(303.520,65.749)(306.800,66.771)(310.080,67.874)
+\qbezier(310.080,67.874)(313.360,68.976)(316.640,70.172)
+\qbezier(316.640,70.172)(319.920,71.369)(323.200,72.680)
+\qbezier(323.200,72.680)(326.480,73.990)(329.760,75.445)
+\qbezier(329.760,75.445)(333.040,76.899)(336.320,78.542)
+\qbezier(336.320,78.542)(339.600,80.182)(342.880,82.089)
+\qbezier(342.880,82.089)(346.160,83.987)(349.440,86.318)
+\qbezier(349.440,86.318)(352.720,88.550)(356.000,92.000)
+\put(28.000,26.000){\circle*{4}}
+\put(192.000,42.869){\circle*{4}}
+\put(356.000,92.000){\circle*{4}}
+\put(101,51){\makebox(123,10){$\Phi(1/2)\simeq 3.1001$}}
+\put(294,80){\makebox(35,10){$\Phi(x)$}}\end{picture}\end{center}
+\head{F}{The interior minimum and the full spectrum}
+Fix a sequence with $s/m\to x\in(0,1)$. Let $\rho$ be the Gram matrix of all $s$ normalized rows, and let $\lambda_i$ be the eigenvalues of $\rho/s$. They are nonnegative and sum to one. Define
+\[
+ Y=1-\sum_i\lambda_i^2=\frac1{s^2}\sum_{ij}(1-\rho_{ij}^2),\qquad
+ A=\frac1{s^2}\sum_{ij}(1-|\rho_{ij}|),\qquad A\le Y\le2A.
+\]
+First suppose $Y$ stays bounded below by a positive constant. Dropping the disjointness constraint gives
+\[
+ \frac{\Lambda_I}{m}\le\frac{(\sum_{i<j}d_{ij})^2}{2m^3(m)_3}
+ =\frac{x^4 A^2}{32}+o(1)\le\frac{x^4Y^2}{32}+o(1).
+\]
+Here $\sum_{i<j}d_{ij}=ms^2 A/4$. In fact the first inequality loses only $o(1)$ since there are $O(s^3)$ intersecting pairs of pairs, and exceptional four-sets contribute at most two each.
+
+\sub{Sampling rows after sampling columns}
+For $D(z)=\prod_i(1-\lambda_i z)$ write
+\[
+ U(z)=(1-z)^{3/2}/\sqrt{D(z)},\qquad
+ [P]_{\ge j}(x)=\sum_{t\ge j} x^t[z^t]P(z).
+\]
+We claim $G_I/m=[U]_{\ge4}(x)+o(1)$, using the spectrum at the current finite size throughout.
+
+For each fixed $t$, average (8) on $t$ independent row labels sampled uniformly with replacement. A cycle of length $j$ now gives $\tr((\rho/s)^j)$ since we average the product of successive Gram entries around the cycle. The exponential cycle formula therefore gives the mean
+\[
+ t!\,[z^t](1-z)^{3/2}
+   \exp\left(\sum_{j\ge1}\frac{z^j}{2j}\tr((\rho/s)^j)\right)
+ =t!\,[z^t]U(z).
+\]
+This mean changes by $O_t(1/s)$ on conditioning on distinct labels by (6). Section E replaces the independent column term by $K_T$ at cost $O_t(1/m)$. In (1) the multiplier divided by $m$ is $\binom st/[m(m)_{t-1}]\to x^t/t!$. The tail of (1) after division by $m$ is bounded termwise by $24(s/m)^t$ by Appendix A. The series for $U$ is bounded termwise at $x$ by $3x^t$ by (6). Truncating both proves the claim.
+
+It remains to compare the tail of $U$ to the tail of $U_0(z)=(1-z)^{3/2}e^{z/2}$. We do this directly, without taking a limit of eigenvalue lists.
+
+\head{G}{A second use of distinct sampling}
+Draw repeatedly from the probability distribution $(\lambda_i)$. Let $p_j$ be the probability that the first $j$ draws are all distinct. Then $p_0=p_1=1$, $p_2=Y$, and
+\[
+ D(x)=\sum_{j\ge0}(-1)^j p_j x^j/j!.
+\]
+The sequence $p_j$ is log-concave. Indeed $p_j$ is the $j$th derivative of $\prod(1+\lambda_i z)$ at zero. Every nonzero derivative of that polynomial has only real negative roots by Rolle's theorem, so its logarithm is concave on the positive axis. Evaluating at zero gives $p_j^2\ge p_{j-1}p_{j+1}$ up to the last positive term. In particular $p_j\le Y^{j-1}$ for $j\ge1$.
+
+\sub{Compare two alternating remainders}
+Fix $a=1,2$ and put $\delta_j=Y^a-p_j$ for $j\ge a+2$. Then $\delta_j\ge Y^a(1-Y)$ and
+\[
+             0\le\delta_{j+1}-\delta_j=p_j-p_{j+1}\le jY^a(1-Y).
+\]
+To see the upper bound keep only the requirement that the first $a$ disjoint pairs are distinct within each pair. Count a collision of the new draw with any earlier draw. Outside the pairs each such probability is $Y^a(1-Y)$. Inside a pair it is
+$Y^{a-1}\sum_i\lambda_i^2(1-\lambda_i)\le Y^a(1-Y)$
+because $\sum\lambda_i^3\ge(\sum\lambda_i^2)^2$. This proves the bound by a union over the $j$ choices.
+
+Consequently $\delta_j x^j/j!$ decreases. Apply the alternating series bound starting at three for $a=1$ and four for $a=2$. With $w=1-x$, $E=D(x)-w$, $E_0=e^{-x}-w$, we get
+\[
+ E\ge Y E_0,\qquad [D]_{\ge4}(x)\le Y^2[e^{-z}]_{\ge4}(x).
+\]
+The quadratic terms cancel in the first comparison. Put $H(u)=(1+u)^{-1/2}-1+u/2$. It is increasing on $u\ge0$ and $H(u)/u^2=\tfrac34\int_0^1(1-t)(1+tu)^{-5/2}\,dt$ is strictly decreasing. Thus
+\[
+ [U]_{\ge4}(x)=wH(E/w)-\tfrac12[D]_{\ge4}(x)
+             \ \ge\ Y^2[U_0]_{\ge4}(x).
+\]
+There is a uniform strict improvement for $Y$ in a compact subinterval of $(0,1)$, by $H(Y E_0/w)>Y^2 H(E_0/w)$. Section F gives $\liminf R_I\ge\Phi(x)$ when $\inf Y>0$, with a strict gap if $Y$ also stays away from one.\fin
+
+\head{H}{When most cuts nearly agree}
+Let $s/m\to x\in(0,1)$ and $Y\to0$. The denominator in Section F can now be smaller than the approximation error. We return to the actual row labels and show
+\[
+                   \liminf R_I\ge3+3x>\Phi(x).                     \tag{23}
+\]
+Indeed Section E has a power series with nonnegative coefficients. It lies below its endpoint chord $7/3+3x$. This is why two orders will suffice.
+
+\sub{Count where the weight lies}
+Since $A\to0$, averaging gives a reference row $o$ with mean distance $o(m)$. Choose $H\to\infty$ with $H=o(m)$ so that the core of rows at distance at most $H/2$ from $o$ has size $s-o(s)$. Call rows at distance greater than $H$ far. For $t=4,5$, the sets $T$ with at least three far rows carry $o(1)$ of the total weight $\sum_{|T|=t} W_T=\binom{s-4}{t-4}W_I$.
+
+To prove this, first consider a nonexceptional four-set with at least three far rows. Each contributing pairing has a far-far pair $kl$. Fix the other pair $ij$ with $d_{ij}>0$. For every core label $a$ outside $ij$,
+\[
+                        d_{kl}\le d_{ka}+d_{la}.
+\]
+The new distances exceed $H/2$, so the new positive products belong to nonexceptional sets. Sum over all these $a$ and all far-far pairs. Each replacement product occurs at most the number of far labels times, whereas each original term is counted at least the core size minus two times. Allowing either pair to be the far pair only changes an absolute factor. This proves the claim for four-sets. For five-sets a quartet containing at most two far rows must be extended by a far row, a fraction $o(1)$ of extensions.
+
+\sub{A bound on the remaining sets}
+We show, uniformly on nonexceptional $T$ of size $t=4,5$ with at most two far rows, that
+\[
+                   K_T\ge(3-o(1))(t-4)!\,W_T/m^2.                  \tag{24}
+\]
+Take any sequence of such sets and pass to limits of all distances to the reference after division by $m$. Call a position distant if its limit is positive. There are at most two. The next section handles all three cases. Proving the bound along every such subsequence proves uniformity, since otherwise one could select a sequence with a fixed shortfall.
+
+\head{I}{The contribution of up to two distant rows}
+\lead{None}Here $D=o(m)$ in Section 08. The part of $J$ with at least three varying columns is $O_t(p_T D/m^3)$ by (11). In (9) a nonexceptional quartet has $P_Q-q_Q\ge D_Q/3$ by Section 07. The other quartets contribute nonnegatively. Since $\theta=1-o(1)$, (9) gives a coefficient at least $4-o(1)$ in (24) before the remaining errors $O_t(p_T/m^3)$ of Sections 08--09. Recall that $p_T\le W_T$.
+
+\lead{Two}The other rows become identical after reversal in the limit. The two distant rows can each be paired with one of them, so $W_T\gtrsim m^2$ along this subsequence. In the limiting Gram matrix every nonzero principal minor of order two or more uses at least one distant position, and one of order three uses both. Larger minors vanish. In the expansion of (8) in $E=\det(1-X\rho)-(1-r)$,
+\[
+          1-r-\tfrac12 E+\tfrac38 E^2/(1-r)+\cdots ,
+\]
+only the square of the degree-two part contributes to degree $t$. Its coefficient on the actual matrix is
+\[
+              J_*=\tfrac34(t-4)!\sum_{Q\subseteq T,\ |Q|=4}
+                         \sum_{ij\,|\,kl}e_{ij}e_{kl}
+                   \ge3(t-4)!\,W_T/m^2 .
+\]
+By continuity $J=J_*+o(1)$. Use $K_T=J+O_t(1/m)$ to get (24).
+
+\lead{One}Let $h=o(m)$ be the diameter of the other rows. It is positive by nonexceptionality. Pair the distant row with a third ordinary row disjoint from a pair attaining $h$, giving $W_T\ge p_T\gtrsim mh$. Orient ordinary rows to a common ordinary reference. Each principal determinant of order $j\ge2$ is $O_t((h/m)^{j-2})$ if it contains the distant row and $O_t((h/m)^{j-1})$ otherwise. Subtract one ordinary unit vector from all the others and bound squared volume by the product of squared lengths. Thus $J=J_*+O_t((h/m)^2)$, since the possible extra terms involve a determinant of order at least four or a triple and disjoint pair. With the orientation of Section 08, $q_Q=O_t(h)$ since a split varies among ordinary rows. Hence $L=O_t(h/m^2)$. The remaining errors are $O_t(p_T/m^3)$, proving (24).
+
+\lead{Sum}Apply (24) for $t=4,5$ on the sets retained in Section H. Use (12) elsewhere, keeping only the negative error. Section 09 sums all errors to $O_x(\Lambda_I/m)$. Division by $\Lambda_I$ gives $3+3(s-4)/(m-3)-o(1)$ as a lower bound. This proves (23).\fin
+
+
+\head{J}{Necessity at the two endpoints}
+At $0<x<1$, Sections F--I prove the lower bound on every subsequence by passing to a limit of $Y$. Equality in the limit requires $Y\to1$, equivalent to $a_I\to0$ by Cauchy--Schwarz. For the two endpoints we show
+\[
+\begin{aligned}
+ R_I\to 7/3\quad &\Longleftrightarrow\quad s/m\to0\ \text{ and }\ a_I\to0,\\
+ \text{if }s/m\to1,\qquad R_I\to 16/3\quad &\Longleftrightarrow\quad a_I\to0 .
+\end{aligned}
+\]
+Section E proves sufficiency. To prove necessity near full occupancy, note that $W_I\le(\sum d_{ij})^2/2$ by dropping disjointness. Since $Q_I\ge\sum d_{ij}/[m(m-1)]$, this gives
+\[
+        \Lambda_I/Q_I\le\frac{\binom s2(1-a_I)}{4m(m-2)} .
+\]
+If $a_I\ge\eta>0$ on a subsequence, the argument of Section 10 still gives $Q_I=O(b+1)$ for some fixed $\gamma>16/3$ with $\gamma(1-\eta)<16/3$. This was the only restriction on $\gamma$. The rest of Sections 10--19 therefore rules out $R_I\to16/3$ there.
+
+\sub{From four rows to all pairs}
+Suppose $R_I\to7/3$. Section D keeps $s/m$ bounded away from one. For every fixed $\eta>0$, call a four-set bad if some $|\rho_{ij}|\ge\eta$. We claim that bad nonexceptional sets carry $o(W_I)$ total weight. Indeed the fourth-order estimate in Section 08 has a strictly positive uniform improvement on these sets, up to the same $O(D_Q/m^3)$ error. For $D\le m/10$ the factor $3.6^2/3>4$ already gives it. Otherwise $\xi=O(1/m)$ and the bound comes from
+\[
+ J=\tfrac7{12}\sum e_{ij}e_{kl}+
+             \tfrac16\big(\sum e_{ij}e_{kl}-3\det\rho\big),\qquad
+ e_{ij}=2(d_{ij}/m)(1+|\rho_{ij}|).
+\]
+If the improvement vanished along bad sets, take a limiting Gram matrix. If $D_Q/m^2\to0$, each pairing has a distance tending to zero in units of $m$, making its extra factor at least $2-o(1)$ whenever its weight is positive. Otherwise equality requires all three products $e_{ij}e_{kl}$ to equal the same positive determinant and all six correlations to vanish. Both alternatives are impossible. Summation as in Section 09 proves the claim.
+
+Fix $0<\eta<1/10$. Four-sets with every $|\rho_{ij}|<\eta$ number $N\asymp W_I/m^2$. A replacement of one row by any outside row leaves a triple with pairwise distances above $0.45m$. By the triangle inequality the new row is at distance at least $0.225m$ from some retained row. Thus a bad result is nonexceptional with weight at least $0.1m^2$. Only $o(N)$ such results exist.
+
+\head{K}{Two replacements and a numerical check}
+\sub{Finish the counting argument}
+Start from a uniformly chosen good four-set and sample a uniform unordered pair of distinct row labels from the whole list. Insert the missing labels of the pair one at a time, in increasing order, replacing a label outside the target pair. Use any fixed rule for choosing the departing label. The operation has at most two steps.
+
+Among $N\binom s2$ possible inputs, a first bad result must be one of the $o(N)$ sets identified in Section J. For each such set there are $O(s^2)$ inputs. If it occurs at step one, specify the inserted label in the set, the departing label in the list and the other target label in the list. If it occurs at step two, specify both target labels in the set and the two departing labels in the list. Each specification has bounded multiplicity. Thus with probability $1-o(1)$ the resulting four-set is good and contains the sampled pair. This also covers bounded $s$.
+
+Consequently a random pair has $|\rho_{ij}|\ge\eta$ with probability $o(1)$ for every fixed small $\eta$. Hence $a_I\to0$. Strict increase in Section E forces every subsequential limit of $s/m$ to be zero. This completes Section J.\fin
+
+\sub{Checking the scale of the constants}
+The following values use the constructions in Sections C and D. For four rows we count eight labeled slots directly by the recurrence in Appendix B using all eight slots. For $s=m$ we compute $Q_I,T,W_I$ exactly and bound the remaining term using $0\le f_I\le1$. The intervals are rounded outwards.
+\begin{center}
+\begin{tabular}{rrr}\toprule
+Half-size $m$ & $R_I$ at $s=4$ & Interval for $R_I$ at $s=m$\\\midrule
+$256$ & $2.3411193$ & $[5.91976,\,6.06255]$ \\
+$4{,}096$ & $2.3338215$ & $[5.49534,\,5.50342]$ \\
+$65{,}536$ & $2.3333639$ & $[5.37471,\,5.37521]$ \\
+$1{,}048{,}576$ & $2.3333352$ & $[5.34373,\,5.34377]$ \\
+$16{,}777{,}216$ & $2.3333335$ & $[5.33593,\,5.33594]$ \\
+\bottomrule\end{tabular}
+\end{center}
+
+These examples do not bound the finite minimum from below. At $m=s=4$ the four-row construction gives $R_I=8/9$, below both limiting constants. A finite-size result must take the correction into account. The script \texttt{checks/endpoints.py} records the rational numbers used above.
+
+\sub{What remains open}
+The profile determines the limiting minimum at every density, with the same criterion for approaching it. It does not give the exact finite minimum or a numerical threshold for positivity at all sizes. In particular, the contradiction argument for near-full lists loses track of the first size where the estimate must hold.
+\end{document}

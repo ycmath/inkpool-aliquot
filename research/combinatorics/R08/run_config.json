@@ -1,0 +1,90 @@
+{
+  "project": "Balanced cuts R8",
+  "date": "2026-12-24",
+  "parent": {
+    "name": "Balanced_Cuts_R7_Repro.zip",
+    "sha256": "20d1090d3651c47acf390ec88d5988311ec2031a5e5d250d0ef64170d116bb35"
+  },
+  "python": "3.12.16",
+  "typesetting": "Tectonic 0.17.0",
+  "dependencies": "Python standard library, Bash, GNU sha256sum, mktemp and cmp",
+  "run": "bash replay.sh [new_output_directory]",
+  "default": "mktemp -d printed by replay.sh",
+  "recorded_output": "<fresh-output-directory>",
+  "verification": "bytewise equality for 9 numeric files",
+  "seed": null,
+  "random_diagnostic_only": "checks/crosscheck.py uses random.Random(24122026)",
+  "thresholds": {
+    "m_over_s": 10,
+    "m_squared_over_s": 1440000,
+    "M": 2000,
+    "first_spectral_order": 5,
+    "last_spectral_order": 21,
+    "first_analytic_tail": 22
+  },
+  "jobs": [
+    {
+      "script": "checks/bounds.py",
+      "record": "checks/bounds.json",
+      "output": "<fresh_directory>/bounds.json",
+      "sha256": "9135eb88b4ac6d01696d4fde1ac387710b57a14e80fb0aa43f86ac481a4826fd",
+      "seed": null
+    },
+    {
+      "script": "checks/crosscheck.py",
+      "record": "checks/crosscheck.json",
+      "output": "<fresh_directory>/crosscheck.json",
+      "sha256": "3af0675567baece8e46b0ab0e5a7ef699d034329455f6d46c54a7d8c25ad3046",
+      "seed": 24122026
+    },
+    {
+      "script": "checks/example.py",
+      "record": "checks/example.json",
+      "output": "<fresh_directory>/example.json",
+      "sha256": "9c969f96205e67c8e1f8efb4443cd2044c12dbeaaa84ab1047c9e84fcb8a7b15",
+      "seed": null
+    },
+    {
+      "script": "checks/spectral.py",
+      "record": "checks/spectral.json",
+      "output": "<fresh_directory>/spectral.json",
+      "sha256": "3962710c7278276bd5d49b4c13944e84d0288c492ab71145e1b8a3de57de1cde",
+      "seed": null
+    },
+    {
+      "script": "extra/four/four.py",
+      "record": "extra/four/four.json",
+      "output": "<fresh_directory>/four.json",
+      "sha256": "22ab1a40be81c38e9ce151d0cfdc77e86480ece41b59072767f4ef09ce37303c",
+      "seed": null
+    },
+    {
+      "script": "extra/four/pair_lift.py",
+      "record": "extra/four/pair_lift.json",
+      "output": "<fresh_directory>/pair_lift.json",
+      "sha256": "d1900e7cef84f6d58e5d854a989910d3ee027aab1391d1dc7daf2452f71bb702",
+      "seed": null
+    },
+    {
+      "script": "extra/joint/joint.py",
+      "record": "extra/joint/joint.json",
+      "output": "<fresh_directory>/joint.json",
+      "sha256": "e1729ba75994f1a7679bcb533a6adfd3f0cd4687cbb9795d9a02db7e6d52a131",
+      "seed": null
+    },
+    {
+      "script": "extra/multiplicity/mixed.py",
+      "record": "extra/multiplicity/mixed.json",
+      "output": "<fresh_directory>/mixed.json",
+      "sha256": "ed7713b68a3622f9c54c1be2960f8628f6ed5b18eb519a2250be571f954c1d72",
+      "seed": null
+    },
+    {
+      "script": "extra/multiplicity/multiplicity.py",
+      "record": "extra/multiplicity/multiplicity.json",
+      "output": "<fresh_directory>/multiplicity.json",
+      "sha256": "445389e8d7b4e4728ae4cb7594613b5e1b8f71eecaa584e97ff53f1ce94e7d58",
+      "seed": null
+    }
+  ]
+}

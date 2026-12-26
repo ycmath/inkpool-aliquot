@@ -1,0 +1,42 @@
+[
+  {
+    "m": 4,
+    "checks": {
+      "convexity": 666,
+      "strict_second": 579,
+      "outliers": 630,
+      "two_types_plus_one": 80,
+      "positive_G": 66
+    }
+  },
+  {
+    "m": 5,
+    "checks": {
+      "convexity": 80,
+      "strict_second": 79,
+      "outliers": 80,
+      "two_types_plus_one": 200,
+      "positive_G": 194
+    }
+  },
+  {
+    "m": 6,
+    "checks": {
+      "convexity": 24,
+      "strict_second": 23,
+      "outliers": 24,
+      "two_types_plus_one": 72,
+      "positive_G": 72
+    }
+  },
+  {
+    "m": 7,
+    "checks": {
+      "convexity": 32,
+      "strict_second": 31,
+      "outliers": 32,
+      "two_types_plus_one": 112,
+      "positive_G": 112
+    }
+  }
+]
