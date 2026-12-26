@@ -1,0 +1,33 @@
+{
+  "date_kst": "2026-12-27",
+  "verified": {
+    "command": "sh replay.sh",
+    "runtime": "Python 3.10+ standard library, CPython 3.12.16 tested, POSIX sh, cmp, mktemp",
+    "seed": 20261227,
+    "arithmetic": "integer and fractions.Fraction",
+    "assertions_required": true,
+    "PYTHONHASHSEED": 0,
+    "output_path": "./replay.XXXXXXXX/ or a supplied new directory",
+    "expected_path": "./checks/",
+    "comparison": "byte comparison with .out files",
+    "checks": [
+      "active",
+      "recover"
+    ],
+    "permutation": "LCG (1664525,1013904223) modulo 2^32, descending Fisher-Yates, reset per grid"
+  },
+  "scope": "Mathematical manuscript with finite checks. No Lean build or security claim.",
+  "release": "R24A",
+  "model": "Integral assignment grid, row capacities >= 2 in active. Separate signed rectangle erasures in recover.",
+  "input": "Integral run on eight rows of size four and 216 three-swap histories on (2,3,2,2). Erasure examples generated in recover.main or its entry block.",
+  "prose_only": "Closed form for all histories, extreme rays, erasure thresholds",
+  "exploratory": {
+    "method": "Detected excess laws by inspecting the initial rank. A star of executed swaps was used as a witness.",
+    "seed": null,
+    "outputs": "scratch only, excluded from the delivered checks"
+  },
+  "references": {
+    "R23A": "a22efc85a70ac02147430cede23f819459eeedd0",
+    "R23B": "76dc11c939862ac7b5ba13856dff0ae7806985d6"
+  }
+}

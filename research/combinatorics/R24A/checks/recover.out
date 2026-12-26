@@ -1,0 +1,39 @@
+seed=20261227 scalar permutation only
+grid 4 7 records 126 complete rank 18 threshold 30
+basis observed 18 rank 18 exceptions 0
+full observed 126 rank 18 exceptions 0
+one silent observed 108 rank 17 exceptions 1
+one silent plus extra erasures observed 97 rank 17 exceptions 1
+opposites observed 102 rank 17 exceptions 2
+one witness left observed 97 rank 17 exceptions 2
+first ambiguous replacement budget 15
+distinct models at threshold, common rectangles 96 common arbitrary basis 17
+grid 4 16 records 720 complete rank 45 threshold 75
+basis observed 45 rank 45 exceptions 0
+full observed 720 rank 45 exceptions 0
+one silent observed 675 rank 44 exceptions 1
+one silent plus extra erasures observed 646 rank 44 exceptions 1
+opposites observed 660 rank 44 exceptions 2
+one witness left observed 646 rank 44 exceptions 2
+first ambiguous replacement budget 38
+distinct models at threshold, common rectangles 645 common arbitrary basis 44
+grid 5 9 records 360 complete rank 32 threshold 56
+basis observed 32 rank 32 exceptions 0
+full observed 360 rank 32 exceptions 0
+one silent observed 328 rank 31 exceptions 1
+one silent plus extra erasures observed 305 rank 31 exceptions 1
+opposites observed 312 rank 31 exceptions 2
+one witness left observed 305 rank 31 exceptions 2
+first ambiguous replacement budget 28
+distinct models at threshold, common rectangles 304 common arbitrary basis 31
+grid 8 32 records 13888 complete rank 217 threshold 403
+basis observed 217 rank 217 exceptions 0
+full observed 13888 rank 217 exceptions 0
+one silent observed 13671 rank 216 exceptions 1
+one silent plus extra erasures observed 13486 rank 216 exceptions 1
+opposites observed 13516 rank 216 exceptions 2
+one witness left observed 13486 rank 216 exceptions 2
+first ambiguous replacement budget 202
+distinct models at threshold, common rectangles 13485 common arbitrary basis 216
+single dense 3x4 test: conserved binary masks including zero 22
+PASS
