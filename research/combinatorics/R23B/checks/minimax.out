@@ -1,0 +1,26 @@
+C 3 number of unit rotations 176
+width 2 height 4608 strict cut size 1
+ send (0, 4) in rows (0, 1) to next, peak 4608 at 1/2
+ send (1, 5) in rows (0, 1) to next, peak 0 at 0
+ send (0, 8) in rows (1, 2) to next, peak -226528/9 at 11/72
+ send (1, 9) in rows (1, 2) to next, peak -38400 at 0
+width 3 height 1936/3 strict cut size 1
+ send (2, 6, 10) in rows (0, 1, 2) to next, peak 1936/3 at 11/72
+ send (3, 7, 11) in rows (0, 1, 2) to next, peak -19200 at 0
+C 4 number of unit rotations 2144
+width 2 height 8192 strict cut size 1
+ send (0, 4) in rows (0, 1) to next, peak 8192 at 1/2
+ send (1, 5) in rows (0, 1) to next, peak 0 at 0
+ send (0, 8) in rows (1, 2) to next, peak -41984 at 1/2
+ send (1, 9) in rows (1, 2) to next, peak -50176 at 0
+ send (0, 12) in rows (2, 3) to next, peak -99902 at 15/128
+ send (1, 13) in rows (2, 3) to next, peak -125440 at 0
+width 3 height 20449/3 strict cut size 1
+ send (2, 6, 10) in rows (0, 1, 2) to next, peak 20449/3 at 143/384
+ send (3, 7, 11) in rows (0, 1, 2) to next, peak -12544 at 0
+ send (0, 12) in rows (0, 3) to next, peak -99902 at 15/128
+ send (1, 13) in rows (0, 3) to next, peak -125440 at 0
+width 4 height 900 strict cut size 1
+ send (2, 6, 10, 14) in rows (0, 1, 2, 3) to next, peak 900 at 15/128
+ send (3, 7, 11, 15) in rows (0, 1, 2, 3) to next, peak -50176 at 0
+PASS

@@ -1,0 +1,54 @@
+{
+  "release": "R23B",
+  "date_kst": "2026-12-27",
+  "input": {
+    "construction": "Sylvester row times length 8n word with one minus. Edge blocks hold two distinct points per endpoint.",
+    "graphs": [
+      "C3",
+      "C4",
+      "C5",
+      "C6",
+      "C7",
+      "C8",
+      "C11",
+      "C16",
+      "fused C4,C6",
+      "disjoint C5,C9",
+      "K5",
+      "K4,4"
+    ],
+    "anonymous_tests": "decks.py: (cycle length, copies) listed in main",
+    "perturbation": "stable.py: 1024 repeats, flip bit 0 of label 0, cycles 3..5"
+  },
+  "model": "Variable sign length and label set. F=16(C-C_start) in graph tests. No higher-order moment constraint.",
+  "levels": "pathwidth = maximum number of rows containing any fractional cell. Real continuous paths. Peak includes both endpoints.",
+  "verified": {
+    "command": "sh replay.sh",
+    "runtime": "Python 3.10+ standard library, CPython 3.12.16 tested, POSIX sh, cmp, mktemp",
+    "seed": null,
+    "arithmetic": "integer and fractions.Fraction",
+    "assertions_required": true,
+    "PYTHONHASHSEED": 0,
+    "output_path": "./replay.XXXXXXXX/ or a supplied new directory",
+    "expected_path": "./checks/",
+    "comparison": "byte comparison with .out files",
+    "checks": [
+      "girth",
+      "spectrum",
+      "minimax",
+      "decks",
+      "stable"
+    ]
+  },
+  "exploratory": {
+    "methods": "Deterministic symbolic construction. The inexpensive within-color exit bound was superseded by a sharpened cut.",
+    "seed": null
+  },
+  "prose_only": [
+    "continuous retraction and cut duality",
+    "all finite simple even graphs",
+    "anonymous observation obstruction",
+    "general perturbation theorem"
+  ],
+  "scope": "Mathematical manuscript with finite checks. No Lean build or security claim."
+}

@@ -1,0 +1,274 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=23mm,headheight=25pt,headsep=8mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xetexko,tikz,booktabs,array,tabularx,fancyhdr}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\setmainfont{Lato}
+\setmainhangulfont{Noto Sans CJK KR}[BoldFont={Noto Sans CJK KR Bold}]
+\definecolor{ink}{HTML}{142F46}\definecolor{muted}{HTML}{485E72}
+\definecolor{sea}{HTML}{006D67}\definecolor{blue}{HTML}{225E95}
+\definecolor{rust}{HTML}{AB4326}\definecolor{pale}{HTML}{EAF5F2}
+\definecolor{grid}{HTML}{CEDCDE}
+\hypersetup{urlcolor=sea,linkcolor=sea,pdftitle={최소 차수를 읽고 연산을 만드는 법},pdfsubject={경로와 절단의 쌍대성, 최단 순환과 관측의 한계}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\small\bfseries 균형 분할 연구\quad / \quad R23B}
+\fancyhead[R]{\color{muted}\small 2026.12.27\qquad 저자 검토용}
+\fancyfoot[L]{\color{muted}\footnotesize 유한 조합론\qquad 최소 차수를 읽고 연산을 만드는 법}
+\fancyfoot[R]{\color{sea}\bfseries\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{grid}\leaders\hrule height 0.65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}\linespread{1.31}\renewcommand{\arraystretch}{1.22}
+\newcommand{\head}[3]{\newpage\pdfbookmark[1]{#3}{p#1}{\color{sea}\bfseries #1 \quad #2\par}\vspace{1mm}{\color{ink}\fontsize{19}{25}\selectfont\bfseries #3\par}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{1.5mm}{\bfseries\large\color{sea}#1}\par\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{blue}#1}\enspace}
+\newcommand{\note}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par}
+\newcommand{\E}{\mathbb E}\newcommand{\dd}{\triangle}
+\newcommand{\fin}{\hfill\(\square\)}\newcommand{\one}{\mathbf 1}
+\newcommand{\wh}{\widehat}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\cost}{\mathcal M}
+\begin{document}\XeTeXlinebreaklocale "" \color{ink}
+
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\bn}{\overline}
+\newcommand{\HG}{\mathcal H}
+
+\newcommand{\cc}{\mathcal C}
+\newcommand{\sq}{\mathcal S}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\loss}{\Delta}
+\newcommand{\st}{^{*}}
+\newcommand{\nn}{\mathcal N}
+\newcommand{\br}{\bar r}
+\newcommand{\xx}{\mathcal X}
+\newcommand{\Op}{\mathcal O}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\qq}{\frac{128}{137}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\K}{\mathcal K}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\mc}{\mathop{\rm min}}
+
+\head{01}{주정리}{최소 차수를 읽고 연산을 만드는 법}
+어떤 순환을 써야 하는지 미리 정하지 않고, 배정된 점들의 관계와 허용 비용에서 연산을 만들어 낼 수 있을까? 이 글에서는 그 질문에 정확히 답할 수 있는 경우를 구한다.
+
+\begin{center}
+\begin{tikzpicture}[scale=.96,thick]
+\foreach \i/\a in {0/135,1/45,2/-45,3/-135}{
+\coordinate (v\i) at (\a:1.45);}
+\foreach \i/\j in {0/1,1/2,2/3,3/0}{\draw[sea,->,line width=1.3pt] (v\i)--(v\j);}
+\foreach \i/\t in {0/A,1/B,2/C,3/D}{\node[circle,draw=sea,fill=white,minimum size=.7cm] at (v\i){$\t$};}
+\node[anchor=west] at(2.15,.85){\small 묶음 네 개 \quad $AABB,\ BBCC,\ CCDD,\ DDAA$};
+\node[anchor=west] at(2.15,0){\small 한 번에 받는 색 \quad $B,\ C,\ D,\ A$};
+\node[anchor=west] at(2.15,-.85){\small 두 번 반복한 결과 \quad $BBBB,\ CCCC,\ DDDD,\ AAAA$};
+\end{tikzpicture}
+\end{center}
+여기서 색은 관측된 점들의 내적으로 복원하는 동치류다. 그림의 변 하나가 묶음 하나다. 같은 색의 점도 구별된다. 묶음 사이의 이동을 금지하는 규칙은 없다.
+
+\note{\textbf{정리}\quad 각 꼭짓점의 차수가 양의 짝수인 단순 그래프를 4쪽처럼 부호열에 넣는다. 가장 짧은 단순 순환의 길이를 $g$라 하자. 처음보다 조금이라도 비용을 낮추는 일과 전역 최솟값까지 가는 일의 최소 장벽은 모든 허용 폭에서 같다. 장벽을 가장 낮게 유지하는 데 필요한 최소 폭은 정확히 $g$다.}
+
+\sub{사각형에서 실제로 드는 비용}
+\begin{center}
+\begin{tabular}{lccc}\toprule
+허용 폭 $r$ &2&3&4\\\midrule
+최소 초과비용 $\Delta C$ & $512$ & $20449/48$ & $225/4$\\
+첫 순환이 옮기는 점 수 & 2 & 3 & 4\\\bottomrule
+\end{tabular}
+\end{center}
+$g$는 얼마든지 클 수 있다. 반면 모든 $g-1$개 이하 묶음을 하나씩 관측해도, 관측들이 어떻게 겹치는지를 지우면 필요한 폭을 정할 수 없다. 9쪽에서 이 정보 손실을 증명한다.
+
+{\small\color{muted}이 글은 네 점씩 배정하고 부호 쌍 곱을 쓰는 모형을 확장한다. 부호 길이와 점 집합을 바꾼다. 고정 128행 모형의 결과는 R23A에 따로 제시했다.}
+
+\head{02}{일반 원리}{실수 경로를 유한한 연산으로 바꾼다}
+점 $z$의 질량은 1이고 각 묶음 $i$는 양의 정수 용량 $a_i$를 갖는다. 총용량은 점 수와 같다. 가능한 배정은
+\[
+ P=\{x\ge0:\ \sum_i x_{iz}=1,\ \sum_z x_{iz}=a_i\}.
+\]
+비정수 성분이 있는 행을 열린 묶음이라 한다. 경로의 폭은 동시에 열린 묶음 수의 최댓값이다. 바뀌는 속도나 과거에 열린 적이 있는 묶음 수와 다르다. 비용 $f$는 $P$ 위의 연속 오목함수다.
+
+\sub{정리 1 \quad 폭을 보존하는 판정}
+정수 배정 두 개가 폭 $r$, 비용 $L$ 이하인 연속 경로로 이어질 필요충분조건은 다음과 같다. 서로 다른 묶음에서 점 하나씩을 골라 단순 순환으로 돌리는 연산들로 두 배정을 잇되, 길이는 $r$ 이하이고 각 직선 선분의 \textbf{전 구간}에서 비용이 $L$ 이하다.
+
+\lead{증명}배정의 양의 칸들을 행과 열 사이의 변으로 본다. 그래프에 순환이 있으면 교대로 더하고 빼는 미소 변형이 양방향으로 가능하므로 꼭짓점이 아니다. 숲이면 잎부터 질량을 정해 모두 정수가 된다. 역으로 각 정수 배정은 0과 1뿐이므로 꼭짓점이다.
+
+두 꼭짓점을 포함하는 최소 면은 두 지지의 합집합 밖을 0으로 고정해서 얻는다. 이동한 점마다 원소속에서 새 소속으로 선을 그으면 균형 흐름이다. 두 개 이상 단순 순환으로 나뉘면 독립인 두 방향이 있어 변이 아니다. 하나이면 모든 이동량이 같아야 하므로 정확히 한 변이다. 그 상대내부의 열린 묶음 수가 길이다.
+
+폭 제한은 일부 행을 정수로 고정한 면들의 합집합이다. 이 면들과 그 부분면 중 비용 상한을 위반하는 면을 높은 차원부터 처리한다. 위반 면의 상대내부에서 $f(p)>L$인 점을 택하고 각 허용점 $x$를 $p$에서 $x$를 지나는 반직선상의 경계점까지 밀어낸다. $x$ 이후 점 $y$는 오목성에 의해 $f(y)\le f(x)$이다. 경계는 고정되고, 위반 면을 포함하는 더 큰 면도 위반 면이므로 이미 처리되었다. 따라서 연속 변형이 잘 이어진다.
+
+\head{03}{판정과 발명}{갈 수 있는 쪽과 갈 수 없는 쪽을 나눈다}
+남는 것은 통째로 허용되는 면들의 합집합이다. 각 면의 꼭짓점들은 그 변들로 연결되고 두 면이 만나면 공통 꼭짓점이 있다. 유한 개이므로 경로의 연결성은 남은 변으로 판정된다. 역방향은 각 선분을 실행하면 된다. \fin
+
+목표가 단지 $f<f(M)$인 경우도 같다. 끝점의 최소 면에서 그 점을 꼭짓점들의 양의 볼록결합으로 쓰자. 어떤 꼭짓점으로 향하는 선분 하나는 끝점보다 높아지지 않는다. 실제로 각 방향에 더 높은 점이 있다면 그 점들의 가중치를 이동 비율의 역수로 보정해 끝점을 복원할 수 있어 오목성에 모순이다. 최소 면 안에서는 폭이 늘지 않는다. 전역 최솟점에서도 같은 논증이 성립한다.
+
+\sub{연산을 찾아내는 두 식}
+출발 $M$과 만나지 않는 정수 목표 집합 $T$를 둔다. 각 변 $e$의 길이를 $\ell(e)$, 선분의 최고비용을 $h(e)$라 하자. $M\in S,\ S\cap T=\varnothing$인 꼭짓점 집합에 대해 $\partial S$는 한쪽 끝만 $S$에 있는 변이다. 빈 최솟값은 무한대다.
+\[
+ \begin{aligned}
+ L_r&=\max_S\min_{e\in\partial S,\,\ell(e)\le r}h(e),\\
+ r_L&=\max_S\min_{e\in\partial S,\,h(e)\le L}\ell(e).
+ \end{aligned}
+\]
+첫 식은 주어진 폭에서의 최소 높이, 둘째 식은 정해진 높이에서의 최소 폭이다. 어느 경로도 모든 절단을 넘어야 한다. 역으로 최적값 미만의 변만으로 도달한 집합을 택하면 하한을 달성한다. 도달 불가능하면 허용된 모든 변으로 같은 절단을 얻는다.
+
+\lead{합성 절차}정수 배정에서 보존식으로 허용된 단순 순환을 생성한다. 비용과 폭 중 한쪽을 제한하고 다른 쪽의 경로 최댓값을 최소화한다. 현재 값 $p$와 변의 값 $q$를 $\max(p,q)$로 합쳐 더 작은 경우에만 경로를 갱신한다. 도착까지의 실제 순환 목록이 상한이고 절단이 하한이다. 임의의 오목함수에는 선분 최댓값을 구하는 절차가 필요하다. 아래 이차식에서는 유리수 계산으로 충분하다.
+
+{\small\color{muted}선행 결과\quad 볼록집합을 뺀 다면체의 연결성을 변으로 판정하는 결과는 A. N. Gorban, \href{https://arxiv.org/abs/1201.6315}{arXiv:1201.6315}, 명제 2.3--2.4에 있다. 여기서는 폭을 제한한 면들의 합집합에서 증명하고 두 절단 식과 결합했다.}
+
+\head{04}{구성}{부호 쌍 곱에서 그래프를 복원한다}
+단순 무향 그래프의 모든 꼭짓점 차수가 양의 짝수라고 하자. 꼭짓점 수는 $n\ge3$, 변 수는 $b$, 가장 짧은 단순 순환 길이는 $g$다. 연결 조건은 없다. 꼭짓점 $u$를 색으로 생각한다. 색마다 $2\deg(u)$개의 서로 다른 점을 마련한다. 변 $\{u,v\}$에 대응하는 묶음에 양 끝의 점을 두 개씩 배정한다. 이것이 출발점 $M$이다.
+
+\sub{실제로 쓰는 관측량}
+$n$ 이상인 가장 작은 2의 거듭제곱 $s$에 대해 $h_u(j)=(-1)^{u\cdot j}$를 쓴다. $u,j$를 이진 벡터로 읽은 내적이고 $0\le j<s$다. 행들은 직교한다. $t=8n$, $m=st$로 두고 길이 $t$에서 $a$번째만 음수인 부호열 $c_a$를 만든다. 색 $u$의 $a$번째 점에는 $y_z=h_u\otimes c_a$를 준다. $2\deg(u)<t$라서 충분하다. 모든 쌍 곱을 $w_z$라 쓰고
+\[
+ C(x)=b\binom m2-\sum_i\Big\|\tfrac14\sum_z x_{iz}w_z\Big\|^2,\quad
+ F(x)=16(C(x)-C(M))
+\]
+로 둔다. $v_z=(w_z,\sqrt{m/2})$를 쓰면 각 행의 용량이 4이므로 $F$는 변하지 않는다. $B=m^2$, $\delta=4s^2(t-2)$, $\alpha=\delta/B<1/(2n)$이다.
+\[
+ K_{zz'}=v_z\cdot v_{z'}=\tfrac12(y_z\cdot y_{z'})^2
+ =\begin{cases}
+ B/2&z=z',\\
+ B/2-\delta&\text{같은 색의 서로 다른 점},\\
+ 0&\text{서로 다른 색}.
+ \end{cases}
+\]
+같은 색의 서로 다른 원 부호열 내적은 $s(t-4)$이므로 식이 성립한다. 모든 점은 부호 전체를 뒤집어도 서로 구별된다.
+
+\note{\textbf{역방향}\quad 그람 행렬의 양수 관계로 색을 복원한다. 각 묶음의 두 색을 잇는다. 위 내적 형태, $2+2$ 구성, 단순성과 양의 짝수 차수를 확인한다. 변을 하나씩 빼고 두 끝점 사이의 최단 경로를 찾으면 $g$와 그 순환이 함께 나온다.}
+
+\head{05}{정확한 높이}{처음으로 색의 개수가 바뀌는 변}
+$V_i=\sum_z x_{iz}v_z$를 이어 붙인 벡터를 $V$라 하면 $F=\|V(M)\|^2-\|V(x)\|^2$이다. 한 행의 색별 질량을 $p_u$라 쓸 때
+\[
+ \|V_i\|^2=\delta\sum_z x_{iz}^2+(B/2-\delta)\sum_u p_u^2
+ \le 4\delta+16(B/2-\delta).
+\]
+등호는 정수 배정이고 한 색으로만 채울 때다. 색별 점 수는 4의 배수이므로 모든 행에서 동시에 달성 가능하다. 한 행을 두 색에서 한 색으로 바꾸면 제곱노름은 $4(B-2\delta)$ 늘어난다.
+
+\note{\textbf{정리 2}\quad 폭 $2\le r\le b$에서 $F<0$ 또는 전역 최솟점까지 가는 경로의 최소 최고 $F$는 공통으로
+\[
+ L_r=\begin{cases}
+ \dfrac{[B+(r-2)\delta]^2}{rB} & r<g,\\[2mm]
+ \dfrac{g\delta^2}{B} & r\ge g .
+ \end{cases}
+\]
+따라서 폭을 하나씩 늘릴 때 $g$까지는 매번 이득이 있고 이후에는 없다.}
+
+\sub{하한이 나오는 절단}
+각 묶음의 색별 점 수가 출발과 같은 모든 정수 배정을 $S$에 넣자. 이 집합에서 $F=0$이다. 처음으로 이 집합 밖에 나가는 변을 살핀다. 길이 $j$의 단위 순환에서 각 묶음이 $x$를 내고 $y$를 받으면
+\[
+ D=\sum_i V_i\cdot(v_x-v_y),\quad Q=\sum_i\|v_x-v_y\|^2,\quad
+ F(\lambda)=2\lambda D-\lambda^2 Q .
+\]
+내보내는 점의 점수는 $B-\delta$다. 받는 점이 원래 두 색에 속하면 점수는 $B-2\delta$이고, 다른 색이면 0이다. 따라서 묶음마다 일차 손실은 $\delta$ 또는 $B-\delta$다. 주고받는 색이 같으면 이차항은 $2\delta$, 다르면 $B$이다.
+
+\head{06}{하한 증명}{가장 싼 첫 교환만 보면 무엇을 놓치는가}
+\sub{어느 묶음이 제삼의 색을 받는 경우}
+$D\ge B+(j-2)\delta$, $Q\le jB$다. $\lambda=[B+(j-2)\delta]/(jB)$는 단위 구간 안에 있다. 이 한 지점만 대입해도 선분의 높이가 적어도
+\[
+ R(j)=\frac{[B+(j-2)\delta]^2}{jB}>\delta
+\]
+이다. 마지막 부등식은 $(1+(j-2)\alpha)^2-j\alpha=1-2\alpha+(j-2)\alpha+(j-2)^2\alpha^2>0$에서 온다. $R(x)/B=(1-2\alpha)^2/x+2\alpha(1-2\alpha)+\alpha^2x$는 $2\le x\le g$에서 엄격히 감소한다. 실제로 $g\le n<1/\alpha-2$다.
+
+\sub{모두 원래 두 색 중 하나를 받는 경우}
+묶음에 해당하는 변에서 받은 색과 보낸 색이 다르면 두 색 사이를 걷고, 같으면 그 자리에 머물자. 점을 건네는 양쪽이 그 색을 공유하므로 이동 방향을 맞추면 닫힌 보행이 된다. 단순 순환 연산은 각 묶음을 한 번씩만 쓰므로 걸은 변은 반복되지 않는다. $S$를 떠나려면 적어도 한 번은 걸어야 한다. 이 보행 속에 단순 순환이 있고 $j\ge g$이다.
+
+이때 $D=j\delta$이고 $Q\le jB$다. $\lambda=\alpha$에서 $F\ge j\delta^2/B\ge g\delta^2/B$이다. $R(j)>\delta>g\delta^2/B$와 합쳐 정리 2의 하한이 증명된다. 폭 $r<g$에서는 제삼의 색이 반드시 한 번 등장한다. \fin
+
+\note{\textbf{실패가 알려 준 절단}\quad 같은 색의 서로 다른 두 점을 맞바꾸면 $D=2\delta$, $Q=4\delta$이고 높이는 $\delta$다. 폭이 $g$보다 작을 때는 실제 최소 높이보다 싸다. 하지만 이 교환을 아무리 반복해도 $S$ 안에 머문다. 시작점 하나를 떠나는 비용과, 목표로 가기 위해 반드시 떠나야 하는 집합의 비용은 다르다.}
+
+\head{07}{상한과 연산 구성}{첫 순환 뒤에는 두 묶음씩 합쳐도 충분하다}
+$j=\min(r,g)$로 두고 가장 짧은 순환에서 연속한 $j$개의 변을 고른다. 순서대로 번호를 붙이면 $i$번째 변은 $\{u_i,u_{i+1}\}$이고 $0\le i<j$이다. $j=g$이면 $u_j=u_0$이다. 각 묶음 $i$가 색 $u_i$의 점 하나를 내고 다음 묶음의 점을 받는다. 마지막은 처음의 점을 받는다. 이 연산을 남은 점으로 한 번 더 한다.
+
+\sub{첫 두 선분의 가격}
+첫 선분에서 $Q=jB$다. 닫혀 있으면 $D=j\delta$, 열려 있으면 마지막 묶음만 제삼의 색을 받아 $D=B+(j-2)\delta$다. 두 경우 모두 $D/Q\in(0,1)$이고 $D^2/Q=L_r$이다. 끝값은 닫혀 있으면 $-j(B-2\delta)$, 열려 있으면 $-(j-2)(B-2\delta)$이다.
+
+둘째 선분에서 닫힌 경우 묶음당 일차 손실은 $-B+3\delta$가 된다. 열린 경우 마지막 묶음의 손실만 $\delta$가 된다. 합은 어느 쪽도 음수여서 더 높아지지 않는다. 두 번 끝나면 닫힌 경우 모두 한 색이 되고, 열린 경우 마지막 묶음 하나에 두 끝점의 색이 두 개씩 남는다. 적어도 $4(B-2\delta)>B/2$만큼 비용이 내려갔다.
+
+\sub{남은 그래프를 줄이는 법}
+한 색이 된 묶음은 제외한다. 남은 두 색 묶음은 평행변을 허용하는 그래프를 이루고 모든 차수는 짝수다. 한 꼭짓점에 붙은 두 변 $\{u,v\},\{v,w\}$를 고른다. 앞에서 $v$를, 뒤에서 $w$를 서로 두 번 바꾼다.
+\[
+ (u,u,v,v),\ (v,v,w,w)
+ \quad\longrightarrow\quad (u,u,w,w),\ (v,v,v,v).
+\]
+$u=w$이면 둘 다 사라지고, 아니면 변 하나가 남는다. 짝수 차수는 보존된다. 각 쌍의 최고 상승량은 열린 경우 $B/2$, 닫힌 경우 $2\delta^2/B$이고 끝값은 항상 내려간다. 첫 두 선분에서 이미 그 이상의 여유가 생겼다. 유한 번이면 전역 최솟점이다. \fin
+
+\lead{결론}뒤에 더 긴 순환이 남아도 폭을 키울 필요가 없다. 서로 분리된 사각형과 육각형이 있어도 필요한 폭은 4다.
+
+\head{08}{경로의 강제성}{최적 경로가 반드시 지나는 배정}
+정리 1은 가장 좋은 높이를 증명하지만 원래 실수 경로가 어느 점을 지나는지까지는 말하지 않는다. 여기서는 폭을 제한하지 않고 정리 2의 최적 높이 $H=g\delta^2/B$를 달성하는 모든 경로를 살핀다.
+
+\sub{방향에 관한 등호 조건}
+$d=V(x)-V(M)$, $A=-\langle V(M),d\rangle$라 하자. $x$의 점별 유입과 유출을 원소속 기준으로 그리면 균형 흐름이다. 양의 순환 하나를 찾아 그 위 최소 유량을 빼는 일을 반복하면 단위 순환 변화 $d_c$의 합 $d=\sum_c\rho_c d_c$가 된다. 각 $\rho_c\ge0$이고 $A=\sum_c\rho_cD_c$이다.
+
+6쪽의 계산은 $D_c^2/Q_c\ge H$를 준다. $S$ 안의 순환은 $D_c=j\delta$, $Q_c=2j\delta$이므로 비율이 $j\delta/2\ge\delta>H$다. 등호는 길이 $g$의 최단 순환에서 매번 다른 끝점으로 건너는 경우뿐이다. 따라서
+\[
+ \|d\|\le \sum_c\rho_c\sqrt{Q_c}\le A/\sqrt H,\qquad
+ F\ge 2A-A^2/H .
+\]
+$F<0$에 가려면 $A=H$를 지나야 한다. 그때 등호가 되어 양의 계수를 가진 방향들이 모두 평행해야 한다. 각 색의 그람 부분행렬은 $\delta I+(B/2-\delta)\one\one^\top$이므로 양의 정부호다. 배정에서 $V$로 가는 사상이 단사라서 단위 방향이 평행하면 같은 순환이다.
+
+\note{모든 최적 경로는 어느 한 최단 순환의 첫 연산을 정확히 $\alpha=\delta/B$만큼 실행한 배정을 지난다. 여러 최단 순환의 평균으로 이 점을 대신할 수 없다.}
+
+\sub{선분으로 움직이는 경우}
+위 지점의 변위를 $d_*$라 하자. 임의의 가능 변위 $d'$로 향하는 방향미분은 $2(A'-\langle d_*,d'\rangle)\ge0$이다. $\|d_*\|=\sqrt H$와 위 노름 부등식 때문이다. 등호는 $d'=0$ 또는 같은 반직선에서만 가능하다. 따라서 유한 개 선분으로 된 최적 경로에서는 실제로 한 선분에서 $g$개 묶음이 함께 움직인다. 일반 연속 경로에 속도 조건을 부과하지는 않는다.
+
+\head{09}{관측의 한계}{작은 관측을 모두 모아도 잃어버리는 정보}
+$q\ge3,\ a\ge2,\ N=aq$라 하자. $q$각형 $a$개의 분리합과 하나의 $N$각형을 비교한다. 두 입력 모두 같은 길이의 부호열, 같은 점 집합, 같은 수의 묶음을 쓴다. 각 색에 점이 네 개씩 있다.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05,thick]
+\foreach \x in {0,2.15}{
+\draw[sea] (\x,0) -- ++(1.35,0) -- ++(0,1.35) -- ++(-1.35,0) -- cycle;
+\foreach \u in {0,1.35}{\foreach \v in {0,1.35}{\fill[sea](\x+\u,\v)circle(2pt);}}}
+\draw[blue] (7.6,.675) ++(22.5:1.17) \foreach \i in {1,...,8}{-- ++({135+45*(\i-1)}:{2*1.17*sin(22.5)})};
+\foreach \i in {0,...,7}{\fill[blue] (7.6,.675)++({22.5+45*\i}:1.17)circle(2pt);}
+\node[sea] at (1.75,-.86){\small 필요한 폭 4};
+\node[blue] at (7.6,-.86){\small 필요한 폭 8};
+\end{tikzpicture}
+\end{center}
+
+\lead{정리 3}묶음 $h$개를 고르고 그 안의 소속과 모든 점 사이의 내적을 기록한다. 기록마다 묶음과 점의 이름을 새로 붙일 수 있다. 각 $h<q$에서 가능한 모든 기록의 중복도까지 두 입력이 같다. 폭 $2\le r<q$의 최소 높이도 같다. 그러나 장벽을 최소로 만드는 데 필요한 폭은 각각 $q$와 $N$이다.
+
+\sub{증명}
+묶음을 꼭짓점으로 보고 한 색을 공유하면 잇는 그래프도 각각 $a$개의 $q$각형과 하나의 $N$각형이다. $h<q$개 묶음의 유도 그래프는 경로들의 합이다. 경로의 길이별 개수에서 색의 공유 관계와 점들의 그람 행렬이 이름 변경을 제외하고 복원된다.
+
+$h$개 이하 꼭짓점의 임의의 연결 그래프에서 두 그래프로 가는 인접 보존 사상 수는 같다. 시작상은 $N$가지다. 생성 나무를 따라 각 변에 좌우 한 칸씩을 배정한다. 남은 변마다 확인할 기본 순환의 길이는 $h$ 이하라서 순변위가 주기보다 작다. 따라서 양쪽 모두 정수 직선에서 순변위가 0인 조건과 같다. 비연결이면 성분별로 곱한다.
+
+꼭짓점 일치 사건에 포함배제를 적용하면 단사 사상 수가 같다. 동일시한 그래프의 꼭짓점 수는 늘지 않고 고리가 있으면 사상 수는 0이다. 빠진 변에 다시 포함배제를 적용하고 자기동형 수로 나누면 유도 부분 그래프의 개수도 같다. 높이와 폭은 정리 2에서 따른다. \fin
+
+\head{10}{안정성}{정확한 대칭을 깨도 차수가 바뀌지 않는 범위}
+그람 행렬을 양의 준정부호 행렬 $K'$로 바꾸고 같은 행 용량과 같은 배정 $M$을 쓴다. 원래 $F$처럼 새 출발점을 0으로 맞춘 비용을 $F'$라 하자. $\eta=\max_{ij}|K'_{ij}-K_{ij}|$, $\rho=32b\eta$라 둔다.
+
+\note{\textbf{정리 4}\quad $2\rho<\delta^2/B$이면 $F'$의 전역 최솟점까지 가는 최소 장벽을 달성하는 데 필요한 폭은 여전히 $g$이다. 장벽의 변화는 $\rho$ 이하다. 어떤 최단 순환과 어떤 점들이 선택되는지는 달라질 수 있다.}
+
+\sub{모든 경로에 공통인 오차}
+한 묶음의 질량이 4이므로 제곱노름의 변화는 $16\eta$ 이하다. 출발점과 현재점을 합쳐 $|F'-F|\le\rho$다. 원래 정수 배정에서 한 행이라도 한 색으로 차지 않았다면 전역 최솟값보다 적어도 $6(B/2-\delta)$만큼 높다. $3+1$로 나누면 제곱합이 16에서 10으로 줄기 때문이다. 따라서 새 비용의 최적 꼭짓점도 한 색씩 채운 배정이다.
+
+\sub{첫 연산과 나머지 경로를 분리한다}
+$M$에서 출발하는 변 중 최단 순환을 도는 8쪽의 첫 연산들만 높이 $H$다. 그 밖의 높이는 적어도 $H+\delta^2/B$이다. 실제로 색 수를 보존하면 $\delta$ 이상이고, 제삼의 색을 받으면 $R(j)>\delta$이다. 남은 경우 $j\ge g+1$이어서 6쪽의 $\lambda=\alpha$ 대입이 결론을 준다. $2\rho$가 간격보다 작으므로 가장 낮은 새 첫 변은 반드시 그 최단 순환들 중 하나다.
+
+그 첫 변을 고르고 7쪽의 절차를 쓰면 이후 선분의 원래 높이는 모두 0 이하다. 새 전역 최소 꼭짓점으로 가려면 행 순서를 목표에서 다시 정한 뒤 같은 색 안에서 점만 맞바꾸면 된다. 순수 배정에서 그 교환의 상승은 $\delta$이고 출발 대비 높이는 $-4b(B-2\delta)+\delta<0$이다. 따라서 뒤의 선분은 새 높이가 $\rho$ 이하이고 첫 변은 $H-\rho>\rho$ 이상이다. 2--3쪽의 판정으로 더 좁은 경로는 배제된다. \fin
+
+\head{11}{재현과 해석}{연산 목록과 하한을 따로 검산한다}
+\lead{일반 탐색} \texttt{minimax.py}는 그래프 둘레나 정리 2의 식을 탐색에 쓰지 않는다. 작은 입력에서 보존식이 허용한 모든 단순 순환을 생성하고, 각 변의 이차식을 단위 구간에서 최대화한 뒤 최적 경로를 복원한다. 더 낮은 높이의 변으로 나갈 수 없는 절단을 다시 검사한다. 대칭을 이용할 때도 연산은 실제 점 번호로 출력한다.
+
+\sub{검증한 사례}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{lX}\toprule
+파일&검사 내용\\\midrule
+\texttt{girth.py}&부호열에서 색과 그래프 복원. 삼각형, 사각형, 오각형에서 모든 첫 순환 176개, 2,144개, 33,696개 대조.\\
+\texttt{spectrum.py}&12개 그래프의 98개 폭 조건에서 실제 점을 옮기며 매 선분의 끝값과 최고비용 계산.\\
+\texttt{minimax.py}&삼각형과 사각형의 다섯 폭 조건에서 경로와 절단을 독립적으로 계산.\\
+\texttt{decks.py}&여덟 입력 쌍의 익명 관측 중복도 대조. 두 사각형과 팔각형에서는 크기 1, 2, 3의 기록 92개가 각각 일치.\\
+\texttt{stable.py}&부호열을 1,024번 이어 한 점의 한 자리만 반전. 세 그래프에서 첫 순환을 전수 비교하고 선택된 연산의 완결 경로를 검사.\\\bottomrule
+\end{tabularx}
+\end{center}
+\lead{예시}사각형에서 $B=16\,384$, $\delta=1\,920$이다. 같은 색 두 점의 교환 높이는 $F=1\,920$이다. 폭 3으로 실제 색 구성을 바꾸려면 $20\,449/3$이 들지만 폭 4로는 $900$이면 된다. 1쪽의 표는 $F$를 16으로 나눈 값이다.
+
+\sub{결론의 경계}
+일반 탐색의 상태 수는 클 수 있다. 그래프에서 직접 연산을 복원하는 간단한 절차는 4쪽의 조건을 확인한 경우에 적용한다. 9쪽에서는 관측 사이의 이름 연결을 지웠다. 점과 묶음의 이름을 유지한 쌍 관측으로는 그래프 전체를 복원할 수 있다. 일반 오목 비용에 별도의 비볼록 제약을 추가하면 2쪽의 변형이 그 제약을 보존하는지 새로 증명해야 한다.
+
+{\small\color{muted}재실행\quad \texttt{sh replay.sh}. 유한 계산은 정수와 유리수로 검증했다. 일반 정리들은 본문의 증명에 의존하며 형식 검증이나 보안성 결론을 주장하지 않는다.}
+\end{document}
