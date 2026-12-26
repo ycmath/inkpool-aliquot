@@ -1,0 +1,35 @@
+base 128 rows verified, including triple-sum Gram
+A width 2 legs 5 peak 49/10 H 2
+A width 3 legs 2 peak 14/3 H 2
+A width 4 legs 1 peak 9/2 H 2
+B width 2 legs 3 peak 73/16 H 2
+B width 3 legs 2 peak 73/16 H 2
+B width 4 legs 1 peak 9/2 H 2
+P4 width 2 legs 3 peak 25/4 H 2
+P4 width 3 legs 2 peak 37/6 H 2
+P4 width 4 legs 1 peak 49/8 H 2
+P5 width 2 legs 4 peak 33/4 H 0
+P5 width 3 legs 3 peak 49/6 H 0
+P5 width 4 legs 2 peak 65/8 H 0
+P5 width 5 legs 1 peak 81/10 H 0
+P6 width 2 legs 5 peak 41/4 H 0
+P6 width 3 legs 4 peak 61/6 H 0
+P6 width 4 legs 3 peak 81/8 H 0
+P6 width 5 legs 2 peak 101/10 H 0
+P6 width 6 legs 1 peak 121/12 H 0
+P7 width 2 legs 6 peak 49/4 H 0
+P7 width 3 legs 5 peak 73/6 H 0
+P7 width 4 legs 4 peak 97/8 H 0
+P7 width 5 legs 3 peak 121/10 H 0
+P7 width 6 legs 2 peak 145/12 H 0
+P7 width 7 legs 1 peak 169/14 H 0
+P8 width 2 legs 7 peak 57/4 H 0
+P8 width 3 legs 6 peak 85/6 H 0
+P8 width 4 legs 5 peak 113/8 H 0
+P8 width 5 legs 4 peak 141/10 H 0
+P8 width 6 legs 3 peak 169/12 H 0
+P8 width 7 legs 2 peak 197/14 H 0
+P8 width 8 legs 1 peak 225/16 H 0
+paths 31 segments 94 distinct inputs audited 191
+per law: uniformity 7546 gamma 1 fifth moments 20349
+PASS

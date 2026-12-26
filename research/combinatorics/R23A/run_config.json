@@ -1,0 +1,43 @@
+{
+  "release": "R23A",
+  "date_kst": "2026-12-27",
+  "input": {
+    "R20_commit": "cbe6c05a11a2f4cf86f30e88caa3af25387d6ac7",
+    "X": "128 base words in moments.py, LSB first, 1 denotes a minus sign",
+    "R22B_commit": "1706c84663fcbe13a2030111f589babb97421768"
+  },
+  "model": "128 labelled rows, four-wise uniformity on 21 signs, gamma=0",
+  "levels": "pathwidth = maximum number of rows containing any fractional cell. Real continuous paths. Peak includes both endpoints.",
+  "verified": {
+    "command": "sh replay.sh",
+    "runtime": "Python 3.10+ standard library, CPython 3.12.16 tested, POSIX sh, cmp, mktemp",
+    "seed": null,
+    "arithmetic": "integer and fractions.Fraction",
+    "assertions_required": true,
+    "PYTHONHASHSEED": 0,
+    "output_path": "./replay.XXXXXXXX/ or a supplied new directory",
+    "expected_path": "./checks/",
+    "comparison": "byte comparison with .out files",
+    "checks": [
+      "four",
+      "demand",
+      "arity",
+      "infer",
+      "moments",
+      "switching"
+    ]
+  },
+  "exploratory": {
+    "methods": "Initial deterministic half-cube search and exploratory C++ permutation search for full-cube examples. Discovery outputs excluded from evidence. Final instances specified constructively in the paper.",
+    "engine": "std::mt19937 for permutation probe only",
+    "seed": 717101,
+    "outputs": "scratch only, excluded from replay"
+  },
+  "prose_only": [
+    "continuous-path cone argument",
+    "orientation lift and zero-set argument",
+    "infinite switching limit and asymptotic bounds"
+  ],
+  "scope": "Mathematical manuscript with finite checks. No Lean build or security claim.",
+  "classification": "Integral C<=4, positive H, at least four positive-cost blocks. Also A,B and five P_k instances. Motion intervals treated separately."
+}

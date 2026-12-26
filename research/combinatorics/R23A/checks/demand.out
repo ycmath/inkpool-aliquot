@@ -1,0 +1,5 @@
+A point requests by row [5, 3, 12, 10] outgoing cycle (3, 5, 12, 10)
+B point requests by row [5, 3, 15, 10] outgoing cycle (3, 5, 15, 10)
+Directed girth 2, 4, acyclic 4000 288 240
+Girth 2 but all graph swaps strictly suboptimal 816
+PASS
