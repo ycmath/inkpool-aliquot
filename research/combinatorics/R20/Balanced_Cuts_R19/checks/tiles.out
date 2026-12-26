@@ -1,0 +1,10 @@
+4c, xor weight, gap, representative, count 0 0 6 (0, 1, 2, 3) 120
+4c, xor weight, gap, representative, count 3 3 3 (0, 1, 2, 4) 640
+4c, xor weight, gap, representative, count 4 2 2 (0, 1, 3, 7) 1920
+4c, xor weight, gap, representative, count 7 3 1 (3, 5, 10, 11) 2880
+4c, xor weight, gap, representative, count 8 0 2 (0, 1, 6, 7) 480
+cost 2 xor of weight 2, gap histogram [(Fraction(0, 1), 2880), (Fraction(2, 1), 1440)]
+(0, 1, 3, 7) core [] min gap 2 max n-2d 1
+max squared residual 64
+square predictor 62/27 9173/1350 24268/2025 47221/554400
+PASS

@@ -1,0 +1,6 @@
+tilings 306 (tiling, square) by common directions [(0, 108), (1, 336), (2, 60)]
+largest l1 of left inverse row 39/19
+possible swaps [(0, 3), (0, 5), (1, 2), (1, 4), (6, 3), (6, 5), (7, 2), (7, 4)]
+same block double squared distance min 64
+H upper bound at m=129/128 4540592033/4294967296
+PASS

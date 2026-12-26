@@ -1,0 +1,7 @@
+support 2 primitive partitions 1 column multisets 1 maximum 0
+support 3 primitive partitions 0 column multisets 0 maximum 0
+support 4 primitive partitions 1 column multisets 10 maximum 8
+support 5 primitive partitions 1 column multisets 10 maximum 16/3
+support 6 primitive partitions 4 column multisets 1081 maximum 136/25
+support 7 primitive partitions 14 column multisets 3282 maximum 5
+H >= 6 [((6, (3, 2, 1)), 6), ((8, (2, 2, 2)), 1)]

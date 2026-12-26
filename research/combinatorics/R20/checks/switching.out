@@ -1,0 +1,8 @@
+section corner tests 32768 max Q 2304/137 ratio 128/137
+zero-coordinate upper ratio 2153/2304
+fixed folded law switching floor (3096/6713 + (-2160/6713)*sqrt(2))
+balanced exchanges toward a reference vertex 51480
+weighted face count 43046721 main vertices 35750 edges 205920 cycle rank 170171 isolated 16016
+local inverse polynomial, endpoint bounds and onset coefficient verified
+homotopy normalized sup^2 bound 1334/119 separation ratio 8000/8001
+PASS

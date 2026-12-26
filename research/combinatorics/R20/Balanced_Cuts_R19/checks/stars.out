@@ -1,0 +1,28 @@
+name count d s k n m j u v w slack
+a 3 0 2 3 3 3 0 64 0 0 0
+b 1 0 3 6 9 3 3 160 64 0 16
+c0 3 1 0 4 3 1 1 80 160/3 40/3 -40/3
+c1 9 1 1 5 1 1 0 48 32 40/3 200/3
+c2 9 1 2 6 2 2 0 208/3 32 40/3 88
+c3 3 1 3 7 6 2 2 400/3 224/3 40/3 56
+square slack 65
+type type bilinear_slack
+a b 112/3
+a c0 136/9
+a c1 280/9
+a c2 152/9
+a c3 296/9
+b c0 568/9
+b c1 712/9
+b c2 584/9
+b c3 296/9
+c0 c1 112/9
+c0 c2 64/9
+c0 c3 208/9
+c1 c2 64/9
+c1 c3 352/9
+c2 c3 224/9
+minimum bilinear slack 64/9
+PSD matrix diagonal 29/12 1/4 off-diagonal 3/8 det 89/192
+all 9 leaf replacements have cost 0 or 1
+PASS

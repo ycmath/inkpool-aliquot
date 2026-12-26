@@ -1,0 +1,17 @@
+tiles [(0, 24, 31, 7), (1, 3, 17, 19), (2, 6, 18, 22), (4, 5, 27, 26), (8, 10, 23, 21), (9, 13, 25, 29), (11, 15, 20, 16), (12, 14, 28, 30)]
+V components 42 0 115/4 17/4 0 0 V 75 loss 1/4 higher 17/4
+cost 0 four-sets 120 no vector collisions
+cost 3/4 four-sets 640 no vector collisions
+cost 1 four-sets 1920 no vector collisions
+cost 7/4 four-sets 4800 no vector collisions
+cost 2 four-sets 4800 no vector collisions
+tilings by squares 16065
+single defect 3/4 [((3, 1, 1, 1), 0)]
+single defect 1 [((3, 1, 1, 1), 0)]
+single defect 7/4 [((2, 2, 1, 1), 0), ((3, 1, 1, 1), 0)]
+single defect 2 [((2, 2, 1, 1), 0), ((3, 2, 1), 146880)]
+two defects 3/4 3/4 fixed 1161 all 371520
+two defects 3/4 1 fixed 0 all 0
+two defects 1 1 fixed 2496 all 2396160
+fixed 321 by available common axes [(0, 54), (1, 192), (2, 60)]
+all 321+7 tilings, attaining, inactive 146880 120960 25920

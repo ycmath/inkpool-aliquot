@@ -1,0 +1,14 @@
+vertex 0 uniform up to 4, gamma 0, C 0 H 4
+vertex 1 uniform up to 4, gamma 0, C 351/200 H 1/25
+vertex 2 uniform up to 4, gamma 0, C 459/200 H 1/25
+vertex 3 uniform up to 4, gamma 0, C 2 H (387/784 + (-135/392)*sqrt(2))
+vertex 4 uniform up to 4, gamma 0, C (125/49 + (-12/49)*sqrt(2)) H (387/784 + (-135/392)*sqrt(2))
+vertex 5 uniform up to 4, gamma 0, C (125/49 + (-12/49)*sqrt(2)) H (731/784 + (-255/392)*sqrt(2))
+vertex 6 uniform up to 4, gamma 0, C 2 H 17/4
+edge 0 1 max C 2 min H 1/25
+edge 1 2 max C 473/160 min H 1/25
+edge 2 3 max C 459/200 min H (387/784 + (-135/392)*sqrt(2))
+edge 3 4 max C 3 min H (387/784 + (-135/392)*sqrt(2))
+edge 4 5 max C (543/196 + (-39/98)*sqrt(2)) min H (387/784 + (-135/392)*sqrt(2))
+edge 5 6 max C 3 min H (731/784 + (-255/392)*sqrt(2))
+PASS

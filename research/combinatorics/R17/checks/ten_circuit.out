@@ -1,0 +1,10 @@
+support rank nullity elementary-eight-subsets tested 10 9 1 45
+quartets lex -8 -8 -8 -8 -8 0 -8 -8 0 0 0 0 0 0 0
+word counts p q denominator folded uniform gamma 512 1200 8192 True 0
+p,p 42 0 30 4 0 0
+p,q 42 0 455/16 0 0 0
+q,q 42 0 14025/512 0 7/1024 0
+ascending poly G 6 -5/8 53/512
+ascending poly T3 4 -8 4
+ascending poly T4 0 0 7/1024
+ascending poly V 76 -89/8 4633/1024

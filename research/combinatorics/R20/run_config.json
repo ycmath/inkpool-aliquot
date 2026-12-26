@@ -1,0 +1,73 @@
+{
+  "version": "R20",
+  "date_kst": "2026-12-26",
+  "scope": "Fixed 128 rows; 15 old and 6 new signs; strength 4; gamma = 0; arbitrary real conditional laws; continuous paths.",
+  "parent": "Balanced_Cuts_R19_Repro.zip",
+  "parent_sha256": "753f6d74e1700e76600572bf9bafe16ab0c4de38182f8e88d65e68d087d2082c",
+  "input": "words.txt",
+  "input_sha256": "d9f7fb6cef1760121c62ae45fa0f1cc10687bc3808bd3fe9af7d67249e904908",
+  "parameters": {
+    "start": "C=0,H=4",
+    "end": "H>4",
+    "cost_cap": "3",
+    "C": "8*Delta",
+    "s": "(5-3*sqrt(2))/14",
+    "F_star": "(387-270*sqrt(2))/784",
+    "kappa": "729/50",
+    "defect": "1/500",
+    "cost_curve": "(26+20*a-28*a^2)/9",
+    "switch_fixed": "128/137",
+    "homotopy_bounds": [
+      "128/137",
+      "8000/8001"
+    ],
+    "detour_mass": [
+      "1/10",
+      "1/5"
+    ]
+  },
+  "verification": {
+    "command": "sh replay.sh",
+    "python": "CPython 3.12.16",
+    "minimum_python": "3.10",
+    "dependencies": "standard library only",
+    "assertions_required": true,
+    "hash_seed": 0,
+    "random_seed": null,
+    "sampling": false,
+    "math": "integers, fractions.Fraction, Q(sqrt(2)); no numerical optimizer",
+    "verifiers": [
+      "gate",
+      "projected_cost",
+      "transfer",
+      "lower",
+      "lower_words",
+      "equality",
+      "switching"
+    ],
+    "reference_outputs": "checks/*.out",
+    "new_output": "replay.XXXXXXXX/ or a fresh directory as argument; parent results under r19/"
+  },
+  "discovery": {
+    "purpose": "Candidate discovery only. Reproduction checks certificates, not the search history.",
+    "directions": [
+      {
+        "solver": "scipy.optimize.linprog",
+        "numpy_seed": 42,
+        "starts": 100
+      },
+      {
+        "solver": "scipy.optimize.linprog",
+        "numpy_seed": 22,
+        "starts": 25
+      }
+    ],
+    "price_fit": "exploratory scipy.optimize.milp feasibility, solver defaults, no explicit seed; rational vector embedded in transfer.py",
+    "outputs": "Discovery scratch logs are not used as evidence; see FAILURES_KO.csv."
+  },
+  "deliverables": [
+    "Balanced_Cuts_R20_KO.pdf",
+    "Balanced_Cuts_R20_Repro.zip"
+  ],
+  "scope_limits": "Human mathematical arguments with deterministic finite verification, not a proof assistant certificate. No claim of a new static total optimum, cryptographic security, priority or exact homotopy threshold with movable folded law."
+}

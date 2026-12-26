@@ -1,0 +1,4 @@
+transpositions reach all 8 parallel blocks
+vertices, undirected edges, max depth 16065 80640 12
+reachable by depth [(0, 1), (1, 32), (2, 288), (3, 912), (4, 1548), (5, 2016), (6, 3008), (7, 4048), (8, 2598), (9, 960), (10, 264), (11, 336), (12, 54)]
+all square partitions connected with C <= 3, including arbitrary block labels

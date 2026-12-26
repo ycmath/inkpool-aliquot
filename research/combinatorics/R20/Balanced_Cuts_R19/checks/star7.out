@@ -1,0 +1,6 @@
+(0, 1, 2, 3) core [(0, 1, 2), (0, 1, 3), (0, 1, 4), (0, 1, 5)] min gap 6 max n-2d -3
+(0, 1, 2, 4) core [(0, 1, 2)] min gap 3 max n-2d 2
+max squared residual 96
+(3, 5, 10, 11) core [] min gap 1 max n-2d 3
+max squared residual 64
+H upper bound 249/64

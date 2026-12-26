@@ -1,0 +1,5 @@
+D types 480 D to LL swaps, D fixed 24 LL unordered pairs 5760
+LL internal swaps, costs multiplied by 4 [(1, 2, [0, 8]), (1, 11, [4, 4]), (3, 0, [0, 8]), (6, 0, [4, 4]), (6, 11, [3, 3])]
+completions 84 shifts 72 72
+All swap-to-square midpoints have exactly the specified exposed edge; rank 7, H=0.
+PASS

@@ -1,0 +1,16 @@
+Sorted coordinate usage, count of unordered tilings
+(0, 0, 0, 0, 8, 8) 15
+(0, 0, 0, 2, 6, 8) 480
+(0, 0, 0, 4, 4, 8) 360
+(0, 0, 0, 4, 6, 6) 720
+(0, 0, 2, 2, 4, 8) 2160
+(0, 0, 2, 2, 6, 6) 1440
+(0, 0, 2, 4, 4, 6) 4320
+(0, 0, 4, 4, 4, 4) 810
+(0, 2, 2, 2, 2, 8) 1200
+(0, 2, 2, 2, 4, 6) 2880
+(2, 2, 2, 2, 2, 6) 960
+(2, 2, 2, 2, 4, 4) 720
+total, maximizing, zero 16065 14385 1680
+parity sign, all matchings, projected, active, never projected 1 2027025 16065 14385 2010960
+parity sign, all matchings, projected, active, never projected -1 2027025 16065 14385 2010960

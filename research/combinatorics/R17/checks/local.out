@@ -1,0 +1,15 @@
+graph H n margin 17/4 2 7/40
+graph H n margin 5 5 11/50
+graph H n margin 21/4 8 3/40
+small-loss margin on mu, Delta 19/396 19/792
+four-point cost histogram 0=120 3/4=640 1=1920 7/4=4800 2=4800 11/4=8640 3=9400 15/4=3840 4=1800
+PP 42 0 30 4 0 0
+PQ 42 0 15 3 0 0
+QQ 42 0 20 6 0 0
+RR 42 0 30 0 0 1
+SS 42 0 30 4 0 0
+SL 42 0 30 0 0 0
+LL 42 0 35 0 0 0
+RT 42 0 105/4 0 0 0
+TT 42 0 105/4 0 3/16 0
+verified homogeneous coefficients and fifth-order witness
