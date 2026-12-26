@@ -1,0 +1,14 @@
+(0, 0, 0, 0, 8) 5
+(0, 0, 0, 2, 6) 80
+(0, 0, 0, 4, 4) 60
+(0, 0, 2, 2, 4) 360
+(0, 2, 2, 2, 2) 200
+labeled optima, m=5 28425600
+m 2 V5 47 labeled optima 70
+m 3 V5 57 labeled optima 2520
+m 4 V5 72 labeled optima 40320
+distance check 17 256 47
+distance check 18 256 57
+distance check 19 256 72
+distance check 20 512 72
+distance check 21 512 77

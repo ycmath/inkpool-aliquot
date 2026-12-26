@@ -1,0 +1,1 @@
+observations 43 inferred basis (937, 818, 964) support 128 cost 7/2

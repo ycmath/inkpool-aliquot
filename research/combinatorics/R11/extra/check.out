@@ -1,0 +1,4 @@
+witness 9 128 [(31, 5), (227, 5), (252, 6)]
+witness 10 128 [(109, 5), (155, 5), (246, 6), (818, 5), (863, 8), (937, 6), (964, 5)]
+n 9 k 7 total 120 subspaces 116 inequalities 4
+n 10 k 5 total 376992 subspaces 376992 inequalities 0

@@ -1,0 +1,6 @@
+28350 families, 25552 direct partners, 285 orbits
+one common 7-set per representative, 3 signed cases x 29 tests and 1 exclusion per orbit
+64 pointwise inequalities per test, total 1605120
+max sum C^2 295632821/9363600 max sum C 1556/55
+uniform bounds 32, 31, exclusion gap >= 1/2
+collision inequality: 4+128*eps^2-(1-31*eps)*eps/4 = 4-eps*(1-543*eps)/4

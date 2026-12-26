@@ -1,0 +1,7 @@
+mask order [79, 151, 295, 121, 186, 316, 457, 466, 484]
+cross weights [(0, 400), (1, 96), (2, 16)] energy 9/4
+moment counts [((0, 128), 1), ((5, 64), 9), ((6, 64), 6), ((9, -64), 1)]
+seven projections (lost numerator over 128, ordered collision numerator over 128^2) [((16, 32), 36)]
+ordered pair counts [(0, 160), (2, 1152), (3, 2688), (4, 5184), (5, 2304), (6, 3456), (7, 1152), (8, 288)]
+positive pair weights 139 min 11357711/1686684672
+Walsh coefficient checks 65536 C=5/4

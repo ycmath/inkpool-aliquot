@@ -1,0 +1,60 @@
+{
+  "date_kst": "2026-12-24",
+  "version": "R11",
+  "scope": "finite probability and balanced cuts",
+  "random_seed": null,
+  "randomness": "none, analytic averaging and deterministic rational checks",
+  "python": "3.12.16",
+  "replay_min_python": "3.10",
+  "replay_command": "bash replay.sh",
+  "reference_output_path": "checks/",
+  "fresh_output_path": "replay.XXXXXX/",
+  "discovery_only": {
+    "scipy": "1.17.0",
+    "routine": "scipy.optimize.linprog",
+    "method": "HiGHS via default",
+    "rationalization": "denominator <=99999 for single and <=999999 for pair; validate all rows and columns independently"
+  },
+  "strength": 4,
+  "sign_counts": [
+    9,
+    10
+  ],
+  "target_degree": 5,
+  "finite_pairs": "t,r>=5, i>=max(0,t+r-n), i<=min(r,t), t+r-2i>=5",
+  "single_count": 11,
+  "oriented_pair_types": 47,
+  "programs_per_type": 3,
+  "arbitrary_n_cases": [
+    0,
+    1,
+    2
+  ],
+  "iterations": [
+    0,
+    20
+  ],
+  "initial_violation": [
+    "1/2",
+    "1/1000000"
+  ],
+  "direct_word_cycles": 2,
+  "full_word_roundtrips": 60,
+  "bernstein": [
+    8,
+    13
+  ],
+  "rank_graph_sizes": [
+    [
+      9,
+      7,
+      120
+    ],
+    [
+      10,
+      5,
+      376992
+    ]
+  ],
+  "status": "Research draft. No Lean check, peer review, or priority claim. No security inference."
+}

@@ -1,0 +1,35 @@
+eight signs: 32768 normalized graphs, 26 classes, row bound 61/75 for |m8|<=1/15
+matching density verified for all 128 antipodal pairs
+T 17/5 target 391/2000 sign 1 R 61/75
+lev 8 input 66 tested 66 cached 66 unresolved 66
+lev 16 input 425 tested 425 cached 450 unresolved 403
+lev 32 input 9260 tested 9260 cached 15151 unresolved 2673
+lev 64 input 121541 tested 121541 cached 232001 unresolved 430
+lev 128 input 17628 tested 17628 cached 40871 unresolved 156
+lev 256 input 5721 tested 5721 cached 15285 unresolved 73
+lev 512 input 2667 tested 2667 cached 8245 unresolved 0
+T 17/5 target 391/2000 sign -1 R 1
+lev 8 input 66 tested 66 cached 66 unresolved 66
+lev 16 input 425 tested 425 cached 435 unresolved 424
+lev 32 input 9393 tested 9393 cached 15700 unresolved 3276
+lev 64 input 149547 tested 149547 cached 298435 unresolved 2197
+lev 128 input 115958 tested 115958 cached 243090 unresolved 11
+lev 256 input 56 tested 56 cached 158 unresolved 7
+lev 512 input 32 tested 32 cached 88 unresolved 0
+T 3 target 369/2000 sign 1 R 81/100
+lev 8 input 66 tested 66 cached 66 unresolved 66
+lev 16 input 425 tested 425 cached 460 unresolved 398
+lev 32 input 9210 tested 9210 cached 15298 unresolved 2545
+lev 64 input 117810 tested 117810 cached 228721 unresolved 388
+lev 128 input 15927 tested 15927 cached 37334 unresolved 119
+lev 256 input 4390 tested 4390 cached 12324 unresolved 42
+lev 512 input 1691 tested 1691 cached 5892 unresolved 0
+T 3 target 369/2000 sign -1 R 1
+lev 8 input 66 tested 66 cached 66 unresolved 66
+lev 16 input 425 tested 425 cached 440 unresolved 424
+lev 32 input 9393 tested 9393 cached 15707 unresolved 3208
+lev 64 input 146164 tested 146164 cached 290930 unresolved 799
+lev 128 input 40658 tested 40658 cached 92066 unresolved 11
+lev 256 input 56 tested 56 cached 158 unresolved 0
+second shell -966703/156240
+M9 < 5631/2000 M10 < 11227/2000

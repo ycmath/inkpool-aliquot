@@ -1,0 +1,8 @@
+binary report 2 to 4, predictability 7/8, no safe nonzero parity
+same 252 means, two original probes multiplied 1/2 1/4
+same joint law, energies 2 17/8
+two extra probes necessary, 217 and 729 suffice
+non-mixture equality, fixed masks [343, 746, 957]
+selected (47, 376, 709, 914) (364, 410, 625, 647) J 847 gap 0 V5 4
+selected (47, 376, 709, 914) (364, 410, 625, 647) J 847 gap 1/1024 V5 16769025/4194304
+outside local range, no decision

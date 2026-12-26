@@ -1,0 +1,59 @@
+{
+  "version": "R12",
+  "date_KST": "2026-12-24",
+  "seed": null,
+  "randomness": "none",
+  "python": "3.12.16",
+  "required": "Python 3.10+ stdlib, Bash, diff and shasum or sha256sum",
+  "entrypoint": "bash replay.sh",
+  "existing": "checks, feedback, bound, order",
+  "output": "replay.XXXXXX/",
+  "discovery": "bash discovery/rebuild.sh (optional, runs in fresh temp dir)",
+  "exploration": {
+    "solver": "scipy.optimize.linprog",
+    "scipy": "1.17.0",
+    "accepted": "Only after exact rational substitution; no floating-point tolerance used for verification",
+    "lifted_symmetry": 24
+  },
+  "strength": 4,
+  "dimensions": [
+    9,
+    10
+  ],
+  "objectives": [
+    "uniform",
+    "max"
+  ],
+  "nontrivial_spaces": [
+    4631,
+    143319
+  ],
+  "classes": 13,
+  "kernels": 26,
+  "anonymous_oracle": "exact union counts on up to four labelled masks",
+  "learning_oracle": "stable Boolean reply to a chosen subset flip, all target signs positive",
+  "active_rate_probe": {
+    "q": 11,
+    "initial_violations": [
+      "1/20",
+      "1/2",
+      "9/10"
+    ],
+    "error_tests": [
+      "0",
+      "5/96-1/1000",
+      "5/96",
+      "5/48-1/1000",
+      "5/48"
+    ]
+  },
+  "six_set": {
+    "max_v": "31/200",
+    "gaps": [
+      "97/1000",
+      "27/250"
+    ],
+    "coefficients": 1856
+  },
+  "results_status": "Analytic arguments and exact finite certificates, no formal proof assistant verification or bibliographic priority claim."
+}
