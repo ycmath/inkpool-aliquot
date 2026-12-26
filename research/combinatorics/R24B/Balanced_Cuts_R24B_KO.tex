@@ -1,0 +1,228 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=23mm,headheight=25pt,headsep=8mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xetexko,tikz,booktabs,array,tabularx,fancyhdr}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\setmainfont{Lato}
+\setmainhangulfont{Noto Sans CJK KR}[BoldFont={Noto Sans CJK KR Bold}]
+\definecolor{ink}{HTML}{142F46}\definecolor{muted}{HTML}{485E72}
+\definecolor{sea}{HTML}{006D67}\definecolor{blue}{HTML}{225E95}
+\definecolor{rust}{HTML}{AB4326}\definecolor{pale}{HTML}{EAF5F2}
+\definecolor{grid}{HTML}{CEDCDE}
+\hypersetup{urlcolor=sea,linkcolor=sea,pdftitle={버튼에서 점의 이름을 복원하기},pdfsubject={익명 교환의 세 가지 상호작용과 공통 최적 경로}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\small\bfseries 균형 분할 연구\quad / \quad R24B}
+\fancyhead[R]{\color{muted}\small 2026.12.27\qquad 저자 검토용}
+\fancyfoot[L]{\color{muted}\footnotesize 유한 조합론\qquad 버튼에서 점의 이름을 복원하기}
+\fancyfoot[R]{\color{sea}\bfseries\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{grid}\leaders\hrule height 0.65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}\linespread{1.31}\renewcommand{\arraystretch}{1.22}
+\newcommand{\head}[3]{\newpage\pdfbookmark[1]{#3}{p#1}{\color{sea}\bfseries #1 \quad #2\par}\vspace{1mm}{\color{ink}\fontsize{19}{25}\selectfont\bfseries #3\par}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{1.5mm}{\bfseries\large\color{sea}#1}\par\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{blue}#1}\enspace}
+\newcommand{\note}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par}
+\newcommand{\E}{\mathbb E}\newcommand{\dd}{\triangle}
+\newcommand{\fin}{\hfill\(\square\)}\newcommand{\one}{\mathbf 1}
+\newcommand{\wh}{\widehat}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\cost}{\mathcal M}
+\begin{document}\XeTeXlinebreaklocale "" \color{ink}
+
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\bn}{\overline}
+\newcommand{\HG}{\mathcal H}
+
+\newcommand{\cc}{\mathcal C}
+\newcommand{\sq}{\mathcal S}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\loss}{\Delta}
+\newcommand{\st}{^{*}}
+\newcommand{\nn}{\mathcal N}
+\newcommand{\br}{\bar r}
+\newcommand{\xx}{\mathcal X}
+\newcommand{\Op}{\mathcal O}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\qq}{\frac{128}{137}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\K}{\mathcal K}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\mc}{\mathop{\rm min}}
+
+\head{01}{핵심 결과}{점 이름을 지우고 맞교환만 남긴다면}
+여덟 묶음에 네 점씩 들어 있다. 기계에는 현재 가능한 모든 맞교환을 나타내는 버튼 448개가 있다. 버튼마다 번호는 있지만, 어느 두 점이 움직이는지는 표시되지 않는다. 비용계 하나로 네 점을 동시에 돌려야 한다는 사실과 그 네 점의 주소를 모두 알아낼 수 있을까?
+
+\sub{원래 주어진 것과 찾아낸 것}
+알려진 것은 다음 쪽의 32점 모형과 비용식, 매번 같은 초기 상태에서 다시 시험할 수 있는 버튼이다. 단일 버튼과 두 버튼을 절반씩 겹친 비용을 읽는다. 최대 곡률을 보인 버튼들의 번호와, 이들 사이의 상호작용을 세 종류로 분류한 기록만 남긴다.
+
+\note{\lead{정리 1}모든 정수 출발 배정에서 점과 소속이 복원된다. 복원된 점 이름에 붙일 수 있는 내적 행렬은 최대 두 개다. 두 개가 남을 때는 한 비트가 있어야 정확한 행렬을 고른다. 그러나 두 행렬은 최고비용과 폭이 모두 최적인 실행 순서를 적어도 하나 공유한다.}
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+복원한 대상 & 추가 구별 & 근거\\
+\midrule
+32개 점의 주소와 여덟 묶음 & 0비트 & 3쪽\\
+이름 붙은 내적 행렬 & 최악 1비트 & 4--6쪽\\
+최적 경로 하나 & 0비트 & 6--8쪽\\
+\bottomrule
+\end{tabular}
+\end{center}
+끝의 두 결론에는 유한 전수 계산이 들어간다. 최소 높이를 먼저 달성하고 그 안에서 폭을 최소화한다. 최단 실행 횟수는 요구하지 않는다. 한 비트는 세 종류로 쓴 기록을 받은 이후의 최악 추가량이다.
+
+\lead{실행의 의미}점의 주소를 초기 버튼 두 개의 공통 끝점으로 적는다. 이후에도 그 점을 추적할 수 있는 실행자에게 줄 명령이다. 초기 계기판 자체가 네 점을 한꺼번에 움직일 능력이 있다고 가정하지 않는다.
+
+\head{02}{실험 계약}{스칼라 비용에서 두 종류의 내적 읽기}
+여섯 부호를 전체 반전까지 한 점으로 본다. 마지막 부호가 양인 대표를 골라 앞 다섯 자리에서 음인 곳을 1로 써서 $z=0,\ldots,31$로 표시한다. $w_z$는 서로 다른 두 부호의 곱 15개다. 두 대표의 해밍 거리를 $h$라 하면
+\[
+ L_{xy}=h(6-h),\qquad K_{xy}=w_x\cdot w_y=15-2L_{xy}.
+\]
+배정 $M$은 행합 4, 열합 1인 비음수 행렬이다. 출발은 정수이고 이동 중 실수 분할을 허용한다. 목적함수는
+\[
+ C(M)=48-\tfrac1{16}\sum_b\Big\|\sum_z M_{bz}w_z\Big\|^2.
+\]
+비용 0인 정수 배정을 찾는다. 예컨대 연속한 네 점씩 나누면 된다. 폭은 동시에 비정수 성분을 가진 행 수의 최댓값이다.
+
+\sub{버튼 한 개와 두 개}
+버튼 $p$의 배정 변화량을 $P$라 쓰고 $C_p(t)=C(M+tP)$, $C_0=C(M)$라 하자. $p$가 두 점 $a,b$를 바꾸면
+\[
+ g_p=4\{2C_p(1/2)-C_p(1)-C_0\}=L_{ab}\in\{5,8,9\}.
+\]
+$C_{pq}=C(M+(P+Q)/2)$는 두 끝 배정의 중점 비용이다. 다음 값은 두 방향의 상호작용을 읽는다.
+\[
+\begin{aligned}
+ I_{pq}&=32\{C_p(1/2)+C_q(1/2)-C_0-C_{pq}\}\\
+ &=(e_i-e_j)\cdot(e_k-e_l)\;(w_a-w_b)\cdot(w_u-w_v).
+\end{aligned}
+\]
+여기서 $a,b,u,v$의 소속은 차례로 $i,j,k,l$이다. 두 식은 제곱 전개로 얻는다. $I$는 4의 배수다. 원래 각 비용의 절대오차가 $1/64$ 미만이면 $g$의 오차는 $1/4$ 미만이고 $I$의 오차는 2 미만이다. 가장 가까운 허용 격자에 반올림한다.
+
+\head{03}{행과 열의 복원}{두 버튼의 공통 이웃이 한 점이다}
+$g=9$인 버튼만 남겨 이들을 긴 변이라 부른다. 두 긴 변에 대해 $I=20,40$이면 기호 2, $I=0$이면 기호 0, 나머지는 기호 1을 쓴다. 긴 변 수가 $a$이면 총 $897+\binom a2\le13\,617$회 비용을 읽는다. 첫 항은 기준과 448개 버튼의 두 시점이다.
+
+\sub{기호 2로 점을 만든다}
+긴 변은 거리 3이어서 홀짝이 다른 점을 잇는다. 전체 그래프에서 차수는 10이며 같은 쪽 두 점의 공통 이웃은 6개다. 이는 첫 점을 0으로 보내고 차이가 2 또는 4인 두 번째 점에 대해 세면 된다. 같은 행 안의 변을 지워도 각 점에 7개 이상 남는다.
+
+긴 변 둘이 한 점을 공유하면 그 점을 먼저 써서 벡터 차의 내적이 $15+3+3-1=20$이다. 행 인자는 1 또는 2다. 네 점이 모두 다르면 벡터 차 내적의 절댓값은 4 또는 12다. 첫 점을 0으로 놓고 나머지를 검사한 표가 \texttt{anchors.py}에 있다. 따라서 기호 2는 끝점 공유, 기호 0은 사용한 행들이 서로소임과 각각 동치다.
+
+버튼을 꼭짓점으로 하고 기호 2끼리 이은 그래프에서 인접한 두 꼭짓점의 닫힌 이웃을 교차한다. 원래 긴 변 그래프가 이분이라 삼각형이 없다. 그러므로 교집합은 공통 끝점에 달린 모든 버튼이다. 이 집합을 점의 이름으로 삼는다.
+
+\sub{기호 0으로 묶음을 만든다}
+두 점에 각각 달린 버튼 중 기호 0인 쌍이 없으면 같은 행이라고 판정한다. 실제로 서로 다른 행이면 서로의 행을 피하는 이웃이 양쪽에 존재한다. 기호 0인 쌍이 없으려면 그 이웃들이 모두 한 제삼의 행에 있어야 한다. 그러면 지운 변을 되살려도 두 점의 이웃 합집합이 세 행 12칸에 들어간다. 그러나 그 크기는 같은 쪽에서 $10+10-6=14$, 다른 쪽에서 20이다. 모순이다.\fin
+
+\head{04}{남은 모호성}{결정되지 않은 값은 행 안에만 있다}
+긴 변 그래프의 두 쪽은 뒤집기까지 유일하다. 지우기 전 양쪽 사이의 인접 행렬 $N$은 $NN^\top=4I+6J$를 만족한다. $J$는 모두 1인 행렬이다. 특이값이 10과 2이므로 전체 라플라시안의 둘째 고윳값은 8이다. 삭제한 변의 최대 차수는 3이라 그 라플라시안의 연산자 노름은 6 이하다. 실제로 $(u-v)^2\le2u^2+2v^2$를 변마다 합하면 된다. 따라서 남은 그래프도 연결이다.
+
+\sub{각 행에 가능한 두 가지 맞춤}
+같은 쪽의 서로 다른 점은 $K=-1$이다. 반대쪽의 점 중 서로 다른 행에 있는 경우에는 긴 변이면 $-3$, 아니면 5다. 각 점에서 긴 변이 총 10개라는 조건으로 행 안의 빈자리를 채운다. 한 행에 한쪽 점이 하나뿐이면 각 상대의 부족분이 값을 정한다.
+
+두 점씩 있을 때는 $2\times2$ 이진표의 행합과 열합을 안다. 가능한 표가 둘이면 그 합들이 모두 1이며 두 완전 맞춤이 남는다.
+\[
+ \begin{pmatrix}5&-3\\-3&5\end{pmatrix}
+ \quad\longleftrightarrow\quad
+ \begin{pmatrix}-3&5\\5&-3\end{pmatrix}.
+\]
+어느 한 행에서의 교체를 뒤집기라 부르자. 최대 $2^8$개 후보를 다음 쪽의 32점 검사에 통과시킨다.
+
+\sub{정확한 내적을 한 번 더 읽는다면}
+같은 행의 반대쪽 점 $a,b$에서 다른 두 행으로 각각 가는 긴 변 $a u,b v$를 고른다. 각 점에 이웃이 일곱 이상이므로 가능하다. 행 인자가 1이어서
+\[
+ K_{ab}=I_{au,bv}+K_{av}+K_{ub}-K_{uv}.
+\]
+오른쪽의 세 내적은 이미 안다. 따라서 남은 후보가 둘뿐이라면 두 후보가 달리 예측하는 $I$를 하나 골라 어느 값인가만 기억해도 된다.
+
+\head{05}{유한 분류의 증명}{한 행에서 시작한 뒤집기가 어디까지 번지는가}
+진짜 모형의 짝수 점과 홀수 점 사이에 $S_{xy}=\one[K_{xy}=5]$를 쓴다. 행과 열의 합은 6이고 서로 다른 두 행의 내적은 2다. 두 열도 마찬가지다. 한 뒤집기를 $(x,X,y,Y)$로 표시한다. 짝수 쌍 $x,X$가 홀수 $y,Y$에 차례로 가까우며 교차한 두 쌍은 멀다.
+
+\sub{탐색 공간과 완전성}
+짝수 쌍을 고르면 각자에게만 가까운 홀수는 네 개씩이다. 가능한 뒤집기는 $\binom{16}2\,4^2=1\,920$개다. 첫 쌍은 부호 반전과 좌표 치환으로 $0,3$이 된다. 두 홀수는 처음 두 자리 밖을 하나씩 바꾼다. 같은 자리를 택했는지에 따라 첫 행은 $(0,3,4,7)$ 또는 $(0,3,4,11)$로 정규화된다.
+
+서로 다른 뒤집기는 지지가 겹칠 수 없다. 두 뒤집기의 짝수 행을 하나씩 고르면 두 행 사이 내적 변화의 합이 0이어야 한다. 다른 뒤집기는 이 내적에 관여하지 않는다. 또 $y,Y$를 구별하는 짝수 점이 그대로 남으면 $x$와의 내적이 바뀐다. 이런 점을 모두 덮고 홀수 쪽도 대칭으로 처리한다. 덮을 점이 없을 때는 중단과 추가 양쪽을 모두 검사한다.
+
+\sub{마지막 검증}
+$K=5$의 이웃으로 0의 여섯 방향에 $1,2,4,8,16,31$을 임의 배정한다. 방향 치환은 대칭이다. 거리 2의 점은 공통 이웃 두 개의 배타합으로, 나머지 점은 자신과 이웃한 여섯 점으로 유일하게 정해진다. 전단사와 모든 내적을 검사한다.
+
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+첫 행 & 4행 탈락 & 8행 탈락 & 8행 통과\\
+\midrule
+$(0,3,4,7)$ &2&8&8\\
+$(0,3,4,11)$ &0&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\texttt{switch.py}에서 다른 크기의 완성 후보는 없었다. 모든 행을 뒤집는 방법은 주어진 배정마다 하나뿐이다. 여덟 건은 정규화한 기록 수이며 서로 다른 동형류 수로 세지 않는다.
+
+\head{06}{두 모형에 공통인 해}{마지막 한 비트가 선택을 바꾸지 않는 경우}
+두 완성이 실제로 생기는 예를 적는다. 각 행에서 앞의 두 점이 짝수이고 뒤의 두 점이 홀수다.
+\[
+\begin{array}{rrrr@{\qquad}rrrr}
+0&3&4&7 &12&15&19&16\\
+24&27&8&11 &20&23&28&31\\
+5&6&1&2 &9&10&25&26\\
+17&18&14&13 &29&30&21&22
+\end{array}
+\]
+각 행 안의 두 맞춤을 바꾸어도 외부 내적과 각 점에서 자기 행으로의 내적 합은 같다. 따라서 단일 버튼의 비용 곡선 전체가 같다. 긴 변의 공통 끝점과 사용 행들도 같아서 세 기호는 그대로다. 행렬을 고르는 데 한 비트가 꼭 필요하다.
+
+\sub{같은 주소로 두 모형에서 실행하기}
+한 행의 홀수 쌍과 다른 한 행의 짝수 쌍 사이 네 내적이 모두 5가 되도록 행들을 대응시킨다. 여덟 기록 모두에서 유일한 순열을 얻고 길이 2 또는 4의 순환들로 나뉜다. 순환 순서로 행을 쓰고 각 행은 짝수 두 점 다음 홀수 두 점 순서로 쓴다. 0부터 센 이 목록에서 다음 위치의 \textbf{원래 점}들을 차례로 맞교환한다.
+\[
+\begin{array}{cl}
+2 &(0,4),(1,5)\\
+4 &(0,14),(10,0),(2,0),(6,2),(3,7),(7,11),(11,15)
+\end{array}
+\]
+짝홀의 선택, 순환의 시작, 각 쌍의 내부 순서를 시도한다. 두 행렬에서 선분 전체를 검산해 둘 다 통과하는 명령을 남긴다. 출발 비용은 16이다.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+행의 순환 & 정규화 기록 & 맞교환 수 & 최적 최고비용\\
+\midrule
+길이 2 네 개 &2&8&$65/4$\\
+길이 4 두 개 &6&14&$82/5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+이 구성은 두 후보를 모두 사용한다. 어느 후보가 진짜인지는 묻지 않는다. 다음 쪽에서 이 경로를 더 싼 연속 경로가 이길 수 없음을 보인다.
+
+\head{07}{연속 최적성}{선분을 검사하는 것만으로 충분한 이유}
+폭을 $r$로 제한한 배정들은 일부 행을 정수로 고정한 면들의 합집합이다. 배정 다면체의 꼭짓점은 정수다. 양수인 칸을 행과 열 사이의 변으로 볼 때 순환이 있으면 양방향으로 미소 이동할 수 있고, 숲이면 잎을 제거하며 정수값이 강제된다. 일차원 면에서는 독립 순환이 하나여서 두 꼭짓점은 서로 다른 행에서 한 점씩 돌리는 단순 순환으로 연결된다.
+
+\sub{허용 경로를 변으로 옮기기}
+비용 상한을 넘는 면을 높은 차원부터 처리한다. 그 면의 상대내부에서 상한을 넘는 점 $p$를 하나 고르고, 각 허용점 $x$를 $p$에서 $x$로 가는 반직선의 끝까지 민다. 오목성 때문에 $x$ 이후의 비용은 올라가지 않는다. 경계를 고정하므로 이웃한 면에서 모순이 없다. 문제의 면을 포함하는 더 큰 면은 이미 처리했다.
+
+남은 것은 통째로 허용되는 면들의 유한 합집합이다. 만나는 두 면에는 공통 꼭짓점이 있고 각 면의 꼭짓점들은 변으로 이어진다. 따라서 원래 정수 끝점 사이의 연결 여부는 허용된 변에서 판정된다. 이 논증은 R23B의 연속 경로 환원이다.
+
+\sub{첫 선분의 하한}
+$s_i(y)=\sum_{z\in M_i} K_{zy}/4$라 하자. 순환에서 각 행 $i$가 $x$를 주고 $y$를 받을 때 $D=\sum(s_i(x)-s_i(y))$, $G=\sum L_{xy}$로 두면
+\[
+ C(t)-C(0)=(2Dt-Gt^2)/4.
+\]
+6쪽의 모든 완성에서 행 내부 점수는 4, 외부는 2 이하다. 길이 $j$에는 $D\ge2j$, $G\le9j$이므로 $t=2/9$에서 이미 $j/9$ 이상 오른다. $j\ge4$면 $2/5$보다 크다. $j=2,3$에서는 $D\le 7j$이고 $G\ge5j$다. $D>G$이면 끝값 상승이 $G/4$보다 크다. 그 밖에는 $D^2/(4G)$를 검사한다. 전수 최솟값이 각각 $1/4,2/5$여서 위 경로와 일치한다. 변화에는 적어도 두 행이 필요하다.\fin
+
+\head{08}{원래 문제로 돌아가기}{네 점의 주소를 실제로 출력하다}
+내적 행렬이 하나면 각 순환을 만들고 선분의 꼭짓점을 $[0,1]$에 잘라 비용을 구한다. 경로를 연장할 때 기존 높이와 새 선분 높이의 큰 쪽을 취한다. 이 값이 작아지는 경우를 갱신하면 유한 그래프에서 최적 경로가 나온다. 최소 높이를 얻은 뒤 그 높이 아래의 경로에서 폭을 같은 방법으로 최소화한다. 모든 배정의 그래프를 실행한 것은 아니다.
+
+\sub{입력 A의 역산}
+원래 R23A의 A는 $(0,1,3,4),(2,6,7,10),(5,8,9,13),(11,12,14,15)$와 16부터 연속한 네 점씩이다. 기계는 이 사실을 숨긴다. 버튼 번호를 결정론적으로 섞은 뒤 12,987개의 비용값을 읽었다. \texttt{compose.py}가 내린 명령은 다음과 같다.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+순환 순서 & 1 & 2 & 3 & 4\\
+\midrule
+첫 버튼 & 0 & 223 & 65 & 27\\
+둘째 버튼 & 40 & 266 & 81 & 71\\
+검산용 점 이름 &3&10&12&5\\
+\bottomrule
+\end{tabular}
+\end{center}
+각 열의 공통점을 다음 열의 원소속으로 보내고 마지막은 처음으로 보낸다. 선분의 비용은 $4+4t-8t^2$이고 $t=1/4$에서 $9/2$를 찍고 0에 닿는다. B와 $P_4,\ldots,P_8$에서도 복원한 행과 내적만으로 필요한 차수 $4,4,5,6,7,8$을 얻었다.
+
+\sub{의존성과 범위}
+이 일곱 입력에서는 첫 순환의 $D^2/(4G)$를 최소화하는 부분집합 계산과 도착 검산을 사용했다. 연속 하한과 특수 입력의 정의는 \href{https://github.com/ycmath/inkpool-aliquot/tree/a22efc85a70ac02147430cede23f819459eeedd0/research/combinatorics/R23A}{R23A 정리 1--3}, 일반 환원은 \href{https://github.com/ycmath/inkpool-aliquot/tree/76dc11c939862ac7b5ba13856dff0ae7806985d6/research/combinatorics/R23B}{R23B}를 참조한다. 측정은 접은 배정의 가상 비용이다. 측정 중 별도 고차량 보존이나 미지의 다른 기하에 대한 보장은 없다.
+\end{document}
