@@ -1,0 +1,45 @@
+{
+  "target": "R29C",
+  "runtime": "CPython 3.10+ stdlib",
+  "command": "sh replay.sh",
+  "seed": null,
+  "random_sampling": false,
+  "env": {
+    "PYTHONHASHSEED": "0",
+    "PYTHONUTF8": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "output": "${TMPDIR:-/tmp}/R29C.XXXXXXXX/<name>.out",
+  "reference_outputs": "checks/<name>.out",
+  "tests": [
+    "corridors",
+    "slopes"
+  ],
+  "cases": [
+    [
+      8,
+      2
+    ],
+    [
+      16,
+      2
+    ],
+    [
+      16,
+      3
+    ],
+    [
+      10,
+      2
+    ],
+    [
+      10,
+      3
+    ],
+    [
+      14,
+      3
+    ]
+  ],
+  "metric": "unit edges per common path"
+}

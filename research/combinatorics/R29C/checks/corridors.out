@@ -1,0 +1,12 @@
+grid 8 worlds 64 t 2 sizes [4] vertices 3873 edges 4032 BFS checks 18
+budget 102 sets 5585 minimal failures [(3, 40768)]
+budget 103 sets 5649 minimal failures [(3, 40704), (4, 16)]
+budget 104 sets 5665 minimal failures [(3, 40704)]
+band 0 budget 102 to 103 verified failing sets of sizes 3 to 4
+grid 16 worlds 256 t 2 sizes [4, 8] vertices 56801 edges 57696 BFS checks 28
+band 0 budget 360 to 361 verified failing sets of sizes 3 to 4
+band 1 budget 377 to 382 verified failing sets of sizes 3 to 8
+grid 16 worlds 256 t 3 sizes [4, 8] vertices 61697 edges 62592 BFS checks 29
+band 0 budget 412 to 412 verified failing sets of sizes 4 to 4
+band 1 budget 429 to 433 verified failing sets of sizes 4 to 8
+PASS

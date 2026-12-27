@@ -1,0 +1,11 @@
+grid 10 worlds 100 t 2 sizes [5, 5, 5] vertices 22721 edges 23320 BFS checks 40
+layers 3 cosets [20, 40, 20]
+schedules 27 witnesses 9
+example 5,3,5 [192, 201, 214]
+grid 10 worlds 100 t 3 sizes [5, 5, 5] vertices 26241 edges 26840 BFS checks 41
+layers 3 cosets [20, 40, 20]
+schedules 8 witnesses 6
+grid 14 worlds 196 t 3 sizes [7, 7, 7, 7] vertices 95873 edges 97440 BFS checks 67
+layers 4 cosets [28, 56, 56, 28]
+schedules 256 witnesses 16
+PASS
