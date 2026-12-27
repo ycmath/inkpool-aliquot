@@ -1,0 +1,12 @@
+initial (2, 3) regions 668 crossing directed transitions 2648 representatives {0: (10, 11), 1: (10, 12), 2: (4, 11), 3: (4, 12)}
+worst spoke and rim in C units 3 61/18
+all 16 first swaps verified, all 64 worlds per swap including stopped worlds
+remaining signatures, shared first swaps, exact movements [((1, 4, 2), 16), ((2, 1, 4), 32), ((2, 2, 3), 32), ((3, 1, 4), 64), ((4, 1, 5), 16)]
+0 adaptive, fixed (100, 100) optimal fixed sets 1 example () hist (100=impossible) [(100, 1)]
+1 adaptive, fixed (100, 100) optimal fixed sets 16 example ((2, 3),) hist (100=impossible) [(100, 16)]
+2 adaptive, fixed (100, 100) optimal fixed sets 120 example ((2, 3), (2, 4)) hist (100=impossible) [(100, 120)]
+3 adaptive, fixed (5, 5) optimal fixed sets 48 example ((2, 3), (2, 4), (2, 10)) hist (100=impossible) [(5, 48), (100, 512)]
+4 adaptive, fixed (3, 4) optimal fixed sets 64 example ((2, 3), (2, 13), (3, 5), (4, 11)) hist (100=impossible) [(4, 64), (5, 476), (100, 1280)]
+5 adaptive, fixed (2, 3) optimal fixed sets 320 example ((2, 3), (2, 4), (2, 10), (3, 5), (4, 5)) hist (100=impossible) [(3, 320), (4, 1584), (5, 736), (100, 1728)]
+6 adaptive, fixed (2, 2) optimal fixed sets 32 example ((2, 3), (2, 13), (3, 5), (4, 11), (4, 12), (10, 11)) hist (100=impossible) [(2, 32), (3, 2512), (4, 3848), (5, 432), (100, 1184)]
+PASS

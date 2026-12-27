@@ -1,0 +1,17 @@
+direct (3,) minimum survivors [(0,)] messages 3 largest minimal failure 2 failure count 6
+direct (4,) minimum survivors [(0,)] messages 4 largest minimal failure 3 failure count 204
+direct (3, 3) minimum survivors [(0,)] messages 3 largest minimal failure 2 failure count 216
+direct (3, 3) minimum survivors [(0,), (1,)] messages 9 largest minimal failure 2 failure count 360
+direct (3, 3) minimum survivors [(1,)] messages 3 largest minimal failure 2 failure count 216
+direct (3, 3) minimum survivors [(0, 1)] messages 3 largest minimal failure 4 failure count 2124
+shape (3,) all nonempty upward contracts 1 budgets 3
+all extremal witnesses checked (3,)
+shape (3, 3) all nonempty upward contracts 4 budgets 12
+all extremal witnesses checked (3, 3)
+shape (3, 4, 5) all nonempty upward contracts 18 budgets 84
+all extremal witnesses checked (3, 4, 5)
+shape (3, 4, 5, 6) all nonempty upward contracts 166 budgets 270
+all extremal witnesses checked (3, 4, 5, 6)
+shape (3, 3, 3, 3) all nonempty upward contracts 166 budgets 48
+all extremal witnesses checked (3, 3, 3, 3)
+PASS
