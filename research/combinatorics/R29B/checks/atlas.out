@@ -1,0 +1,20 @@
+cell (4, 8) endpoints 1654 last-edge scan 32 regime 6
+cell (6, 8) endpoints 758 last-edge scan 32 regime 6
+cell (8, 8) endpoints 258 last-edge scan 258 regime 8
+cell (10, 8) endpoints 98 last-edge scan 98 regime 10
+cell (6, 12) endpoints 598 last-edge scan 32 regime 6
+cell (8, 12) endpoints 258 last-edge scan 258 regime 8
+cell (10, 12) endpoints 98 last-edge scan 98 regime 10
+first coordinate 4 or 6
+  peak 254/9 representative (0, 2, 4, 6) maximal [(4, 8)] feasible & minimal failures (105, [(2, 72)])
+  peak 260/9 representative (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15) maximal [(16, 1)] feasible & minimal failures (65536, [])
+first coordinate 8
+  peak 254/9 representative (0, 2, 4, 6) maximal [(4, 8)] feasible & minimal failures (105, [(2, 72)])
+  peak 272/9 representative (0, 1, 2, 3, 4, 5, 6, 7) maximal [(8, 8)] feasible & minimal failures (1761, [(2, 8), (3, 96), (4, 16)])
+  peak 153/4 representative (0, 1, 2, 4, 8) maximal [(5, 16), (8, 8)] feasible & minimal failures (1793, [(2, 8), (3, 96)])
+  peak 398/9 representative (0, 1, 2, 4, 6, 8) maximal [(6, 32), (8, 8)] feasible & minimal failures (2049, [(2, 8), (3, 64), (4, 8)])
+  peak 45 representative (0, 1, 2, 4, 6, 8, 9) maximal [(7, 16), (8, 8)] feasible & minimal failures (2553, [(3, 96), (4, 124)])
+first coordinate 10
+  peak 254/9 representative (0, 2, 4, 6) maximal [(4, 8)] feasible & minimal failures (105, [(2, 72)])
+  peak 45 representative (0, 6, 9) maximal [(3, 16), (4, 8)] feasible & minimal failures (129, [(2, 64), (4, 4)])
+PASS
