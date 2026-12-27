@@ -1,0 +1,20 @@
+easy 254/9 feasible 105 q h r_min m_at_min m_free 4 2 4 2 2
+easy 260/9 feasible 65536 q h r_min m_at_min m_free 1 0 1 1 1
+mid 254/9 feasible 105 q h r_min m_at_min m_free 4 2 4 2 2
+mid 272/9 feasible 1761 q h r_min m_at_min m_free 2 4 2 4 4
+mid 153/4 feasible 1793 q h r_min m_at_min m_free 2 3 3 12 12
+mid 398/9 feasible 2049 q h r_min m_at_min m_free 2 4 3 20 20
+mid 45 feasible 2553 q h r_min m_at_min m_free 2 4 3 20 20
+hard 254/9 feasible 105 q h r_min m_at_min m_free 4 2 4 2 2
+  disjoint triples grouped by outputs [[(5, 32), (6, 64)], [(6, 192), (7, 64)], [(6, 112), (7, 128), (8, 16)]]
+hard 45 feasible 129 q h r_min m_at_min m_free 4 4 5 8 6
+k t 3 2 n 8 valid partitions 313 m from r=t+1 [4, 3, 2] first cap for all columns 5
+k t 4 2 n 10 valid partitions 3771 m from r=t+1 [5, 3, 3, 2] first cap for all columns 6
+k t 4 3 n 11 valid partitions 3771 m from r=t+1 [5, 3, 3, 2] first cap for all columns 7
+k t 5 2 n 12 valid partitions 57250 m from r=t+1 [6, 4, 3, 3, 2] first cap for all columns 7
+k t 6 2 n 14 valid partitions 1061843 m from r=t+1 [7, 4, 3, 3, 3, 2] first cap for all columns 8
+rigidity k 3 cross edges 12 small vs large free 2 9
+rigidity k 4 cross edges 20 small vs large free 2 17
+rigidity k 5 cross edges 30 small vs large free 2 33
+rigidity k 6 cross edges 42 small vs large free 2 65
+PASS
