@@ -1,0 +1,16 @@
+strictly below 73/4 widths 2-4 131 397 26 fixed blocks
+at 73/4 width 2 149 365 53 full block wreath product
+required active permutation [7, 6, 3, 2, 5, 4, 1, 0]
+level 1 1
+level 2 48
+level 3 134
+level 4 594
+level 5 2219
+level 6 6799
+level 7 16035
+level 8 39087
+level 9 88619
+level 10 184519
+word length 19 peak 4C 73/4 addresses (0, 4, 1, 5)
+((3, 5), (4, 8), (8, 11), (4, 13), (4, 11), (5, 13), (5, 11), (0, 12), (1, 11), (10, 12), (2, 12), (3, 8), (9, 11), (8, 11), (8, 10), (4, 10), (0, 2), (0, 4), (3, 5))
+PASS
