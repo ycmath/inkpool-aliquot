@@ -1,0 +1,5 @@
+edges tokens triples complete 4 16 64 16 completion multiplicities [(1, 64)]
+edges tokens triples complete 6 36 1824 288 completion multiplicities [(2, 864), (4, 864), (6, 96)]
+edges tokens triples complete 8 60 12240 5184 completion multiplicities [(16, 6480), (24, 3456), (36, 576), (48, 1728)]
+edges tokens triples complete 9 81 34506 46656 completion multiplicities [(64, 4374), (96, 17496), (144, 11664), (288, 972)]
+PASS

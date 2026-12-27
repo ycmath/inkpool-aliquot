@@ -1,0 +1,27 @@
+{
+  "target": "R30B",
+  "base": "dcaf12dfc8280d47ccddbbc2acd4a18b2ca87e14",
+  "command": "sh replay.sh",
+  "runtime": "Python 3.10+ standard library",
+  "assertions": true,
+  "seed": null,
+  "random_sampling": false,
+  "hashseed": 0,
+  "output": "${TMPDIR:-/tmp}/R30B.XXXXXXXX/<name>.out",
+  "reference_outputs": "checks/<name>.out",
+  "tests": [
+    "recover",
+    "crossed",
+    "branches"
+  ],
+  "parameters": {
+    "graphs": [
+      "K2,2",
+      "K2,3",
+      "K3,3 without one edge",
+      "K3,3"
+    ],
+    "crossed_board": 9,
+    "extension_patterns": 100000
+  }
+}
