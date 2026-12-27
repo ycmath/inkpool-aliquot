@@ -1,0 +1,46 @@
+{
+  "target": "R28A",
+  "runtime": "Python 3.10+ stdlib",
+  "command": "sh replay.sh",
+  "seed": null,
+  "random_sampling": false,
+  "env": {
+    "PYTHONHASHSEED": "0",
+    "PYTHONUTF8": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "output": "${TMPDIR:-/tmp}/R28A.XXXXXXXX/<name>.out",
+  "reference_outputs": "checks/<name>.out",
+  "tests": [
+    "model",
+    "point",
+    "barrier",
+    "slots",
+    "deadline"
+  ],
+  "case": 27,
+  "units": "4*C",
+  "peak": "exact rational over full segment",
+  "default_cap": 17,
+  "worlds": 256,
+  "default_width": 2,
+  "optional_compare": [
+    {
+      "commit": "0f617fe69b1fb42820583f79d17b5231d75afa64",
+      "path": "research/combinatorics/R25B/online_data.json",
+      "git_blob": "f5c9caa2d321a7c633e84d8e676af66f2d1816f3"
+    },
+    {
+      "commit": "c49879690c99f984635a94f4a8ba65022931e5eb",
+      "path": "research/combinatorics/R27A/cases.json",
+      "git_blob": "03ef556631f1e0d5168f374b8996877ba1dc0adb"
+    }
+  ],
+  "barrier": "all endpoints, no height cutoff",
+  "thresholds_dynamic": [
+    1,
+    8
+  ],
+  "threshold_extra_static": 14,
+  "query_mode": "virtual"
+}

@@ -1,0 +1,19 @@
+hidden bits verified at threshold 14
+cap states 18774 internal false or unavailable {0: 12}
+0000 endpoints 97 max shared endpoint 16 worlds per route 16 probes 0 swaps 0
+1000 endpoints 122 max shared endpoint 16 worlds per route 16 probes 0 swaps 3
+0100 endpoints 122 max shared endpoint 16 worlds per route 16 probes 0 swaps 3
+1100 endpoints 60 max shared endpoint 16 worlds per route 16 probes 0 swaps 3
+0010 endpoints 122 max shared endpoint 16 worlds per route 16 probes 0 swaps 3
+1010 endpoints 60 max shared endpoint 16 worlds per route 16 probes 0 swaps 3
+0110 endpoints 316 max shared endpoint 16 worlds per route 16 probes 0 swaps 3
+1110 endpoints 12 max shared endpoint 12 worlds per route 4 probes 2 swaps 4
+0001 endpoints 122 max shared endpoint 16 worlds per route 16 probes 0 swaps 3
+1001 endpoints 316 max shared endpoint 16 worlds per route 16 probes 0 swaps 3
+0101 endpoints 60 max shared endpoint 16 worlds per route 16 probes 0 swaps 3
+1101 endpoints 12 max shared endpoint 12 worlds per route 4 probes 2 swaps 4
+0011 endpoints 60 max shared endpoint 16 worlds per route 16 probes 0 swaps 3
+1011 endpoints 12 max shared endpoint 12 worlds per route 4 probes 2 swaps 4
+0111 endpoints 12 max shared endpoint 12 worlds per route 4 probes 2 swaps 4
+1111 absent
+PASS
