@@ -1,0 +1,46 @@
+{
+  "release": "R25A",
+  "date_kst": "2026-12-27",
+  "seed": null,
+  "deterministic": true,
+  "command": "sh replay.sh",
+  "runtime": "Python 3.10+ standard library. CPython 3.12.16 tested. POSIX sh, cmp, mktemp.",
+  "precision": "finite sets, integers and rational arithmetic, assertions required",
+  "PYTHONHASHSEED": 0,
+  "output_path": "./replay.XXXXXXXX/ or a new directory specified as the first argument",
+  "expected": "checks/*.out",
+  "verified_checks": [
+    "anonymous",
+    "calibrate",
+    "latent"
+  ],
+  "origin": {
+    "repository": "ycmath/inkpool-aliquot",
+    "R24C": "5f12a5060140230da449a0a4cfb7f07d5dc7f96f",
+    "R23A": "a22efc85a70ac02147430cede23f819459eeedd0",
+    "files": {
+      "adaptive.py": "9d44df17b95a1d1e4f4e60d3fe697944bcaf8e64",
+      "blind.py": "31d485992e62c65d6a210beaaa1cd1a85927f289",
+      "policy.py": "107f8e3c8554490c0bf73c2a139782863459e193",
+      "refine.py": "2d0c8c3b24d5aa15e201f6e6453d2a4db096ebb7"
+    }
+  },
+  "inputs": [
+    "cases.json regenerated with extract.py from R24C before publication",
+    "28 representatives. Constant questions removed. Anonymous recognition uses only the response columns. Named symmetries also use the varying question endpoints.",
+    "All covering simple scope families n<=4 for calibration on reduced profiles. Full world-table checks for n<=3 or n=4 and at most four scopes. Binary and alternating 2,3 alphabets.",
+    "All binary subspaces to dimension 6. Nonempty binary families of lengths 3 and 4."
+  ],
+  "exploratory": {
+    "seed": null,
+    "method": "Inspected changing columns, transposition symmetries, candidate losses and integer quotients. Rechecked the resulting representation on all supplied rows.",
+    "outputs": "temporary search records excluded from checks",
+    "limitation": "Same finite data used to generate and evaluate conjectures. No statistical generalization."
+  },
+  "prose_only": [
+    "Identifiability for full menus",
+    "General calibration costs",
+    "Sharp transformation and test order bounds in LATENT_KO.md"
+  ],
+  "scope": "Finite combinatorics. No formal verification or security claim."
+}

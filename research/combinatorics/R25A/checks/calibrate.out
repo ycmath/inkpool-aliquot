@@ -1,0 +1,13 @@
+identical local spectra [3,3], K3,3 accepted, triangular prism rejected
+nested two-bit counterexample, alternative labelling x -> (x0 xor x1,x1)
+three pairwise independent columns with parity rejected as a product
+n 1 {'covers': 1, 'reduced': 1, 'world tables': 2, 'connected': 2}
+n 2 {'covers': 5, 'world tables': 10, 'connected': 6, 'reduced': 4}
+n 3 {'covers': 109, 'world tables': 218, 'connected': 86, 'reduced': 96}
+n 4 {'covers': 32297, 'world tables': 3172, 'connected': 236, 'reduced': 31692}
+chain 2 devices 1 columns at minimum devices 2 minimum columns 2
+chain 4 devices 2 columns at minimum devices 8 minimum columns 6
+chain 8 devices 3 columns at minimum devices 48 minimum columns 14
+chain 16 devices 4 columns at minimum devices 1024 minimum columns 30
+chain 32 devices 5 columns at minimum devices 327680 minimum columns 62
+PASS
