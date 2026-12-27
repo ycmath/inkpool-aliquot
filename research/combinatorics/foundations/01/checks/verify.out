@@ -1,0 +1,21 @@
+binary circular words, length 1..12 8190
+parity 4 (0, 1, 0, 1)
+parity 5 (0, 1, 2, 3, 4)
+parity 6 (0, 1, 0, 1, 0, 1)
+parity 12 (0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1)
+C8 partitions 4140 single-mark tests 15 permutations 40320
+output class counts [(2, 1152), (4, 256), (8, 38912)]
+minimum support by exact partition [((0, 1, 0, 1, 0, 1, 0, 1), 0), ((0, 1, 2, 3, 0, 1, 2, 3), 4), ((0, 1, 2, 3, 4, 5, 6, 7), 2)]
+V8 partitions 4140 single-mark tests 51 permutations 40320
+output class counts [(2, 1152), (4, 768), (8, 38400)]
+minimum support by exact partition [((0, 1, 0, 1, 0, 1, 0, 1), 0), ((0, 1, 0, 1, 2, 3, 2, 3), 4), ((0, 1, 2, 3, 0, 1, 2, 3), 4), ((0, 1, 2, 3, 2, 3, 0, 1), 4), ((0, 1, 2, 3, 4, 5, 6, 7), 2)]
+twelve: target, support, permutation 4 6 (1, 0, 2, 3, 5, 4, 6, 7, 9, 8, 10, 11)
+twelve: target, support, permutation 6 4 (1, 0, 2, 3, 4, 5, 7, 6, 8, 9, 10, 11)
+twelve: target, support, permutation 12 2 (1, 0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)
+four classes with minimum support, involutions 24
+twelve: tested 284670 counts by (support, classes) [((0, 2), 1), ((2, 2), 30), ((2, 12), 36), ((3, 2), 80), ((3, 12), 360), ((4, 2), 495), ((4, 6), 36), ((4, 12), 3924), ((5, 2), 1728), ((5, 12), 33120), ((6, 2), 6180), ((6, 4), 144), ((6, 6), 432), ((6, 12), 238104)]
+square: cost histogram [(2, 4), (3, 4), (4, 6), (5, 1)]
+star: surviving states before / after repair [] [0, 1, 2, 3]
+advice: distinct required centre itineraries for t=10 1024
+three-way conflict: minimum messages 2
+PASS

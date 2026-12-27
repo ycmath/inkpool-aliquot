@@ -1,0 +1,37 @@
+{
+  "version": "Foundations 01 / v1",
+  "language": "Python 3.10+ stdlib",
+  "seed": null,
+  "deterministic": true,
+  "environment": {
+    "PYTHONHASHSEED": "0",
+    "PYTHONUTF8": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "command": "sh replay.sh",
+  "reference_output": "checks/verify.out",
+  "fresh_output": "${TMPDIR:-/tmp}/observation.XXXXXXXX/verify.out",
+  "checks": {
+    "lengths": [
+      1,
+      12
+    ],
+    "labelled_binary_words": 8190,
+    "eight_points": [
+      "rotation by ±1",
+      "three independent bit flips"
+    ],
+    "partitions_per_system": 4140,
+    "additional_permutations_per_system": 40320,
+    "twelve_point_support_max": 6,
+    "twelve_point_candidates": 284670,
+    "square_subsets": 15,
+    "star_advice_max_t": 10
+  },
+  "external_case": {
+    "upstream": "0f617fe69b1fb42820583f79d17b5231d75afa64",
+    "path": "research/combinatorics/R25B/checks/square.out",
+    "git_blob": "00b659d56117961fac7f719aa5d7d30892024fa4",
+    "regenerated_by_this_script": false
+  }
+}
