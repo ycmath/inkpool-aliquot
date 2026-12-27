@@ -1,0 +1,258 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=23mm,headheight=25pt,headsep=8mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xetexko,tikz,booktabs,array,tabularx,fancyhdr}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\setmainfont{Lato}
+\setmainhangulfont{Noto Sans CJK KR}[BoldFont={Noto Sans CJK KR Bold}]
+\definecolor{ink}{HTML}{142F46}\definecolor{muted}{HTML}{485E72}
+\definecolor{sea}{HTML}{006D67}\definecolor{blue}{HTML}{225E95}
+\definecolor{rust}{HTML}{AB4326}\definecolor{pale}{HTML}{EAF5F2}
+\definecolor{grid}{HTML}{CEDCDE}
+\hypersetup{urlcolor=sea,linkcolor=sea,pdftitle={실행을 더 요구하면 충돌이 작아진다},pdfsubject={최소 기억과 중간 관측이 바꾸는 이동 비용}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\small\bfseries 균형 분할 연구\quad / \quad R25B}
+\fancyhead[R]{\color{muted}\small 2026.12.27\qquad 저자 검토용}
+\fancyfoot[L]{\color{muted}\footnotesize 유한 조합론\qquad 실행을 더 요구하면 충돌이 작아진다}
+\fancyfoot[R]{\color{sea}\bfseries\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{grid}\leaders\hrule height 0.65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}\linespread{1.31}\renewcommand{\arraystretch}{1.22}
+\newcommand{\head}[3]{\newpage\pdfbookmark[1]{#3}{p#1}{\color{sea}\bfseries #1 \quad #2\par}\vspace{1mm}{\color{ink}\fontsize{19}{25}\selectfont\bfseries #3\par}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{1.5mm}{\bfseries\large\color{sea}#1}\par\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{blue}#1}\enspace}
+\newcommand{\note}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par}
+\newcommand{\E}{\mathbb E}\newcommand{\dd}{\triangle}
+\newcommand{\fin}{\hfill\(\square\)}\newcommand{\one}{\mathbf 1}
+\newcommand{\wh}{\widehat}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\cost}{\mathcal M}
+\begin{document}\XeTeXlinebreaklocale "" \color{ink}
+
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\bn}{\overline}
+\newcommand{\HG}{\mathcal H}
+
+\newcommand{\cc}{\mathcal C}
+\newcommand{\sq}{\mathcal S}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\loss}{\Delta}
+\newcommand{\st}{^{*}}
+\newcommand{\nn}{\mathcal N}
+\newcommand{\br}{\bar r}
+\newcommand{\xx}{\mathcal X}
+\newcommand{\Op}{\mathcal O}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\qq}{\frac{128}{137}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\K}{\mathcal K}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\mc}{\mathop{\rm min}}
+
+\head{01}{주요 결과}{실행을 더 요구하면 충돌이 작아진다}
+아직 구별하지 못한 모든 세계에 같은 명령을 내려야 한다. 첫 동작 하나만 맞히는 경우와 끝까지 가는 명령을 내리는 경우 중 어느 쪽이 더 많은 세계를 한꺼번에 검사해야 할까?
+
+\sub{대표 0에서 생긴 역전}
+어느 두 세계도 같은 첫 맞교환을 허용하는데, 네 세계를 모으니 공통 첫 맞교환이 없다. 하나라도 빼면 해결된다. 같은 문제에서 전체 최적 경로를 요구하자 모든 실패가 두 세계에서 드러난다.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+무엇을 보장하는가 & 최소 기억 상태 & 최대 최소 실패집단 크기\\
+\midrule
+최적 첫 교환 & 3 & 4\\
+완결 최적 경로 & 9 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{기억 상태 수}는 모든 관측을 마친 작성자가 실행자에게 남길 수 있는 서로 다른 메시지의 최소 개수다. \textbf{충돌 차수}는 실패하는 집단에서 얼마나 작은 반례를 항상 꺼낼 수 있는지 나타내는 최소 상한이다. 둘은 반대 방향으로 움직일 수 있다.
+
+\sub{실행에 관측을 허용하면}
+대표 27에서는 첫 교환 뒤 비용 0에 도착했는지만 확인할 수 있게 했다. 사전에 물어야 할 추가 질문의 최악값은 5회에서 3회로 줄었다. 대신 실제 맞교환 수가 2회에서 최악 5회로 늘어난다. 같은 수의 후보가 남아도 어느 후보들이 남았느냐에 따라 비용이 달라진다.
+
+\note{\lead{두 갈래의 결론}3--5쪽에서는 관측 뒤 남겨야 할 메시지와 나중에 보장할 수 있는 작업 목록을 역산한다. 6--9쪽에서는 실행 자체가 정보를 주는 경우의 정확한 비용을 구한다. 대응하는 입력과 시간을 섞지 않는다.}
+
+\head{02}{유한 문제}{세 종류의 정보를 구분한다}
+여섯 부호에서 전체 반전을 같은 점으로 본다. 마지막 부호를 양으로 고정하고 앞 다섯 자리의 음수를 1로 써서 $0,\ldots,31$로 표시한다. 거리 $h$의 두 점 사이에 $L=h(6-h)$, $K=15-2L$을 정한다. 네 점 행의 비용은
+\[
+ c(T)=6-\frac1{16}\sum_{x,y\in T}K_{xy}
+\]
+이며 여덟 행의 총비용은 $C$다. 이동할 때는 각 항에 두 소속 질량을 곱한다. 최고비용을 최소화하고 그 안에서 동시에 비정수인 행 수의 최댓값을 최소화하며 $C=0$에 도달하는 것이 목표다.
+
+\sub{관측 순서}
+앞 절반 16점은 네 행 모두 양의 비용이고 합은 4 이하다. 뒤 절반 네 행은 모두 비용 0이며 실행 중 고정한다. 4,528개의 앞 절반 분할은 대칭으로 28개 대표가 된다. 이름을 섞은 상태에서 다음 자료를 쓴다.
+
+\lead{처음}각 점 쌍을 $2/3$만큼 가상 교환했을 때 비용 변화의 아홉 배를 $z$라 한다. 같은 행에서는 0이다. 496쌍에 대해 $z\le8$인지 기록한다. 여기서 행과 움직일 절반이 복원된다.
+
+\lead{사전 질문}움직일 절반 안의 서로 다른 행에 걸친 한 쌍에 대해 $z\le1$인지 묻는다. 모든 답이 같은 후보들을 한 응답표로 묶는다. 그 표의 모든 내적 후보에서 명령이 성공해야 한다.
+
+\lead{실제 이동}서로 다른 행에서 한 점씩 뽑아 순환하는 선분을 완료한다. 6쪽부터는 각 선분이 끝난 뒤 비용 0이면 멈춘다. 거짓이면 다음 동작을 실행한다. 이 감지 비용은 별도로 센다.
+
+대표의 전수성과 연속 최적값은 \href{https://github.com/ycmath/inkpool-aliquot/tree/a22efc85a70ac02147430cede23f819459eeedd0/research/combinatorics/R23A}{R23A}, 초기 복원은 \href{https://github.com/ycmath/inkpool-aliquot/tree/5f12a5060140230da449a0a4cfb7f07d5dc7f96f/research/combinatorics/R24C}{R24C}를 따른다. 여기서 세는 이동 수는 완결된 단위 순환의 개수다.
+
+\head{03}{대표 0}{네 세계에서 처음 사라지는 명령}
+가능한 명령의 집합을 $A_w$라 하자. 후보 집합 $U$가 명령 하나를 공유할 정확한 조건은 $\bigcap_{w\in U}A_w\ne\varnothing$이다. 비어 있고 어느 하나를 빼도 비지 않는 집단을 최소 실패집단이라고 하자.
+
+\sub{36개 응답표를 만드는 두 순열}
+대표 0의 앞 절반은 다음과 같다.
+\[
+ (0,1,2,4),\quad (3,5,6,7),\quad
+ (8,9,10,12),\quad (11,13,14,15).
+\]
+432개 내적 후보가 36개 응답표로 갈린다. 각 표에서 가능한 첫 교환은 $\{1,2,4\}$와 $\{3,5,6\}$ 사이의 완전 매칭 하나와, 양쪽 번호에 각각 8을 더한 곳의 독립적인 매칭 하나다. 아래 각 행에서 왼쪽 또는 오른쪽의 한 쌍을 고를 수 있다.
+
+\begin{center}\small
+\begin{tabular}{crr}
+\toprule
+표 번호 & 왼쪽 매칭 & 오른쪽 매칭\\
+\midrule
+1 & $(1,6),(2,5),(3,4)$ & $(9,14),(10,11),(12,13)$\\
+2 & $(1,6),(2,5),(3,4)$ & $(9,13),(10,14),(11,12)$\\
+6 & $(1,6),(2,3),(4,5)$ & $(9,14),(10,13),(11,12)$\\
+12 & $(1,5),(2,6),(3,4)$ & $(9,14),(10,13),(11,12)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+전부에 공통인 쌍은 없다. 차례로 한 행씩 지우면 $(11,12)$, $(9,14)$, $(3,4)$, $(1,6)$이 각각 살아난다. 실제 최소 실패집단은 크기 2, 3, 4별로 72개, 1,728개, 324개다.
+
+\sub{완결 경로라면}
+양쪽 모두에 공통 쌍이 한 개씩 있어야 하고 그것으로 충분하다. 공통 첫 교환과 공통 도착점이 있는 극대집단 81개를 구해 이 조건과 일치함을 확인했다. 집단마다 48개 내적 후보에서 두 쌍을 양쪽 순서로 모두 실행했다. 최소 실패집단은 두 표로 된 360개뿐이다. 모든 28개 대표에서 완결 경로의 극대집단 155개를 검산했다.
+
+\head{04}{기억과 반례의 일반식}{요청이 나중에 도착하는 경우}
+$d$개의 독립적인 완전 매칭을 둔다. $i$번째는 양쪽 $k_i\ge3$점 사이의 임의 순열이다. 모든 매칭을 본 작성자가 메시지 하나를 남긴다. 그 뒤 사용 가능한 좌표 집합 $D$를 통지받은 실행자는 $D$ 중 한 곳에서 참인 매칭 변 하나를 골라야 한다. 요청족 $\mathcal D$는 비어 있지 않고 공집합을 포함하지 않는다.
+
+\sub{정리 1 \quad 필요한 메시지는 곱이고 충돌은 합이다}
+모든 $D$를 만나는 집합을 $G$라 하자. 최소 메시지 수 $M_*$와 충돌 차수 $H_*$는
+\[
+ M_*=\min_{G:\ \forall D\in\mathcal D,\ G\cap D\ne\varnothing}
+        \prod_{i\in G}k_i,\qquad
+ H_*=\max_{D\in\min\mathcal D}\ \sum_{i\in D}(k_i-1).
+\]
+여기서 $\min\mathcal D$는 포함 관계상 최소인 요청들이다.
+
+\lead{메시지}한 메시지가 통하는 세계들에서 공통 변이 있는 좌표들은 모든 요청을 만나야 한다. 고정한 한 변이 등장하는 순열은 전체의 $1/k_i$이다. 독립성을 쓰면 한 메시지가 전체에서 덮는 비율은 최대 $1/M_*$이다. 반대로 최적인 $G$에서 각 첫 출발점의 상대만 기록하면 된다.
+
+\lead{충돌}한 좌표에서 공통 변을 잃는 최소 집단의 크기를 $m$이라 하자. $m\ge3$이면 각 순열을 하나씩 뺐을 때 살아나는 증인 변들이 서로 다르고, 어느 두 변도 나머지 순열 하나에 함께 들어간다. 따라서 서로 겹치지 않는다. $m=k_i$라면 각 순열에 $k_i-1$개의 증인 변이 들어 있어 마지막 변도 강제되므로 모순이다. $m=2$도 $k_i-1$ 이하다.
+
+실패한 최소 요청의 각 좌표에서 이 증인들을 모으면 상한이 나온다. 등호를 위해 나머지 좌표는 항등으로 두고, 요청 안의 각 좌표에서 마지막 점과 다른 한 점을 바꾼 순열을 하나씩 만든다. 각 세계는 한 좌표만 바꾼다. 한 세계를 지우면 그 좌표가 복구되고, 다른 최소 요청은 원래 요청 밖의 항등 좌표를 쓸 수 있다.\fin
+
+\head{05}{거꾸로 설계하기}{주어진 자원으로 어디까지 약속할 수 있는가}
+기억 상태를 최대 $M$개 허용하고, 그 작업 자체의 충돌을 항상 $H$개 이하의 세계에서 증명할 수 있어야 한다고 하자. 어떤 요청까지 받아들일 수 있을까? 사용 가능한 좌표가 늘어나도 원래 답을 낼 수 있으므로 요청족은 위로 닫힌 것으로 둔다.
+
+\sub{정리 2 \quad 더 넓힐 수 없는 모든 요청족}
+다음 조건을 만족하는 포함 관계상 극대인 $G$들을 전부 구한다.
+\[
+ \prod_{i\in G}k_i\le M,\qquad k_i-1\le H\quad(i\in G).
+\]
+비어 있지 않은 각 $G$에 대해 통지받은 집합이 $G$를 한 번이라도 만나면 그 요청을 받아들인다. 이렇게 생기는 목록들이 정확히 더 넓힐 수 없는 요청족들이다. 적합한 비공집합 $G$가 없으면 비어 있지 않은 보장도 없다.
+
+\lead{증명}정리 1의 최적 덮개 $G$에서 어떤 최소 요청에도 쓰이지 않는 좌표를 지운다. 남는 각 좌표는 최소 요청 중 하나에 속하므로 $k_i-1\le H$다. 모든 원래 요청은 $G$를 만난다. 이제 $G$를 만나는 요청 전부로 넓히면 새 최소 요청은 $G$ 안의 한 원소씩이다. 정리 1에서 두 예산을 모두 만족한다. 이 방식으로 만든 요청족끼리의 포함 관계는 한 원소 요청을 보면 $G$의 포함 관계와 정확히 일치한다.\fin
+
+\sub{목표가 하나로 정해지지 않는 가장 작은 예}
+세 점 순열 두 개에 $M=3,H=2$를 주면 왼쪽을 반드시 쓸 수 있는 경우를 보장하거나 오른쪽을 반드시 쓸 수 있는 경우를 보장할 수 있다. 양쪽을 모두 보장하려면 기억이 9개 필요하다. 좌우 대칭이라 어느 보장이 더 가치 있는지는 정해지지 않는다.
+
+요청을 양쪽 다 살아 있는 경우 하나로 줄이면 최소 기억은 여전히 3이지만 충돌 차수가 4로 오른다. 충돌 차수는 허용하는 모든 명령을 고려한 실패 증명의 크기다. 이미 선택한 실행자의 비용과 구분해야 한다.
+
+\head{06}{대표 27}{실제 이동이 다음 질문이 되는 과정}
+앞 절반의 네 행은
+\[
+ (0,1,2,5),\quad(3,7,13,15),\quad
+ (4,6,10,14),\quad(8,9,11,12)
+\]
+이다. 초기 비용은 4이고 최적 최고비용은 $17/4$, 폭은 2다. 가능한 256개 내적 모형은 16개 응답표로 나뉜다. 각 표에서 첫 교환으로 가능한 네 쌍은 $z\le1$인 쌍과 일치한다. 첫 교환은 어느 경우든 $4+2t-4t^2$를 따라 비용 2까지 내려간다. 그 곡선 자체로 남은 후보를 구별할 수 없다.
+
+\sub{도착 감지 한 비트}
+한 선분 뒤 이미 비용이 0이면 정지한다. 아직 도착하지 않았다면 다음 교환으로 넘어간다. 이 관측에서 성공하지 않은 모든 경우의 답은 같으므로 실행자는 후보가 남아 있는 동안 적용할 목록 하나만 받으면 된다.
+
+현재 배정 $M$, 남은 후보 $U$에서 모든 후보가 선분 전체에서 상한을 지키는 교환만 허용한다. 다음 배정을 $N$이라고 하면 남는 후보는
+\[
+ U'=\{w\in U:C_w(N)>0\}.
+\]
+이미 정지한 후보가 이후에 가상의 비용 초과를 일으켜도 실제로 실행되는 경로에는 영향이 없다. 따라서 $(M,U)$에서 $(N,U')$로 가는 그래프의 빈 후보 집합까지의 거리가 최소 최악 이동 수다.
+
+\sub{실제 명령의 예}
+첫 교환 $(2,3)$이 가능한 64개 모형으로 좁혔다고 하자. 다음 순서를 실행하되 매번 도착했으면 멈춘다.
+\[
+ (2,3),\quad(4,11),\quad(10,4),\quad(11,12),\quad(4,10).
+\]
+둘째 교환부터 매번 정확히 16개 모형이 처음으로 도착한다. 실패한 교환을 되돌리는 단계는 없다. 이 순서가 왜 최적인지 확인하려면 서로 다른 도착점들의 거리를 알아야 한다.
+
+\head{07}{복원한 단위의 의미}{관측의 사각형이 도착점 사이에 다시 나타난다}
+첫 교환 하나를 고정하면 네 응답표가 남는다. 각 표에는 내적 모형 16개가 속한다. 두 표가 허용하는 첫 교환 중 공통인 것이 두 개일 때 변을 잇는다. 그 관계가 사각형이다. R25A의 네 이진 선택 중 첫 교환이 두 개를 고정하고 나머지 둘을 자유롭게 두기 때문이다.
+
+\begin{center}
+\begin{tikzpicture}
+\foreach \x/\y/\lab/\i in {0/0/{4,11}/a,4/0/{4,12}/b,4/-2.7/{10,12}/c,0/-2.7/{10,11}/d}{
+\node[draw=sea,fill=pale,rounded corners,minimum width=2cm,minimum height=.76cm] (\i) at (\x,\y){$(\lab)$};}
+\draw[blue,thick] (a)--(b)--(c)--(d)--(a);
+\node[draw=rust,rounded corners,fill=white] (o) at (2,-1.35){$(2,3)$ 뒤};
+\foreach \i in {a,b,c,d}{\draw[gray,dashed] (o)--(\i);}
+\node[anchor=west,align=left] at (6,-1.35){점선은 첫 이동 뒤의 진입\\실선은 한 번의 맞교환\\꼭짓점은 각 진입 교환의 결과};
+\end{tikzpicture}
+\end{center}
+
+\sub{전수 검사의 두 방향}
+\lead{모든 경로의 하한}한 응답표 안의 모형 중 하나에서라도 비용이 0인 분할을 그 표의 영역으로 둔다. 행 번호는 무시한다. 네 영역은 각각 167개이고 서로소다. 668개 분할 각각의 맞교환 이웃 96개를 모두 확인했다. 다른 영역으로 가는 유향 이동 2,648개는 모두 사각형의 이웃으로 가고 대각선으로 가는 것은 없다.
+
+\lead{달성 경로}각 영역 안에는 그 표의 16개 모형 모두에서 동시에 도착하는 대표 분할이 있다. 첫 교환 직후의 배정에서 각각 한 번에 갈 수 있고 인접 대표 사이도 한 번이면 된다. 두 진입 교환이 공유하지 않는 점 둘을 맞바꾸면 된다. 64개 모형 전부에서 진입 선분 최고비용은 최대 3, 테두리는 최대 $61/18$이다. 둘 다 $17/4$보다 작다.
+
+\texttt{square.py}는 한 예의 대칭을 가정하지 않고 가능한 첫 교환 16개에서 위 수치와 연결을 각각 확인한다.
+
+\head{08}{정확한 이동 비용}{두 후보 사이의 거리가 하나 더 든다}
+사전 질문 뒤 남은 응답표들을 $U$라 하자. 각 표 안의 내적 후보는 모두 남는다. $U$가 비어 있지 않고 공통 첫 교환이 있으면 $U$는 그 교환에 대응하는 사각형의 부분집합이다.
+
+\sub{정리 3 \quad 최단 이동 수}
+$\ell(U)$를 사각형 위에서 출발과 끝이 자유롭고 $U$를 모두 방문하는 최단 보행 길이라 하자. 도착만 감지할 때 최소 최악 이동 수는
+\[
+ \boxed{\,T(U)=2+\ell(U)\,}
+\]
+이다. 공통 첫 교환이 없으면 $T(U)=\infty$다.
+
+\lead{하한}첫 교환은 비용 2로 끝난다. 두 번째 이동 이후에야 한 영역에 도착할 수 있다. 각 종료 시점은 하나의 응답표에만 해당하므로 적어도 $1+|U|$회의 이동이 필요하다. 두 표가 대각선이면 양쪽 도착 영역을 한 번에 이을 수 없어 한 번이 더 필요하다. 이 경우 공통 첫 교환 자체가 유일하다.
+
+\lead{상한}첫 교환 뒤 보행의 출발 대표로 진입하고 7쪽의 실선들을 따라간다. 대각선인 경우 사이에 비어 있는 영역 하나를 경유해도 높이 상한은 유지된다. 모든 경우에 위 하한과 같다.\fin
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+남은 표 & 공통 첫 교환 & 후보 집단 수 & 최소 이동\\
+\midrule
+한 개 &4&16&2\\
+두 개, 인접 &2&32&3\\
+두 개, 대각 &1&32&4\\
+세 개 &1&64&4\\
+네 개 &1&16&5\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{결정에 필요한 구별.} 세 번의 이동만 허용한다면 후보 둘이 서로 이웃인지가 결정을 바꾼다. 두 후보라는 같은 수, 같은 균등 불확실성만으로 이동 예산을 결정할 수 없다.
+
+\head{09}{질문과 실행의 교환비}{한 번 더 물으면 몇 걸음을 아끼는가}
+질문 $q$가 참인 표의 집합을 $E_q$라 하자. 남은 질문 수가 $b$이고 도착을 감지할 수 있다. 후보 집합 $U$에서의 최소 최악 이동 수를 $V_b(U)$라 쓰면 $V_0=T$이고
+\[
+ V_{b+1}(U)=\min\left\{T(U),\
+ \min_q\max\big(V_b(U\cap E_q),V_b(U\setminus E_q)\big)\right\}.
+\]
+진짜 분할만 고려한다. 질문을 미리 고정하는 경우에는 선택한 질문들의 각 응답 집단에서 $T$의 최댓값을 구한 뒤 최소화한다. 앞의 160개 유한값과 나머지 불가능 판정으로 두 계산을 끝낼 수 있다.
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\toprule
+사전 질문 한도 & 0--2 & 3 & 4 & 5 & 6\\
+\midrule
+27번, 답을 보며 선택 & 불가 & 5 & 3 & 2 & 2\\
+27번, 질문을 미리 고정 & 불가 & 5 & 4 & 3 & 2\\
+28개 대표 전체, 답을 보며 선택 & 불가 & 5 & 4 & 4 & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+27번에서 질문 네 개를 고정한 1,820가지 중 64개가 최악 네 번을 달성한다. 다섯 개를 고정하면 4,368가지 중 320개가 세 번을 달성한다. 도착 판독도 한 번에 한 단위로 세면 27번의 추가 총 판독 최솟값은 5다. 세 질문 뒤 최악 네 표가 남으며, 정지 판독 한 번은 두 종료점만 구별한다. 네 질문만으로도 최악 두 표가 남는다. 다섯 사전 질문으로 달성할 수 있다.
+
+\sub{주장의 경계}
+전체 입력족의 4회 하한은 4번의 단일 알려진 모형에서 최적 높이를 지키며 세 번 이하로 끝낼 수 없다는 전수 검산에서 온다. 개별 대표의 모든 이동 수를 최소화했다는 뜻은 아니다. 27번에서만 3회 질문 뒤 첫 교환 이후의 높이 제한을 풀고 각 선분의 비용 곡선 전체를 읽게 해도 총 네 번으로는 부족하다. 별첨 \texttt{ONLINE\_KO.md}에 독립 검사를 설명했다.
+\end{document}
