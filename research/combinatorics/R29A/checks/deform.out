@@ -1,0 +1,8 @@
+PSD decomposition, block nonnegativity, initial calibration at vertices 4
+common and line witnesses verified, directions 8
+s,a,b 1 0 0 point 254/9 rc slot 6 rc
+s,a,b 3/4 1/4 1/4 point 77/3 all slot 6 rc
+s,a,b 99/100 3/200 3/200 point 2813/100 rc slot 8 all
+s,a,b 9/10 0 1/5 point 27 r slot 6 r
+s,a,b 3/4 0 1/10 point 151/6 r slot 6 rc
+PASS
