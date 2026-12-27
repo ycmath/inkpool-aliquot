@@ -1,0 +1,19 @@
+address stabilizer actions 128 equivariant safe cells are singletons
+first two (2, 4) (2, 13) threshold 8 probes ((7, 10), (6, 12))
+j & 6 0 third (6, 15) slot fourth (7, 14)
+j & 6 2 third (6, 7) slot fourth (14, 15)
+j & 6 4 third (14, 15) slot fourth (6, 7)
+j & 6 6 third (7, 14) slot fourth (6, 15)
+other family via [6, 14, 4, 12, 2, 10, 0, 8, 7, 15, 5, 13, 3, 11, 1, 9] second (4, 11)
+target 7 balls [12, 32, 568, 4012] viable after two 1 blind, viable after three 0
+target 11 balls [12, 32, 568, 4012] viable after two 1 blind, viable after three 0
+target 13 balls [12, 32, 568, 4012] viable after two 1 blind, viable after three 0
+target 14 balls [12, 32, 568, 4012] viable after two 1 blind, viable after three 0
+prefix length 0 paths 1 partitions 1
+prefix length 1 paths 4 partitions 4
+prefix length 2 paths 212 partitions 203
+prefix length 3 paths 2552 partitions 970
+known model [0, 5, 5, 6, 5, 6, 6, 7, 5, 6, 6, 7, 6, 7, 7, 6] antipodal paths 64
+two swaps allowing the slot task 16 point options [((7, 14), 8), ((11, 13), 8)]
+after four swaps, common slot and point prefixes in one model 0
+PASS
