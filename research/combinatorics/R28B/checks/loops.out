@@ -1,0 +1,10 @@
+addresses vertices edges distinct_generators_including_identity projected_order loop_order action_order
+(0,) 2095 7456 1014 24 7962624 128
+(0, 4) 344 917 136 24 7962624 128
+(0, 12) 187 369 53 24 7962624 128
+(0, 4, 8) 117 233 32 4 1327104 64
+(0, 4, 8, 12) 87 183 20 1 9216 16
+pairwise intersecting [(1, 16), (2, 64), (3, 64), (4, 16)]
+size 3 all proper, feasible, gap (128, 64, 64) example (1, 0, 3, 2)
+size 4 all proper, feasible, gap (64, 16, 48) example (3, 1, 2, 0)
+PASS
