@@ -1,0 +1,6 @@
+levels 1..16 visited [1, 15, 210, 2730, 17328, 49192, 45280, 10584, 5568, 2968, 2448, 1400, 1248, 792, 592, 264]
+normalized maps by loss [(0, 8), (12, 256)]
+nearest relabelings as distinct systems 32
+common records under swap 0,4 52
+ambiguous fourth blocks [((2, 8, 13), 4, 0), ((2, 9, 15), 4, 0), ((5, 10, 12), 0, 4), ((5, 11, 14), 0, 4)]
+PASS
