@@ -1,0 +1,14 @@
+dimension 2 views 3 pairs 3 bad pairs 2 triples 1 pair-admissible triples 0 minimal bad triples 0 last-value counts []
+dimension 3 views 28 pairs 378 bad pairs 180 triples 3276 pair-admissible triples 720 minimal bad triples 0 last-value counts []
+dimension 4 views 400 pairs 79800 bad pairs 48776 triples 10586800 pair-admissible triples 1290744 minimal bad triples 2240 last-value counts [(2, 2016), (3, 224)]
+construction k 2 bits 2 all deletions pass, full fails, prefix 0
+construction k 3 bits 4 all deletions pass, full fails, prefix 1
+construction k 4 bits 8 all deletions pass, full fails, prefix 2
+construction k 5 bits 16 all deletions pass, full fails, prefix 3
+construction k 6 bits 32 all deletions pass, full fails, prefix 4
+construction k 7 bits 64 all deletions pass, full fails, prefix 5
+construction k 8 bits 128 all deletions pass, full fails, prefix 6
+construction k 9 bits 256 all deletions pass, full fails, prefix 7
+construction k 10 bits 512 all deletions pass, full fails, prefix 8
+k=4 canonical family, 256 exceptional maps, 255 nonzero tasks each minimal bad combinations 272
+PASS

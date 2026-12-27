@@ -1,0 +1,11 @@
+arbitrary grids 4 3 fixed-first triples 1 three-way obstructions for some task 0
+arbitrary grids 6 60 fixed-first triples 1711 three-way obstructions for some task 0
+arbitrary grids 8 840 fixed-first triples 351541 three-way obstructions for some task 0
+conditional k 3 states 16 retained 4 delete one [6, 6, 16] terminal pair 13 14
+conditional k 4 states 32 retained 8 delete one [12, 12, 12, 32] terminal pair 29 30
+conditional k 5 states 64 retained 16 delete one [24, 24, 24, 24, 64] terminal pair 61 62
+conditional k 6 states 128 retained 32 delete one [48, 48, 48, 48, 48, 128] terminal pair 125 126
+conditional k 7 states 256 retained 64 delete one [96, 96, 96, 96, 96, 96, 256] terminal pair 253 254
+conditional k 8 states 512 retained 128 delete one [192, 192, 192, 192, 192, 192, 192, 512] terminal pair 509 510
+conditional k 9 states 1024 retained 256 delete one [384, 384, 384, 384, 384, 384, 384, 384, 1024] terminal pair 1021 1022
+PASS
