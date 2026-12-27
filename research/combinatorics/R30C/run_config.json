@@ -1,0 +1,29 @@
+{
+  "target": "R30C",
+  "base": "dcaf12dfc8280d47ccddbbc2acd4a18b2ca87e14",
+  "command": "sh replay.sh",
+  "runtime": "Python 3.10+ standard library",
+  "assertions": true,
+  "seed": null,
+  "random_sampling": false,
+  "hashseed": 0,
+  "output": "${TMPDIR:-/tmp}/R30C.XXXXXXXX/<name>.out",
+  "reference_outputs": "checks/<name>.out",
+  "tests": [
+    "residual",
+    "depth",
+    "layers",
+    "capacity"
+  ],
+  "parameters": {
+    "board": 4,
+    "max_star_labels": 128,
+    "finite_transfer_models": 5,
+    "joint_max_labels": 48,
+    "joint_k": [
+      2,
+      12
+    ],
+    "joint_b": "distinct in 1,k-1,k,k+1,2k-1,3k-2"
+  }
+}
