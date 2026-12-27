@@ -1,0 +1,33 @@
+{
+  "target": "R29A",
+  "runtime": "CPython 3.10+ stdlib",
+  "command": "sh replay.sh",
+  "seed": null,
+  "random_sampling": false,
+  "env": {
+    "PYTHONHASHSEED": "0",
+    "PYTHONUTF8": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "output": "${TMPDIR:-/tmp}/R29A.XXXXXXXX/<name>.out",
+  "reference_outputs": "checks/<name>.out",
+  "tests": [
+    "slot_cut",
+    "point_square",
+    "deform"
+  ],
+  "case": 27,
+  "base": "../R28A",
+  "source_commit": "f00bd17fb1b42647590b45d9d22822c7f673b56a",
+  "energy": "4C",
+  "width": 2,
+  "worlds": 16,
+  "initial_address": 0,
+  "target_address": 15,
+  "s": [
+    "3/4",
+    1
+  ],
+  "penalty": "a,b>=0; a+b<=4*(1-s)",
+  "slot_cap": 17
+}
