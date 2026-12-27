@@ -1,0 +1,4 @@
+tested by additional block count [(0, 1), (1, 45), (2, 810), (3, 7290), (4, 32805), (5, 59049)]
+q=8 by additional block count [(0, 1), (1, 20), (2, 64), (3, 0), (4, 0), (5, 0)]
+q=8 by (added blocks, further choices) [((0, 20), 1), ((1, 4), 16), ((1, 16), 4), ((2, 0), 64)]
+PASS

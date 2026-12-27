@@ -1,0 +1,6 @@
+base residual points, q, nu, caps 49 8 7 (11,)
+four deletions each q=8 nu=8
+tile additions repeat 4 overlap 32
+disjoint additions by (q,nu) [((7, 6), 5), ((7, 7), 20), ((8, 7), 20)]
+disjoint additions by rows or columns 0
+PASS
