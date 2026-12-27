@@ -1,0 +1,39 @@
+{
+  "target": "R27A",
+  "runtime": "Python 3.10+ stdlib",
+  "seed": null,
+  "random_sampling": false,
+  "env": {
+    "PYTHONHASHSEED": "0",
+    "PYTHONUTF8": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "command": "sh replay.sh",
+  "reference_outputs": "checks/<name>.out",
+  "tests": [
+    "views",
+    "revision",
+    "partial",
+    "erasure"
+  ],
+  "output": "${TMPDIR:-/tmp}/R27A.XXXXXXXX/<name>.out",
+  "source": {
+    "repository": "ycmath/inkpool-aliquot",
+    "commit": "cdc9b22f918ef5664f34063eca88aff55e0f5618",
+    "path": "research/combinatorics/R25A/cases.json",
+    "git_blob": "03ef556631f1e0d5168f374b8996877ba1dc0adb"
+  },
+  "cases": 28,
+  "case27_holdouts": 16,
+  "weight_four_minimax_holdout_index": 0,
+  "revision_permutations": 1296,
+  "partial_boolean_arity": [
+    2,
+    3,
+    4
+  ],
+  "partial_depth_arities": [
+    2,
+    3
+  ]
+}

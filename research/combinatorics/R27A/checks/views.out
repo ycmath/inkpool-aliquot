@@ -1,0 +1,15 @@
+case 0 {"n":36,"columns":18,"kernels":2500,"balanced":{"3":12,"6":2,"9":36,"18":12},"all_column_factors":[6,6],"subset_pairs":107584,"kernel_pairs":1,"full_pairs":1,"common_factors":[6,6],"quotient_size":36}
+case 1 {"n":12,"columns":13,"kernels":100,"balanced":{"2":1,"3":6,"6":7},"all_column_factors":[2,6],"subset_pairs":4920,"kernel_pairs":1,"full_pairs":1,"common_factors":[2,6],"quotient_size":12}
+case 2 {"n":4,"columns":8,"kernels":4,"balanced":{"2":2},"all_column_factors":[2,2],"subset_pairs":225,"kernel_pairs":1,"full_pairs":1,"common_factors":[2,2],"quotient_size":4}
+case 3 {"n":8,"columns":12,"kernels":28,"balanced":{"2":3,"4":3},"all_column_factors":[2,4],"subset_pairs":3315,"kernel_pairs":3,"full_pairs":1,"common_factors":[2,2,2],"quotient_size":8}
+case 11 {"n":2,"columns":8,"kernels":2,"balanced":{},"all_column_factors":[2],"subset_pairs":0,"kernel_pairs":0,"full_pairs":0,"common_factors":[2],"quotient_size":2}
+case 12 {"n":4,"columns":8,"kernels":4,"balanced":{"2":2},"all_column_factors":[2,2],"subset_pairs":225,"kernel_pairs":1,"full_pairs":1,"common_factors":[2,2],"quotient_size":4}
+case 13 {"n":2,"columns":8,"kernels":2,"balanced":{},"all_column_factors":[2],"subset_pairs":0,"kernel_pairs":0,"full_pairs":0,"common_factors":[2],"quotient_size":2}
+case 14 {"n":4,"columns":8,"kernels":4,"balanced":{"2":2},"all_column_factors":[2,2],"subset_pairs":225,"kernel_pairs":1,"full_pairs":1,"common_factors":[2,2],"quotient_size":4}
+case 27 {"n":16,"columns":16,"kernels":4058,"balanced":{"4":12,"8":4},"all_column_factors":[16],"subset_pairs":50,"kernel_pairs":2,"full_pairs":0,"common_factors":[2,2,2,2],"quotient_size":16}
+  saturated columns (zero based) (8, 9, 12, 13) (0, 3, 4, 11) multiplicity 25
+  saturated columns (zero based) (5, 6, 14, 15) (1, 2, 7, 10) multiplicity 25
+  scopes and multiplicities [((0, 1), 4), ((0, 2), 4), ((1, 3), 4), ((2, 3), 4)]
+all subset pairs 116544 kernel pairs 10 constant tables 19
+xor {"n":4,"columns":3,"kernels":5,"balanced":{"2":3},"all_column_factors":[4],"subset_pairs":3,"kernel_pairs":3,"full_pairs":0,"common_factors":[],"quotient_size":1}
+PASS

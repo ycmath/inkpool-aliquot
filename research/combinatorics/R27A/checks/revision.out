@@ -1,0 +1,13 @@
+A [3, 4] 12
+B [2, 6] 12
+C [3, 4] 12
+AB [2, 2, 3] 12
+AC [4] 4
+BC [2, 2] 4
+ABC [2, 2] 4
+report 0 memory 4 maximal choices ['ABC']
+report 1 memory 12 maximal choices ['C', 'AB']
+report 2 memory 12 maximal choices ['C', 'AB']
+report 3 memory 4 maximal choices ['ABC']
+repair histogram [(6, 2), (8, 3), (12, 1)]
+PASS
