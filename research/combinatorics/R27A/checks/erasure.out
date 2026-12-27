@@ -1,0 +1,5 @@
+weight histogram [(0, 1), (1, 4), (2, 18), (3, 40), (4, 91), (5, 120), (6, 162), (7, 108), (8, 81)]
+bits on 91 candidates, first holdout, adaptive/fixed 12 14
+holdouts 16, views 2, single-view completions 6400 each, union 12175
+common completions 625, dimensions 2x2x2x2, truth distance-one neighbours 16
+PASS

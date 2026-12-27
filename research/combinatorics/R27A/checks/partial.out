@@ -1,0 +1,6 @@
+arity 2 active products 1 one-row flips 4
+active partial records 17 positive query depth 6
+arity 3 active products 19 one-row flips 152
+active partial records 2881 positive query depth 1468
+arity 4 active products 841 one-row flips 13456
+PASS
