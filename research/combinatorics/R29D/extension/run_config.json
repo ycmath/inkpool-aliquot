@@ -1,0 +1,20 @@
+{
+  "target": "R29D/extension",
+  "runtime": "Python 3.10+ stdlib",
+  "seed": null,
+  "random_sampling": false,
+  "command": "sh replay.sh",
+  "source_commit": "27d422b6e3bdd1c23a9acf178ec59cabd51a7d27",
+  "tests": [
+    "incidence"
+  ],
+  "case": 27,
+  "thresholds": "all from R29B",
+  "caps": [
+    1,
+    16
+  ],
+  "output": "${TMPDIR:-/tmp}/R29D_incidence.XXXXXXXX/incidence.out",
+  "reference_outputs": "checks/incidence.out",
+  "search": "nonempty disjoint groups of size >=3, each exactly once"
+}

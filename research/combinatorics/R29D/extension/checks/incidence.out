@@ -1,0 +1,13 @@
+easy 254/9 disjoint by size [(3, 8), (4, 2)] minimal by size and cap []
+easy 260/9 disjoint by size [] minimal by size and cap []
+mid 254/9 disjoint by size [(3, 8), (4, 2)] minimal by size and cap []
+mid 272/9 disjoint by size [] minimal by size and cap []
+mid 153/4 disjoint by size [] minimal by size and cap []
+mid 398/9 disjoint by size [] minimal by size and cap []
+mid 45 disjoint by size [] minimal by size and cap []
+hard 254/9 disjoint by size [(3, 8), (4, 2)] minimal by size and cap []
+hard 45 disjoint by size [(3, 424), (4, 322)] minimal by size and cap [((3, 6), 64), ((4, 7), 16)]
+  one completion per triple, four triples per quadruple
+  witness [[3, 10, 12], [2, 4, 13], [1, 7, 14], [0, 9, 15]] residual [5, 6, 8, 11]
+  costs by number of prescribed blocks [4, 5, 6, 7, 8]
+PASS
