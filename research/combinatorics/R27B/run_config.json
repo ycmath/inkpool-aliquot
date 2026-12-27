@@ -1,0 +1,59 @@
+{
+  "target": "R27B",
+  "runtime": "Python 3.10+ stdlib",
+  "seed": null,
+  "random_sampling": false,
+  "env": {
+    "PYTHONHASHSEED": "0",
+    "PYTHONUTF8": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "command": "sh replay.sh",
+  "reference_outputs": "checks/<name>.out",
+  "tests": [
+    "nonlinear",
+    "linear",
+    "witness"
+  ],
+  "output": "${TMPDIR:-/tmp}/R27B.XXXXXXXX/<name>.out",
+  "general_triples": [
+    4,
+    6,
+    8
+  ],
+  "general_constructions_k": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "linear_dimensions": [
+    2,
+    3,
+    4
+  ],
+  "dual_audit_k": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "normal_form_k4": {
+    "maps": 256,
+    "nonzero_tasks_each": 255
+  },
+  "witness_k": [
+    3,
+    4,
+    5,
+    6
+  ]
+}
