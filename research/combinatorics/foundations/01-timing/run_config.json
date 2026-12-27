@@ -1,0 +1,29 @@
+{
+  "version": "Foundations 01 timing extension",
+  "runtime": "Python >= 3.10",
+  "command": "sh replay.sh",
+  "seed": null,
+  "deterministic": true,
+  "env": {
+    "PYTHONHASHSEED": "0",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONUTF8": "1"
+  },
+  "checks": [
+    {
+      "script": "check_phase.py",
+      "d_min": 1,
+      "d_max": 12,
+      "subsets": 8190,
+      "reference": "checks/phase.out"
+    },
+    {
+      "script": "check_multiphase.py",
+      "d_min": 1,
+      "d_max": 6,
+      "order_and_report_pairs": 25181,
+      "reference": "checks/multi.out"
+    }
+  ],
+  "output": "${TMPDIR:-/tmp}/timing.XXXXXXXX/{phase,multi}.out"
+}
